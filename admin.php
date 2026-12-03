@@ -145,7 +145,7 @@ drawFormAula($modalidades, $salas, $treinadores, $editar);
                             <td><?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></td>
                             <td><?= e($a['sala']) ?></td>
                             <td><?= e($a['treinador']) ?></td>
-                            <td><?= e($a['totalInscritos']) ?> / <?= e($a['vagas']) ?></td>
+                            <td><?= e($a['totalInscritos']) ?> / <?= e($a['lotacao']) ?></td>
                             <td>
                                 <?php if ($a['cancelada']) {
                                     drawEstado('Cancelada', 'erro');
@@ -283,7 +283,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
                         $estado = estadoEquipamento($q['estado']); ?>
                         <tr>
                             <td><?= e($q['nome']) ?></td>
-                            <td><?= $q['sala'] === null ? '—' : e($q['sala']) ?></td>
+                            <td><?= $q['sala'] === null ? 'Armazém' : e($q['sala']) ?></td>
                             <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                             <td>
                                 <form action="/actions/action_gestao.php" method="post" class="formulario-linha">
@@ -306,7 +306,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
                                     <input type="hidden" name="idEquipamento" value="<?= e($q['id']) ?>">
                                     <label for="sala<?= e($q['id']) ?>" class="nota-tabela">Nova sala</label>
                                     <select id="sala<?= e($q['id']) ?>" name="idSala">
-                                        <option value="0"<?= $q['idSala'] === null ? ' selected' : '' ?>>Sem sala</option>
+                                        <option value="0"<?= $q['idSala'] === null ? ' selected' : '' ?>>Armazém (sem sala)</option>
                                         <?php foreach ($salas as $sl) { ?>
                                             <option value="<?= e($sl['id']) ?>"<?= (int) $q['idSala'] === (int) $sl['id'] ? ' selected' : '' ?>><?= e($sl['nome']) ?></option>
                                         <?php } ?>
@@ -343,7 +343,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
             <p>
                 <label for="idSalaEquip">Sala</label>
                 <select id="idSalaEquip" name="idSala">
-                    <option value="0">Sem sala</option>
+                    <option value="0">Armazém (sem sala)</option>
                     <?php foreach ($salas as $s) { ?>
                         <option value="<?= e($s['id']) ?>"><?= e($s['nome']) ?></option>
                     <?php } ?>
@@ -465,8 +465,8 @@ function drawFormAula($modalidades, $salas, $treinadores, $aula) {
                     </select>
                 </p>
                 <p>
-                    <label for="vagas">Vagas</label>
-                    <input type="number" id="vagas" name="vagas" min="<?= $edita ? max(1, (int) $aula['totalInscritos']) : 1 ?>" value="<?= e($v('vagas')) ?>" required>
+                    <label for="lotacao">Lotação (n.º máximo de participantes)</label>
+                    <input type="number" id="lotacao" name="lotacao" min="<?= $edita ? max(1, (int) $aula['totalInscritos']) : 1 ?>" value="<?= e($v('lotacao')) ?>" required>
                     <small class="ajuda">Máximo: a capacidade da sala.<?= $edita ? ' Mínimo: o número de inscritos (' . e($aula['totalInscritos']) . ').' : '' ?></small>
                 </p>
             </fieldset>

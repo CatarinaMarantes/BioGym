@@ -33,7 +33,7 @@ drawCabecalhoPagina('BioGym · Espaços', 'Estado dos equipamentos', 'Vê o que 
                     $estado = estadoEquipamento($q['estado']); ?>
                     <tr>
                         <td><?= e($q['nome']) ?></td>
-                        <td><?= $q['sala'] ? e($q['sala']) : '—' ?></td>
+                        <td><?= $q['sala'] ? e($q['sala']) : 'Armazém' ?></td>
                         <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                     </tr>
                 <?php } ?>

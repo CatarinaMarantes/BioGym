@@ -26,4 +26,4 @@ drawHeader('Entrar');
     </form>
     <p>Ainda não tem conta? <a href="/registo.php">Registar</a></p>
 </section>
-<?php drawCsrf(); ?>
+<?php drawFooter(); ?>

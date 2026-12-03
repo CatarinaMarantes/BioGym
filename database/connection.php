@@ -13,7 +13,7 @@ function getDatabaseConnection() {
 }
 
 // Executa $funcao dentro de uma transação que bloqueia a escrita desde o início,
-// para que duas inscrições em simultâneo não ultrapassem as vagas.
+// para que duas inscrições em simultâneo não ultrapassem a lotação da aula.
 // $funcao devolve null se correu bem (COMMIT) ou um texto de erro (ROLLBACK).
 // Devolve o que a função devolveu.
 function emTransacao($db, $funcao) {

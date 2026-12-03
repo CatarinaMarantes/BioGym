@@ -17,9 +17,9 @@ Mestrado em Bioengenharia — Engenharia Biomédica · Turma M.BIOM.EBM_1B
 
 O BioGym é um website de gestão de um ginásio com três tipos de utilizadores:
 
-- **Membros** — inscrevem-se em aulas, marcam sessões de personal training, consultam o estado dos equipamentos e acompanham a sua evolução física.
-- **Treinadores** — gerem as suas aulas, os membros inscritos e as suas certificações.
-- **Administradores** — gerem utilizadores, aulas, salas e equipamentos e supervisionam a plataforma.
+- **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training; acompanham as suas avaliações físicas e o plano de treino.
+- **Treinadores** — veem as suas aulas e os membros inscritos, registam as presenças, gerem as sessões de PT, registam avaliações físicas, criam planos de treino e registam as suas certificações.
+- **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem salas e equipamentos (estado e localização) e validam ou rejeitam as certificações dos treinadores.
 
 Um utilizador pode acumular vários papéis (por exemplo, ser treinador e membro ao mesmo tempo), mas tem sempre pelo menos um.
 
@@ -107,10 +107,10 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 ### Resumo dos dados de teste
 
 - **23 utilizadores**: 2 administradores, 6 treinadores e 16 membros (uma treinadora também é membro; um membro tem a conta desativada).
-- **9 modalidades** (Alongamentos ainda não tem aulas nem treinadores), **6 salas** e **19 equipamentos** em vários estados, um deles em armazém, sem sala.
-- **42 aulas**: 12 já decorridas, com avaliações, e 30 futuras, até três meses depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
+- **9 modalidades** (Alongamentos ainda não tem aulas nem treinadores), **6 salas** e **19 equipamentos** em vários estados, um deles em armazém (sem sala).
+- **42 aulas**: 12 já decorridas, com presenças e avaliações (a mais recente ainda tem presenças por registar, para testar como treinadora Ana Rocha), e 30 futuras, até três meses depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
 - **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **7 planos de treino** com 33 exercícios e **18 avaliações físicas**.
-- Os dados respeitam as regras da aplicação: vagas dentro da capacidade da sala, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez.
+- Os dados respeitam as regras da aplicação: lotação dentro da capacidade da sala, só membros presentes têm avaliações, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez.
 
 ---
 
@@ -139,6 +139,7 @@ html/
 │   ├── action_password.php Alteração da palavra-passe (exige a palavra-passe atual)
 │   └── action_gestao.php   Todas as restantes operações (inscrições, PT, avaliações, planos, certificações, administração)
 ├── css/style.css        Folha de estilos (cores definidas como variáveis no início)
+├── images/              Logótipos do BioGym (cabeçalho e página inicial)
 ├── database/
 │   ├── .htaccess        Bloqueia o acesso à pasta a partir do browser
 │   ├── create.sql       Criação das tabelas
@@ -188,24 +189,44 @@ O modelo é composto por 14 tabelas:
 
 Os papéis são modelados como uma generalização: `Membro`, `Treinador` e `Administrador` usam o `id` do `Utilizador` como chave primária e estrangeira.
 
+### Alterações ao modelo desde a 1.ª entrega
+
+Resposta aos comentários do professor à 1.ª entrega. O diagrama UML não foi refeito, por isso esta secção regista onde o `create.sql` e o código diferem dele, e porquê.
+
+| Comentário | O que foi feito |
+|---|---|
+| `vagas` depende das inscrições e deve ser derivado; a aula deve ter uma lotação que não exceda `Sala.capacidade` | A coluna passou a chamar-se `Aula.lotacao` (número máximo de participantes, `CHECK (lotacao > 0)`). As **vagas disponíveis são um atributo derivado**, calculado em cada consulta como `lotacao − inscrições ATIVAS` (subconsulta em `sqlAulas()`, `database/aula.php`). Não é guardado, por isso nunca fica desatualizado e um cancelamento liberta a vaga sem código extra. A regra `lotacao ≤ Sala.capacidade` é verificada em PHP ao criar e editar aulas (`validarAula`) e ao reduzir a capacidade de uma sala (`editarSala`). |
+| Não se sabe se o membro frequentou a aula, mas só quem frequentou pode avaliar | Novo atributo `Inscricao.presente` (`NULL` = por registar, `1` = presente, `0` = faltou). O treinador regista as presenças depois de a aula começar (`registarPresenca`). Só quem tem `presente = 1` pode avaliar, regra garantida em PHP (`avaliarAula`) e na base de dados por `CHECK ((notaAula IS NULL AND notaTreinador IS NULL) OR presente = 1)`. |
+| O treinador de uma aula tem de estar certificado na modalidade; só certificações validadas? | Sim, só certificações com `validada = 1`. Verificado em PHP ao criar e editar aulas (`validarAula`); os perfis e a pesquisa de treinadores também só mostram modalidades validadas. |
+| A `Certificacao` deveria ter identificador próprio, porque um treinador pode ter várias certificações da mesma modalidade | **Decisão mantida:** cada treinador tem no máximo uma certificação por modalidade. No BioGym a certificação serve para habilitar o treinador a dar aulas dessa modalidade, por isso é identificada pelo par `(idTreinador, idModalidade)` e não tem `id` próprio. O registo de uma segunda certificação da mesma modalidade é recusado (`criarCertificacao`). |
+| `PlanoTreino.objetivo` sem `NOT NULL` | Passou a `NOT NULL` e o campo é obrigatório no formulário. |
+| `NOT NULL` em `AvaliacaoFisica.idPlanoTreino` e `ItemPlano.idPlanoTreino`; `UNIQUE(idPlanoTreino, ordem)` | Já estavam no `create.sql`. |
+| Um plano deve ter pelo menos um exercício (`1..*`) | O plano é criado primeiro e os exercícios acrescentados a seguir, por isso pode estar vazio enquanto é preparado. Só planos com pelo menos um exercício podem ser atribuídos numa avaliação física (`criarAvaliacao` e lista do formulário). |
+| `frequenciaSemanal <= 7` não estava justificado | Regra do ginásio: um plano prevê no máximo um treino por dia, logo até 7 por semana. |
+| Não é claro o que significa um equipamento sem sala | `Equipamento.idSala` a `NULL` significa que o equipamento está **em armazém**. O site mostra «Armazém» e o administrador pode mover equipamentos entre salas e o armazém. |
+| A descrição não referia as funcionalidades mínimas (registo, login, perfil, pesquisa de aulas e treinadores, equipamentos, administração) | Todas estão implementadas; ver a secção [Descrição](#descrição) e a lista de [Funcionalidades](#funcionalidades). |
+
+As regras que envolvem mais do que uma tabela são garantidas em PHP, como nas aulas; o SQL usa apenas `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE` e `CHECK`.
+
 ### Regras de negócio garantidas em PHP
 
 Algumas regras não podem ser impostas apenas com restrições SQL e são verificadas no código:
 
 - Um utilizador registado tem sempre pelo menos um papel (o registo cria `Utilizador` + `Membro` numa única transação).
-- As vagas disponíveis de uma aula contam apenas as inscrições com estado `ATIVA`.
-- O número de inscrições ativas numa aula não pode exceder as vagas (verificado numa transação `BEGIN IMMEDIATE`, para que duas inscrições em simultâneo não ultrapassem o limite).
-- O número de vagas de uma aula não pode exceder a capacidade da sala.
-- Um membro só pode avaliar (uma vez) aulas a que esteve inscrito e que já terminaram; as notas vão de 1 a 5.
+- As vagas disponíveis de uma aula são derivadas: `lotacao` menos as inscrições com estado `ATIVA`.
+- O número de inscrições ativas numa aula não pode exceder a lotação (verificado numa transação `BEGIN IMMEDIATE`, para que duas inscrições em simultâneo não ultrapassem o limite).
+- A lotação de uma aula não pode exceder a capacidade da sala, e a capacidade de uma sala não pode descer abaixo da lotação das aulas futuras que lá decorrem.
+- O treinador regista as presenças das suas aulas depois de elas começarem; quem já avaliou não pode ser marcado como ausente.
+- Um membro só pode avaliar (uma vez) aulas que já terminaram e a que esteve presente; as notas vão de 1 a 5.
 - Uma sala ou um treinador não podem ter duas aulas/sessões sobrepostas, e um membro não pode ter duas atividades sobrepostas (`database/gestao.php`).
 - Um treinador só pode dar aulas de modalidades em que tem certificação validada.
 - Só se pode inscrever ou cancelar uma aula que ainda não começou; um treinador não se pode inscrever nas suas próprias aulas.
 - Um membro que cancele uma inscrição pode voltar a inscrever-se (a inscrição cancelada é reativada, porque a chave é `(idMembro, idAula)`).
 - Uma sessão de PT é criada como `PENDENTE`; o treinador confirma ou recusa, e só pode concluir sessões confirmadas que já começaram.
 - Um utilizador tem sempre pelo menos um papel; um administrador não se retira a si próprio; um treinador com aulas, sessões, certificações ou avaliações não deixa de o ser.
-- Só se editam aulas futuras. Com inscritos, a modalidade, a data e o horário ficam bloqueados e as vagas não podem ficar abaixo do número de inscritos. Cancelar uma aula cancela as inscrições ativas e liberta a sala e o treinador.
+- Só se editam aulas futuras. Com inscritos, a modalidade, a data e o horário ficam bloqueados e a lotação não pode ficar abaixo do número de inscritos. Cancelar uma aula cancela as inscrições ativas e liberta a sala e o treinador.
 - Uma conta desativada não inicia sessão e, se já tinha sessão, perde-a no pedido seguinte. Ninguém desativa a própria conta, tem de sobrar um administrador ativo, e um treinador com aulas ou sessões futuras não pode ser desativado. Ao desativar um membro, cancelam-se as suas inscrições e sessões de PT futuras.
-- Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física.
+- Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física, e só se o plano tiver pelo menos um exercício.
 - O nome e os papéis de quem tem sessão iniciada são relidos da base de dados em cada pedido (`atualizarSessao()`), por isso uma mudança de papéis vale logo, sem novo login.
 
 ---
@@ -263,6 +284,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - [x] Pesquisa de treinadores por nome, filtro por modalidade e ordenação por avaliação, com ligação para as aulas de cada treinador
 - [x] Alteração da palavra-passe pelo próprio utilizador (exige a atual)
 - [x] O formulário de registo mantém os dados escritos quando há um erro (exceto as palavras-passe)
+- [x] Registo de presenças nas aulas pelo treinador; só os membros presentes podem avaliar a aula
 
 ### Fora do âmbito
 
@@ -306,13 +328,14 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 18. Código: planos de treino com dono (`idTreinador` em `PlanoTreino`), ligação PDO única por pedido, campos de formulário em `fieldset`/`p` em vez de `div`, cores soltas passadas para variáveis CSS.
 19. Dados de teste com datas relativas (`date('now', '+3 days')`), para haver sempre aulas e sessões futuras.
 20. Revisão final: paginação das aulas (`LIMIT`/`OFFSET`, com a condição dos filtros partilhada entre a contagem e a listagem), pesquisa de treinadores (`LIKE` com `ESCAPE`, para que `%` e `_` sejam procurados literalmente), alteração da palavra-passe, registo que repõe os campos após um erro, resumo do membro sem aulas canceladas nem já começadas, leitura dos campos de login/registo com `post()` e remoção de código duplicado (`database/dashboard.php`).
+21. Resposta ao feedback da 1.ª entrega: `Aula.vagas` passou a `Aula.lotacao` (vagas disponíveis derivadas), presenças nas aulas (`Inscricao.presente`) como condição para avaliar, `PlanoTreino.objetivo` obrigatório, planos sem exercícios não podem ser atribuídos, equipamentos sem sala mostrados como «Armazém». Ver [Alterações ao modelo desde a 1.ª entrega](#alterações-ao-modelo-desde-a-1ª-entrega).
 
 ---
 
 ## Notas
 
 - As datas dos dados de teste são relativas ao dia em que o `biogym.db` é criado e vão até três meses depois. **Recriar a base de dados (passo 4) no próprio dia da entrega**, antes de gerar o ZIP.
-- Esta versão alterou o esquema (`Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
+- Esta versão alterou o esquema (`Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
 - O código não usa as extensões `mbstring` nem `gd`, que podem não existir na imagem Docker.
 - A imagem Docker usa **PHP 7.3**, por isso não são usadas funcionalidades de versões posteriores (`fn() =>`, `match`, `str_contains`, `?->`, argumentos com nome).
 - **Antes da entrega final:**

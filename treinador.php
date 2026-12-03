@@ -78,7 +78,7 @@ foreach ($grupos as $titulo => $lista) { ?>
                         </div>
                         <div>
                             <dt>Inscritos</dt>
-                            <dd><?= count($inscritos) ?> / <?= e($aula['vagas']) ?></dd>
+                            <dd><?= count($inscritos) ?> / <?= e($aula['lotacao']) ?></dd>
                         </div>
                         <?php if ($aula['totalNotas'] > 0) { ?>
                             <div>
@@ -91,9 +91,32 @@ foreach ($grupos as $titulo => $lista) { ?>
                         <?php if (empty($inscritos)) { ?>
                             <p class="nota-tabela">Sem membros inscritos.</p>
                         <?php } else { ?>
+                            <?php $registaPresencas = aulaJaComecou($aula) && !$aula['cancelada']; ?>
+                            <?php if ($registaPresencas) { ?>
+                                <p class="nota-tabela">Regista quem esteve presente: só esses membros podem avaliar a aula.</p>
+                            <?php } ?>
                             <ul class="lista-inscritos">
                                 <?php foreach ($inscritos as $m) { ?>
-                                    <li><?= e($m['nome']) ?> · <?= e($m['telemovel']) ?></li>
+                                    <li>
+                                        <?= e($m['nome']) ?> · <?= e($m['telemovel']) ?>
+                                        <?php if ($registaPresencas) { ?>
+                                            <span class="presenca">
+                                                <?php if ($m['presente'] === null) {
+                                                    drawEstado('Por registar', 'aviso');
+                                                } elseif ((int) $m['presente'] === 1) {
+                                                    drawEstado('Presente', 'sucesso');
+                                                } else {
+                                                    drawEstado('Faltou', 'erro');
+                                                } ?>
+                                                <?php if ($m['presente'] === null || (int) $m['presente'] === 0) {
+                                                    drawFormAcao('/actions/action_gestao.php', array('op' => 'presenca', 'idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 1), 'Marcar presente', 'botao-secundario');
+                                                } ?>
+                                                <?php if (($m['presente'] === null || (int) $m['presente'] === 1) && $m['notaAula'] === null) {
+                                                    drawFormAcao('/actions/action_gestao.php', array('op' => 'presenca', 'idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
+                                                } ?>
+                                            </span>
+                                        <?php } ?>
+                                    </li>
                                 <?php } ?>
                             </ul>
                         <?php } ?>
@@ -203,14 +226,17 @@ $historico = array_reverse($historico);
 
 function secAvaliacoes($db) {
 $membros = getMembros($db, $_SESSION['id']);
-$planos = getPlanos($db, $_SESSION['id']);
+// Só planos com exercícios podem ser atribuídos numa avaliação
+$planos = array_values(array_filter(getPlanos($db, $_SESSION['id']), function ($p) {
+    return $p['totalExercicios'] > 0;
+}));
 $avaliacoes = getAvaliacoesRegistadasPor($db, $_SESSION['id']);
 ?>
 
 <section class="formulario largo">
     <h2>Nova avaliação</h2>
     <?php if (empty($planos)) { ?>
-        <p>É preciso existir pelo menos um plano de treino. <a href="/treinador.php?sec=planos">Criar um plano</a>.</p>
+        <p>É preciso existir pelo menos um plano de treino com exercícios. <a href="/treinador.php?sec=planos">Gerir planos</a>.</p>
     <?php } elseif (empty($membros)) { ?>
         <p>Não existem membros registados.</p>
     <?php } else { ?>
@@ -438,7 +464,7 @@ $planos = getPlanos($db, $_SESSION['id']);
             </p>
             <p>
                 <label for="objetivo">Objetivo</label>
-                <input type="text" id="objetivo" name="objetivo" placeholder="opcional">
+                <input type="text" id="objetivo" name="objetivo" placeholder="Ex.: ganho de massa muscular" required>
             </p>
             <p>
                 <label for="frequenciaSemanal">Frequência semanal (1–7)</label>

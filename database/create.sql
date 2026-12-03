@@ -75,7 +75,9 @@ CREATE TABLE Aula (
     horaInicio TEXT NOT NULL,
     horaFim TEXT NOT NULL,
     nivel TEXT NOT NULL CHECK (nivel IN ('INICIANTE', 'INTERMEDIO', 'AVANCADO')),
-    vagas INTEGER NOT NULL CHECK (vagas >= 0),
+    -- Lotação: número máximo de participantes. As vagas disponíveis são um
+    -- atributo derivado (lotacao - inscrições ativas), calculado nas consultas.
+    lotacao INTEGER NOT NULL CHECK (lotacao > 0),
     idModalidade INTEGER NOT NULL,
     idSala INTEGER NOT NULL,
     idTreinador INTEGER NOT NULL,
@@ -94,6 +96,10 @@ CREATE TABLE Inscricao (
     notaAula INTEGER CHECK (notaAula >= 1 AND notaAula <= 5),
     notaTreinador INTEGER CHECK (notaTreinador >= 1 AND notaTreinador <= 5),
     comentario TEXT,
+    -- Presença registada pelo treinador: NULL = por registar, 1 = presente, 0 = faltou
+    presente INTEGER CHECK (presente IN (0, 1)),
+    -- Só quem esteve presente pode avaliar a aula e o treinador
+    CHECK ((notaAula IS NULL AND notaTreinador IS NULL) OR presente = 1),
     PRIMARY KEY (idMembro, idAula),
     FOREIGN KEY (idMembro) REFERENCES Membro(idUtilizador),
     FOREIGN KEY (idAula) REFERENCES Aula(id)
@@ -120,6 +126,8 @@ CREATE TABLE Certificacao (
     dataObtencao TEXT NOT NULL,
     validada INTEGER NOT NULL DEFAULT 0 CHECK (validada IN (0, 1)),
     dataValidacao TEXT,
+    -- Cada treinador tem no máximo uma certificação por modalidade: a certificação
+    -- habilita-o a dar aulas dessa modalidade, por isso é identificada pelo par.
     PRIMARY KEY (idTreinador, idModalidade),
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador),
     FOREIGN KEY (idModalidade) REFERENCES Modalidade(id)
@@ -128,7 +136,7 @@ CREATE TABLE Certificacao (
 CREATE TABLE PlanoTreino (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,
-    objetivo TEXT,
+    objetivo TEXT NOT NULL,
     frequenciaSemanal INTEGER NOT NULL CHECK (frequenciaSemanal >= 1 AND frequenciaSemanal <= 7),
     duracaoSemanas INTEGER NOT NULL CHECK (duracaoSemanas > 0),
     idTreinador INTEGER NOT NULL,

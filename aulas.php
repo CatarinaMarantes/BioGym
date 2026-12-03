@@ -139,7 +139,7 @@ drawHeader('Aulas');
     <section class="grelha-aulas">
 
         <?php foreach ($aulas as $aula) {
-            $vagasDisponiveis = max(0, $aula['vagas'] - $aula['totalInscritos']);
+            $vagasDisponiveis = max(0, $aula['lotacao'] - $aula['totalInscritos']);
             $estado = isset($estados[$aula['id']]) ? $estados[$aula['id']] : null;
             $euDou = isset($_SESSION['id']) && (int) $aula['idTreinador'] === (int) $_SESSION['id'];
         ?>

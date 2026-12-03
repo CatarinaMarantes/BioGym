@@ -639,6 +639,29 @@ body > footer p {
     line-height: 1.7;
 }
 
+/* Presenças: estado e botões numa linha por baixo do nome */
+.lista-inscritos li {
+    margin-bottom: 10px;
+}
+
+.lista-inscritos .presenca {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.lista-inscritos .presenca form {
+    margin: 0;
+}
+
+.lista-inscritos .presenca .botao-secundario {
+    padding: 3px 10px;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
 
 /* =====================================
    Dashboard

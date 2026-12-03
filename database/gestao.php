@@ -194,7 +194,7 @@ function getItensPlano($db, $idPlano) {
 
 function criarPlano($db, $idTreinador, $nome, $objetivo, $frequencia, $duracao) {
     $stmt = $db->prepare('INSERT INTO PlanoTreino (nome, objetivo, frequenciaSemanal, duracaoSemanas, idTreinador) VALUES (?, ?, ?, ?, ?)');
-    $stmt->execute(array($nome, $objetivo === '' ? null : $objetivo, $frequencia, $duracao, $idTreinador));
+    $stmt->execute(array($nome, $objetivo, $frequencia, $duracao, $idTreinador));
     return $db->lastInsertId();
 }
 
@@ -250,6 +250,8 @@ function criarAvaliacao($db, $idMembro, $idTreinador, $idPlano, $d) {
     if (!membroExiste($db, $idMembro)) return 'Membro inválido.';
     if ((int) $idMembro === (int) $idTreinador) return 'Não pode registar uma avaliação a si próprio.';
     if (!getPlano($db, $idPlano, $idTreinador)) return 'Plano de treino inválido.';
+    // Um plano tem de ter exercícios (multiplicidade 1..*) para ser atribuído
+    if (count(getItensPlano($db, $idPlano)) === 0) return 'O plano escolhido ainda não tem exercícios.';
 
     $stmt = $db->prepare('
         INSERT INTO AvaliacaoFisica
@@ -398,12 +400,12 @@ function editarSala($db, $idSala, $nome, $capacidade) {
         $stmt->execute(array($nome, $idSala));
         if ($stmt->fetch()) return 'Já existe uma sala com esse nome.';
 
-        // Não deixar baixar a capacidade abaixo das vagas de aulas futuras (regra do validarAula)
-        $stmt = $db->prepare('SELECT COALESCE(MAX(vagas), 0) FROM Aula WHERE idSala = ? AND cancelada = 0 AND data >= ?');
+        // Não deixar baixar a capacidade abaixo da lotação das aulas futuras (regra do validarAula)
+        $stmt = $db->prepare('SELECT COALESCE(MAX(lotacao), 0) FROM Aula WHERE idSala = ? AND cancelada = 0 AND data >= ?');
         $stmt->execute(array($idSala, date('Y-m-d')));
-        $maxVagas = (int) $stmt->fetchColumn();
-        if ($capacidade < $maxVagas) {
-            return 'Há aulas futuras nesta sala com ' . $maxVagas . ' vagas: a capacidade não pode ser inferior.';
+        $maxLotacao = (int) $stmt->fetchColumn();
+        if ($capacidade < $maxLotacao) {
+            return 'Há aulas futuras nesta sala com ' . $maxLotacao . ' lugares: a capacidade não pode ser inferior.';
         }
 
         $stmt = $db->prepare('UPDATE Sala SET nome = ?, capacidade = ? WHERE id = ?');

@@ -99,7 +99,8 @@ $historico = array_reverse($historico);
                 </thead>
                 <tbody>
                     <?php foreach ($historico as $i) {
-                        $frequentada = $i['estado'] === 'ATIVA' && !$i['cancelada'];
+                        $inscrita = $i['estado'] === 'ATIVA' && !$i['cancelada'];
+                        $presente = $i['presente'] !== null && (int) $i['presente'] === 1;
                         $terminou = dataHoraJaComecou($i['data'], $i['horaFim']);
                         $avaliada = $i['notaAula'] !== null; ?>
                         <tr>
@@ -112,12 +113,16 @@ $historico = array_reverse($historico);
                                     drawEstado('Aula cancelada', 'erro');
                                 } elseif ($i['estado'] === 'CANCELADA') {
                                     drawEstado('Inscrição cancelada', 'erro');
+                                } elseif ($i['presente'] === null) {
+                                    drawEstado('Presença por registar', 'aviso');
+                                } elseif ($presente) {
+                                    drawEstado('Presente', 'sucesso');
                                 } else {
-                                    drawEstado('Frequentada', 'neutro');
+                                    drawEstado('Faltou', 'erro');
                                 } ?>
                             </td>
                             <td>
-                                <?php if (!$frequentada || !$terminou) { ?>
+                                <?php if (!$inscrita || !$terminou || !$presente) { ?>
                                     <span class="nota-tabela">—</span>
                                 <?php } elseif ($avaliada) { ?>
                                     Aula <?= e($i['notaAula']) ?>/5 · Treinador <?= e($i['notaTreinador']) ?>/5
