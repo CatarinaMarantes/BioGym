@@ -305,6 +305,12 @@ INSERT INTO AvaliacaoFisica (id, data, peso, altura, percentagemGordura, perimet
 (17, date('now', '-15 days'), 58.4, 1.63, 23.5, 68.0, NULL, NULL, NULL, 16, 7, 5),
 (18, date('now', '-30 days'), 68.7, 1.72, NULL, NULL, NULL, NULL, NULL, 18, 8, 6);
 
+-- Objetivos com prazo, na avaliação mais recente de alguns membros
+UPDATE AvaliacaoFisica SET objetivo = 'Baixar a gordura para 14 %', prazoObjetivo = date('now', '+60 days') WHERE id = 4;
+UPDATE AvaliacaoFisica SET objetivo = 'Chegar aos 57 kg', prazoObjetivo = date('now', '+45 days') WHERE id = 7;
+UPDATE AvaliacaoFisica SET objetivo = 'Perder 3 cm de cintura', prazoObjetivo = date('now', '-1 days') WHERE id = 13;
+
+
 -- Sessões de Personal Training (PT)
 INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, idMembro, idTreinador) VALUES
 (1, date('now', '-15 days'), '11:00', '12:00', 'CONCLUIDA', 4, 2),
@@ -321,3 +327,9 @@ INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, idMembro, idTreinad
 (12, date('now', '+9 days'), '12:00', '13:00', 'CONFIRMADA', 11, 2),
 (13, date('now', '+10 days'), '17:00', '18:00', 'PENDENTE', 19, 3),
 (14, date('now', '+12 days'), '19:00', '20:00', 'CANCELADA', 21, 6);
+
+
+-- Avaliações físicas agendadas pelos treinadores
+INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, tipo, idMembro, idTreinador) VALUES
+(15, date('now', '+4 days'), '16:00', '17:00', 'CONFIRMADA', 'AVALIACAO', 4, 2),
+(16, date('now', '+8 days'), '15:00', '16:00', 'CONFIRMADA', 'AVALIACAO', 5, 8);

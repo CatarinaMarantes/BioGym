@@ -2,6 +2,9 @@
 require_once __DIR__ . '/../database/connection.php';
 require_once __DIR__ . '/../database/utilizador.php';
 
+// Cookie de sessão HttpOnly: o browser não o deixa ler por JavaScript,
+// por isso um ataque XSS não consegue roubar a sessão
+session_set_cookie_params(0, '/', '', false, true);
 session_start();
 date_default_timezone_set('Europe/Lisbon');
 

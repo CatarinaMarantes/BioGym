@@ -289,6 +289,49 @@ function getModalidades($db) {
     return $db->query('SELECT id, nome FROM Modalidade ORDER BY nome')->fetchAll();
 }
 
+
+// Para a página de administração: cada modalidade com o número de aulas
+// e de treinadores com certificação validada
+function getModalidadesComTotais($db) {
+    return $db->query('
+        SELECT Modalidade.id, Modalidade.nome, Modalidade.descricao,
+               (SELECT COUNT(*) FROM Aula WHERE Aula.idModalidade = Modalidade.id) AS totalAulas,
+               (SELECT COUNT(*) FROM Certificacao
+                WHERE Certificacao.idModalidade = Modalidade.id AND Certificacao.validada = 1) AS totalTreinadores
+        FROM Modalidade
+        ORDER BY Modalidade.nome
+    ')->fetchAll();
+}
+
+function getModalidade($db, $id) {
+    $stmt = $db->prepare('SELECT * FROM Modalidade WHERE id = ?');
+    $stmt->execute(array($id));
+    return $stmt->fetch();
+}
+
+// Devolve null se correu bem ou o texto do erro
+function criarModalidade($db, $nome, $descricao) {
+    $stmt = $db->prepare('SELECT 1 FROM Modalidade WHERE nome = ?');
+    $stmt->execute(array($nome));
+    if ($stmt->fetch()) return 'Já existe uma modalidade com esse nome.';
+
+    $stmt = $db->prepare('INSERT INTO Modalidade (nome, descricao) VALUES (?, ?)');
+    $stmt->execute(array($nome, $descricao === '' ? null : $descricao));
+    return null;
+}
+
+function editarModalidade($db, $id, $nome, $descricao) {
+    if (!getModalidade($db, $id)) return 'A modalidade não existe.';
+
+    $stmt = $db->prepare('SELECT 1 FROM Modalidade WHERE nome = ? AND id <> ?');
+    $stmt->execute(array($nome, $id));
+    if ($stmt->fetch()) return 'Já existe uma modalidade com esse nome.';
+
+    $stmt = $db->prepare('UPDATE Modalidade SET nome = ?, descricao = ? WHERE id = ?');
+    $stmt->execute(array($nome, $descricao === '' ? null : $descricao, $id));
+    return null;
+}
+
 // Validação comum a criar e editar uma aula. $c: modalidade, sala, treinador, data, inicio,
 // fim, nivel, lotacao. $ignorarAula: id da aula que está a ser editada (0 ao criar).
 // Devolve null se estiver tudo bem ou o texto do erro.

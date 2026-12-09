@@ -12,12 +12,12 @@ $op = iniciarOperacao(array(
     'inscrever' => 'MEMBRO', 'cancelar' => 'MEMBRO', 'avaliar_aula' => 'MEMBRO',
     'marcar' => 'MEMBRO', 'pt_cancelar' => 'MEMBRO',
     // treinador
-    'confirmar' => 'TREINADOR', 'recusar' => 'TREINADOR', 'concluir' => 'TREINADOR',
-    'avaliacao' => 'TREINADOR', 'plano' => 'TREINADOR', 'exercicio' => 'TREINADOR', 'registar' => 'TREINADOR', 'presenca' => 'TREINADOR',
+    'confirmar' => 'TREINADOR', 'recusar' => 'TREINADOR', 'concluir' => 'TREINADOR', 'agendar_avaliacao' => 'TREINADOR',    'avaliacao' => 'TREINADOR', 'plano' => 'TREINADOR', 'exercicio' => 'TREINADOR', 'registar' => 'TREINADOR', 'presenca' => 'TREINADOR',
     // administrador
     'criar' => 'ADMIN', 'editar_aula' => 'ADMIN', 'cancelar_aula' => 'ADMIN', 'apagar' => 'ADMIN',
     'validar' => 'ADMIN', 'rejeitar' => 'ADMIN','editar_sala' => 'ADMIN', 'equipamento_sala' => 'ADMIN',
-    'papel' => 'ADMIN', 'desativar' => 'ADMIN', 'ativar' => 'ADMIN', 'sala' => 'ADMIN', 'equipamento' => 'ADMIN', 'equipamento_estado' => 'ADMIN'
+    'papel' => 'ADMIN', 'desativar' => 'ADMIN', 'ativar' => 'ADMIN', 'sala' => 'ADMIN', 'equipamento' => 'ADMIN', 'equipamento_estado' => 'ADMIN',
+    'modalidade' => 'ADMIN', 'editar_modalidade' => 'ADMIN'
 ));
 
 $db = getDatabaseConnection();
@@ -91,8 +91,25 @@ if (in_array($op, array('presenca', 'inscrever', 'cancelar', 'avaliar_aula', 'cr
 // ---------------------------------------------------------------------
 // Personal training
 // ---------------------------------------------------------------------
-if (in_array($op, array('marcar', 'pt_cancelar', 'confirmar', 'recusar', 'concluir'))) {
-    if ($op === 'pt_cancelar') {
+if (in_array($op, array('marcar', 'pt_cancelar', 'confirmar', 'recusar', 'concluir', 'agendar_avaliacao'))) {
+    if ($op === 'agendar_avaliacao') {
+        $idMembro = postInt('idMembro');
+        $data     = post('data');
+        $inicio   = post('horaInicio');
+        $fim      = post('horaFim');
+        $destino  = '/treinador.php?sec=avaliacoes';
+
+        $erros = array();
+        if ($idMembro === 0) $erros[] = 'Escolha um membro.';
+        if (!dataValida($data)) $erros[] = 'Data inválida.';
+        if (!horaValida($inicio) || !horaValida($fim)) $erros[] = 'Hora inválida.';
+        elseif ($fim <= $inicio) $erros[] = 'A hora de fim tem de ser depois da hora de início.';
+        terminarSeErros($erros, $destino);
+
+        $erro = agendarAvaliacao($db, $_SESSION['id'], $idMembro, $data, $inicio, $fim);
+        terminar($erro, 'Avaliação física agendada.', $destino);
+    }
+        if ($op === 'pt_cancelar') {
         terminar(cancelarSessaoMembro($db, postInt('idSessao'), $_SESSION['id']), 'Sessão cancelada.', '/membro.php?sec=pt');
     }
 
@@ -197,11 +214,24 @@ if (in_array($op, array('avaliacao', 'plano', 'exercicio'))) {
     $peito   = lerOpcional('peito', $erros, 'Perímetro do peito', 300);
     $braco   = lerOpcional('braco', $erros, 'Perímetro do braço', 100);
     $coxa    = lerOpcional('coxa', $erros, 'Perímetro da coxa', 200);
+
+    // Objetivo e prazo: os dois ou nenhum; o prazo tem de ser depois da avaliação
+    $objetivo = post('objetivo');
+    $prazo    = post('prazoObjetivo');
+    if ($objetivo === '' && $prazo === '') {
+        $objetivo = null;
+        $prazo = null;
+    } elseif ($objetivo === '' || $prazo === '') {
+        $erros[] = 'Para definir um objetivo preencha o objetivo e o prazo.';
+    } elseif (!dataValida($prazo) || $prazo <= $data) {
+        $erros[] = 'O prazo do objetivo tem de ser depois da data da avaliação.';
+    }
     terminarSeErros($erros, $destino);
 
     $erro = criarAvaliacao($db, $idMembro, $_SESSION['id'], $idPlano, array(
         'data' => $data, 'peso' => $peso, 'altura' => $altura, 'gordura' => $gordura,
-        'cintura' => $cintura, 'peito' => $peito, 'braco' => $braco, 'coxa' => $coxa
+        'cintura' => $cintura, 'peito' => $peito, 'braco' => $braco, 'coxa' => $coxa,
+        'objetivo' => $objetivo, 'prazo' => $prazo
     ));
     terminar($erro, 'Avaliação física registada.', $destino);
 }
@@ -232,6 +262,26 @@ if (in_array($op, array('registar', 'validar', 'rejeitar'))) {
         terminar(validarCertificacao($db, postInt('idTreinador'), postInt('idModalidade')), 'Certificação validada.', $destino);
     }
     terminar(rejeitarCertificacao($db, postInt('idTreinador'), postInt('idModalidade')), 'Certificação rejeitada e removida.', $destino);
+}
+
+// ---------------------------------------------------------------------
+// Modalidades
+// ---------------------------------------------------------------------
+if ($op === 'modalidade' || $op === 'editar_modalidade') {
+    $destino = '/admin.php?sec=modalidades';
+    $nome      = post('nome');
+    $descricao = post('descricao');
+    $id        = postInt('idModalidade');
+
+    if ($nome === '') {
+        terminar('O nome da modalidade é obrigatório.', '', $op === 'modalidade' ? $destino : $destino . '&editar=' . $id);
+    }
+
+    if ($op === 'modalidade') {
+        terminar(criarModalidade($db, $nome, $descricao), 'Modalidade criada.', $destino);
+    }
+    $erro = editarModalidade($db, $id, $nome, $descricao);
+    terminar($erro, 'Modalidade atualizada.', $erro === null ? $destino : $destino . '&editar=' . $id);
 }
 
 // ---------------------------------------------------------------------

@@ -217,6 +217,7 @@ drawCartaoPainel(
 
         <?php drawCartaoPainel('Utilizadores', '/admin.php?sec=utilizadores', 'equipa', 'Papéis e contas'); ?>
         <?php drawCartaoPainel('Gestão de aulas', '/admin.php?sec=aulas', 'calendario', 'Cria, edita e cancela aulas'); ?>
+        <?php drawCartaoPainel('Modalidades', '/admin.php?sec=modalidades', 'treino', 'Cria e edita modalidades'); ?>
         <?php drawCartaoPainel('Salas e equipamentos', '/admin.php?sec=espacos', 'equipamento', 'Espaços e estado dos equipamentos'); ?>
         <?php drawCartaoPainel('Validar certificações', '/admin.php?sec=certificacoes', 'inscricoes', 'Aprova ou rejeita certificações'); ?>
         <?php if (!in_array('MEMBRO', $papeis) && !in_array('TREINADOR', $papeis)) drawCartaoPainel('O meu perfil', '/perfil.php', 'perfil', 'Gere os teus dados'); ?>

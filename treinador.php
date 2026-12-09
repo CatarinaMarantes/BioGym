@@ -170,8 +170,10 @@ $historico = array_reverse($historico);
                         <tr>
                             <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                             <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                            <td><?= e($s['membro']) ?></td>
-                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                            <td>
+                                <?= e($s['membro']) ?>
+                                <?php if ($s['tipo'] === 'AVALIACAO') drawEstado('Avaliação física', 'neutro'); ?>
+                            </td>                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                             <td>
                                 <div class="acoes">
                                     <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
@@ -214,8 +216,10 @@ $historico = array_reverse($historico);
                         <tr>
                             <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                             <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                            <td><?= e($s['membro']) ?></td>
-                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                            <td>
+                                <?= e($s['membro']) ?>
+                                <?php if ($s['tipo'] === 'AVALIACAO') drawEstado('Avaliação física', 'neutro'); ?>
+                            </td>                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                         </tr>
                     <?php } ?>
                 </tbody>
@@ -232,10 +236,87 @@ $planos = array_values(array_filter(getPlanos($db, $_SESSION['id']), function ($
     return $p['totalExercicios'] > 0;
 }));
 $avaliacoes = getAvaliacoesRegistadasPor($db, $_SESSION['id']);
+
+// Avaliações agendadas que ainda não aconteceram
+$agendadas = array();
+foreach (getSessoesTreinador($db, $_SESSION['id']) as $s) {
+    if ($s['tipo'] === 'AVALIACAO' && $s['estado'] === 'CONFIRMADA' && dataHoraNoFuturo($s['data'], $s['horaInicio'])) {
+        $agendadas[] = $s;
+    }
+}
 ?>
 
 <section class="formulario largo">
-    <h2>Nova avaliação</h2>
+    <h2>Agendar avaliação</h2>
+    <?php if (empty($membros)) { ?>
+        <p>Não existem membros registados.</p>
+    <?php } else { ?>
+        <form action="/actions/action_gestao.php" method="post">
+            <?php drawCsrf(); ?>
+            <input type="hidden" name="op" value="agendar_avaliacao">
+            <fieldset class="campos">
+                <p>
+                    <label for="idMembroAgendar">Membro</label>
+                    <select id="idMembroAgendar" name="idMembro" required>
+                        <option value="">Escolher…</option>
+                        <?php foreach ($membros as $m) { ?>
+                            <option value="<?= e($m['id']) ?>"><?= e($m['nome']) ?> (<?= e($m['email']) ?>)</option>
+                        <?php } ?>
+                    </select>
+                </p>
+                <p>
+                    <label for="dataAgendar">Data</label>
+                    <input type="date" id="dataAgendar" name="data" min="<?= date('Y-m-d') ?>" required>
+                </p>
+                <p>
+                    <label for="inicioAgendar">Hora de início</label>
+                    <input type="time" id="inicioAgendar" name="horaInicio" required>
+                </p>
+                <p>
+                    <label for="fimAgendar">Hora de fim</label>
+                    <input type="time" id="fimAgendar" name="horaFim" required>
+                </p>
+            </fieldset>
+            <p class="ajuda">Fica confirmada e aparece nas Sessões de PT, tuas e do membro.</p>
+            <button type="submit" class="botao">Agendar avaliação</button>
+        </form>
+    <?php } ?>
+</section>
+
+<section class="bloco">
+    <h2>Avaliações agendadas</h2>
+    <?php if (empty($agendadas)) { ?>
+        <p class="vazio">Não tens avaliações agendadas.</p>
+    <?php } else { ?>
+        <div class="tabela-scroll">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>Data</th>
+                        <th>Horário</th>
+                        <th>Membro</th>
+                        <th>Ação</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php foreach ($agendadas as $s) { ?>
+                        <tr>
+                            <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
+                            <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
+                            <td><?= e($s['membro']) ?></td>
+                            <td><?php drawFormAcao('/actions/action_gestao.php', array('op' => 'recusar', 'idSessao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+    <?php } ?>
+</section>
+
+
+<section class="formulario largo">
+    <h2>Registar avaliação</h2>
+
     <?php if (empty($planos)) { ?>
         <p>É preciso existir pelo menos um plano de treino com exercícios. <a href="/treinador.php?sec=planos">Gerir planos</a>.</p>
     <?php } elseif (empty($membros)) { ?>
@@ -301,6 +382,19 @@ $avaliacoes = getAvaliacoesRegistadasPor($db, $_SESSION['id']);
                 <p>
                     <label for="coxa">Coxa (cm)</label>
                     <input type="text" inputmode="decimal" id="coxa" name="coxa" placeholder="opcional">
+                </p>
+                
+            </fieldset>
+
+            <!-- Objetivo com prazo (opcional): o membro vê-o na página do plano -->
+            <fieldset class="campos">
+                <p>
+                    <label for="objetivo">Objetivo</label>
+                    <input type="text" id="objetivo" name="objetivo" placeholder="opcional, ex.: chegar aos 72 kg">
+                </p>
+                <p>
+                    <label for="prazoObjetivo">Prazo do objetivo</label>
+                    <input type="date" id="prazoObjetivo" name="prazoObjetivo" min="<?= date('Y-m-d', strtotime('+1 day')) ?>">
                 </p>
             </fieldset>
 

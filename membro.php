@@ -221,8 +221,10 @@ $historico = array_reverse($historico);
                         <tr>
                             <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                             <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                            <td><?= e($s['treinador']) ?></td>
-                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                            <td>
+                                <?= e($s['treinador']) ?>
+                                <?php if ($s['tipo'] === 'AVALIACAO') drawEstado('Avaliação física', 'neutro'); ?>
+                            </td>                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                             <td><?php drawFormAcao('/actions/action_gestao.php', array('op' => 'pt_cancelar', 'idSessao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
                         </tr>
                     <?php } ?>
@@ -253,7 +255,10 @@ $historico = array_reverse($historico);
                         <tr>
                             <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                             <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                            <td><?= e($s['treinador']) ?></td>
+                            <td>
+                                <?= e($s['treinador']) ?>
+                                <?php if ($s['tipo'] === 'AVALIACAO') drawEstado('Avaliação física', 'neutro'); ?>
+                            </td>
                             <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                         </tr>
                     <?php } ?>
@@ -376,6 +381,11 @@ function valorOuTraco($valor, $unidade) {
 </section>
 <?php }
 
+// Diferença com sinal e vírgula decimal (ex.: -2,3 ou +0,5)
+function comSinal($valor) {
+    return ($valor > 0 ? '+' : '') . number_format($valor, 1, ',', '');
+}
+
 function secPlano($db) {
 $avaliacoes = getAvaliacoesMembro($db, $_SESSION['id']);
 
@@ -386,7 +396,43 @@ if (!empty($avaliacoes)) {
     $plano = getPlano($db, $avaliacoes[0]['idPlanoTreino']);
     $itens = getItensPlano($db, $plano['id']);
 }
+
+// O objetivo atual também é o da avaliação mais recente.
+// O progresso compara a primeira avaliação (a última da lista) com a mais recente.
+$atual = empty($avaliacoes) ? null : $avaliacoes[0];
+$primeira = empty($avaliacoes) ? null : $avaliacoes[count($avaliacoes) - 1];
 ?>
+
+<?php if ($atual) { ?>
+<section class="bloco">
+    <h2>Objetivo e progresso</h2>
+    <?php if ($atual['objetivo']) {
+        // Dias que faltam até ao prazo (negativo se já passou)
+        $dias = (int) round((strtotime($atual['prazoObjetivo']) - strtotime(date('Y-m-d'))) / 86400); ?>
+        <p>
+            <strong><?= e($atual['objetivo']) ?></strong>
+            · prazo <time datetime="<?= e($atual['prazoObjetivo']) ?>"><?= formatarData($atual['prazoObjetivo']) ?></time>
+            <?php if ($dias >= 0) {
+                drawEstado('Faltam ' . $dias . ' dias', 'aviso');
+            } else {
+                drawEstado('Prazo ultrapassado', 'erro');
+            } ?>
+        </p>
+    <?php } else { ?>
+        <p class="vazio">O teu treinador ainda não definiu um objetivo.</p>
+    <?php } ?>
+
+    <?php if (count($avaliacoes) > 1) { ?>
+        <p>
+            Desde a primeira avaliação (<?= formatarData($primeira['data']) ?>):
+            peso <?= comSinal($atual['peso'] - $primeira['peso']) ?> kg
+            <?php if ($atual['percentagemGordura'] !== null && $primeira['percentagemGordura'] !== null) { ?>
+                · gordura <?= comSinal($atual['percentagemGordura'] - $primeira['percentagemGordura']) ?> %
+            <?php } ?>
+        </p>
+    <?php } ?>
+</section>
+<?php } ?>
 
 <section class="bloco">
     <h2>Plano de treino</h2>

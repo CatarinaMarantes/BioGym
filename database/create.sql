@@ -111,6 +111,8 @@ CREATE TABLE SessaoPT (
     horaInicio TEXT NOT NULL,
     horaFim TEXT NOT NULL,
     estado TEXT NOT NULL CHECK (estado IN ('PENDENTE', 'CONFIRMADA', 'CANCELADA', 'CONCLUIDA')),
+    -- TREINO: sessão de PT pedida pelo membro. AVALIACAO: avaliação física agendada pelo treinador.
+    tipo TEXT NOT NULL DEFAULT 'TREINO' CHECK (tipo IN ('TREINO', 'AVALIACAO')),
     idMembro INTEGER NOT NULL,
     idTreinador INTEGER NOT NULL,
     CHECK (horaFim > horaInicio),
@@ -164,9 +166,15 @@ CREATE TABLE AvaliacaoFisica (
     perimetroPeito REAL CHECK (perimetroPeito > 0),
     perimetroBraco REAL CHECK (perimetroBraco > 0),
     perimetroCoxa REAL CHECK (perimetroCoxa > 0),
+    -- Objetivo definido pelo treinador nesta avaliação e data-limite para o atingir
+    objetivo TEXT,
+    prazoObjetivo TEXT,
     idMembro INTEGER NOT NULL,
     idTreinador INTEGER NOT NULL,
     idPlanoTreino INTEGER NOT NULL,
+    -- O objetivo e o prazo são opcionais, mas um não existe sem o outro
+    CHECK ((objetivo IS NULL) = (prazoObjetivo IS NULL)),
+    CHECK (prazoObjetivo IS NULL OR prazoObjetivo > data),
     FOREIGN KEY (idMembro) REFERENCES Membro(idUtilizador),
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador),
     FOREIGN KEY (idPlanoTreino) REFERENCES PlanoTreino(id)
