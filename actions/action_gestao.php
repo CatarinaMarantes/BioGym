@@ -12,7 +12,8 @@ $op = iniciarOperacao(array(
     'inscrever' => 'MEMBRO', 'cancelar' => 'MEMBRO', 'avaliar_aula' => 'MEMBRO',
     'marcar' => 'MEMBRO', 'pt_cancelar' => 'MEMBRO',
     // treinador
-    'confirmar' => 'TREINADOR', 'recusar' => 'TREINADOR', 'concluir' => 'TREINADOR', 'agendar_avaliacao' => 'TREINADOR',    'avaliacao' => 'TREINADOR', 'plano' => 'TREINADOR', 'exercicio' => 'TREINADOR', 'registar' => 'TREINADOR', 'presenca' => 'TREINADOR',
+    'confirmar' => 'TREINADOR', 'recusar' => 'TREINADOR', 'concluir' => 'TREINADOR', 'agendar_avaliacao' => 'TREINADOR',    
+    'avaliacao' => 'TREINADOR', 'plano' => 'TREINADOR', 'exercicio' => 'TREINADOR', 'registar' => 'TREINADOR', 'presenca' => 'TREINADOR',
     // administrador
     'criar' => 'ADMIN', 'editar_aula' => 'ADMIN', 'cancelar_aula' => 'ADMIN', 'apagar' => 'ADMIN',
     'validar' => 'ADMIN', 'rejeitar' => 'ADMIN','editar_sala' => 'ADMIN', 'equipamento_sala' => 'ADMIN',
@@ -109,7 +110,7 @@ if (in_array($op, array('marcar', 'pt_cancelar', 'confirmar', 'recusar', 'conclu
         $erro = agendarAvaliacao($db, $_SESSION['id'], $idMembro, $data, $inicio, $fim);
         terminar($erro, 'Avaliação física agendada.', $destino);
     }
-        if ($op === 'pt_cancelar') {
+    if ($op === 'pt_cancelar') {
         terminar(cancelarSessaoMembro($db, postInt('idSessao'), $_SESSION['id']), 'Sessão cancelada.', '/membro.php?sec=pt');
     }
 

@@ -173,7 +173,8 @@ $historico = array_reverse($historico);
                             <td>
                                 <?= e($s['membro']) ?>
                                 <?php if ($s['tipo'] === 'AVALIACAO') drawEstado('Avaliação física', 'neutro'); ?>
-                            </td>                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                            </td>                            
+                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                             <td>
                                 <div class="acoes">
                                     <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
@@ -219,7 +220,8 @@ $historico = array_reverse($historico);
                             <td>
                                 <?= e($s['membro']) ?>
                                 <?php if ($s['tipo'] === 'AVALIACAO') drawEstado('Avaliação física', 'neutro'); ?>
-                            </td>                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                            </td>                            
+                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                         </tr>
                     <?php } ?>
                 </tbody>

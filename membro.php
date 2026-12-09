@@ -224,7 +224,8 @@ $historico = array_reverse($historico);
                             <td>
                                 <?= e($s['treinador']) ?>
                                 <?php if ($s['tipo'] === 'AVALIACAO') drawEstado('Avaliação física', 'neutro'); ?>
-                            </td>                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                            </td>                            
+                            <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                             <td><?php drawFormAcao('/actions/action_gestao.php', array('op' => 'pt_cancelar', 'idSessao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
                         </tr>
                     <?php } ?>
