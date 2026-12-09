@@ -156,6 +156,14 @@ $historico = array_reverse($historico);
 
 function secPT($db) {
 $treinadores = getTreinadores($db, $_SESSION['id']);
+
+// Treinador e semana escolhidos (vêm no URL, ex.: ?sec=pt&treinador=2&semana=1)
+$idTreinador = isset($_GET['treinador']) ? (int) $_GET['treinador'] : 0;
+$semana = isset($_GET['semana']) ? (int) $_GET['semana'] : 0;
+if ($semana < 0 || $semana > 3) $semana = 0;   // só deixa ver 4 semanas
+
+
+// As sessões de PT deste membro (para as tabelas "Próximas sessões" e "Histórico")
 $sessoes = getSessoesMembro($db, $_SESSION['id']);
 
 // Próximas: pendentes ou confirmadas que ainda não começaram. Resto: histórico.
@@ -176,39 +184,18 @@ $historico = array_reverse($historico);
     <?php if (empty($treinadores)) { ?>
         <p>Não existem treinadores disponíveis.</p>
     <?php } else { ?>
-        <form action="/actions/action_gestao.php" method="post">
-            <?php drawCsrf(); ?>
-            <input type="hidden" name="op" value="marcar">
+        <!-- 1.º passo: escolher o treinador (uma ligação para cada um) -->
+        <p>Escolhe o treinador:</p>
+        <div class="escolher-treinador">
+            <?php foreach ($treinadores as $t) {
+                // O treinador escolhido fica com o botão verde
+                $classe = $t['id'] == $idTreinador ? 'botao' : 'botao-secundario'; ?>
+                <a class="<?= $classe ?>" href="/membro.php?sec=pt&treinador=<?= e($t['id']) ?>"><?= e($t['nome']) ?></a>
+            <?php } ?>
+        </div>
 
-            <fieldset class="campos">
-                <p>
-                    <label for="idTreinador">Treinador</label>
-                    <select id="idTreinador" name="idTreinador" required>
-                        <option value="">Escolher…</option>
-                        <?php foreach ($treinadores as $t) { ?>
-                            <option value="<?= e($t['id']) ?>">
-                                <?= e($t['nome']) ?><?= $t['modalidades'] ? ' (' . e($t['modalidades']) . ')' : '' ?>
-                            </option>
-                        <?php } ?>
-                    </select>
-                </p>
-                <p>
-                    <label for="data">Data</label>
-                    <input type="date" id="data" name="data" min="<?= date('Y-m-d') ?>" required>
-                </p>
-                <p>
-                    <label for="horaInicio">Hora de início</label>
-                    <input type="time" id="horaInicio" name="horaInicio" required>
-                </p>
-                <p>
-                    <label for="horaFim">Hora de fim</label>
-                    <input type="time" id="horaFim" name="horaFim" required>
-                </p>
-            </fieldset>
-
-            <p class="ajuda">A sessão fica pendente até o treinador a confirmar.</p>
-            <button type="submit">Marcar sessão</button>
-        </form>
+        <!-- 2.º passo: escolher um bloco livre no calendário -->
+        <?php if ($idTreinador > 0) drawCalendarioPT($db, $idTreinador, $semana); ?>
     <?php } ?>
 </section>
 
@@ -275,6 +262,66 @@ $historico = array_reverse($historico);
         </div>
     <?php } ?>
 </section>
+<?php }
+
+// Calendário de uma semana (segunda a domingo, das 8h às 21h) em blocos de 1 hora.
+// Cada bloco livre é um pequeno formulário que marca a sessão (op=marcar).
+// Um bloco está ocupado se o treinador tiver aula ou sessão nessa hora,
+// ou se o próprio membro já tiver outra aula ou sessão.
+function drawCalendarioPT($db, $idTreinador, $semana) {
+$segunda = strtotime('monday this week +' . ($semana * 7) . ' days');
+$dias = array('Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom');
+?>
+<div class="semanas">
+    <?php if ($semana > 0) { ?>
+        <a class="botao-secundario" href="/membro.php?sec=pt&treinador=<?= e($idTreinador) ?>&semana=<?= $semana - 1 ?>">← Semana anterior</a>
+    <?php } ?>
+    <strong>Semana de <?= date('d/m', $segunda) ?> a <?= date('d/m', strtotime('+6 days', $segunda)) ?></strong>
+    <?php if ($semana < 3) { ?>
+        <a class="botao-secundario" href="/membro.php?sec=pt&treinador=<?= e($idTreinador) ?>&semana=<?= $semana + 1 ?>">Semana seguinte →</a>
+    <?php } ?>
+</div>
+
+<div class="tabela-scroll">
+    <table class="calendario">
+        <thead>
+            <tr>
+                <th>Hora</th>
+                <?php for ($d = 0; $d < 7; $d++) { ?>
+                    <th><?= $dias[$d] ?><br><?= date('d/m', strtotime('+' . $d . ' days', $segunda)) ?></th>
+                <?php } ?>
+            </tr>
+        </thead>
+        <tbody>
+            <?php for ($h = 8; $h < 21; $h++) {
+                $inicio = sprintf('%02d:00', $h);
+                $fim = sprintf('%02d:00', $h + 1); ?>
+                <tr>
+                    <th><?= $inicio ?></th>
+                    <?php for ($d = 0; $d < 7; $d++) {
+                        $data = date('Y-m-d', strtotime('+' . $d . ' days', $segunda));
+
+                        if (!dataHoraNoFuturo($data, $inicio)) { ?>
+                            <td class="bloco-passado">–</td>
+                        <?php } elseif (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) { ?>
+                            <td class="bloco-ocupado">Ocupado</td>
+                        <?php } elseif (membroOcupado($db, $_SESSION['id'], $data, $inicio, $fim)) { ?>
+                            <td class="bloco-ocupado">Tens outra marcação</td>
+                        <?php } else { ?>
+                            <td class="bloco-livre">
+                                <?php drawFormAcao('/actions/action_gestao.php', array(
+                                    'op' => 'marcar', 'idTreinador' => $idTreinador, 'semana' => $semana,
+                                    'data' => $data, 'horaInicio' => $inicio, 'horaFim' => $fim
+                                ), 'Marcar'); ?>
+                            </td>
+                        <?php }
+                    } ?>
+                </tr>
+            <?php } ?>
+        </tbody>
+    </table>
+</div>
+<p class="ajuda">A sessão fica pendente até o treinador a confirmar.</p>
 <?php }
 
 function secAvaliacoes($db) {

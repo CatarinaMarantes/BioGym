@@ -49,7 +49,7 @@ drawCabecalhoPagina('BioGym · Equipa', 'Os nossos treinadores', 'Conhece quem t
             </p>
         </fieldset>
         <span class="acoes">
-            <button type="submit">Procurar</button>
+            <button type="submit" class="botao">Procurar</button>
             <?php if ($temFiltros) { ?>
                 <a href="/treinadores.php" class="botao-secundario">Limpar</a>
             <?php } ?>

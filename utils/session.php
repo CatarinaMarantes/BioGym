@@ -40,7 +40,7 @@ function atualizarSessao() {
 
     $utilizador = getUtilizadorPorId(getDatabaseConnection(), $_SESSION['id']);
     if (!$utilizador || !$utilizador['ativo']) {
-        unset($_SESSION['id'], $_SESSION['nome'], $_SESSION['papeis']);
+        unset($_SESSION['id'], $_SESSION['nome'], $_SESSION['papeis'], $_SESSION['temFoto']);
         session_regenerate_id(true);
         adicionarMensagem('erro', 'A sua sessão terminou: a conta já não está ativa.');
         return;
@@ -48,6 +48,8 @@ function atualizarSessao() {
 
     $_SESSION['nome'] = $utilizador['nome'];
     $_SESSION['papeis'] = getPapeis(getDatabaseConnection(), $utilizador['id']);
+    // Para o cabeçalho saber se mostra a fotografia ou as iniciais
+    $_SESSION['temFoto'] = temFotografia(getDatabaseConnection(), $utilizador['id']);
 }
 
 atualizarSessao();

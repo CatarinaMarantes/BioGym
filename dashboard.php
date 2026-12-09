@@ -34,7 +34,7 @@ drawHeader('Início');
 
         <?php if (in_array('MEMBRO', $papeis)) { ?>
 
-            <a href="/aulas.php" class="painel-hero-botao">
+            <a href="/aulas.php" class="botao">
                 Explorar aulas &rarr;
             </a>
 
@@ -198,12 +198,12 @@ drawCartaoPainel(
             <h2>Área de treinador</h2>
         </header>
 
-        <?php drawCartaoPainel('Minhas aulas', '/treinador.php?sec=aulas'); ?>
-        <?php drawCartaoPainel('Sessões de PT', '/treinador.php?sec=pt'); ?>
-        <?php drawCartaoPainel('Acompanhamento físico', '/treinador.php?sec=avaliacoes'); ?>
-        <?php drawCartaoPainel('Planos de treino', '/treinador.php?sec=planos'); ?>
-        <?php drawCartaoPainel('Certificações', '/treinador.php?sec=certificacoes'); ?>
-        <?php if (!in_array('MEMBRO', $papeis)) drawCartaoPainel('O meu perfil', '/perfil.php'); ?>
+        <?php drawCartaoPainel('Minhas aulas', '/treinador.php?sec=aulas', 'calendario', 'Aulas e presenças'); ?>
+        <?php drawCartaoPainel('Sessões de PT', '/treinador.php?sec=pt', 'treino', 'Confirma e conclui sessões'); ?>
+        <?php drawCartaoPainel('Acompanhamento físico', '/treinador.php?sec=avaliacoes', 'avaliacao', 'Regista avaliações físicas'); ?>
+        <?php drawCartaoPainel('Planos de treino', '/treinador.php?sec=planos', 'plano', 'Cria e edita planos'); ?>
+        <?php drawCartaoPainel('Certificações', '/treinador.php?sec=certificacoes', 'inscricoes', 'Regista as tuas certificações'); ?>
+        <?php if (!in_array('MEMBRO', $papeis)) drawCartaoPainel('O meu perfil', '/perfil.php', 'perfil', 'Gere os teus dados'); ?>
     </section>
 
 <?php } ?>
@@ -215,11 +215,11 @@ drawCartaoPainel(
             <h2>Administração</h2>
         </header>
 
-        <?php drawCartaoPainel('Utilizadores', '/admin.php?sec=utilizadores'); ?>
-        <?php drawCartaoPainel('Gestão de aulas', '/admin.php?sec=aulas'); ?>
-        <?php drawCartaoPainel('Salas e equipamentos', '/admin.php?sec=espacos'); ?>
-        <?php drawCartaoPainel('Validar certificações', '/admin.php?sec=certificacoes'); ?>
-        <?php if (!in_array('MEMBRO', $papeis) && !in_array('TREINADOR', $papeis)) drawCartaoPainel('O meu perfil', '/perfil.php'); ?>
+        <?php drawCartaoPainel('Utilizadores', '/admin.php?sec=utilizadores', 'equipa', 'Papéis e contas'); ?>
+        <?php drawCartaoPainel('Gestão de aulas', '/admin.php?sec=aulas', 'calendario', 'Cria, edita e cancela aulas'); ?>
+        <?php drawCartaoPainel('Salas e equipamentos', '/admin.php?sec=espacos', 'equipamento', 'Espaços e estado dos equipamentos'); ?>
+        <?php drawCartaoPainel('Validar certificações', '/admin.php?sec=certificacoes', 'inscricoes', 'Aprova ou rejeita certificações'); ?>
+        <?php if (!in_array('MEMBRO', $papeis) && !in_array('TREINADOR', $papeis)) drawCartaoPainel('O meu perfil', '/perfil.php', 'perfil', 'Gere os teus dados'); ?>
     </section>
 
 <?php } ?>

@@ -22,7 +22,7 @@ drawHeader('Entrar');
         <label for="password">Palavra-passe</label>
         <input type="password" id="password" name="password" required>
 
-        <button type="submit">Entrar</button>
+        <button type="submit" class="botao">Entrar</button>
     </form>
     <p>Ainda não tem conta? <a href="/registo.php">Registar</a></p>
 </section>

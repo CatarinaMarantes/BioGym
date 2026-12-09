@@ -102,15 +102,18 @@ if (in_array($op, array('marcar', 'pt_cancelar', 'confirmar', 'recusar', 'conclu
         $inicio      = post('horaInicio');
         $fim         = post('horaFim');
 
+        // Depois de marcar, volta ao calendário do mesmo treinador e da mesma semana
+        $voltar = '/membro.php?sec=pt&treinador=' . $idTreinador . '&semana=' . postInt('semana');
+
         $erros = array();
         if ($idTreinador === 0) $erros[] = 'Escolha um treinador.';
         if (!dataValida($data)) $erros[] = 'Data inválida.';
         if (!horaValida($inicio) || !horaValida($fim)) $erros[] = 'Hora inválida.';
         elseif ($fim <= $inicio) $erros[] = 'A hora de fim tem de ser depois da hora de início.';
-        terminarSeErros($erros, '/membro.php?sec=pt');
+        terminarSeErros($erros, $voltar);
 
         $erro = criarSessaoPT($db, $_SESSION['id'], $idTreinador, $data, $inicio, $fim);
-        terminar($erro, 'Sessão marcada. Fica pendente até o treinador a confirmar.', '/membro.php?sec=pt');
+        terminar($erro, 'Sessão marcada. Fica pendente até o treinador a confirmar.', $voltar);
     }
 
     // confirmar, recusar ou concluir

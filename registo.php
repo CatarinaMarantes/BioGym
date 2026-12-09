@@ -143,7 +143,7 @@ drawHeader('Registar');
 
         </div>
 
-        <button type="submit">Registar</button>
+        <button type="submit" class="botao">Registar</button>
 
     </form>
 

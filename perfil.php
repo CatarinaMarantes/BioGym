@@ -52,7 +52,7 @@ drawCabecalhoPagina('Conta', 'O meu perfil', 'Os teus dados, a tua fotografia e 
             </label>
         <?php } ?>
 
-        <button type="submit">Guardar</button>
+        <button type="submit" class="botao">Guardar</button>
     </form>
 </section>
 
@@ -77,7 +77,7 @@ drawCabecalhoPagina('Conta', 'O meu perfil', 'Os teus dados, a tua fotografia e 
         </fieldset>
         <small class="ajuda">Mínimo 8 caracteres.</small>
 
-        <button type="submit">Alterar palavra-passe</button>
+        <button type="submit" class="botao">Alterar palavra-passe</button>
     </form>
 </section>
 

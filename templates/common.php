@@ -31,10 +31,13 @@ function drawHeader($titulo) { ?>
                 <a href="/dashboard.php">Início</a>
                 <a href="/treinadores.php">Treinadores</a>
                 <a href="/equipamentos.php">Equipamentos</a>
-                <a href="/perfil.php"><?= e($_SESSION['nome']) ?></a>
+                <!-- Fotografia (ou iniciais) em vez do nome; leva ao perfil -->
+                <a href="/perfil.php" class="perfil-cabecalho" title="O meu perfil">
+                    <?php drawAvatar($_SESSION['id'], $_SESSION['temFoto'], $_SESSION['nome']); ?>
+                </a>
                 <form action="/actions/action_logout.php" method="post">
                     <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
-                    <button type="submit">Sair</button>
+                    <button type="submit" class="botao-secundario">Sair</button>
                 </form>
             <?php } else { ?>
                 <a href="/login.php">Entrar</a>
@@ -306,6 +309,26 @@ function drawIconePainel($icone) {
 
     </svg>
 
+<?php }
+
+// Faixa com o ícone da modalidade, no topo dos cartões de aula
+// (página de aulas e aulas do treinador)
+function drawIlustracaoAula($modalidade) {
+    $icones = array(
+        'Alongamentos'     => 'alongamentos',
+        'Boxe'             => 'boxe',
+        'HIIT'             => 'hiit',
+        'Musculação'       => 'treino',
+        'Pilates'          => 'pilates',
+        'Spinning'         => 'bicicleta',
+        'Treino Funcional' => 'kettlebell',
+        'Yoga'             => 'yoga',
+        'Zumba'            => 'danca'
+    );
+    $icone = isset($icones[$modalidade]) ? $icones[$modalidade] : 'treino'; ?>
+<div class="aula-ilustracao" aria-hidden="true">
+    <?php drawIconePainel($icone); ?>
+</div>
 <?php }
 
 // Separadores de uma página com várias secções (admin.php, treinador.php)

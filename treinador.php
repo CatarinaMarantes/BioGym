@@ -58,6 +58,7 @@ foreach ($grupos as $titulo => $lista) { ?>
             <?php foreach ($lista as $aula) {
                 $inscritos = getInscritosAula($db, $aula['id']); ?>
                 <article class="cartao-aula">
+                    <?php drawIlustracaoAula($aula['modalidade']); ?>
                     <header>
                         <h3><?= e($aula['modalidade']) ?></h3>
                         <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
@@ -65,24 +66,24 @@ foreach ($grupos as $titulo => $lista) { ?>
                     </header>
                     <dl>
                         <div>
-                            <dt>Data</dt>
+                            <dt><?php drawIconePainel('calendario'); ?> Data</dt>
                             <dd><time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></dd>
                         </div>
                         <div>
-                            <dt>Horário</dt>
+                            <dt><?php drawIconePainel('relogio'); ?> Horário</dt>
                             <dd><?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></dd>
                         </div>
                         <div>
-                            <dt>Sala</dt>
+                            <dt><?php drawIconePainel('localizacao'); ?> Sala</dt>
                             <dd><?= e($aula['sala']) ?></dd>
                         </div>
                         <div>
-                            <dt>Inscritos</dt>
+                            <dt><?php drawIconePainel('equipa'); ?> Inscritos</dt>
                             <dd><?= count($inscritos) ?> / <?= e($aula['lotacao']) ?></dd>
                         </div>
                         <?php if ($aula['totalNotas'] > 0) { ?>
                             <div>
-                                <dt>Avaliação média</dt>
+                                <dt><?php drawIconePainel('avaliacao'); ?> Avaliação média</dt>
                                 <dd><?= e(number_format($aula['mediaAula'], 1, ',', '')) ?> / 5 (<?= e($aula['totalNotas']) ?>)</dd>
                             </div>
                         <?php } ?>
@@ -303,7 +304,7 @@ $avaliacoes = getAvaliacoesRegistadasPor($db, $_SESSION['id']);
                 </p>
             </fieldset>
 
-            <button type="submit">Registar avaliação</button>
+            <button type="submit" class="botao">Registar avaliação</button>
         </form>
     <?php } ?>
 </section>
@@ -413,7 +414,7 @@ $planos = getPlanos($db, $_SESSION['id']);
                 <input type="number" id="repeticoes" name="repeticoes" min="1" required>
             </p>
         </fieldset>
-        <button type="submit">Adicionar ao plano</button>
+        <button type="submit" class="botao">Adicionar ao plano</button>
     </form>
 </section>
 <?php } ?>
@@ -475,7 +476,7 @@ $planos = getPlanos($db, $_SESSION['id']);
                 <input type="number" id="duracaoSemanas" name="duracaoSemanas" min="1" required>
             </p>
         </fieldset>
-        <button type="submit">Criar plano</button>
+        <button type="submit" class="botao">Criar plano</button>
     </form>
 </section>
 <?php }
@@ -551,7 +552,7 @@ $modalidades = getModalidades($db);
                 <input type="date" id="dataObtencao" name="dataObtencao" max="<?= date('Y-m-d') ?>" required>
             </p>
         </fieldset>
-        <button type="submit">Registar</button>
+        <button type="submit" class="botao">Registar</button>
     </form>
 </section>
 <?php }

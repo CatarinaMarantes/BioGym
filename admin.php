@@ -237,7 +237,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
                 <input type="number" id="editCapacidade" name="capacidade" min="1" value="<?= e($editarSala['capacidade']) ?>" required>
             </p>
         </fieldset>
-        <button type="submit">Guardar alterações</button>
+        <button type="submit" class="botao">Guardar alterações</button>
         <a href="/admin.php?sec=espacos" class="botao-secundario">Cancelar</a>
     </form>
 </section>
@@ -258,7 +258,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
                 <input type="number" id="capacidade" name="capacidade" min="1" required>
             </p>
         </fieldset>
-        <button type="submit">Criar sala</button>
+        <button type="submit" class="botao">Criar sala</button>
     </form>
 </section>
 
@@ -350,7 +350,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
                 </select>
             </p>
         </fieldset>
-        <button type="submit">Adicionar equipamento</button>
+        <button type="submit" class="botao">Adicionar equipamento</button>
     </form>
 </section>
 <?php }
@@ -492,7 +492,7 @@ function drawFormAula($modalidades, $salas, $treinadores, $aula) {
             </small>
 
             <span class="acoes">
-                <button type="submit"><?= $edita ? 'Guardar alterações' : 'Criar aula' ?></button>
+                <button type="submit" class="botao"><?= $edita ? 'Guardar alterações' : 'Criar aula' ?></button>
                 <?php if ($edita) { ?>
                     <a href="/admin.php?sec=aulas" class="botao-secundario">Voltar</a>
                 <?php } ?>
