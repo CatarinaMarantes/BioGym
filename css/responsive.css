@@ -1,0 +1,68 @@
+/* BioGym — ecrãs pequenos (tem de ser o último a ser carregado) */
+
+/* =====================================
+   Ecrãs pequenos (responsive design)
+===================================== */
+
+@media (max-width: 950px) {
+    .grelha-aulas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 750px) {
+    .painel-hero {
+        padding: 25px;
+    }
+
+    .painel-hero h1 {
+        font-size: 26px;
+    }
+
+    .painel-hero-ilustracao {
+        display: none;
+    }
+
+    .painel-estatisticas {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 650px) {
+    main {
+        padding: 1.2em;
+    }
+
+    body > header {
+        padding: 0.3em 1.2em;
+    }
+
+    .painel-seccao {
+        grid-template-columns: 1fr;
+    }
+
+    .painel-cartao {
+        padding: 16px;
+        gap: 12px;
+    }
+}
+
+@media (max-width: 600px) {
+    .grelha-aulas,
+    .registo-campos {
+        grid-template-columns: 1fr;
+    }
+
+    .cabecalho-pagina h1,
+    .login-introducao h1 {
+        font-size: 26px;
+    }
+
+    .login-introducao {
+        margin-top: 30px;
+    }
+
+    .formulario {
+        padding: 25px;
+    }
+}

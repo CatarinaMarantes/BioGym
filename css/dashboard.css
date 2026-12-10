@@ -1,0 +1,203 @@
+/* BioGym — painel inicial */
+
+/* =====================================
+   Dashboard
+===================================== */
+
+/* Banner de boas-vindas (só na dashboard) */
+.painel-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: var(--cor-principal);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 32px;
+}
+
+.painel-hero-conteudo {
+    flex: 1;
+    min-width: 0;
+}
+
+.painel-hero-etiqueta {
+    color: var(--cor-destaque);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+}
+
+.painel-hero h1 {
+    color: var(--cor-texto-claro);
+    font-size: 32px;
+    margin: 0 0 12px;
+    overflow-wrap: anywhere;
+}
+
+.painel-hero-descricao {
+    color: var(--cor-texto-claro-suave);
+    font-size: 15px;
+    margin: 0 0 24px;
+}
+
+.painel-hero .botao:focus-visible {
+    outline-color: var(--cor-texto-claro);
+    outline-offset: 4px;
+}
+
+.painel-hero-ilustracao {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 150px;
+    height: 150px;
+    flex-shrink: 0;
+    border: 2px solid var(--cor-principal-clara);
+    border-radius: 50%;
+    color: var(--cor-destaque);
+}
+
+.painel-hero-ilustracao svg {
+    width: 85px;
+    height: 85px;
+    transform: rotate(-35deg);
+}
+
+/* Secções: a própria secção é a grelha dos cartões.
+   O cabeçalho e as métricas ocupam a largura toda. */
+.painel-seccao {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.painel-seccao > header,
+.painel-estatisticas {
+    grid-column: 1 / -1;
+}
+
+.painel-seccao > header h2 {
+    font-size: 23px;
+    margin: 0 0 6px;
+}
+
+/* Métricas do membro */
+.painel-estatisticas {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin: 0 0 18px;
+}
+
+.painel-metrica {
+    background: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    padding: 24px;
+    box-shadow: 0 4px 16px var(--cor-sombra);
+}
+
+.painel-metrica-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: var(--cor-destaque-fundo);
+    color: var(--cor-principal-clara);
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+.painel-metrica dt {
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.painel-metrica dd {
+    margin: 0;
+    color: var(--cor-texto-suave);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.painel-metrica .valor {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--cor-principal);
+    margin-bottom: 8px;
+}
+
+/* Cartões de ligação (drawCartaoPainel) */
+.painel-cartao {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-height: 90px;
+    padding: 18px;
+    background: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--cor-principal);
+    box-shadow: 0 4px 16px var(--cor-sombra);
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.painel-cartao:hover {
+    background: var(--cor-destaque-fundo);
+    border-color: var(--cor-destaque);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--cor-sombra-forte);
+}
+
+.painel-icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 46px;
+    height: 46px;
+    flex-shrink: 0;
+    background: var(--cor-neutro-fundo);
+    color: var(--cor-principal);
+    border-radius: 10px;
+}
+
+.painel-cartao-conteudo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    flex: 1;
+    min-width: 0;
+}
+
+.painel-cartao-conteudo strong {
+    font-size: 15px;
+}
+
+.painel-cartao-conteudo small {
+    font-size: 13px;
+    color: var(--cor-texto-suave);
+}
+
+.painel-seta {
+    font-size: 22px;
+    color: var(--cor-principal-clara);
+    margin-left: auto;
+}
+
+/* Destaque do cartão «Explorar aulas» */
+.painel-cartao[href="aulas.php"] {
+    background: var(--cor-destaque-fundo);
+    border-color: var(--cor-destaque);
+}
+
+.painel-cartao[href="aulas.php"] .painel-icone {
+    background: var(--cor-destaque);
+}

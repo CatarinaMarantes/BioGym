@@ -1,0 +1,178 @@
+/* BioGym — tabelas e calendário */
+
+/* =====================================
+   Blocos e tabelas (páginas de gestão)
+===================================== */
+
+.bloco {
+    margin-bottom: 40px;
+}
+
+.bloco > h2 {
+    font-size: 22px;
+    margin: 0 0 6px;
+}
+
+.bloco > p {
+    color: var(--cor-texto-suave);
+    margin: 0 0 16px;
+}
+
+.vazio {
+    background: var(--cor-cartao);
+    border: 1px dashed var(--cor-borda);
+    border-radius: 12px;
+    padding: 20px;
+    color: var(--cor-texto-suave);
+    margin: 0;
+}
+
+.tabela-scroll {
+    overflow-x: auto;
+    background: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabela caption {
+    text-align: left;
+    padding: 14px 16px 0;
+    font-weight: bold;
+    color: var(--cor-principal);
+}
+
+.tabela th,
+.tabela td {
+    padding: 12px 16px;
+    text-align: left;
+    vertical-align: middle;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.tabela th {
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+    background: var(--cor-fundo);
+    white-space: nowrap;
+}
+
+.tabela tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.tabela select {
+    padding: 0.4em;
+    border: 1px solid var(--cor-borda-campo);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--cor-texto);
+    background: var(--cor-cartao);
+}
+
+.tabela form {
+    margin: 0;
+}
+
+.tabela .acoes {
+    flex-wrap: nowrap;
+}
+
+.tabela .formulario-linha {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+/* Botões mais pequenos dentro das tabelas */
+.tabela .botao,
+.tabela .botao-secundario,
+.tabela .botao-perigo {
+    padding: 0.4em 0.8em;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+.nota-tabela {
+    color: var(--cor-texto-suave);
+    font-size: 13px;
+}
+
+
+/* =====================================
+   Calendário de marcação de personal training
+===================================== */
+
+/* Um botão por treinador */
+.escolher-treinador {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5em;
+}
+
+/* Setas para mudar de semana */
+.semanas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5em;
+    margin: 1.5em 0 1em;
+}
+
+.calendario {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: center;
+}
+
+.calendario th,
+.calendario td {
+    padding: 6px;
+    border: 1px solid var(--cor-borda);
+}
+
+.calendario thead th {
+    background: var(--cor-principal);
+    color: var(--cor-texto-claro);
+}
+
+/* Coluna das horas */
+.calendario tbody th {
+    background: var(--cor-fundo);
+    color: var(--cor-texto-suave);
+}
+
+.bloco-livre {
+    background: var(--cor-destaque-fundo);
+}
+
+.bloco-ocupado {
+    background: var(--cor-borda);
+    color: var(--cor-texto-suave);
+}
+
+.bloco-passado {
+    color: var(--cor-borda-campo);
+}
+
+.calendario form {
+    display: block;
+    margin: 0;
+}
+
+/* Botão «Marcar» mais pequeno, para caber na célula */
+.calendario form > .botao {
+    margin: 0;
+    padding: 0.3em 0.7em;
+    font-size: 13px;
+}

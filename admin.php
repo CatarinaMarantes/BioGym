@@ -23,7 +23,7 @@ $sec = isset($_GET['sec']) && isset($seccoes[$_GET['sec']]) ? $_GET['sec'] : 'ut
 
 drawHeader($seccoes[$sec][1]);
 drawCabecalhoPagina('Administração', $seccoes[$sec][1], $seccoes[$sec][2]);
-drawSeparadores('/admin.php', $seccoes, $sec);
+drawSeparadores('admin.php', $seccoes, $sec);
 $seccoes[$sec][3]($db);
 drawFooter();
 
@@ -62,30 +62,30 @@ $utilizadores = getUtilizadoresComPapeis($db);
                         </td>
                         <td>
                             <?php if ($u['treinador']) {
-                                drawFormAcao('/actions/action_gestao.php', array('op' => 'papel', 'idUtilizador' => $u['id'], 'papel' => 'TREINADOR', 'acao' => 'remover'), 'Retirar', 'botao-perigo');
+                                drawFormAcao('actions/action_gestao.php', array('op' => 'papel', 'idUtilizador' => $u['id'], 'papel' => 'TREINADOR', 'acao' => 'remover'), 'Retirar', 'botao-perigo');
                             } else {
-                                drawFormAcao('/actions/action_gestao.php', array('op' => 'papel', 'idUtilizador' => $u['id'], 'papel' => 'TREINADOR', 'acao' => 'adicionar'), 'Tornar treinador', 'botao-secundario');
+                                drawFormAcao('actions/action_gestao.php', array('op' => 'papel', 'idUtilizador' => $u['id'], 'papel' => 'TREINADOR', 'acao' => 'adicionar'), 'Tornar treinador', 'botao-secundario');
                             } ?>
                         </td>
                         <td>
                             <?php if ($u['admin']) {
                                 if ((int) $u['id'] !== (int) $_SESSION['id']) {
-                                    drawFormAcao('/actions/action_gestao.php', array('op' => 'papel', 'idUtilizador' => $u['id'], 'papel' => 'ADMIN', 'acao' => 'remover'), 'Retirar', 'botao-perigo');
+                                    drawFormAcao('actions/action_gestao.php', array('op' => 'papel', 'idUtilizador' => $u['id'], 'papel' => 'ADMIN', 'acao' => 'remover'), 'Retirar', 'botao-perigo');
                                 } else { ?>
                                     <span class="nota-tabela">És tu</span>
                                 <?php }
                             } else {
-                                drawFormAcao('/actions/action_gestao.php', array('op' => 'papel', 'idUtilizador' => $u['id'], 'papel' => 'ADMIN', 'acao' => 'adicionar'), 'Tornar admin', 'botao-secundario');
+                                drawFormAcao('actions/action_gestao.php', array('op' => 'papel', 'idUtilizador' => $u['id'], 'papel' => 'ADMIN', 'acao' => 'adicionar'), 'Tornar admin', 'botao-secundario');
                             } ?>
                         </td>
                         <td>
                             <?php if ((int) $u['id'] === (int) $_SESSION['id']) { ?>
                                 <?php drawEstado('Ativa', 'sucesso'); ?>
                             <?php } elseif ($u['ativo']) { ?>
-                                <?php drawFormAcao('/actions/action_gestao.php', array('op' => 'desativar', 'idUtilizador' => $u['id']), 'Desativar', 'botao-perigo'); ?>
+                                <?php drawFormAcao('actions/action_gestao.php', array('op' => 'desativar', 'idUtilizador' => $u['id']), 'Desativar', 'botao-perigo'); ?>
                             <?php } else { ?>
                                 <?php drawEstado('Desativada', 'erro'); ?>
-                                <?php drawFormAcao('/actions/action_gestao.php', array('op' => 'ativar', 'idUtilizador' => $u['id']), 'Reativar', 'botao-secundario'); ?>
+                                <?php drawFormAcao('actions/action_gestao.php', array('op' => 'ativar', 'idUtilizador' => $u['id']), 'Reativar', 'botao-secundario'); ?>
                             <?php } ?>
                         </td>
                     </tr>
@@ -95,7 +95,7 @@ $utilizadores = getUtilizadoresComPapeis($db);
     </div>
     <p class="nota-tabela">
         Todos os utilizadores têm de ter pelo menos um papel. Um treinador com aulas, sessões,
-        certificações ou avaliações associadas não pode deixar de o ser. Uma conta desativada não
+        certificações, avaliações ou planos de treino não pode deixar de o ser. Uma conta desativada não
         consegue iniciar sessão: as inscrições e sessões futuras de um membro são canceladas, e um
         treinador só pode ser desativado sem aulas nem sessões futuras.
     </p>
@@ -159,10 +159,10 @@ drawFormAula($modalidades, $salas, $treinadores, $editar);
                             <td>
                                 <?php if (!$a['cancelada'] && !aulaJaComecou($a)) { ?>
                                     <span class="acoes">
-                                        <a href="/admin.php?sec=aulas&amp;editar=<?= e($a['id']) ?>" class="botao-secundario">Editar</a>
-                                        <?php drawFormAcao('/actions/action_gestao.php', array('op' => 'cancelar_aula', 'idAula' => $a['id']), 'Cancelar aula', 'botao-perigo'); ?>
+                                        <a href="admin.php?sec=aulas&amp;editar=<?= e($a['id']) ?>" class="botao-secundario">Editar</a>
+                                        <?php drawFormAcao('actions/action_gestao.php', array('op' => 'cancelar_aula', 'idAula' => $a['id']), 'Cancelar aula', 'botao-perigo'); ?>
                                         <?php if ($a['totalRegistos'] == 0) {
-                                            drawFormAcao('/actions/action_gestao.php', array('op' => 'apagar', 'idAula' => $a['id']), 'Apagar', 'botao-perigo');
+                                            drawFormAcao('actions/action_gestao.php', array('op' => 'apagar', 'idAula' => $a['id']), 'Apagar', 'botao-perigo');
                                         } ?>
                                     </span>
                                 <?php } else { ?>
@@ -208,7 +208,7 @@ if (isset($_GET['editar']) && is_string($_GET['editar']) && ctype_digit($_GET['e
                         <td><?= $m['descricao'] ? e($m['descricao']) : '—' ?></td>
                         <td><?= e($m['totalAulas']) ?></td>
                         <td><?= e($m['totalTreinadores']) ?></td>
-                        <td><a href="/admin.php?sec=modalidades&amp;editar=<?= e($m['id']) ?>" class="botao-secundario">Editar</a></td>
+                        <td><a href="admin.php?sec=modalidades&amp;editar=<?= e($m['id']) ?>" class="botao-secundario">Editar</a></td>
                     </tr>
                 <?php } ?>
             </tbody>
@@ -220,7 +220,7 @@ if (isset($_GET['editar']) && is_string($_GET['editar']) && ctype_digit($_GET['e
 <!-- O mesmo formulário serve para criar e para editar -->
 <section class="formulario largo">
     <h2><?= $editar ? 'Editar modalidade' : 'Nova modalidade' ?></h2>
-    <form action="/actions/action_gestao.php" method="post">
+    <form action="actions/action_gestao.php" method="post">
         <?php drawCsrf(); ?>
         <input type="hidden" name="op" value="<?= $editar ? 'editar_modalidade' : 'modalidade' ?>">
         <?php if ($editar) { ?>
@@ -238,7 +238,7 @@ if (isset($_GET['editar']) && is_string($_GET['editar']) && ctype_digit($_GET['e
         </fieldset>
         <button type="submit" class="botao"><?= $editar ? 'Guardar alterações' : 'Criar modalidade' ?></button>
         <?php if ($editar) { ?>
-            <a href="/admin.php?sec=modalidades" class="botao-secundario">Cancelar</a>
+            <a href="admin.php?sec=modalidades" class="botao-secundario">Cancelar</a>
         <?php } ?>
     </form>
 </section>
@@ -279,7 +279,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
                             <td><?= e($s['nome']) ?></td>
                             <td><?= e($s['capacidade']) ?> lugares</td>
                             <td><?= e($s['totalEquipamentos']) ?></td>
-                            <td><a href="/admin.php?sec=espacos&amp;editar_sala=<?= e($s['id']) ?>" class="botao-secundario">Editar</a></td>
+                            <td><a href="admin.php?sec=espacos&amp;editar_sala=<?= e($s['id']) ?>" class="botao-secundario">Editar</a></td>
                         </tr>
                     <?php } ?>
                 </tbody>
@@ -291,7 +291,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
 <?php if ($editarSala) { ?>
 <section class="formulario largo">
     <h2>Editar sala</h2>
-    <form action="/actions/action_gestao.php" method="post">
+    <form action="actions/action_gestao.php" method="post">
         <?php drawCsrf(); ?>
         <input type="hidden" name="op" value="editar_sala">
         <input type="hidden" name="idSala" value="<?= e($editarSala['id']) ?>">
@@ -306,14 +306,14 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
             </p>
         </fieldset>
         <button type="submit" class="botao">Guardar alterações</button>
-        <a href="/admin.php?sec=espacos" class="botao-secundario">Cancelar</a>
+        <a href="admin.php?sec=espacos" class="botao-secundario">Cancelar</a>
     </form>
 </section>
 <?php } ?>
 
 <section class="formulario largo">
     <h2>Nova sala</h2>
-    <form action="/actions/action_gestao.php" method="post">
+    <form action="actions/action_gestao.php" method="post">
         <?php drawCsrf(); ?>
         <input type="hidden" name="op" value="sala">
         <fieldset class="campos">
@@ -354,7 +354,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
                             <td><?= $q['sala'] === null ? 'Armazém' : e($q['sala']) ?></td>
                             <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                             <td>
-                                <form action="/actions/action_gestao.php" method="post" class="formulario-linha">
+                                <form action="actions/action_gestao.php" method="post" class="formulario-linha">
                                     <?php drawCsrf(); ?>
                                     <input type="hidden" name="op" value="equipamento_estado">
                                     <input type="hidden" name="idEquipamento" value="<?= e($q['id']) ?>">
@@ -368,7 +368,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
                                 </form>
                             </td>
                             <td>
-                                <form action="/actions/action_gestao.php" method="post" class="formulario-linha">
+                                <form action="actions/action_gestao.php" method="post" class="formulario-linha">
                                     <?php drawCsrf(); ?>
                                     <input type="hidden" name="op" value="equipamento_sala">
                                     <input type="hidden" name="idEquipamento" value="<?= e($q['id']) ?>">
@@ -392,7 +392,7 @@ if (isset($_GET['editar_sala']) && is_string($_GET['editar_sala']) && ctype_digi
 
 <section class="formulario largo">
     <h2>Novo equipamento</h2>
-    <form action="/actions/action_gestao.php" method="post">
+    <form action="actions/action_gestao.php" method="post">
         <?php drawCsrf(); ?>
         <input type="hidden" name="op" value="equipamento">
         <fieldset class="campos">
@@ -455,8 +455,8 @@ $pendentes = getCertificacoesPendentes($db);
                             <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
                             <td>
                                 <div class="acoes">
-                                    <?php drawFormAcao('/actions/action_gestao.php', $campos + array('op' => 'validar'), 'Validar');
-                                    drawFormAcao('/actions/action_gestao.php', $campos + array('op' => 'rejeitar'), 'Rejeitar', 'botao-perigo'); ?>
+                                    <?php drawFormAcao('actions/action_gestao.php', $campos + array('op' => 'validar'), 'Validar');
+                                    drawFormAcao('actions/action_gestao.php', $campos + array('op' => 'rejeitar'), 'Rejeitar', 'botao-perigo'); ?>
                                 </div>
                             </td>
                         </tr>
@@ -481,7 +481,7 @@ function drawFormAula($modalidades, $salas, $treinadores, $aula) {
     <?php if (empty($modalidades) || empty($salas) || empty($treinadores)) { ?>
         <p>É preciso existir pelo menos uma modalidade, uma sala e um treinador.</p>
     <?php } else { ?>
-        <form action="/actions/action_gestao.php" method="post">
+        <form action="actions/action_gestao.php" method="post">
             <?php drawCsrf(); ?>
             <input type="hidden" name="op" value="<?= $edita ? 'editar_aula' : 'criar' ?>">
             <?php if ($edita) { ?>
@@ -562,7 +562,7 @@ function drawFormAula($modalidades, $salas, $treinadores, $aula) {
             <span class="acoes">
                 <button type="submit" class="botao"><?= $edita ? 'Guardar alterações' : 'Criar aula' ?></button>
                 <?php if ($edita) { ?>
-                    <a href="/admin.php?sec=aulas" class="botao-secundario">Voltar</a>
+                    <a href="admin.php?sec=aulas" class="botao-secundario">Voltar</a>
                 <?php } ?>
             </span>
         </form>

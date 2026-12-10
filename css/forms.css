@@ -1,0 +1,273 @@
+/* BioGym — formulários, login e registo */
+
+/* =====================================
+   Formulários
+   .formulario        caixa centrada (login, registo)
+   .formulario.largo  ocupa a largura toda (filtros, gestão)
+===================================== */
+
+.formulario {
+    max-width: 460px;
+    margin: 0 auto 32px;
+    padding: 40px;
+    background: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    box-shadow: 0 4px 16px var(--cor-sombra);
+}
+
+.formulario.largo {
+    max-width: none;
+    padding: 24px;
+}
+
+.formulario h2 {
+    margin-top: 0;
+}
+
+.formulario.largo h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.formulario form {
+    display: flex;
+    flex-direction: column;
+}
+
+.formulario label {
+    margin-top: 1em;
+    margin-bottom: 0.3em;
+    font-size: 14px;
+    font-weight: bold;
+    color: var(--cor-principal);
+}
+
+.formulario input,
+.formulario select,
+.formulario textarea {
+    padding: 0.7em;
+    border: 1px solid var(--cor-borda-campo);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 1em;
+    color: var(--cor-texto);
+    background: var(--cor-cartao);
+}
+
+.formulario input:focus,
+.formulario select:focus,
+.formulario textarea:focus {
+    border-color: var(--cor-principal-clara);
+    outline: 2px solid var(--cor-principal-clara);
+}
+
+.formulario input[type="file"] {
+    padding: 0.4em;
+}
+
+.formulario input:disabled,
+.formulario select:disabled {
+    background: var(--cor-neutro-fundo);
+    color: var(--cor-neutro);
+}
+
+.formulario label.opcao {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: normal;
+}
+
+.formulario .ajuda {
+    display: block;
+    margin: 0.3em 0 0;
+    font-size: 13px;
+    color: var(--cor-texto-suave);
+}
+
+/* Botão de submeter: um pouco afastado dos campos */
+.formulario form > .botao {
+    margin-top: 1.5em;
+}
+
+.formulario .acoes {
+    margin-top: 1.5em;
+}
+
+/* Texto por baixo do formulário (ex.: «Ainda não tem conta?») */
+.formulario > p {
+    text-align: center;
+    font-size: 14px;
+    margin-top: 24px;
+}
+
+.formulario > p a {
+    font-weight: bold;
+}
+
+/* Campos lado a lado nos formulários largos */
+fieldset.campos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    gap: 0 20px;
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+
+fieldset.campos > p {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* =====================================
+   Página de login e de registo
+===================================== */
+
+.login-introducao {
+    text-align: center;
+    margin: 60px auto 35px;
+}
+
+.login-introducao h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.login-introducao p {
+    color: var(--cor-texto-suave);
+}
+
+.formulario-login {
+    max-width: 420px;
+}
+
+.formulario-login h2,
+.formulario-registo h2 {
+    text-align: center;
+    font-size: 26px;
+}
+
+.formulario-registo {
+    max-width: 620px;
+}
+
+.registo-descricao {
+    text-align: center;
+    color: var(--cor-texto-suave);
+    font-size: 14px;
+    margin: 0 0 28px;
+}
+
+/* Registo em duas colunas */
+.registo-campos {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.registo-campo {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.registo-campo.campo-completo {
+    grid-column: 1 / -1;
+}
+
+.registo-campo label {
+    margin: 0 0 8px;
+}
+
+.registo-login {
+    text-align: center;
+    margin-top: 24px;
+    font-size: 14px;
+}
+
+/* Validação visual sem JavaScript:
+   as mensagens de erro só aparecem depois de o utilizador
+   mexer num campo e o deixar inválido */
+
+.formulario-registo .erro-campo {
+    display: none;
+    color: var(--cor-erro);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.formulario-registo .ajuda-campo {
+    color: var(--cor-texto-suave);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.formulario-registo input:user-invalid {
+    border-color: var(--cor-erro);
+    background-color: var(--cor-erro-fundo);
+}
+
+.formulario-registo input:user-invalid:focus {
+    outline-color: var(--cor-erro);
+}
+
+.formulario-registo input:user-invalid + .erro-campo {
+    display: block;
+}
+
+.formulario-registo input:user-invalid + .ajuda-campo {
+    color: var(--cor-erro);
+}
+
+.formulario-registo input:user-valid {
+    border-color: var(--cor-principal-clara);
+}
+
+
+/* =====================================
+   Avaliação de aulas (notas 1 a 5)
+===================================== */
+
+details.avaliar summary {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--cor-principal-clara);
+}
+
+details.avaliar form {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 240px;
+    margin-top: 10px;
+}
+
+details.avaliar textarea {
+    padding: 0.5em;
+    border: 1px solid var(--cor-borda-campo);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    color: var(--cor-texto);
+    background: var(--cor-cartao);
+}
+
+fieldset.nota {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+fieldset.nota legend {
+    padding: 0;
+    margin-bottom: 4px;
+    font-weight: bold;
+}

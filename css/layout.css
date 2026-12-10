@@ -1,0 +1,130 @@
+/* BioGym — cabeçalho, rodapé e separadores */
+
+/* =====================================
+   Cabeçalho e rodapé do site
+   (body > para não afetar os header/footer
+   dentro dos cartões e secções)
+===================================== */
+
+body > header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.5em 1.5em;
+    padding: 0.3em 2em;
+    background: var(--cor-fundo);
+}
+
+body > header a {
+    color: var(--cor-principal);
+    text-decoration: none;
+}
+
+body > header nav a:hover {
+    color: var(--cor-principal-clara);
+    text-decoration: underline;
+}
+
+.header-logo {
+    width: 220px;
+    height: auto;
+    display: block;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5em 1.5em;
+}
+
+nav form {
+    margin: 0;
+}
+
+/* Botão «Sair» mais pequeno do que os outros */
+nav .botao-secundario {
+    padding: 0.3em 0.8em;
+    font-weight: normal;
+}
+
+/* Fotografia de perfil no cabeçalho, mais pequena do que no perfil */
+.perfil-cabecalho .avatar {
+    width: 40px;
+    height: 40px;
+    font-size: 15px;
+    border: 2px solid var(--cor-destaque);
+}
+
+
+body > footer {
+    text-align: center;
+    padding: 1em;
+    background: var(--cor-principal);
+    color: var(--cor-texto-claro);
+}
+
+body > footer p {
+    margin: 0;
+}
+
+
+/* =====================================
+   Cabeçalho de cada página
+   (drawCabecalhoPagina em templates/common.php)
+===================================== */
+
+.cabecalho-pagina {
+    margin-bottom: 32px;
+}
+
+.cabecalho-pagina h1 {
+    font-size: 32px;
+    margin: 0 0 10px;
+}
+
+.cabecalho-pagina p {
+    color: var(--cor-texto-suave);
+    margin: 0;
+}
+
+/* A etiqueta é um p, mas fica verde (mais específico do que a regra acima) */
+.cabecalho-pagina .etiqueta {
+    color: var(--cor-principal-clara);
+    margin-bottom: 12px;
+}
+
+
+/* =====================================
+   Separadores (áreas de membro, treinador e admin)
+===================================== */
+
+.separadores {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 1.5em;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+.separadores a {
+    padding: 8px 16px;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background: var(--cor-cartao);
+    color: var(--cor-principal);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.separadores a:hover {
+    background: var(--cor-neutro-fundo);
+}
+
+.separadores a.ativo {
+    background: var(--cor-principal);
+    border-color: var(--cor-principal);
+    color: var(--cor-texto-claro);
+}

@@ -30,16 +30,16 @@ if (in_array($op, array('presenca', 'inscrever', 'cancelar', 'avaliar_aula', 'cr
     if ($op === 'presenca') {
         $presente = post('presente') === '1' ? 1 : 0;
         $erro = registarPresenca($db, $_SESSION['id'], postInt('idAula'), postInt('idMembro'), $presente);
-        terminar($erro, $presente ? 'Presença registada.' : 'Falta registada.', '/treinador.php?sec=aulas');
+        terminar($erro, $presente ? 'Presença registada.' : 'Falta registada.', 'treinador.php?sec=aulas');
     }
 
     if ($op === 'avaliar_aula') {
         $erro = avaliarAula($db, $_SESSION['id'], postInt('idAula'), postInt('notaAula'), postInt('notaTreinador'), post('comentario'));
-        terminar($erro, 'Obrigado! A tua avaliação foi registada.', '/membro.php?sec=aulas');
+        terminar($erro, 'Obrigado! A tua avaliação foi registada.', 'membro.php?sec=aulas');
     }
 
     if ($op === 'inscrever' || $op === 'cancelar') {
-        $destino = post('origem') === 'minhas_aulas' ? '/membro.php?sec=aulas' : '/aulas.php';
+        $destino = post('origem') === 'minhas_aulas' ? 'membro.php?sec=aulas' : 'aulas.php';
         if ($op === 'inscrever') {
             $erro = inscreverMembro($db, $_SESSION['id'], postInt('idAula'));
             terminar($erro, 'Inscrição efetuada com sucesso.', $destino);
@@ -48,7 +48,7 @@ if (in_array($op, array('presenca', 'inscrever', 'cancelar', 'avaliar_aula', 'cr
         terminar($erro, 'Inscrição cancelada.', $destino);
     }
 
-    $destino = '/admin.php?sec=aulas';
+    $destino = 'admin.php?sec=aulas';
 
     if ($op === 'apagar') {
         terminar(apagarAula($db, postInt('idAula')), 'Aula apagada.', $destino);
@@ -94,7 +94,7 @@ if (in_array($op, array('presenca', 'inscrever', 'cancelar', 'avaliar_aula', 'cr
 // ---------------------------------------------------------------------
 if (in_array($op, array('marcar', 'pt_cancelar', 'confirmar', 'recusar', 'concluir'))) {
     if ($op === 'pt_cancelar') {
-        terminar(cancelarSessaoMembro($db, postInt('idSessao'), $_SESSION['id']), 'Sessão cancelada.', '/membro.php?sec=pt');
+        terminar(cancelarSessaoMembro($db, postInt('idSessao'), $_SESSION['id']), 'Sessão cancelada.', 'membro.php?sec=pt');
     }
 
     if ($op === 'marcar') {
@@ -104,7 +104,7 @@ if (in_array($op, array('marcar', 'pt_cancelar', 'confirmar', 'recusar', 'conclu
         $fim         = post('horaFim');
 
         // Depois de marcar, volta ao calendário do mesmo treinador e da mesma semana
-        $voltar = '/membro.php?sec=pt&treinador=' . $idTreinador . '&semana=' . postInt('semana');
+        $voltar = 'membro.php?sec=pt&treinador=' . $idTreinador . '&semana=' . postInt('semana');
 
         $erros = array();
         if ($idTreinador === 0) $erros[] = 'Escolha um treinador.';
@@ -124,7 +124,7 @@ if (in_array($op, array('marcar', 'pt_cancelar', 'confirmar', 'recusar', 'conclu
         'concluir'  => 'Sessão marcada como concluída.'
     );
     $erro = atualizarSessaoTreinador($db, postInt('idSessao'), $_SESSION['id'], $op);
-    terminar($erro, $mensagens[$op], '/treinador.php?sec=pt');
+    terminar($erro, $mensagens[$op], 'treinador.php?sec=pt');
 }
 
 // ---------------------------------------------------------------------
@@ -142,11 +142,11 @@ if (in_array($op, array('avaliacao', 'plano', 'exercicio'))) {
         if ($objetivo === '') $erros[] = 'O objetivo do plano é obrigatório.';
         if ($frequencia < 1 || $frequencia > 7) $erros[] = 'A frequência semanal deve estar entre 1 e 7.';
         if ($duracao < 1) $erros[] = 'A duração deve ser de pelo menos 1 semana.';
-        terminarSeErros($erros, '/treinador.php?sec=planos');
+        terminarSeErros($erros, 'treinador.php?sec=planos');
 
         $id = criarPlano($db, $_SESSION['id'], $nome, $objetivo, $frequencia, $duracao);
         adicionarMensagem('sucesso', 'Plano criado. Acrescente agora os exercícios.');
-        redirecionar('/treinador.php?sec=planos&id=' . $id);
+        redirecionar('treinador.php?sec=planos&id=' . $id);
     }
 
     if ($op === 'exercicio') {
@@ -159,7 +159,7 @@ if (in_array($op, array('avaliacao', 'plano', 'exercicio'))) {
         if ($exercicio === '') $erros[] = 'O nome do exercício é obrigatório.';
         if ($series < 1) $erros[] = 'As séries devem ser pelo menos 1.';
         if ($repeticoes < 1) $erros[] = 'As repetições devem ser pelo menos 1.';
-        $destino = '/treinador.php?sec=planos&id=' . $idPlano;
+        $destino = 'treinador.php?sec=planos&id=' . $idPlano;
         terminarSeErros($erros, $destino);
 
         $erro = adicionarItemPlano($db, $_SESSION['id'], $idPlano, $exercicio, $series, $repeticoes);
@@ -167,7 +167,7 @@ if (in_array($op, array('avaliacao', 'plano', 'exercicio'))) {
     }
 
     // avaliacao
-    $destino  = '/treinador.php?sec=avaliacoes';
+    $destino  = 'treinador.php?sec=avaliacoes';
     $idMembro = postInt('idMembro');
     $idPlano  = postInt('idPlano');
     $data     = post('data');
@@ -223,13 +223,13 @@ if (in_array($op, array('registar', 'validar', 'rejeitar'))) {
         if ($nome === '') $erros[] = 'O nome da certificação é obrigatório.';
         if ($entidade === '') $erros[] = 'A entidade emissora é obrigatória.';
         if (!dataValida($data) || $data > date('Y-m-d')) $erros[] = 'Data de obtenção inválida (não pode ser futura).';
-        terminarSeErros($erros, '/treinador.php?sec=certificacoes');
+        terminarSeErros($erros, 'treinador.php?sec=certificacoes');
 
         $erro = criarCertificacao($db, $_SESSION['id'], $idModalidade, $nome, $entidade, $data);
-        terminar($erro, 'Certificação registada. Fica pendente até ser validada por um administrador.', '/treinador.php?sec=certificacoes');
+        terminar($erro, 'Certificação registada. Fica pendente até ser validada por um administrador.', 'treinador.php?sec=certificacoes');
     }
 
-    $destino = '/admin.php?sec=certificacoes';
+    $destino = 'admin.php?sec=certificacoes';
     if ($op === 'validar') {
         terminar(validarCertificacao($db, postInt('idTreinador'), postInt('idModalidade')), 'Certificação validada.', $destino);
     }
@@ -240,7 +240,7 @@ if (in_array($op, array('registar', 'validar', 'rejeitar'))) {
 // Modalidades
 // ---------------------------------------------------------------------
 if ($op === 'modalidade' || $op === 'editar_modalidade') {
-    $destino = '/admin.php?sec=modalidades';
+    $destino = 'admin.php?sec=modalidades';
     $nome      = post('nome');
     $descricao = post('descricao');
     $id        = postInt('idModalidade');
@@ -263,7 +263,7 @@ if (in_array($op, array('papel', 'desativar', 'ativar', 'sala', 'editar_sala', '
     $estadosValidos = array('DISPONIVEL', 'EM_MANUTENCAO');
 
     if ($op === 'papel') {
-        $destino = '/admin.php?sec=utilizadores';
+        $destino = 'admin.php?sec=utilizadores';
         $idAlvo = postInt('idUtilizador');
         $acao   = post('acao');
         if ($acao !== 'adicionar' && $acao !== 'remover') {
@@ -279,10 +279,10 @@ if (in_array($op, array('papel', 'desativar', 'ativar', 'sala', 'editar_sala', '
 
     if ($op === 'desativar' || $op === 'ativar') {
         $erro = alterarEstadoConta($db, postInt('idUtilizador'), $op === 'ativar', $_SESSION['id']);
-        terminar($erro, $op === 'ativar' ? 'Conta ativada.' : 'Conta desativada.', '/admin.php?sec=utilizadores');
+        terminar($erro, $op === 'ativar' ? 'Conta ativada.' : 'Conta desativada.', 'admin.php?sec=utilizadores');
     }
 
-    $destino = '/admin.php?sec=espacos';
+    $destino = 'admin.php?sec=espacos';
 
     if ($op === 'sala') {
         $nome       = post('nome');

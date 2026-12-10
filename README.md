@@ -58,13 +58,13 @@ Abrir no browser: **http://localhost:9000**
 
 Sem sessão iniciada, o website mostra a página de login. Depois do login, mostra a dashboard do utilizador.
 
-A base de dados (`database/biogym.db`) já vem criada e povoada no ficheiro entregue.
+A base de dados (`database/biogym.db`) é criada e povoada automaticamente na primeira visita, a partir de `create.sql` e `populate.sql`. Não é preciso correr mais nenhum comando.
 
-### 4. (Opcional) Criar ou recriar a base de dados
+### 4. (Opcional) Recriar a base de dados
 
 A pasta `database/` está protegida por um `.htaccess` e não é acessível pelo browser. O script `init.php` também só corre a partir da linha de comandos.
 
-Para criar a base de dados (por exemplo, depois de clonar o repositório, já que o `biogym.db` não está no Git) ou repô-la no estado inicial, executar com o container a correr:
+Para repor a base de dados no estado inicial, executar com o container a correr:
 ```
 docker exec -u www-data php php /var/www/html/database/init.php
 ```
@@ -222,7 +222,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - Só se pode inscrever ou cancelar uma aula que ainda não começou; um treinador não se pode inscrever nas suas próprias aulas.
 - Um membro que cancele uma inscrição pode voltar a inscrever-se (a inscrição cancelada é reativada, porque a chave é `(idMembro, idAula)`).
 - Uma sessão de PT é criada como `PENDENTE`; o treinador confirma ou recusa, e só pode concluir sessões confirmadas que já começaram.
-- Um utilizador tem sempre pelo menos um papel; um administrador não se retira a si próprio; um treinador com aulas, sessões, certificações ou avaliações não deixa de o ser.
+- Um utilizador tem sempre pelo menos um papel; um administrador não se retira a si próprio; um treinador com aulas, sessões, certificações, avaliações ou planos de treino não deixa de o ser.
 - Só se editam aulas futuras. Com inscritos, a modalidade, a data e o horário ficam bloqueados e a lotação não pode ficar abaixo do número de inscritos. Cancelar uma aula cancela as inscrições ativas e liberta a sala e o treinador.
 - Uma conta desativada não inicia sessão e, se já tinha sessão, perde-a no pedido seguinte. Ninguém desativa a própria conta, tem de sobrar um administrador ativo, e um treinador com aulas ou sessões futuras não pode ser desativado. Ao desativar um membro, cancelam-se as suas inscrições e sessões de PT futuras.
 - Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física, e só se o plano tiver pelo menos um exercício.
@@ -342,11 +342,11 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 
 ## Notas
 
-- As datas dos dados de teste são relativas ao dia em que o `biogym.db` é criado e vão até quatro semanas depois. **Recriar a base de dados (passo 4) no próprio dia da entrega**, antes de gerar o ZIP.
+- As datas dos dados de teste são relativas ao dia em que o `biogym.db` é criado e vão até quatro semanas depois. Por isso, **não incluir o `biogym.db` no ZIP**: assim a base de dados é criada no dia em que o professor abrir o site, com datas atuais.
 - Esta versão alterou o esquema (`Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
 - O código não usa as extensões `mbstring` nem `gd`, que podem não existir na imagem Docker.
 - A imagem Docker usa **PHP 7.3**, por isso não são usadas funcionalidades de versões posteriores (`fn() =>`, `match`, `str_contains`, `?->`, argumentos com nome).
 - **Antes da entrega final:**
-  - criar o `biogym.db` com o comando do passo 4 e incluí-lo no ZIP, já que o professor só deve precisar de correr o `docker run`;
+  - testar o ZIP numa pasta nova, sem `biogym.db`, só com o `docker run`;
   - validar o HTML de cada página em [validator.w3.org](https://validator.w3.org/) e o CSS em [jigsaw.w3.org/css-validator](https://jigsaw.w3.org/css-validator/).
 - Se aparecer o erro *"attempt to write a readonly database"*, a pasta `database/` (e não só o ficheiro `.db`) tem de ter permissões de escrita dentro do container.

@@ -4,7 +4,7 @@ require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
 require_once __DIR__ . '/../database/utilizador.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('/perfil.php');
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('perfil.php');
 verificarCsrf();
 requerLogin();
 
@@ -36,15 +36,19 @@ if (isset($_FILES['fotografia']) && $_FILES['fotografia']['error'] !== UPLOAD_ER
         if (tipoImagemFoto($dados) === null) {
             $erros[] = 'A fotografia tem de ser uma imagem JPEG, PNG ou WebP.';
         } elseif ($info[0] > 4000 || $info[1] > 4000) {
-            $erros[] = 'A fotografia não pode ter mais de 4000 pixéis de largura ou altura.';
+            $erros[] = 'A fotografia não pode ter mais de 4000 píxeis de largura ou altura.';
         } else {
             $foto = $dados;
         }
     }
 }
 
-terminarSeErros($erros, '/perfil.php');
+terminarSeErros($erros, 'perfil.php');
 
-atualizarPerfil(getDatabaseConnection(), $_SESSION['id'], $nome, $telemovel, $biografia, $foto);
-$_SESSION['nome'] = $nome;
-terminar(null, 'Perfil atualizado.', '/perfil.php');
+$erro = null;
+try {
+    atualizarPerfil(getDatabaseConnection(), $_SESSION['id'], $nome, $telemovel, $biografia, $foto);
+} catch (PDOException $e) {
+    $erro = 'Não foi possível atualizar o perfil.';
+}
+terminar($erro, 'Perfil atualizado.', 'perfil.php');

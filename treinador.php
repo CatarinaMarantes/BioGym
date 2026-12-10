@@ -23,7 +23,7 @@ $sec = isset($_GET['sec']) && isset($seccoes[$_GET['sec']]) ? $_GET['sec'] : 'au
 
 drawHeader($seccoes[$sec][1]);
 drawCabecalhoPagina('Área de treinador', $seccoes[$sec][1], $seccoes[$sec][2]);
-drawSeparadores('/treinador.php', $seccoes, $sec);
+drawSeparadores('treinador.php', $seccoes, $sec);
 $seccoes[$sec][3]($db);
 drawFooter();
 
@@ -110,10 +110,10 @@ foreach ($grupos as $titulo => $lista) { ?>
                                                     drawEstado('Faltou', 'erro');
                                                 } ?>
                                                 <?php if ($m['presente'] === null || (int) $m['presente'] === 0) {
-                                                    drawFormAcao('/actions/action_gestao.php', array('op' => 'presenca', 'idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 1), 'Marcar presente', 'botao-secundario');
+                                                    drawFormAcao('actions/action_gestao.php', array('op' => 'presenca', 'idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 1), 'Marcar presente', 'botao-secundario');
                                                 } ?>
                                                 <?php if (($m['presente'] === null || (int) $m['presente'] === 1) && $m['notaAula'] === null) {
-                                                    drawFormAcao('/actions/action_gestao.php', array('op' => 'presenca', 'idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
+                                                    drawFormAcao('actions/action_gestao.php', array('op' => 'presenca', 'idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
                                                 } ?>
                                             </span>
                                         <?php } ?>
@@ -175,13 +175,13 @@ $historico = array_reverse($historico);
                             <td>
                                 <div class="acoes">
                                     <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
-                                        drawFormAcao('/actions/action_gestao.php', array('idSessao' => $s['id'], 'op' => 'confirmar'), 'Confirmar');
+                                        drawFormAcao('actions/action_gestao.php', array('idSessao' => $s['id'], 'op' => 'confirmar'), 'Confirmar');
                                     }
                                     if ($s['estado'] === 'CONFIRMADA' && $comecou) {
-                                        drawFormAcao('/actions/action_gestao.php', array('idSessao' => $s['id'], 'op' => 'concluir'), 'Concluir');
+                                        drawFormAcao('actions/action_gestao.php', array('idSessao' => $s['id'], 'op' => 'concluir'), 'Concluir');
                                     }
                                     if (!$comecou) {
-                                        drawFormAcao('/actions/action_gestao.php', array('idSessao' => $s['id'], 'op' => 'recusar'), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo');
+                                        drawFormAcao('actions/action_gestao.php', array('idSessao' => $s['id'], 'op' => 'recusar'), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo');
                                     } ?>
                                 </div>
                             </td>
@@ -238,11 +238,11 @@ $avaliacoes = getAvaliacoesRegistadasPor($db, $_SESSION['id']);
     <h2>Registar avaliação</h2>
 
     <?php if (empty($planos)) { ?>
-        <p>É preciso existir pelo menos um plano de treino com exercícios. <a href="/treinador.php?sec=planos">Gerir planos</a>.</p>
+        <p>É preciso existir pelo menos um plano de treino com exercícios. <a href="treinador.php?sec=planos">Gerir planos</a>.</p>
     <?php } elseif (empty($membros)) { ?>
         <p>Não existem membros registados.</p>
     <?php } else { ?>
-        <form action="/actions/action_gestao.php" method="post">
+        <form action="actions/action_gestao.php" method="post">
             <?php drawCsrf(); ?>
             <input type="hidden" name="op" value="avaliacao">
 
@@ -398,7 +398,7 @@ $planos = getPlanos($db, $_SESSION['id']);
 
 <section class="formulario largo">
     <h2>Adicionar exercício</h2>
-    <form action="/actions/action_gestao.php" method="post">
+    <form action="actions/action_gestao.php" method="post">
         <?php drawCsrf(); ?>
         <input type="hidden" name="op" value="exercicio">
         <input type="hidden" name="idPlano" value="<?= e($plano['id']) ?>">
@@ -446,7 +446,7 @@ $planos = getPlanos($db, $_SESSION['id']);
                             <td><?= e($p['frequenciaSemanal']) ?>× / semana</td>
                             <td><?= e($p['duracaoSemanas']) ?> semanas</td>
                             <td><?= e($p['totalExercicios']) ?></td>
-                            <td><a href="/treinador.php?sec=planos&amp;id=<?= e($p['id']) ?>" class="botao-secundario">Ver / editar</a></td>
+                            <td><a href="treinador.php?sec=planos&amp;id=<?= e($p['id']) ?>" class="botao-secundario">Ver / editar</a></td>
                         </tr>
                     <?php } ?>
                 </tbody>
@@ -457,7 +457,7 @@ $planos = getPlanos($db, $_SESSION['id']);
 
 <section class="formulario largo">
     <h2>Novo plano</h2>
-    <form action="/actions/action_gestao.php" method="post">
+    <form action="actions/action_gestao.php" method="post">
         <?php drawCsrf(); ?>
         <input type="hidden" name="op" value="plano">
         <fieldset class="campos">
@@ -528,7 +528,7 @@ $modalidades = getModalidades($db);
 
 <section class="formulario largo">
     <h2>Registar certificação</h2>
-    <form action="/actions/action_gestao.php" method="post">
+    <form action="actions/action_gestao.php" method="post">
         <?php drawCsrf(); ?>
         <input type="hidden" name="op" value="registar">
         <fieldset class="campos">

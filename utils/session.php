@@ -25,8 +25,13 @@ function adicionarMensagem($tipo, $texto) {
     $_SESSION['mensagens'][] = array('tipo' => $tipo, 'texto' => $texto);
 }
 
-// Redireciona para outra página e termina o script
+// Redireciona para outra página e termina o script.
+// $url é relativo à raiz do projeto (ex.: 'login.php'). Os ficheiros da pasta
+// actions/ estão uma pasta abaixo, por isso precisam de '../' antes do caminho.
 function redirecionar($url) {
+    if (basename(dirname($_SERVER['SCRIPT_NAME'])) === 'actions') {
+        $url = '../' . $url;
+    }
     header('Location: ' . $url);
     exit();
 }
@@ -45,7 +50,7 @@ function atualizarSessao() {
     if (!$utilizador || !$utilizador['ativo']) {
         unset($_SESSION['id'], $_SESSION['nome'], $_SESSION['papeis'], $_SESSION['temFoto']);
         session_regenerate_id(true);
-        adicionarMensagem('erro', 'A sua sessão terminou: a conta já não está ativa.');
+        adicionarMensagem('erro', 'A tua sessão terminou: a conta já não está ativa.');
         return;
     }
 
@@ -55,7 +60,11 @@ function atualizarSessao() {
     $_SESSION['temFoto'] = temFotografia(getDatabaseConnection(), $utilizador['id']);
 }
 
-atualizarSessao();
+try {
+    atualizarSessao();
+} catch (PDOException $e) {
+    die('Não foi possível ligar à base de dados.');
+}
 
 function temPapel($papel) {
     return isset($_SESSION['papeis']) && in_array($papel, $_SESSION['papeis']);
@@ -64,8 +73,8 @@ function temPapel($papel) {
 // Obriga a ter sessão iniciada
 function requerLogin() {
     if (!isset($_SESSION['id'])) {
-        adicionarMensagem('erro', 'Tem de iniciar sessão.');
-        redirecionar('/login.php');
+        adicionarMensagem('erro', 'Tens de iniciar sessão.');
+        redirecionar('login.php');
     }
 }
 
@@ -73,14 +82,14 @@ function requerLogin() {
 function requerPapel($papel) {
     requerLogin();
     if (!temPapel($papel)) {
-        adicionarMensagem('erro', 'Não tem permissão para aceder a essa página.');
-        redirecionar('/dashboard.php');
+        adicionarMensagem('erro', 'Não tens permissão para aceder a essa página.');
+        redirecionar('dashboard.php');
     }
 }
 
 // Arranque comum a todas as actions: só POST, token CSRF e papel exigido
 function iniciarAction($papel) {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('/index.php');
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('index.php');
     verificarCsrf();
     requerPapel($papel);
 }
@@ -88,12 +97,12 @@ function iniciarAction($papel) {
 // Como iniciarAction, mas para ficheiros que tratam várias operações.
 // $operacoes: array(operação => papel exigido). Devolve a operação pedida.
 function iniciarOperacao($operacoes) {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('/index.php');
+    if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('index.php');
     verificarCsrf();
     $op = isset($_POST['op']) && is_string($_POST['op']) ? $_POST['op'] : '';
     if (!isset($operacoes[$op])) {
         adicionarMensagem('erro', 'Operação inválida.');
-        redirecionar('/dashboard.php');
+        redirecionar('dashboard.php');
     }
     requerPapel($operacoes[$op]);
     return $op;
@@ -129,6 +138,22 @@ function post($nome) {
 // Inteiro positivo enviado por POST (0 se for inválido)
 function postInt($nome) {
     $valor = post($nome);
+    return ctype_digit($valor) ? (int) $valor : 0;
+}
+
+// Palavra-passe enviada por POST: sem trim(), porque os espaços fazem parte dela
+function postPassword($nome) {
+    return isset($_POST[$nome]) && is_string($_POST[$nome]) ? $_POST[$nome] : '';
+}
+
+// O mesmo que post() e postInt(), mas para valores que vêm no URL (GET)
+function get($nome) {
+    $valor = isset($_GET[$nome]) ? $_GET[$nome] : '';
+    return is_string($valor) ? trim($valor) : '';
+}
+
+function getInt($nome) {
+    $valor = get($nome);
     return ctype_digit($valor) ? (int) $valor : 0;
 }
 

@@ -116,7 +116,7 @@ function getUtilizadoresComPapeis($db) {
 
 // Dá ou retira o papel de treinador/administrador. Devolve null se correu bem ou o texto do erro.
 // Regras: todo o utilizador tem pelo menos um papel; um administrador não se retira a si próprio;
-// um treinador com aulas, sessões, certificações ou avaliações não pode deixar de o ser.
+// um treinador com aulas, sessões, certificações, avaliações ou planos não pode deixar de o ser.
 function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
     $tabelas = array('TREINADOR' => 'Treinador', 'ADMIN' => 'Administrador');
     if (!isset($tabelas[$papel])) return 'Papel inválido.';
@@ -148,13 +148,14 @@ function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
             'Aula' => 'aulas',
             'SessaoPT' => 'sessões de personal training',
             'Certificacao' => 'certificações',
-            'AvaliacaoFisica' => 'avaliações físicas'
+            'AvaliacaoFisica' => 'avaliações físicas',
+            'PlanoTreino' => 'planos de treino'
         );
         foreach ($verificacoes as $tabelaRef => $descricao) {
             $stmt = $db->prepare("SELECT COUNT(*) FROM $tabelaRef WHERE idTreinador = ?");
             $stmt->execute(array($idAlvo));
             if ($stmt->fetchColumn() > 0) {
-                return 'O treinador tem ' . $descricao . ' associadas e não pode deixar de o ser.';
+                return 'O treinador ainda tem ' . $descricao . ', por isso não pode deixar de o ser.';
             }
         }
     }
