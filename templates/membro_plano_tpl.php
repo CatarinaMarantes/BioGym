@@ -1,14 +1,16 @@
-<?php drawCabecalhoPagina('Área de membro', 'Plano de treino', 'Os exercícios, séries e repetições do teu plano atual.'); ?>
-<?php include __DIR__ . '/membro_separadores_tpl.php'; ?>
+<?php
+$titulo = 'Plano de treino';
+$descricao = 'Os exercícios, séries e repetições do teu plano atual.';
+include __DIR__ . '/membro_separadores_tpl.php';
+?>
 
 <section class="bloco">
-    <h2>Plano de treino</h2>
     <?php if (!$plano) { ?>
         <p class="vazio">Ainda não tens um plano de treino atribuído.</p>
     <?php } else { ?>
+        <h2><?= e($plano['nome']) ?></h2>
         <p>
-            <strong><?= e($plano['nome']) ?></strong>
-            <?php if ($plano['objetivo']) { ?> · <?= e($plano['objetivo']) ?><?php } ?>
+            <?= e($plano['objetivo']) ?>
             · <?= e($plano['frequenciaSemanal']) ?>× por semana · <?= e($plano['duracaoSemanas']) ?> semanas
         </p>
         <?php if (empty($exercicios)) { ?>

@@ -18,7 +18,9 @@
             </thead>
             <tbody>
                 <?php foreach ($equipamentos as $q) {
-                    $estado = estadoEquipamento($q['estado']); ?>
+                    $estado = estadoEquipamento($q['estado']);
+                    // Um equipamento em armazém (sem sala) não pode ser usado, mesmo que funcione
+                    if (!$q['sala']) $estado = array('Indisponível', 'neutro'); ?>
                     <tr>
                         <td><?= e($q['nome']) ?></td>
                         <td><?= $q['sala'] ? e($q['sala']) : 'Armazém' ?></td>

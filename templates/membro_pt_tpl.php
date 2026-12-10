@@ -1,5 +1,8 @@
-<?php drawCabecalhoPagina('Área de membro', 'Personal Training', 'Agenda sessões individuais com os nossos treinadores.'); ?>
-<?php include __DIR__ . '/membro_separadores_tpl.php'; ?>
+<?php
+$titulo = 'Personal training';
+$descricao = 'Agenda sessões individuais com os nossos treinadores.';
+include __DIR__ . '/membro_separadores_tpl.php';
+?>
 
 <section class="formulario largo">
     <h2>Marcar sessão</h2>

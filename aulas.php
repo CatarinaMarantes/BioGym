@@ -23,6 +23,7 @@ foreach ($filtros as $nome => $valor) {
 }
 
 $ehMembro = temPapel('MEMBRO');
+$veioDosTreinadores = get('origem') === 'treinadores'; // para o botão «Voltar»
 $porPagina = 9; // 3 linhas de 3 cartões
 
 $error_msg = null;

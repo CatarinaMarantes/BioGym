@@ -23,8 +23,8 @@
         display: none;
     }
 
-    .painel-estatisticas {
-        grid-template-columns: 1fr;
+    .painel-membro {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
 
