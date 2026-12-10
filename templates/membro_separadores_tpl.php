@@ -1,5 +1,6 @@
 <?php
-// Separadores da área de membro. $separador: a página onde estamos
+// Topo das páginas de membro: linha de navegação e título.
+// A página define antes $separador (a página onde estamos), $titulo e $descricao.
 $separadores = array(
     'membro_aulas.php'      => 'As minhas aulas',
     'membro_pt.php'         => 'Personal training',
@@ -7,12 +8,14 @@ $separadores = array(
     'membro_plano.php'      => 'Plano de treino'
 );
 ?>
-<nav class="separadores" aria-label="Secções">
+<nav class="navegacao-membro" aria-label="Área de membro">
+    <a href="dashboard.php" class="voltar">&larr; Início</a>
     <?php foreach ($separadores as $url => $texto) { ?>
-        <?php if ($url === $separador) { ?>
-            <a href="<?= e($url) ?>" class="ativo" aria-current="page"><?= e($texto) ?></a>
-        <?php } else { ?>
-            <a href="<?= e($url) ?>"><?= e($texto) ?></a>
-        <?php } ?>
+        <a href="<?= e($url) ?>"<?= $url === $separador ? ' aria-current="page"' : '' ?>><?= e($texto) ?></a>
     <?php } ?>
 </nav>
+
+<header class="cabecalho-pagina">
+    <h1><?= e($titulo) ?></h1>
+    <p><?= e($descricao) ?></p>
+</header>

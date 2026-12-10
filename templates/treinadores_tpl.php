@@ -72,8 +72,22 @@
                     </div>
                 </dl>
 
+                <?php if (!empty($t['comentarios'])) { ?>
+                    <section class="comentarios">
+                        <h3>Comentários recentes</h3>
+                        <?php foreach ($t['comentarios'] as $c) { ?>
+                            <blockquote>
+                                <p>«<?= e($c['comentario']) ?>»</p>
+                                <footer>
+                                    <?= e(explode(' ', $c['membro'])[0]) ?> · <?= e($c['modalidade']) ?> · <?= e($c['notaTreinador']) ?>/5
+                                </footer>
+                            </blockquote>
+                        <?php } ?>
+                    </section>
+                <?php } ?>
+
                 <footer>
-                    <a href="aulas.php?treinador=<?= e($t['id']) ?>" class="botao-secundario">Ver as aulas de <?= e(explode(' ', $t['nome'])[0]) ?></a>
+                    <a href="aulas.php?treinador=<?= e($t['id']) ?>&amp;origem=treinadores" class="botao-secundario">Ver as aulas de <?= e(explode(' ', $t['nome'])[0]) ?></a>
                 </footer>
             </article>
         <?php } ?>

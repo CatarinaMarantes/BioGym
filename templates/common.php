@@ -34,9 +34,9 @@ function drawHeader($titulo) { ?>
                 class="header-logo">
         </a>
         <nav>
-            <a href="aulas.php">Aulas</a>
             <?php if (isset($_SESSION['id'])) { ?>
                 <a href="dashboard.php">Início</a>
+                <a href="aulas.php">Aulas</a>
                 <a href="treinadores.php">Treinadores</a>
                 <a href="equipamentos.php">Equipamentos</a>
                 <!-- Fotografia (ou iniciais) em vez do nome; leva ao perfil -->
@@ -48,6 +48,7 @@ function drawHeader($titulo) { ?>
                     <button type="submit" class="botao-secundario">Sair</button>
                 </form>
             <?php } else { ?>
+                <a href="aulas.php">Aulas</a>
                 <a href="login.php">Entrar</a>
                 <a href="registo.php">Registar</a>
             <?php } ?>
@@ -74,9 +75,12 @@ function drawFooter() { ?>
 </html>
 <?php }
 
-// Cabeçalho de uma página: etiqueta pequena, título e descrição
-function drawCabecalhoPagina($etiqueta, $titulo, $descricao = '') { ?>
+// Cabeçalho de uma página: ligação para voltar, etiqueta pequena, título e descrição
+function drawCabecalhoPagina($etiqueta, $titulo, $descricao = '', $urlVoltar = 'dashboard.php', $textoVoltar = 'Voltar ao início') { ?>
 <header class="cabecalho-pagina">
+    <?php if (isset($_SESSION['id'])) { ?>
+        <a href="<?= e($urlVoltar) ?>" class="voltar">&larr; <?= e($textoVoltar) ?></a>
+    <?php } ?>
     <p class="etiqueta"><?= e($etiqueta) ?></p>
     <h1><?= e($titulo) ?></h1>
     <?php if ($descricao !== '') { ?>
@@ -109,7 +113,7 @@ function drawEstado($texto, $tipo) { ?>
 
 // Valor com a unidade, ou um traço se não existir (ex.: medição que não foi feita)
 function valorOuTraco($valor, $unidade) {
-    return $valor === null ? '—' : e($valor) . ' ' . $unidade;
+    return $valor === null ? '—' : e(str_replace('.', ',', $valor)) . ' ' . $unidade;
 }
 
 function nomeNivel($nivel) {

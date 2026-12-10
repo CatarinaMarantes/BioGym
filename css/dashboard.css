@@ -67,7 +67,7 @@
 }
 
 /* Secções: a própria secção é a grelha dos cartões.
-   O cabeçalho e as métricas ocupam a largura toda. */
+   O cabeçalho ocupa a largura toda. */
 .painel-seccao {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -75,8 +75,7 @@
     margin-bottom: 40px;
 }
 
-.painel-seccao > header,
-.painel-estatisticas {
+.painel-seccao > header {
     grid-column: 1 / -1;
 }
 
@@ -85,20 +84,38 @@
     margin: 0 0 6px;
 }
 
-/* Métricas do membro */
-.painel-estatisticas {
+/* Área de membro: 4 cartões com um resumo, que são também as ligações */
+.painel-membro {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 18px;
-    margin: 0 0 18px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.painel-membro h2 {
+    grid-column: 1 / -1;
+    font-size: 23px;
+    margin: 0 0 6px;
 }
 
 .painel-metrica {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
     background: var(--cor-cartao);
     border: 1px solid var(--cor-borda);
     border-radius: 12px;
-    padding: 24px;
     box-shadow: 0 4px 16px var(--cor-sombra);
+    color: var(--cor-principal);
+    text-decoration: none;
+    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.painel-metrica:hover {
+    background: var(--cor-destaque-fundo);
+    border-color: var(--cor-destaque);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px var(--cor-sombra-forte);
 }
 
 .painel-metrica-icone {
@@ -107,31 +124,26 @@
     justify-content: center;
     width: 44px;
     height: 44px;
+    margin-bottom: 16px;
+    border-radius: 10px;
     background: var(--cor-destaque-fundo);
     color: var(--cor-principal-clara);
-    border-radius: 10px;
-    margin-bottom: 18px;
 }
 
-.painel-metrica dt {
-    color: var(--cor-texto-suave);
-    font-size: 12px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.painel-metrica dd {
-    margin: 0;
-    color: var(--cor-texto-suave);
-    font-size: 13px;
-    line-height: 1.5;
+.painel-metrica:hover .painel-metrica-icone {
+    background: var(--cor-destaque);
+    color: var(--cor-principal);
 }
 
 .painel-metrica .valor {
-    font-size: 36px;
+    margin: 10px 0 4px;
+    font-size: 32px;
     font-weight: bold;
-    color: var(--cor-principal);
-    margin-bottom: 8px;
+}
+
+.painel-metrica small {
+    font-size: 13px;
+    color: var(--cor-texto-suave);
 }
 
 /* Cartões de ligação (drawCartaoPainel) */
@@ -190,14 +202,4 @@
     font-size: 22px;
     color: var(--cor-principal-clara);
     margin-left: auto;
-}
-
-/* Destaque do cartão «Explorar aulas» */
-.painel-cartao[href="aulas.php"] {
-    background: var(--cor-destaque-fundo);
-    border-color: var(--cor-destaque);
-}
-
-.painel-cartao[href="aulas.php"] .painel-icone {
-    background: var(--cor-destaque);
 }

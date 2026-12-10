@@ -445,3 +445,21 @@ function apagarAula($db, $idAula) {
     $stmt->execute(array($idAula));
     return null;
 }
+
+// Os comentários mais recentes às aulas de um treinador
+function getComentariosTreinador($db, $idTreinador, $quantos) {
+    $stmt = $db->prepare("
+        SELECT Inscricao.comentario, Inscricao.notaTreinador, Aula.data,
+               Modalidade.nome AS modalidade, Utilizador.nome AS membro
+        FROM Inscricao
+        JOIN Aula ON Inscricao.idAula = Aula.id
+        JOIN Modalidade ON Aula.idModalidade = Modalidade.id
+        JOIN Utilizador ON Inscricao.idMembro = Utilizador.id
+        WHERE Aula.idTreinador = ?
+          AND Inscricao.comentario IS NOT NULL AND Inscricao.comentario <> ''
+        ORDER BY Aula.data DESC, Aula.horaInicio DESC
+        LIMIT ?
+    ");
+    $stmt->execute(array($idTreinador, $quantos));
+    return $stmt->fetchAll();
+}

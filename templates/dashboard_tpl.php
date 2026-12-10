@@ -13,62 +13,42 @@
 </section>
 
 <?php if (temPapel('MEMBRO')) { ?>
-    <section class="painel-seccao">
-        <header>
-            <h2>A tua atividade</h2>
-        </header>
+    <!-- Cada cartão mostra um resumo e leva à página respetiva -->
+    <section class="painel-membro">
+        <h2>A minha área</h2>
 
-        <dl class="painel-estatisticas">
-            <div class="painel-metrica">
-                <dt>
-                    <span class="painel-metrica-icone"><?php drawIconePainel('calendario'); ?></span>
-                    Próximas aulas inscritas
-                </dt>
-                <dd class="valor"><?= e($resumo['aulas']) ?></dd>
-                <dd>Inscrições ativas em aulas futuras</dd>
-            </div>
+        <a href="membro_aulas.php" class="painel-metrica">
+            <span class="painel-metrica-icone"><?php drawIconePainel('calendario'); ?></span>
+            <strong>As minhas aulas</strong>
+            <span class="valor"><?= e($resumo['aulas']) ?></span>
+            <small><?= $resumo['aulas'] == 1 ? 'próxima aula inscrita' : 'próximas aulas inscritas' ?></small>
+        </a>
 
-            <div class="painel-metrica">
-                <dt>
-                    <span class="painel-metrica-icone"><?php drawIconePainel('treino'); ?></span>
-                    Sessões PT agendadas
-                </dt>
-                <dd class="valor"><?= e($resumo['sessoes']) ?></dd>
-                <dd>Pendentes ou confirmadas</dd>
-            </div>
+        <a href="membro_pt.php" class="painel-metrica">
+            <span class="painel-metrica-icone"><?php drawIconePainel('treino'); ?></span>
+            <strong>Personal training</strong>
+            <span class="valor"><?= e($resumo['sessoes']) ?></span>
+            <small><?= $resumo['sessoes'] == 1 ? 'sessão agendada' : 'sessões agendadas' ?></small>
+        </a>
 
-            <div class="painel-metrica">
-                <dt>
-                    <span class="painel-metrica-icone"><?php drawIconePainel('peso'); ?></span>
-                    Último peso registado
-                </dt>
-                <?php if ($resumo['avaliacao']) { ?>
-                    <dd class="valor"><?= e($resumo['avaliacao']['peso']) ?> kg</dd>
-                    <dd>
-                        Avaliação de
-                        <time datetime="<?= e($resumo['avaliacao']['data']) ?>"><?= formatarData($resumo['avaliacao']['data']) ?></time>
-                    </dd>
-                <?php } else { ?>
-                    <dd class="valor">—</dd>
-                    <dd>Sem avaliações registadas</dd>
-                <?php } ?>
-            </div>
-        </dl>
+        <a href="membro_avaliacoes.php" class="painel-metrica">
+            <span class="painel-metrica-icone"><?php drawIconePainel('avaliacao'); ?></span>
+            <strong>Avaliações físicas</strong>
+            <?php if ($resumo['avaliacao']) { ?>
+                <span class="valor"><?= valorOuTraco($resumo['avaliacao']['peso'], 'kg') ?></span>
+                <small>em <time datetime="<?= e($resumo['avaliacao']['data']) ?>"><?= formatarData($resumo['avaliacao']['data']) ?></time></small>
+            <?php } else { ?>
+                <span class="valor">—</span>
+                <small>sem avaliações registadas</small>
+            <?php } ?>
+        </a>
 
-        <header>
-            <h2>Área de membro</h2>
-        </header>
-
-        <?php
-        drawCartaoPainel('Explorar aulas', 'aulas.php', 'calendario', 'Descobre as modalidades');
-        drawCartaoPainel('As minhas aulas', 'membro_aulas.php', 'inscricoes', 'Consulta as tuas inscrições');
-        drawCartaoPainel('Personal Training', 'membro_pt.php', 'treino', 'Gere as tuas sessões');
-        drawCartaoPainel('Avaliações físicas', 'membro_avaliacoes.php', 'avaliacao', 'Acompanha os teus resultados');
-        drawCartaoPainel('Plano de treino', 'membro_plano.php', 'plano', 'Consulta o teu plano');
-        drawCartaoPainel('Treinadores', 'treinadores.php', 'equipa', 'Conhece a nossa equipa');
-        drawCartaoPainel('Estado dos equipamentos', 'equipamentos.php', 'equipamento', 'Consulta a disponibilidade');
-        drawCartaoPainel('O meu perfil', 'perfil.php', 'perfil', 'Gere os teus dados');
-        ?>
+        <a href="membro_plano.php" class="painel-metrica">
+            <span class="painel-metrica-icone"><?php drawIconePainel('plano'); ?></span>
+            <strong>Plano de treino</strong>
+            <span class="valor"><?= $plano ? e($plano['frequenciaSemanal']) . '×' : '—' ?></span>
+            <small><?= $plano ? 'por semana · ' . e($plano['nome']) : 'sem plano atribuído' ?></small>
+        </a>
     </section>
 <?php } ?>
 
@@ -84,8 +64,6 @@
         drawCartaoPainel('Acompanhamento físico', 'treinador.php?sec=avaliacoes', 'avaliacao', 'Regista avaliações físicas');
         drawCartaoPainel('Planos de treino', 'treinador.php?sec=planos', 'plano', 'Cria e edita planos');
         drawCartaoPainel('Certificações', 'treinador.php?sec=certificacoes', 'inscricoes', 'Regista as tuas certificações');
-        // O cartão do perfil só aparece uma vez, mesmo para quem tem dois papéis
-        if (!temPapel('MEMBRO')) drawCartaoPainel('O meu perfil', 'perfil.php', 'perfil', 'Gere os teus dados');
         ?>
     </section>
 <?php } ?>
@@ -102,7 +80,6 @@
         drawCartaoPainel('Modalidades', 'admin.php?sec=modalidades', 'treino', 'Cria e edita modalidades');
         drawCartaoPainel('Salas e equipamentos', 'admin.php?sec=espacos', 'equipamento', 'Espaços e estado dos equipamentos');
         drawCartaoPainel('Validar certificações', 'admin.php?sec=certificacoes', 'inscricoes', 'Aprova ou rejeita certificações');
-        if (!temPapel('MEMBRO') && !temPapel('TREINADOR')) drawCartaoPainel('O meu perfil', 'perfil.php', 'perfil', 'Gere os teus dados');
         ?>
     </section>
 <?php } ?>

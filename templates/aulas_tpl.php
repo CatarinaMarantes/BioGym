@@ -1,4 +1,12 @@
-<?php drawCabecalhoPagina('BioGym · Atividades', 'Explora as nossas aulas', 'Encontra a atividade ideal para ti e desafia os teus limites.'); ?>
+<?php
+$titulo = 'Explora as nossas aulas';
+$descricao = 'Encontra a atividade ideal para ti e desafia os teus limites.';
+if ($veioDosTreinadores) {
+    drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao, 'treinadores.php', 'Voltar aos treinadores');
+} else {
+    drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
+}
+?>
 
 <section class="formulario largo">
     <h2>Filtrar aulas</h2>

@@ -1,5 +1,8 @@
-<?php drawCabecalhoPagina('Área de membro', 'As minhas aulas', 'Consulta e gere as tuas inscrições.'); ?>
-<?php include __DIR__ . '/membro_separadores_tpl.php'; ?>
+<?php
+$titulo = 'As minhas aulas';
+$descricao = 'Consulta e gere as tuas inscrições.';
+include __DIR__ . '/membro_separadores_tpl.php';
+?>
 
 <section class="bloco">
     <h2>Próximas aulas</h2>

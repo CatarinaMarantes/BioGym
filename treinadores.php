@@ -19,6 +19,11 @@ try {
     $db = getDatabaseConnection();
     $treinadores = getPerfisTreinadores($db, $pesquisa, $idModalidade, $ordem);
     $modalidades = getModalidades($db);
+
+    // Acrescenta a cada treinador os 2 comentários mais recentes
+    foreach ($treinadores as $i => $t) {
+        $treinadores[$i]['comentarios'] = getComentariosTreinador($db, $t['id'], 2);
+    }
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar os treinadores.';
 }

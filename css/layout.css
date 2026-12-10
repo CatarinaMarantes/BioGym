@@ -89,6 +89,19 @@ body > footer p {
     margin: 0;
 }
 
+.cabecalho-pagina .voltar {
+    display: inline-block;
+    margin-bottom: 20px;
+    color: var(--cor-principal);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.cabecalho-pagina .voltar:hover {
+    text-decoration: underline;
+}
+
 /* A etiqueta é um p, mas fica verde (mais específico do que a regra acima) */
 .cabecalho-pagina .etiqueta {
     color: var(--cor-principal-clara);
@@ -127,4 +140,38 @@ body > footer p {
     background: var(--cor-principal);
     border-color: var(--cor-principal);
     color: var(--cor-texto-claro);
+}
+
+/* Linha de navegação no topo das páginas de membro:
+   só texto, para não competir com o conteúdo */
+.navegacao-membro {
+    gap: 8px 24px;
+    margin-bottom: 28px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--cor-borda);
+    font-size: 14px;
+}
+
+.navegacao-membro a {
+    color: var(--cor-texto-suave);
+    text-decoration: none;
+}
+
+.navegacao-membro a:hover {
+    color: var(--cor-principal);
+    text-decoration: underline;
+}
+
+/* Voltar ao início, separado das outras ligações */
+.navegacao-membro .voltar {
+    padding-right: 24px;
+    border-right: 1px solid var(--cor-borda);
+    color: var(--cor-principal);
+    font-weight: bold;
+}
+
+/* A página onde estamos */
+.navegacao-membro a[aria-current] {
+    color: var(--cor-principal);
+    font-weight: bold;
 }

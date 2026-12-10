@@ -1,8 +1,10 @@
-<?php drawCabecalhoPagina('Área de membro', 'Avaliações físicas', 'As medições registadas pelos treinadores ao longo do tempo.'); ?>
-<?php include __DIR__ . '/membro_separadores_tpl.php'; ?>
+<?php
+$titulo = 'Avaliações físicas';
+$descricao = 'As medições registadas pelos treinadores ao longo do tempo.';
+include __DIR__ . '/membro_separadores_tpl.php';
+?>
 
 <section class="bloco">
-    <h2>Avaliações físicas</h2>
     <?php if (empty($avaliacoes)) { ?>
         <p class="vazio">Ainda não tens avaliações físicas registadas. Fala com um dos nossos treinadores.</p>
     <?php } else { ?>
@@ -26,8 +28,8 @@
                     <?php foreach ($avaliacoes as $a) { ?>
                         <tr>
                             <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
-                            <td><?= e($a['peso']) ?> kg</td>
-                            <td><?= e($a['altura']) ?> m</td>
+                            <td><?= valorOuTraco($a['peso'], 'kg') ?></td>
+                            <td><?= valorOuTraco($a['altura'], 'm') ?></td>
                             <td><?= number_format(calcularImc($a['peso'], $a['altura']), 1, ',', '') ?></td>
                             <td><?= valorOuTraco($a['percentagemGordura'], '%') ?></td>
                             <td><?= valorOuTraco($a['perimetroCintura'], 'cm') ?></td>
