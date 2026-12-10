@@ -249,7 +249,7 @@ function secEspacos($db) {
 $salas = getSalas($db);
 $equipamentos = getEquipamentos($db);
 
-$estadosEquipamento = array('DISPONIVEL' => 'Disponível', 'EM_USO' => 'Em uso', 'EM_MANUTENCAO' => 'Em manutenção');
+$estadosEquipamento = array('DISPONIVEL' => 'Disponível', 'EM_MANUTENCAO' => 'Em manutenção');
 
 // ?editar_sala=ID mostra o formulário já preenchido com essa sala
 $editarSala = null;

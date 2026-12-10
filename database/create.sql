@@ -1,10 +1,11 @@
 -- =====================================================================
--- Website do ginasio: script sql
+-- BioGym — Script de criação da base de dados (SQLite)
 -- =====================================================================
 
+-- Ativar as chaves estrangeiras
 PRAGMA foreign_keys = ON;
 
--- Remover tabelas
+-- Remover tabelas pela ordem inversa das dependências
 DROP TABLE IF EXISTS AvaliacaoFisica;
 DROP TABLE IF EXISTS ItemPlano;
 DROP TABLE IF EXISTS PlanoTreino;
@@ -64,7 +65,8 @@ CREATE TABLE Sala (
 CREATE TABLE Equipamento (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,
-    estado TEXT NOT NULL CHECK (estado IN ('DISPONIVEL', 'EM_USO', 'EM_MANUTENCAO')),
+    estado TEXT NOT NULL CHECK (estado IN ('DISPONIVEL', 'EM_MANUTENCAO')),
+    -- idSala a NULL significa que o equipamento está em armazém (mostrado em equipamentos.php)
     idSala INTEGER,
     FOREIGN KEY (idSala) REFERENCES Sala(id)
 );
@@ -74,9 +76,9 @@ CREATE TABLE Aula (
     data TEXT NOT NULL,
     horaInicio TEXT NOT NULL,
     horaFim TEXT NOT NULL,
-    nivel TEXT NOT NULL CHECK (nivel IN ('INICIANTE', 'INTERMEDIO', 'AVANCADO')),
-    -- Lotação: número máximo de participantes. As vagas disponíveis são um
-    -- atributo derivado (lotacao - inscrições ativas), calculado nas consultas.
+    nivel TEXT NOT NULL CHECK (nivel IN ('INICIANTE', 'INTERMEDIO', 'AVANCADO')),    
+    -- Lotação máxima da aula (a regra lotacao <= Sala.capacidade é validada em validarAula(), database/aula.php).
+    -- As vagas disponíveis são um atributo derivado: lotacao - COUNT(inscrições ATIVAS), calculado em sqlAulas().
     lotacao INTEGER NOT NULL CHECK (lotacao > 0),
     idModalidade INTEGER NOT NULL,
     idSala INTEGER NOT NULL,
@@ -112,6 +114,7 @@ CREATE TABLE SessaoPT (
     horaFim TEXT NOT NULL,
     estado TEXT NOT NULL CHECK (estado IN ('PENDENTE', 'CONFIRMADA', 'CANCELADA', 'CONCLUIDA')),
     -- TREINO: sessão de PT pedida pelo membro. AVALIACAO: avaliação física agendada pelo treinador.
+    -- Partilham a mesma tabela para evitar sobreposições de horário numa única verificação (gestao.php).
     tipo TEXT NOT NULL DEFAULT 'TREINO' CHECK (tipo IN ('TREINO', 'AVALIACAO')),
     idMembro INTEGER NOT NULL,
     idTreinador INTEGER NOT NULL,
@@ -145,6 +148,8 @@ CREATE TABLE PlanoTreino (
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador)
 );
 
+-- Um plano cria-se vazio e os exercícios são adicionados a seguir, mas criarAvaliacao()
+-- exige pelo menos 1 exercício antes de o atribuir a um membro (multiplicidade 1..*).
 CREATE TABLE ItemPlano (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     idPlanoTreino INTEGER NOT NULL,
@@ -166,7 +171,7 @@ CREATE TABLE AvaliacaoFisica (
     perimetroPeito REAL CHECK (perimetroPeito > 0),
     perimetroBraco REAL CHECK (perimetroBraco > 0),
     perimetroCoxa REAL CHECK (perimetroCoxa > 0),
-    -- Objetivo definido pelo treinador nesta avaliação e data-limite para o atingir
+    -- Meta individual definida para o membro nesta avaliação e respetivo prazo (opcionais)
     objetivo TEXT,
     prazoObjetivo TEXT,
     idMembro INTEGER NOT NULL,

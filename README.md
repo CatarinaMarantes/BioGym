@@ -107,7 +107,7 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 ### Resumo dos dados de teste
 
 - **23 utilizadores**: 2 administradores, 6 treinadores e 16 membros (uma treinadora também é membro; um membro tem a conta desativada).
-- **9 modalidades** (Alongamentos ainda não tem aulas nem treinadores), **6 salas** e **19 equipamentos** em vários estados, um deles em armazém (sem sala).
+- **9 modalidades** (Jump ainda não tem aulas nem treinadores), **6 salas** e **19 equipamentos** em vários estados, um deles em armazém (sem sala).
 - **42 aulas**: 12 já decorridas, com presenças e avaliações (a mais recente ainda tem presenças por registar, para testar como treinadora Ana Rocha), e 30 futuras, até três meses depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
 - **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **7 planos de treino** com 33 exercícios e **18 avaliações físicas**.
 - Os dados respeitam as regras da aplicação: lotação dentro da capacidade da sala, só membros presentes têm avaliações, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez.
@@ -125,7 +125,7 @@ html/
 ├── dashboard.php        Painel do utilizador, com uma secção por papel
 ├── aulas.php            Aulas disponíveis, com filtros, paginação e inscrição/cancelamento
 ├── treinadores.php      Perfis dos treinadores, com pesquisa por nome, filtro por modalidade e ordenação por avaliação
-├── equipamentos.php     Estado dos equipamentos (disponível, em uso, em manutenção)
+├── equipamentos.php     Estado dos equipamentos (disponível, em manutenção)
 ├── perfil.php           Edição do perfil (nome, telemóvel, biografia, fotografia) e da palavra-passe
 ├── foto.php             Devolve a fotografia de perfil (só com sessão iniciada)
 ├── membro.php           (membro) Separadores: as minhas aulas, personal training, avaliações físicas, plano de treino

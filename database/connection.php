@@ -1,29 +1,26 @@
 <?php
-// A ligação é criada uma só vez por pedido e reutilizada
+// Abre e devolve a ligação à base de dados SQLite (reutilizada no mesmo pedido)
 function getDatabaseConnection() {
-    static $db = null;
-    if ($db !== null) return $db;
+    static $db = null; // guarda a ligação entre chamadas no mesmo pedido HTTP
+    if ($db !== null) return $db; // se já existir uma ligação aberta, devolve-a logo
 
-    $db = new PDO('sqlite:' . __DIR__ . '/biogym.db');
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
-    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);
-    $db->setAttribute(PDO::ATTR_TIMEOUT, 5);
-    $db->exec('PRAGMA foreign_keys = ON');
-    return $db;
+    $db = new PDO('sqlite:' . __DIR__ . '/biogym.db'); // abre o ficheiro SQLite biogym.db na mesma pasta
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); // lança exceções se houver algum erro de SQL
+    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC); // devolve resultados como arrays associativos
+    $db->setAttribute(PDO::ATTR_TIMEOUT, 5); // espera até 5 segundos se o ficheiro estiver bloqueado
+    $db->exec('PRAGMA foreign_keys = ON'); // ativa as chaves estrangeiras nesta ligação
+    return $db; // devolve o objeto PDO pronto a usar
 }
 
-// Executa $funcao dentro de uma transação que bloqueia a escrita desde o início,
-// para que duas inscrições em simultâneo não ultrapassem a lotação da aula.
-// $funcao devolve null se correu bem (COMMIT) ou um texto de erro (ROLLBACK).
-// Devolve o que a função devolveu.
+// Executa $funcao dentro de uma transação com bloqueio imediato de escrita
 function emTransacao($db, $funcao) {
-    $db->exec('BEGIN IMMEDIATE');
+    $db->exec('BEGIN IMMEDIATE'); // inicia a transação e bloqueia escritas simultâneas
     try {
-        $erro = $funcao();
-        $db->exec($erro === null ? 'COMMIT' : 'ROLLBACK');
-        return $erro;
+        $erro = $funcao(); // executa a operação recebida e guarda eventual erro
+        $db->exec($erro === null ? 'COMMIT' : 'ROLLBACK'); // confirma se não houve erro (null), senão desfaz tudo
+        return $erro; // devolve null (sucesso) ou a mensagem de erro
     } catch (Exception $e) {
-        $db->exec('ROLLBACK');
-        throw $e;
+        $db->exec('ROLLBACK'); // desfaz as alterações se ocorrer uma exceção
+        throw $e; // volta a lançar a exceção para não esconder o erro
     }
 }

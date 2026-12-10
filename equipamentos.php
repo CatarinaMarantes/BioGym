@@ -9,7 +9,7 @@ requerLogin();
 $equipamentos = getEquipamentos(getDatabaseConnection());
 
 drawHeader('Equipamentos');
-drawCabecalhoPagina('BioGym · Espaços', 'Estado dos equipamentos', 'Vê o que está livre, em uso ou em manutenção antes de vires treinar.');
+drawCabecalhoPagina('BioGym · Espaços', 'Estado dos equipamentos', 'Vê o que está disponível ou em manutenção antes de vires treinar.');
 ?>
 
 <?php if (empty($equipamentos)) { ?>

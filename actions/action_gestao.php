@@ -289,7 +289,7 @@ if ($op === 'modalidade' || $op === 'editar_modalidade') {
 // Utilizadores, salas e equipamentos
 // ---------------------------------------------------------------------
 if (in_array($op, array('papel', 'desativar', 'ativar', 'sala', 'editar_sala', 'equipamento', 'equipamento_sala', 'equipamento_estado'))) {
-    $estadosValidos = array('DISPONIVEL', 'EM_USO', 'EM_MANUTENCAO');
+    $estadosValidos = array('DISPONIVEL', 'EM_MANUTENCAO');
 
     if ($op === 'papel') {
         $destino = '/admin.php?sec=utilizadores';

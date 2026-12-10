@@ -119,7 +119,6 @@ function estadoSessaoPT($estado) {
 function estadoEquipamento($estado) {
     $estados = array(
         'DISPONIVEL'    => array('Disponível', 'sucesso'),
-        'EM_USO'        => array('Em uso', 'aviso'),
         'EM_MANUTENCAO' => array('Em manutenção', 'erro')
     );
     return isset($estados[$estado]) ? $estados[$estado] : array($estado, 'neutro');
@@ -184,7 +183,7 @@ function drawIconePainel($icone) {
 
     $icones = array(
 
-        'alongamentos' =>
+        'jump' =>
         '<circle cx="12" cy="4" r="2"/>
         <path d="M3 8l9 3 9-3
                 M12 7v8l-7 6
@@ -315,7 +314,7 @@ function drawIconePainel($icone) {
 // (página de aulas e aulas do treinador)
 function drawIlustracaoAula($modalidade) {
     $icones = array(
-        'Alongamentos'     => 'alongamentos',
+        'Jump'             => 'jump',
         'Boxe'             => 'boxe',
         'HIIT'             => 'hiit',
         'Musculação'       => 'treino',
