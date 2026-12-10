@@ -288,16 +288,11 @@ function getCertificacoesTreinador($db, $idTreinador) {
     return $stmt->fetchAll();
 }
 
-// Um treinador só pode ter uma certificação por modalidade (chave primária).
-// Fica por validar até a administração a aprovar.
+// Regista uma certificação nova. Fica por validar até a administração a aprovar.
 function criarCertificacao($db, $idTreinador, $idModalidade, $nome, $entidade, $dataObtencao) {
     $stmt = $db->prepare('SELECT 1 FROM Modalidade WHERE id = ?');
     $stmt->execute(array($idModalidade));
     if (!$stmt->fetch()) return 'Modalidade inválida.';
-
-    $stmt = $db->prepare('SELECT 1 FROM Certificacao WHERE idTreinador = ? AND idModalidade = ?');
-    $stmt->execute(array($idTreinador, $idModalidade));
-    if ($stmt->fetch()) return 'Já registou uma certificação para esta modalidade.';
 
     $stmt = $db->prepare('
         INSERT INTO Certificacao (idTreinador, idModalidade, nome, entidadeEmissora, dataObtencao, validada)
@@ -318,19 +313,19 @@ function getCertificacoesPendentes($db) {
     ')->fetchAll();
 }
 
-function validarCertificacao($db, $idTreinador, $idModalidade) {
+function validarCertificacao($db, $idCertificacao) {
     $stmt = $db->prepare('
         UPDATE Certificacao SET validada = 1, dataValidacao = ?
-        WHERE idTreinador = ? AND idModalidade = ? AND validada = 0
+        WHERE id = ? AND validada = 0
     ');
-    $stmt->execute(array(date('Y-m-d'), $idTreinador, $idModalidade));
+    $stmt->execute(array(date('Y-m-d'), $idCertificacao));
     return $stmt->rowCount() > 0 ? null : 'Certificação não encontrada ou já validada.';
 }
 
 // Rejeitar = apagar uma certificação ainda por validar
-function rejeitarCertificacao($db, $idTreinador, $idModalidade) {
-    $stmt = $db->prepare('DELETE FROM Certificacao WHERE idTreinador = ? AND idModalidade = ? AND validada = 0');
-    $stmt->execute(array($idTreinador, $idModalidade));
+function rejeitarCertificacao($db, $idCertificacao) {
+    $stmt = $db->prepare('DELETE FROM Certificacao WHERE id = ? AND validada = 0');
+    $stmt->execute(array($idCertificacao));
     return $stmt->rowCount() > 0 ? null : 'Certificação não encontrada ou já validada.';
 }
 

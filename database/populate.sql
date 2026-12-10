@@ -95,21 +95,21 @@ INSERT INTO Equipamento (id, nome, estado, idSala) VALUES
 
 
 -- Certificações (as que têm validada = 0 aguardam validação do administrador)
-INSERT INTO Certificacao (idTreinador, idModalidade, nome, entidadeEmissora, dataObtencao, validada, dataValidacao) VALUES
-(2, 1, 'Certificado de Treinador de Musculação Nível 2', 'IFBB Portugal', '2023-05-10', 1, '2023-05-15'),
-(2, 3, 'Instrutor de Indoor Cycling', 'Schwinn Fitness', '2024-02-12', 1, '2024-02-20'),
-(2, 5, 'Personal Trainer — Treino Funcional', 'NASM', '2022-09-01', 1, '2022-09-10'),
-(3, 2, 'Instrutor Certificado de Hatha Yoga', 'Yoga Alliance', '2022-11-20', 1, '2022-11-25'),
-(3, 4, 'Instrutor de Pilates Mat', 'Polestar Pilates', '2023-03-14', 1, '2023-03-20'),
-(6, 5, 'Functional Training Specialist', 'ACE', '2021-06-18', 1, '2021-06-25'),
-(6, 7, 'Treinador de Boxe Nível 1', 'Federação Portuguesa de Boxe', '2020-10-05', 1, '2020-10-12'),
-(6, 8, 'Instrutor de HIIT', 'Les Mills', '2026-10-30', 0, NULL),
-(7, 4, 'Instrutor de Pilates Clínico', 'Polestar Pilates', '2021-04-22', 1, '2021-05-01'),
-(7, 6, 'Zumba Basic 1', 'Zumba Fitness', '2022-01-15', 1, '2022-01-20'),
-(8, 3, 'Instrutor de Indoor Cycling', 'Schwinn Fitness', '2023-07-07', 1, '2023-07-12'),
-(8, 8, 'Instrutor de HIIT', 'Les Mills', '2024-03-03', 1, '2024-03-10'),
-(8, 1, 'Técnico de Exercício Físico', 'IPDJ', '2026-11-02', 0, NULL),
-(9, 2, 'Instrutora de Vinyasa Yoga', 'Yoga Alliance', '2026-09-28', 0, NULL);
+INSERT INTO Certificacao (id, idTreinador, idModalidade, nome, entidadeEmissora, dataObtencao, validada, dataValidacao) VALUES
+(1,  2, 1, 'Certificado de Treinador de Musculação Nível 2', 'IFBB Portugal', '2023-05-10', 1, '2023-05-15'),
+(2,  2, 3, 'Instrutor de Indoor Cycling', 'Schwinn Fitness', '2024-02-12', 1, '2024-02-20'),
+(3,  2, 5, 'Personal Trainer — Treino Funcional', 'NASM', '2022-09-01', 1, '2022-09-10'),
+(4,  3, 2, 'Instrutor Certificado de Hatha Yoga', 'Yoga Alliance', '2022-11-20', 1, '2022-11-25'),
+(5,  3, 4, 'Instrutor de Pilates Mat', 'Polestar Pilates', '2023-03-14', 1, '2023-03-20'),
+(6,  6, 5, 'Functional Training Specialist', 'ACE', '2021-06-18', 1, '2021-06-25'),
+(7,  6, 7, 'Treinador de Boxe Nível 1', 'Federação Portuguesa de Boxe', '2020-10-05', 1, '2020-10-12'),
+(8,  6, 8, 'Instrutor de HIIT', 'Les Mills', '2026-10-30', 0, NULL),
+(9,  7, 4, 'Instrutor de Pilates Clínico', 'Polestar Pilates', '2021-04-22', 1, '2021-05-01'),
+(10, 7, 6, 'Zumba Basic 1', 'Zumba Fitness', '2022-01-15', 1, '2022-01-20'),
+(11, 8, 3, 'Instrutor de Indoor Cycling', 'Schwinn Fitness', '2023-07-07', 1, '2023-07-12'),
+(12, 8, 8, 'Instrutor de HIIT', 'Les Mills', '2024-03-03', 1, '2024-03-10'),
+(13, 8, 1, 'Técnico de Exercício Físico', 'IPDJ', '2026-11-02', 0, NULL),
+(14, 9, 2, 'Instrutora de Vinyasa Yoga', 'Yoga Alliance', '2026-09-28', 0, NULL);
 
 -- Aulas
 -- Padrão semanal (a cada 7 dias):

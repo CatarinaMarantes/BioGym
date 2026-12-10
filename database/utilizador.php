@@ -67,10 +67,10 @@ function getTreinadores($db, $excluirId = 0) {
             Utilizador.nome,
             (
                 SELECT GROUP_CONCAT(Modalidade.nome, \', \')
-                FROM Certificacao
-                JOIN Modalidade ON Certificacao.idModalidade = Modalidade.id
-                WHERE Certificacao.idTreinador = Utilizador.id
-                  AND Certificacao.validada = 1
+                FROM Modalidade
+                WHERE Modalidade.id IN (
+                    SELECT Certificacao.idModalidade FROM Certificacao WHERE Certificacao.idTreinador = Utilizador.id AND Certificacao.validada = 1
+                )
             ) AS modalidades
         FROM Treinador
         JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
@@ -287,9 +287,10 @@ function getPerfisTreinadores($db, $pesquisa = '', $idModalidade = 0, $ordem = '
                 Utilizador.fotografia IS NOT NULL AS temFoto,
                 (
                     SELECT GROUP_CONCAT(Modalidade.nome, ', ')
-                    FROM Certificacao
-                    JOIN Modalidade ON Certificacao.idModalidade = Modalidade.id
-                    WHERE Certificacao.idTreinador = Utilizador.id AND Certificacao.validada = 1
+                    FROM Modalidade
+                    WHERE Modalidade.id IN (
+                        SELECT Certificacao.idModalidade FROM Certificacao WHERE Certificacao.idTreinador = Utilizador.id AND Certificacao.validada = 1
+                    )
                 ) AS modalidades,
                 (
                     SELECT ROUND(AVG(Inscricao.notaTreinador), 1)

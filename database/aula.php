@@ -296,8 +296,7 @@ function getModalidadesComTotais($db) {
     return $db->query('
         SELECT Modalidade.id, Modalidade.nome, Modalidade.descricao,
                (SELECT COUNT(*) FROM Aula WHERE Aula.idModalidade = Modalidade.id) AS totalAulas,
-               (SELECT COUNT(*) FROM Certificacao
-                WHERE Certificacao.idModalidade = Modalidade.id AND Certificacao.validada = 1) AS totalTreinadores
+               (SELECT COUNT(DISTINCT Certificacao.idTreinador) FROM Certificacao WHERE Certificacao.idModalidade = Modalidade.id AND Certificacao.validada = 1) AS totalTreinadores
         FROM Modalidade
         ORDER BY Modalidade.nome
     ')->fetchAll();

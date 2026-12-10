@@ -446,7 +446,8 @@ $pendentes = getCertificacoesPendentes($db);
                 </thead>
                 <tbody>
                     <?php foreach ($pendentes as $c) {
-                        $campos = array('idTreinador' => $c['idTreinador'], 'idModalidade' => $c['idModalidade']); ?>
+                        $campos = array('idCertificacao' => $c['id']);
+                        ?>
                         <tr>
                             <td><?= e($c['treinador']) ?></td>
                             <td><?= e($c['modalidade']) ?></td>

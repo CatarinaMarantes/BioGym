@@ -122,6 +122,7 @@ CREATE TABLE SessaoPT (
 );
 
 CREATE TABLE Certificacao (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
     idTreinador INTEGER NOT NULL,
     idModalidade INTEGER NOT NULL,
     nome TEXT NOT NULL,
@@ -129,9 +130,6 @@ CREATE TABLE Certificacao (
     dataObtencao TEXT NOT NULL,
     validada INTEGER NOT NULL DEFAULT 0 CHECK (validada IN (0, 1)),
     dataValidacao TEXT,
-    -- Cada treinador tem no máximo uma certificação por modalidade: a certificação
-    -- habilita-o a dar aulas dessa modalidade, por isso é identificada pelo par.
-    PRIMARY KEY (idTreinador, idModalidade),
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador),
     FOREIGN KEY (idModalidade) REFERENCES Modalidade(id)
 );

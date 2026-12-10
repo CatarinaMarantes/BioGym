@@ -231,9 +231,9 @@ if (in_array($op, array('registar', 'validar', 'rejeitar'))) {
 
     $destino = 'admin.php?sec=certificacoes';
     if ($op === 'validar') {
-        terminar(validarCertificacao($db, postInt('idTreinador'), postInt('idModalidade')), 'Certificação validada.', $destino);
+        terminar(validarCertificacao($db, postInt('idCertificacao')), 'Certificação validada.', $destino);
     }
-    terminar(rejeitarCertificacao($db, postInt('idTreinador'), postInt('idModalidade')), 'Certificação rejeitada e removida.', $destino);
+    terminar(rejeitarCertificacao($db, postInt('idCertificacao')), 'Certificação rejeitada e removida.', $destino);
 }
 
 // ---------------------------------------------------------------------
