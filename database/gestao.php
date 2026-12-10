@@ -67,7 +67,7 @@ function salaOcupada($db, $idSala, $data, $inicio, $fim, $ignorarAula = 0) {
 
 function getSessoesMembro($db, $idMembro) {
     $stmt = $db->prepare('
-        SELECT SessaoPT.id, SessaoPT.data, SessaoPT.horaInicio, SessaoPT.horaFim, SessaoPT.estado, SessaoPT.tipo,
+        SELECT SessaoPT.id, SessaoPT.data, SessaoPT.horaInicio, SessaoPT.horaFim, SessaoPT.estado,
                Utilizador.nome AS treinador
         FROM SessaoPT
         JOIN Utilizador ON SessaoPT.idTreinador = Utilizador.id
@@ -80,7 +80,7 @@ function getSessoesMembro($db, $idMembro) {
 
 function getSessoesTreinador($db, $idTreinador) {
     $stmt = $db->prepare('
-        SELECT SessaoPT.id, SessaoPT.data, SessaoPT.horaInicio, SessaoPT.horaFim, SessaoPT.estado, SessaoPT.tipo,
+        SELECT SessaoPT.id, SessaoPT.data, SessaoPT.horaInicio, SessaoPT.horaFim, SessaoPT.estado,
                 Utilizador.nome AS membro
         FROM SessaoPT
         JOIN Utilizador ON SessaoPT.idMembro = Utilizador.id
@@ -104,25 +104,6 @@ function criarSessaoPT($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
         $stmt = $db->prepare("
             INSERT INTO SessaoPT (data, horaInicio, horaFim, estado, idMembro, idTreinador)
             VALUES (?, ?, ?, 'PENDENTE', ?, ?)
-        ");
-        $stmt->execute(array($data, $inicio, $fim, $idMembro, $idTreinador));
-        return null;
-    });
-}
-
-// O treinador agenda uma avaliação física a um membro. Fica logo CONFIRMADA
-// e usa as mesmas regras de sobreposição das sessões de PT.
-function agendarAvaliacao($db, $idTreinador, $idMembro, $data, $inicio, $fim) {
-    return emTransacao($db, function () use ($db, $idTreinador, $idMembro, $data, $inicio, $fim) {
-        if (!membroExiste($db, $idMembro)) return 'Membro inválido.';
-        if ((int) $idMembro === (int) $idTreinador) return 'Não pode agendar uma avaliação a si próprio.';
-        if (!dataHoraNoFuturo($data, $inicio)) return 'A avaliação tem de ser agendada para o futuro.';
-        if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'Já tem uma aula ou sessão nesse horário.';
-        if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'O membro já tem outra aula ou sessão nesse horário.';
-
-        $stmt = $db->prepare("
-            INSERT INTO SessaoPT (data, horaInicio, horaFim, estado, tipo, idMembro, idTreinador)
-            VALUES (?, ?, ?, 'CONFIRMADA', 'AVALIACAO', ?, ?)
         ");
         $stmt->execute(array($data, $inicio, $fim, $idMembro, $idTreinador));
         return null;
@@ -265,8 +246,7 @@ function getAvaliacoesRegistadasPor($db, $idTreinador) {
     return $stmt->fetchAll();
 }
 
-// $d: array com data, peso, altura, gordura, cintura, peito, braco, coxa, objetivo, prazo
-// (de gordura em diante podem ser null)
+// $d: array com data, peso, altura, gordura, cintura, peito, braco, coxa (os últimos 5 podem ser null)
 function criarAvaliacao($db, $idMembro, $idTreinador, $idPlano, $d) {
     if (!membroExiste($db, $idMembro)) return 'Membro inválido.';
     if ((int) $idMembro === (int) $idTreinador) return 'Não pode registar uma avaliação a si próprio.';
@@ -277,13 +257,12 @@ function criarAvaliacao($db, $idMembro, $idTreinador, $idPlano, $d) {
     $stmt = $db->prepare('
         INSERT INTO AvaliacaoFisica
             (data, peso, altura, percentagemGordura, perimetroCintura, perimetroPeito,
-             perimetroBraco, perimetroCoxa, objetivo, prazoObjetivo, idMembro, idTreinador, idPlanoTreino)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             perimetroBraco, perimetroCoxa, idMembro, idTreinador, idPlanoTreino)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ');
     $stmt->execute(array(
         $d['data'], $d['peso'], $d['altura'], $d['gordura'], $d['cintura'],
-        $d['peito'], $d['braco'], $d['coxa'], $d['objetivo'], $d['prazo'],
-        $idMembro, $idTreinador, $idPlano
+        $d['peito'], $d['braco'], $d['coxa'], $idMembro, $idTreinador, $idPlano
     ));
     return null;
 }

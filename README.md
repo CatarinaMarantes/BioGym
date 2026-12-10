@@ -17,9 +17,9 @@ Mestrado em Bioengenharia — Engenharia Biomédica · Turma M.BIOM.EBM_1B
 
 O BioGym é um website de gestão de um ginásio com três tipos de utilizadores:
 
-- **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training; acompanham as suas avaliações físicas e o plano de treino.
+- **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training num calendário semanal que só mostra os horários livres do treinador; acompanham as suas avaliações físicas e o plano de treino.
 - **Treinadores** — veem as suas aulas e os membros inscritos, registam as presenças, gerem as sessões de PT, registam avaliações físicas, criam planos de treino e registam as suas certificações.
-- **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem salas e equipamentos (estado e localização) e validam ou rejeitam as certificações dos treinadores.
+- **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem modalidades, salas e equipamentos (estado e localização) e validam ou rejeitam as certificações dos treinadores.
 
 Um utilizador pode acumular vários papéis (por exemplo, ser treinador e membro ao mesmo tempo), mas tem sempre pelo menos um.
 
@@ -68,7 +68,7 @@ Para criar a base de dados (por exemplo, depois de clonar o repositório, já qu
 ```
 docker exec -u www-data php php /var/www/html/database/init.php
 ```
-Deve aparecer `Base de dados criada. Utilizadores: 5`. O script apaga o `biogym.db` e volta a criá-lo a partir de `create.sql` e `populate.sql`. O `-u www-data` garante que o ficheiro pertence ao utilizador do Apache, que precisa de escrever nele.
+Deve aparecer `Base de dados criada. Utilizadores: 22`. O script apaga o `biogym.db` e volta a criá-lo a partir de `create.sql` e `populate.sql`. O `-u www-data` garante que o ficheiro pertence ao utilizador do Apache, que precisa de escrever nele.
 
 > **Atenção (Windows):** colocar o projeto fora do OneDrive (por exemplo em `C:\html`). Dentro do OneDrive, o servidor pode responder *Forbidden* por não conseguir ler os ficheiros.
 
@@ -89,8 +89,7 @@ A palavra-passe de **todas** as contas é `password123`.
 
 | Nome | Email | Papel(éis) | Para testar |
 |---|---|---|---|
-| Rui Almeida | admin@biogym.pt | Administrador | Gestão de aulas, utilizadores, salas e equipamentos; validar as 3 certificações pendentes |
-| Helena Duarte | helena.duarte@biogym.pt | Administradora | Segundo administrador |
+| Rui Almeida | admin@biogym.pt | Administrador | Gestão de utilizadores, aulas, modalidades, salas e equipamentos; validar as 3 certificações pendentes |
 | Carlos Silva | carlos.silva@biogym.pt | Treinador (Musculação, Spinning, Treino Funcional) | Aulas, sessões de PT confirmadas, planos e avaliações físicas |
 | Ana Rocha | ana.rocha@biogym.pt | Treinadora (Yoga, Pilates) + Membro | Vista com dois papéis |
 | Pedro Costa | pedro.costa@biogym.pt | Treinador (Treino Funcional, Boxe) | Certificação de HIIT por validar |
@@ -106,9 +105,9 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 
 ### Resumo dos dados de teste
 
-- **23 utilizadores**: 2 administradores, 6 treinadores e 16 membros (uma treinadora também é membro; um membro tem a conta desativada).
-- **9 modalidades** (Jump ainda não tem aulas nem treinadores), **6 salas** e **19 equipamentos** em vários estados, um deles em armazém (sem sala).
-- **42 aulas**: 12 já decorridas, com presenças e avaliações (a mais recente ainda tem presenças por registar, para testar como treinadora Ana Rocha), e 30 futuras, até três meses depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
+- **22 utilizadores**: 1 administrador, 6 treinadores e 16 membros (uma treinadora também é membro; um membro tem a conta desativada).
+- **9 modalidades** (Jump ainda não tem aulas nem treinadores), **6 salas** e **16 equipamentos** (disponíveis ou em manutenção), um deles em armazém (sem sala).
+- **36 aulas**: 12 já decorridas, com presenças e avaliações (a mais recente ainda tem presenças por registar, para testar como treinadora Ana Rocha), e 24 futuras, até quatro semanas depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
 - **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **7 planos de treino** com 33 exercícios e **18 avaliações físicas**.
 - Os dados respeitam as regras da aplicação: lotação dentro da capacidade da sala, só membros presentes têm avaliações, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez.
 
@@ -130,7 +129,7 @@ html/
 ├── foto.php             Devolve a fotografia de perfil (só com sessão iniciada)
 ├── membro.php           (membro) Separadores: as minhas aulas, personal training, avaliações físicas, plano de treino
 ├── treinador.php        (treinador) Separadores: aulas, sessões de PT, avaliações, planos, certificações
-├── admin.php            (administrador) Separadores: utilizadores, aulas, salas/equipamentos, certificações
+├── admin.php            (administrador) Separadores: utilizadores, aulas, modalidades, salas/equipamentos, certificações
 ├── actions/
 │   ├── action_login.php
 │   ├── action_logout.php
@@ -228,6 +227,8 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - Uma conta desativada não inicia sessão e, se já tinha sessão, perde-a no pedido seguinte. Ninguém desativa a própria conta, tem de sobrar um administrador ativo, e um treinador com aulas ou sessões futuras não pode ser desativado. Ao desativar um membro, cancelam-se as suas inscrições e sessões de PT futuras.
 - Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física, e só se o plano tiver pelo menos um exercício.
 - O nome e os papéis de quem tem sessão iniciada são relidos da base de dados em cada pedido (`atualizarSessao()`), por isso uma mudança de papéis vale logo, sem novo login.
+- O calendário de marcação de PT só oferece blocos de 1 hora livres: usa as mesmas verificações de sobreposição do treinador e do membro que a marcação (`treinadorOcupado()` e `membroOcupado()`).
+- Não há duas modalidades com o mesmo nome; uma modalidade não se apaga, porque as aulas e as certificações antigas continuam a usá-la.
 
 ---
 
@@ -240,6 +241,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 | **CSRF** | É gerado um token aleatório por sessão (`random_bytes`), incluído em todos os formulários `POST` e verificado com `hash_equals()` em todas as actions. |
 | **Palavras-passe** | Guardadas com `password_hash()` (bcrypt) e verificadas com `password_verify()`. |
 | **Sessões** | O id de sessão é regenerado após o login (`session_regenerate_id(true)`). |
+| **Cookie de sessão** | Marcado como `HttpOnly` (`session_set_cookie_params`), para não poder ser lido por JavaScript num ataque XSS. |
 | **Validação** | Os dados são validados no servidor, mesmo quando o HTML já os valida (`required`, `pattern`, `minlength`). |
 | **Enumeração de contas** | O login devolve a mesma mensagem para email inexistente e para palavra-passe errada. |
 | **Logout** | Feito por `POST` com token CSRF, e não por um link. |
@@ -285,6 +287,9 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - [x] Alteração da palavra-passe pelo próprio utilizador (exige a atual)
 - [x] O formulário de registo mantém os dados escritos quando há um erro (exceto as palavras-passe)
 - [x] Registo de presenças nas aulas pelo treinador; só os membros presentes podem avaliar a aula
+- [x] Fotografia de perfil (ou iniciais) no cabeçalho, com ligação para o perfil
+- [x] Calendário semanal de marcação de PT, com blocos de 1 hora e os horários ocupados do treinador e do membro já excluídos
+- [x] Gestão de modalidades pelo administrador (criar e editar)
 
 ### Fora do âmbito
 
@@ -329,12 +334,15 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 19. Dados de teste com datas relativas (`date('now', '+3 days')`), para haver sempre aulas e sessões futuras.
 20. Revisão final: paginação das aulas (`LIMIT`/`OFFSET`, com a condição dos filtros partilhada entre a contagem e a listagem), pesquisa de treinadores (`LIKE` com `ESCAPE`, para que `%` e `_` sejam procurados literalmente), alteração da palavra-passe, registo que repõe os campos após um erro, resumo do membro sem aulas canceladas nem já começadas, leitura dos campos de login/registo com `post()` e remoção de código duplicado (`database/dashboard.php`).
 21. Resposta ao feedback da 1.ª entrega: `Aula.vagas` passou a `Aula.lotacao` (vagas disponíveis derivadas), presenças nas aulas (`Inscricao.presente`) como condição para avaliar, `PlanoTreino.objetivo` obrigatório, planos sem exercícios não podem ser atribuídos, equipamentos sem sala mostrados como «Armazém». Ver [Alterações ao modelo desde a 1.ª entrega](#alterações-ao-modelo-desde-a-1ª-entrega).
+22. Estilo unificado em todas as páginas (botões principais verdes, cores só em variáveis CSS) e fotografia no cabeçalho.
+23. Marcação de PT num calendário semanal (só blocos livres), gestão de modalidades pelo administrador e cookie de sessão `HttpOnly`.
+24. Revisão dos dados de teste: equipamentos só disponíveis ou em manutenção, 1 administrador, aulas num padrão semanal até quatro semanas.
 
 ---
 
 ## Notas
 
-- As datas dos dados de teste são relativas ao dia em que o `biogym.db` é criado e vão até três meses depois. **Recriar a base de dados (passo 4) no próprio dia da entrega**, antes de gerar o ZIP.
+- As datas dos dados de teste são relativas ao dia em que o `biogym.db` é criado e vão até quatro semanas depois. **Recriar a base de dados (passo 4) no próprio dia da entrega**, antes de gerar o ZIP.
 - Esta versão alterou o esquema (`Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
 - O código não usa as extensões `mbstring` nem `gd`, que podem não existir na imagem Docker.
 - A imagem Docker usa **PHP 7.3**, por isso não são usadas funcionalidades de versões posteriores (`fn() =>`, `match`, `str_contains`, `?->`, argumentos com nome).
