@@ -72,7 +72,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                         <?php } else { ?>
                             <?php $registaPresencas = aulaJaComecou($aula) && !$aula['cancelada']; ?>
                             <?php if ($registaPresencas) { ?>
-                                <p class="nota-tabela">Regista quem esteve presente: só esses membros podem avaliar a aula. Depois de marcada, uma presença não pode ser retirada.</p>
+                                <p class="nota-tabela">Registo de presenças.</p>
                             <?php } ?>
                             <ul class="lista-inscritos">
                                 <?php foreach ($inscritos as $m) { ?>
@@ -87,12 +87,17 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                                 } else {
                                                     drawEstado('Faltou', 'erro');
                                                 } ?>
-                                                <?php if ($m['presente'] === null || (int) $m['presente'] === 0) {
-                                                    drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 1), 'Marcar presente', 'botao-secundario');
-                                                } ?>
-                                                <?php if ($m['presente'] === null) {
-                                                    drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
-                                                } ?>
+                                                <?php if ($aula['id'] == $confirmarAula && $m['id'] == $confirmarMembro && (int) $m['presente'] !== 1) { ?>
+                                                    <?php drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 1), 'Confirmar presença', 'botao-secundario'); ?>
+                                                    <a href="treinador_aulas.php#aula-<?= e($aula['id']) ?>">Cancelar</a>
+                                                <?php } else { ?>
+                                                    <?php if ($m['presente'] === null || (int) $m['presente'] === 0) { ?>
+                                                        <a href="treinador_aulas.php?confirmarAula=<?= e($aula['id']) ?>&amp;confirmarMembro=<?= e($m['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Marcar presente</a>
+                                                    <?php } ?>
+                                                    <?php if ($m['presente'] === null) {
+                                                        drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
+                                                    } ?>
+                                                <?php } ?>
                                             </span>
                                         <?php } ?>
                                     </li>

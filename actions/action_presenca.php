@@ -15,4 +15,4 @@ try {
     $erro = 'Não foi possível registar a presença.';
 }
 
-terminar($erro, $presente ? 'Presença registada.' : 'Falta registada.', 'treinador_aulas.php');
+terminar($erro, $presente ? 'Presença registada.' : 'Falta registada.', 'treinador_aulas.php#aula-' . postInt('idAula'));
