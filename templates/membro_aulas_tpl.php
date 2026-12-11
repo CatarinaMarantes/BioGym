@@ -57,7 +57,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
                 </thead>
                 <tbody>
                     <?php foreach ($historico as $i) { ?>
-                        <tr>
+                        <tr id="aula-<?= e($i['idAula']) ?>">
                             <td><?= e($i['modalidade']) ?></td>
                             <td><time datetime="<?= e($i['data']) ?>"><?= formatarData($i['data']) ?></time></td>
                             <td><?= e($i['horaInicio']) ?>–<?= e($i['horaFim']) ?></td>
@@ -83,9 +83,20 @@ include __DIR__ . '/membro_separadores_tpl.php';
                                     <?php if ($i['comentario']) { ?>
                                         <br><span class="nota-tabela">«<?= e($i['comentario']) ?>»</span>
                                     <?php } ?>
-                                <?php } else { ?>
-                                    <a href="membro_avaliar.php?aula=<?= e($i['idAula']) ?>" class="botao-secundario">Avaliar</a>
-                                <?php } ?>
+                               <?php } elseif ($i['idAula'] == $avaliar) { ?>
+                                    <form action="actions/action_avaliar_aula.php" method="post" class="avaliar">
+                                        <?php drawCsrf(); ?>
+                                        <input type="hidden" name="idAula" value="<?= e($i['idAula']) ?>">
+                                        <?php drawNota('notaAula', 'Aula (1 a 5)'); ?>
+                                        <?php drawNota('notaTreinador', 'Treinador (1 a 5)'); ?>
+                                        <label for="comentario">Comentário (opcional, anónimo)</label>
+                                        <textarea id="comentario" name="comentario" rows="3"></textarea>
+                                        <button type="submit" class="botao">Enviar avaliação</button>
+                                        <a href="membro_aulas.php#aula-<?= e($i['idAula']) ?>">Cancelar</a>
+                                    </form>
+                            <?php } else { ?>
+                                <a href="membro_aulas.php?avaliar=<?= e($i['idAula']) ?>#aula-<?= e($i['idAula']) ?>" class="botao-secundario">Avaliar</a>
+                            <?php } ?>
                             </td>
                         </tr>
                     <?php } ?>

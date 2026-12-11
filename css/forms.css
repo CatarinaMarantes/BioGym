@@ -199,8 +199,15 @@ fieldset.campos > p {
 
 
 /* =====================================
-   Avaliação de aulas (notas 1 a 5, membro_avaliar.php)
+   Avaliação de aulas (notas 1 a 5, membro_aulas.php)
 ===================================== */
+
+form.avaliar {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 240px;
+}
 
 fieldset.nota {
     display: flex;

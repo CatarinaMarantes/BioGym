@@ -7,6 +7,7 @@ require_once __DIR__ . '/templates/common.php';
 
 requerPapel('MEMBRO');
 $separador = 'membro_aulas.php';
+$avaliar = getInt('avaliar'); // id da aula cujo formulário de avaliação está aberto (0 = nenhum)
 
 $error_msg = null;
 try {

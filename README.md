@@ -127,7 +127,6 @@ html/
 ├── equipamentos.php     Estado dos equipamentos (disponível, em manutenção)
 ├── perfil.php           Edição do perfil (nome, telemóvel, biografia, fotografia) e da palavra-passe
 ├── foto.php             Devolve a fotografia de perfil (as dos treinadores são públicas; as outras só com sessão)
-├── membro_avaliar.php   (membro) Formulário para avaliar uma aula a que esteve presente
 ├── membro_*.php         (membro) As minhas aulas, personal training, avaliações físicas, plano de treino
 ├── treinador_*.php      (treinador) Aulas e presenças, sessões de PT, avaliações físicas, planos de treino, certificações
 ├── admin_*.php          (administrador) Utilizadores, aulas, modalidades, salas e equipamentos, certificações
