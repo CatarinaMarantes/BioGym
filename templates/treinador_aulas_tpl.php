@@ -1,0 +1,86 @@
+<?php
+$titulo = 'Minhas aulas';
+$descricao = 'As aulas que lecionas e os membros inscritos em cada uma.';
+include __DIR__ . '/treinador_separadores_tpl.php';
+?>
+
+<?php foreach ($grupos as $tituloGrupo => $lista) { ?>
+<section class="bloco">
+    <h2><?= e($tituloGrupo) ?></h2>
+    <?php if (empty($lista)) { ?>
+        <p class="vazio">Não há aulas nesta secção.</p>
+    <?php } else { ?>
+        <section class="grelha-aulas">
+            <?php foreach ($lista as $aula) {
+                $inscritos = $inscritosPorAula[$aula['id']]; ?>
+                <article class="cartao-aula">
+                    <?php drawIlustracaoAula($aula['modalidade']); ?>
+                    <header>
+                        <h3><?= e($aula['modalidade']) ?></h3>
+                        <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
+                        <?php if ($aula['cancelada']) drawEstado('Cancelada', 'erro'); ?>
+                    </header>
+                    <ul class="detalhes">
+                        <li>
+                            <strong><?php drawIconePainel('calendario'); ?> Data</strong>
+                            <span><time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></span>
+                        </li>
+                        <li>
+                            <strong><?php drawIconePainel('relogio'); ?> Horário</strong>
+                            <span><?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></span>
+                        </li>
+                        <li>
+                            <strong><?php drawIconePainel('localizacao'); ?> Sala</strong>
+                            <span><?= e($aula['sala']) ?></span>
+                        </li>
+                        <li>
+                            <strong><?php drawIconePainel('equipa'); ?> Inscritos</strong>
+                            <span><?= count($inscritos) ?> / <?= e($aula['lotacao']) ?></span>
+                        </li>
+                        <?php if ($aula['totalNotas'] > 0) { ?>
+                            <li>
+                                <strong><?php drawIconePainel('avaliacao'); ?> Avaliação média</strong>
+                                <span><?= e(number_format($aula['mediaAula'], 1, ',', '')) ?> / 5 (<?= e($aula['totalNotas']) ?>)</span>
+                            </li>
+                        <?php } ?>
+                    </ul>
+                    <footer>
+                        <?php if (empty($inscritos)) { ?>
+                            <p class="nota-tabela">Sem membros inscritos.</p>
+                        <?php } else { ?>
+                            <?php $registaPresencas = aulaJaComecou($aula) && !$aula['cancelada']; ?>
+                            <?php if ($registaPresencas) { ?>
+                                <p class="nota-tabela">Regista quem esteve presente: só esses membros podem avaliar a aula. Depois de marcada, uma presença não pode ser retirada.</p>
+                            <?php } ?>
+                            <ul class="lista-inscritos">
+                                <?php foreach ($inscritos as $m) { ?>
+                                    <li>
+                                        <?= e($m['nome']) ?> · <?= e($m['telemovel']) ?>
+                                        <?php if ($registaPresencas) { ?>
+                                            <span class="presenca">
+                                                <?php if ($m['presente'] === null) {
+                                                    drawEstado('Por registar', 'aviso');
+                                                } elseif ((int) $m['presente'] === 1) {
+                                                    drawEstado('Presente', 'sucesso');
+                                                } else {
+                                                    drawEstado('Faltou', 'erro');
+                                                } ?>
+                                                <?php if ($m['presente'] === null || (int) $m['presente'] === 0) {
+                                                    drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 1), 'Marcar presente', 'botao-secundario');
+                                                } ?>
+                                                <?php if ($m['presente'] === null) {
+                                                    drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
+                                                } ?>
+                                            </span>
+                                        <?php } ?>
+                                    </li>
+                                <?php } ?>
+                            </ul>
+                        <?php } ?>
+                    </footer>
+                </article>
+            <?php } ?>
+        </section>
+    <?php } ?>
+</section>
+<?php } ?>

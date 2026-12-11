@@ -13,7 +13,6 @@
     background: var(--cor-cartao);
     border: 1px solid var(--cor-borda);
     border-radius: 12px;
-    box-shadow: 0 4px 16px var(--cor-sombra);
 }
 
 .formulario.largo {
@@ -66,8 +65,8 @@
     padding: 0.4em;
 }
 
-.formulario input:disabled,
-.formulario select:disabled {
+.formulario input[disabled],
+.formulario select[disabled] {
     background: var(--cor-neutro-fundo);
     color: var(--cor-neutro);
 }
@@ -106,19 +105,22 @@
     font-weight: bold;
 }
 
-/* Campos lado a lado nos formulários largos */
+/* Campos lado a lado nos formulários largos: cada campo tem pelo menos 200px
+   e cresce para ocupar o espaço livre (flex-grow); se não couberem, passam
+   para a linha seguinte (flex-wrap) */
 fieldset.campos {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+    display: flex;
+    flex-wrap: wrap;
     gap: 0 20px;
     border: 0;
     margin: 0;
     padding: 0;
-    min-width: 0;
 }
 
 fieldset.campos > p {
     margin: 0;
+    width: 200px;
+    flex-grow: 1;
     display: flex;
     flex-direction: column;
 }
@@ -166,14 +168,13 @@ fieldset.campos > p {
 /* Registo em duas colunas */
 .registo-campos {
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr;
     gap: 20px;
 }
 
 .registo-campo {
     display: flex;
     flex-direction: column;
-    min-width: 0;
 }
 
 .registo-campo.campo-completo {
@@ -190,72 +191,16 @@ fieldset.campos > p {
     font-size: 14px;
 }
 
-/* Validação visual sem JavaScript:
-   as mensagens de erro só aparecem depois de o utilizador
-   mexer num campo e o deixar inválido */
-
-.formulario-registo .erro-campo {
-    display: none;
-    color: var(--cor-erro);
-    font-size: 12px;
-    margin-top: 6px;
-}
-
 .formulario-registo .ajuda-campo {
     color: var(--cor-texto-suave);
     font-size: 12px;
     margin-top: 6px;
 }
 
-.formulario-registo input:user-invalid {
-    border-color: var(--cor-erro);
-    background-color: var(--cor-erro-fundo);
-}
-
-.formulario-registo input:user-invalid:focus {
-    outline-color: var(--cor-erro);
-}
-
-.formulario-registo input:user-invalid + .erro-campo {
-    display: block;
-}
-
-.formulario-registo input:user-invalid + .ajuda-campo {
-    color: var(--cor-erro);
-}
-
-.formulario-registo input:user-valid {
-    border-color: var(--cor-principal-clara);
-}
-
 
 /* =====================================
-   Avaliação de aulas (notas 1 a 5)
+   Avaliação de aulas (notas 1 a 5, membro_avaliar.php)
 ===================================== */
-
-details.avaliar summary {
-    cursor: pointer;
-    font-weight: bold;
-    color: var(--cor-principal-clara);
-}
-
-details.avaliar form {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    min-width: 240px;
-    margin-top: 10px;
-}
-
-details.avaliar textarea {
-    padding: 0.5em;
-    border: 1px solid var(--cor-borda-campo);
-    border-radius: 6px;
-    font-family: inherit;
-    font-size: 14px;
-    color: var(--cor-texto);
-    background: var(--cor-cartao);
-}
 
 fieldset.nota {
     display: flex;

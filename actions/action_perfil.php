@@ -10,7 +10,7 @@ requerLogin();
 
 $nome      = post('nome');
 $telemovel = post('telemovel');
-$biografia = post('biografia');
+$biografia = post('biografia'); // só os treinadores têm este campo
 
 $erros = array();
 if ($nome === '') $erros[] = 'O nome é obrigatório.';
@@ -29,14 +29,17 @@ if (isset($_FILES['fotografia']) && $_FILES['fotografia']['error'] !== UPLOAD_ER
     } elseif ($ficheiro['size'] > 1000000) {
         $erros[] = 'A fotografia não pode ter mais de 1 MB.';
     } elseif (!is_uploaded_file($ficheiro['tmp_name'])) {
+        // Proteção: confirma que o ficheiro veio mesmo do formulário (foi enviado por
+        // HTTP POST) e não é um ficheiro do servidor indicado por um atacante
         $erros[] = 'Ficheiro inválido.';
     } else {
+        // Lê os bytes da imagem, que são guardados na base de dados (coluna fotografia)
         $dados = file_get_contents($ficheiro['tmp_name']);
-        $info = @getimagesizefromstring($dados);
+        // Proteção: o nome do ficheiro e o tipo enviados pelo browser podem ser falsos
+        // (um ficheiro PHP chamado foto.jpg). tipoImagemFoto() lê o próprio conteúdo
+        // e só aceita o ficheiro se for mesmo uma imagem JPEG, PNG ou WebP.
         if (tipoImagemFoto($dados) === null) {
             $erros[] = 'A fotografia tem de ser uma imagem JPEG, PNG ou WebP.';
-        } elseif ($info[0] > 4000 || $info[1] > 4000) {
-            $erros[] = 'A fotografia não pode ter mais de 4000 píxeis de largura ou altura.';
         } else {
             $foto = $dados;
         }
@@ -47,7 +50,9 @@ terminarSeErros($erros, 'perfil.php');
 
 $erro = null;
 try {
-    atualizarPerfil(getDatabaseConnection(), $_SESSION['id'], $nome, $telemovel, $biografia, $foto);
+    $db = getDatabaseConnection();
+    atualizarPerfil($db, $_SESSION['id'], $nome, $telemovel, $foto);
+    if (temPapel('TREINADOR')) atualizarBiografia($db, $_SESSION['id'], $biografia);
 } catch (PDOException $e) {
     $erro = 'Não foi possível atualizar o perfil.';
 }

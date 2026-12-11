@@ -42,7 +42,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
                 </thead>
                 <tbody>
                     <?php foreach ($proximas as $s) {
-                        $estado = estadoSessaoPT($s['estado']); ?>
+                        $estado = estadoSessaoPT($s); ?>
                         <tr>
                             <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                             <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
@@ -74,7 +74,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
                 </thead>
                 <tbody>
                     <?php foreach ($historico as $s) {
-                        $estado = estadoSessaoPT($s['estado']); ?>
+                        $estado = estadoSessaoPT($s); ?>
                         <tr>
                             <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                             <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>

@@ -5,8 +5,12 @@
 ===================================== */
 
 @media (max-width: 950px) {
+    .painel-cinco {
+        grid-template-columns: 1fr 1fr 1fr;
+    }
+
     .grelha-aulas {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr 1fr;
     }
 }
 
@@ -23,8 +27,8 @@
         display: none;
     }
 
-    .painel-membro {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+    .painel-area {
+        grid-template-columns: 1fr 1fr;
     }
 }
 
@@ -37,14 +41,6 @@
         padding: 0.3em 1.2em;
     }
 
-    .painel-seccao {
-        grid-template-columns: 1fr;
-    }
-
-    .painel-cartao {
-        padding: 16px;
-        gap: 12px;
-    }
 }
 
 @media (max-width: 600px) {

@@ -84,18 +84,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
                                         <br><span class="nota-tabela">«<?= e($i['comentario']) ?>»</span>
                                     <?php } ?>
                                 <?php } else { ?>
-                                    <details class="avaliar">
-                                        <summary>Avaliar</summary>
-                                        <form action="actions/action_avaliar_aula.php" method="post">
-                                            <?php drawCsrf(); ?>
-                                            <input type="hidden" name="idAula" value="<?= e($i['idAula']) ?>">
-                                            <?php drawNota('notaAula', 'Aula (1 a 5)'); ?>
-                                            <?php drawNota('notaTreinador', 'Treinador (1 a 5)'); ?>
-                                            <label for="comentario-<?= e($i['idAula']) ?>">Comentário (opcional)</label>
-                                            <textarea id="comentario-<?= e($i['idAula']) ?>" name="comentario" rows="3" maxlength="500"></textarea>
-                                            <button type="submit" class="botao">Enviar avaliação</button>
-                                        </form>
-                                    </details>
+                                    <a href="membro_avaliar.php?aula=<?= e($i['idAula']) ?>" class="botao-secundario">Avaliar</a>
                                 <?php } ?>
                             </td>
                         </tr>

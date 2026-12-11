@@ -122,9 +122,7 @@ function drawIconePainel($icone) {
          stroke="currentColor"
          stroke-width="1.7"
          stroke-linecap="round"
-         stroke-linejoin="round"
-         aria-hidden="true"
-         focusable="false">
+         stroke-linejoin="round">
 
         <?= $desenho ?>
 
@@ -147,7 +145,7 @@ function drawIlustracaoAula($modalidade) {
         'Zumba'            => 'danca'
     );
     $icone = isset($icones[$modalidade]) ? $icones[$modalidade] : 'treino'; ?>
-<div class="aula-ilustracao" aria-hidden="true">
+<div class="aula-ilustracao">
     <?php drawIconePainel($icone); ?>
 </div>
 <?php }

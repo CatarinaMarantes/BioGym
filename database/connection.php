@@ -1,34 +1,28 @@
 <?php
-// Abre e devolve a ligação à base de dados SQLite (reutilizada no mesmo pedido)
+// Abre e devolve a ligação à base de dados SQLite (como em database/connection.php das aulas práticas)
 function getDatabaseConnection() {
-    static $db = null; // guarda a ligação entre chamadas no mesmo pedido HTTP
-    if ($db !== null) return $db; // se já existir uma ligação aberta, devolve-a logo
-
     $path = __DIR__ . '/biogym.db';
-    $criar = !file_exists($path) || filesize($path) === 0; // na primeira visita a base de dados ainda não existe
+    // Na primeira visita o ficheiro ainda não existe: nesse caso cria-se a base de dados
+    $criar = !file_exists($path);
 
-    $db = new PDO('sqlite:' . $path); // abre o ficheiro SQLite biogym.db na mesma pasta
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); // lança exceções se houver algum erro de SQL
-    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC); // devolve resultados como arrays associativos
-    $db->setAttribute(PDO::ATTR_TIMEOUT, 5); // espera até 5 segundos se o ficheiro estiver bloqueado
-    $db->exec('PRAGMA foreign_keys = ON'); // ativa as chaves estrangeiras nesta ligação
+    $db = new PDO('sqlite:' . $path);
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);           // os erros de SQL lançam uma PDOException
+    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);      // cada linha é um array associativo
+    $db->exec('PRAGMA foreign_keys = ON');                                  // ativa as chaves estrangeiras (slides de SQL DDL)
 
-    if ($criar) { // cria as tabelas e insere os dados de teste
+    if ($criar) {
+        // exec() corre um ou mais comandos SQL sem parâmetros: aqui, os scripts create.sql e populate.sql
         $db->exec(file_get_contents(__DIR__ . '/create.sql'));
         $db->exec(file_get_contents(__DIR__ . '/populate.sql'));
     }
-    return $db; // devolve o objeto PDO pronto a usar
+    return $db;
 }
 
-// Executa $funcao dentro de uma transação com bloqueio imediato de escrita
-function emTransacao($db, $funcao) {
-    $db->exec('BEGIN IMMEDIATE'); // inicia a transação e bloqueia escritas simultâneas
-    try {
-        $erro = $funcao(); // executa a operação recebida e guarda eventual erro
-        $db->exec($erro === null ? 'COMMIT' : 'ROLLBACK'); // confirma se não houve erro (null), senão desfaz tudo
-        return $erro; // devolve null (sucesso) ou a mensagem de erro
-    } catch (Exception $e) {
-        $db->exec('ROLLBACK'); // desfaz as alterações se ocorrer uma exceção
-        throw $e; // volta a lançar a exceção para não esconder o erro
-    }
+// Primeiro valor da primeira linha de um resultado (por exemplo, o número dado por um COUNT(*)),
+// ou null se a consulta não devolveu linhas. PDO::FETCH_NUM devolve a linha como um array
+// indexado por números (0, 1, ...) em vez de pelos nomes das colunas.
+function primeiroValor($stmt) {
+    $linha = $stmt->fetch(PDO::FETCH_NUM);
+    if ($linha === false) return null;
+    return $linha[0];
 }

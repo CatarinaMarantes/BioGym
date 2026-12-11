@@ -18,4 +18,5 @@ try {
     $erro = 'Não foi possível registar a avaliação.';
 }
 
-terminar($erro, 'Obrigado! A tua avaliação foi registada.', 'membro_aulas.php');
+// Se der erro, volta ao formulário da mesma aula
+terminar($erro, 'Obrigado! A tua avaliação foi registada.', $erro === null ? 'membro_aulas.php' : 'membro_avaliar.php?aula=' . $idAula);

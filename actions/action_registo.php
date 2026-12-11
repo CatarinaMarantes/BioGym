@@ -16,7 +16,8 @@ $confirmacao    = postPassword('confirmacao');
 // Validação no servidor: a validação do HTML pode ser contornada
 $erros = array();
 if ($nome === '') $erros[] = 'O nome é obrigatório.';
-if (!filter_var($email, FILTER_VALIDATE_EMAIL)) $erros[] = 'Email inválido.';
+// Email: texto sem espaços, um @, e um domínio com pelo menos um ponto (ex.: ana@gmail.com)
+if (!preg_match('/^[^@\s]+@[^@\s]+\.[^@\s]+$/', $email)) $erros[] = 'Email inválido.';
 if (!preg_match('/^9[0-9]{8}$/', $telemovel)) $erros[] = 'O telemóvel deve ter 9 dígitos e começar por 9.';
 if (!dataValida($dataNascimento) || $dataNascimento > date('Y-m-d')) $erros[] = 'Data de nascimento inválida.';
 if (strlen($password) < 8) $erros[] = 'A palavra-passe deve ter pelo menos 8 caracteres.';

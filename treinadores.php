@@ -1,12 +1,10 @@
 <?php
-// Perfis dos treinadores, com pesquisa
+// Perfis dos treinadores, com pesquisa (página pública: não é preciso ter sessão)
 require_once __DIR__ . '/utils/session.php';
 require_once __DIR__ . '/database/connection.php';
 require_once __DIR__ . '/database/utilizador.php';
 require_once __DIR__ . '/database/aula.php';
 require_once __DIR__ . '/templates/common.php';
-
-requerLogin();
 
 // Pesquisa e filtros escolhidos (no URL); os valores inválidos são ignorados
 $pesquisa = substr(get('q'), 0, 100);

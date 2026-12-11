@@ -8,33 +8,39 @@
 -- (para testar avaliações) e aulas futuras até quatro semanas depois.
 
 -- Utilizadores
-INSERT INTO Utilizador (id, nome, email, telemovel, passwordHash, fotografia, biografia, dataRegisto, ativo) VALUES
-(1, 'Rui Almeida', 'admin@biogym.pt', '912345678', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Administrador do sistema BioGym.', '2026-01-01', 1),
-(2, 'Carlos Silva', 'carlos.silva@biogym.pt', '923456789', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Especialista em musculação e treino funcional, com 10 anos de experiência em ginásio.', '2026-01-05', 1),
-(3, 'Ana Rocha', 'ana.rocha@biogym.pt', '934567890', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Instrutora de Yoga e Pilates. Acredita que a mobilidade é a base de qualquer treino.', '2026-01-06', 1),
-(4, 'João Mendes', 'joao.mendes@gmail.com', '965432109', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Focado em hipertrofia e condicionamento.', '2026-01-10', 1),
-(5, 'Maria Santos', 'maria.santos@gmail.com', '987654321', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Atleta amadora de corrida.', '2026-01-12', 1),
-(6, 'Pedro Costa', 'pedro.costa@biogym.pt', '926112233', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Treinador de treino funcional e boxe. Ex-atleta de competição.', '2026-02-02', 1),
-(7, 'Sofia Ferreira', 'sofia.ferreira@biogym.pt', '936223344', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Instrutora de Pilates e Zumba. Aulas cheias de energia.', '2026-02-10', 1),
-(8, 'Tiago Lopes', 'tiago.lopes@biogym.pt', '916334455', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Especialista em treino cardiovascular, Spinning e HIIT.', '2026-03-01', 1),
-(9, 'Beatriz Nunes', 'beatriz.nunes@biogym.pt', '927445566', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Professora de Yoga recém-chegada ao BioGym.', '2026-10-20', 1),
-(10, 'Rita Oliveira', 'rita.oliveira@gmail.com', '961556677', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Quero ganhar força no core e melhorar a postura.', '2026-03-15', 1),
-(11, 'Miguel Antunes', 'miguel.antunes@gmail.com', '962667788', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'A começar no ginásio depois de muitos anos parado.', '2026-04-02', 1),
-(12, 'Catarina Sousa', 'catarina.sousa@gmail.com', '913778899', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, NULL, '2026-04-18', 1),
-(13, 'Diogo Martins', 'diogo.martins@hotmail.com', '914889900', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Objetivo: perder peso e melhorar a resistência.', '2026-05-05', 1),
-(14, 'Leonor Pereira', 'leonor.pereira@gmail.com', '935990011', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Praticante de yoga há dois anos.', '2026-05-20', 1),
-(15, 'Bruno Ribeiro', 'bruno.ribeiro@sapo.pt', '916001122', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, NULL, '2026-06-01', 1),
-(16, 'Joana Teixeira', 'joana.teixeira@gmail.com', '937112233', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Adoro aulas de grupo, sobretudo Zumba.', '2026-06-14', 1),
-(17, 'André Fernandes', 'andre.fernandes@gmail.com', '918223344', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, NULL, '2026-06-30', 0),
-(18, 'Mariana Lopes', 'mariana.lopes@gmail.com', '919334455', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Corredora de trail à procura de treino complementar.', '2026-07-12', 1),
-(19, 'Ricardo Neves', 'ricardo.neves@outlook.pt', '965445566', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, NULL, '2026-08-03', 1),
-(20, 'Patrícia Gomes', 'patricia.gomes@gmail.com', '966556677', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Recuperação de uma lesão no joelho.', '2026-08-25', 1),
-(21, 'Hugo Correia', 'hugo.correia@gmail.com', '967667788', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, 'Pratico boxe ao fim de semana.', '2026-09-09', 1),
-(22, 'Sara Moreira', 'sara.moreira@gmail.com', '968778899', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, NULL, '2026-10-01', 1);
+INSERT INTO Utilizador (id, nome, email, telemovel, passwordHash, fotografia, dataRegisto, ativo) VALUES
+(1, 'Rui Almeida', 'admin@biogym.pt', '912345678', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-01', 1),
+(2, 'Carlos Silva', 'carlos.silva@biogym.pt', '923456789', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-05', 1),
+(3, 'Ana Rocha', 'ana.rocha@biogym.pt', '934567890', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-06', 1),
+(4, 'João Mendes', 'joao.mendes@gmail.com', '965432109', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-10', 1),
+(5, 'Maria Santos', 'maria.santos@gmail.com', '987654321', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-12', 1),
+(6, 'Pedro Costa', 'pedro.costa@biogym.pt', '926112233', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-02-02', 1),
+(7, 'Sofia Ferreira', 'sofia.ferreira@biogym.pt', '936223344', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-02-10', 1),
+(8, 'Tiago Lopes', 'tiago.lopes@biogym.pt', '916334455', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-03-01', 1),
+(9, 'Beatriz Nunes', 'beatriz.nunes@biogym.pt', '927445566', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-10-20', 1),
+(10, 'Rita Oliveira', 'rita.oliveira@gmail.com', '961556677', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-03-15', 1),
+(11, 'Miguel Antunes', 'miguel.antunes@gmail.com', '962667788', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-04-02', 1),
+(12, 'Catarina Sousa', 'catarina.sousa@gmail.com', '913778899', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-04-18', 1),
+(13, 'Diogo Martins', 'diogo.martins@hotmail.com', '914889900', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-05-05', 1),
+(14, 'Leonor Pereira', 'leonor.pereira@gmail.com', '935990011', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-05-20', 1),
+(15, 'Bruno Ribeiro', 'bruno.ribeiro@sapo.pt', '916001122', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-06-01', 1),
+(16, 'Joana Teixeira', 'joana.teixeira@gmail.com', '937112233', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-06-14', 1),
+(17, 'André Fernandes', 'andre.fernandes@gmail.com', '918223344', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-06-30', 0),
+(18, 'Mariana Lopes', 'mariana.lopes@gmail.com', '919334455', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-07-12', 1),
+(19, 'Ricardo Neves', 'ricardo.neves@outlook.pt', '965445566', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-08-03', 1),
+(20, 'Patrícia Gomes', 'patricia.gomes@gmail.com', '966556677', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-08-25', 1),
+(21, 'Hugo Correia', 'hugo.correia@gmail.com', '967667788', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-09-09', 1),
+(22, 'Sara Moreira', 'sara.moreira@gmail.com', '968778899', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-10-01', 1);
 
 -- Atribuição de Papéis (um utilizador pode ter vários)
 INSERT INTO Administrador (idUtilizador) VALUES (1);
-INSERT INTO Treinador (idUtilizador) VALUES (2), (3), (6), (7), (8), (9);
+INSERT INTO Treinador (idUtilizador, biografia) VALUES
+(2, 'Especialista em musculação e treino funcional, com 10 anos de experiência em ginásio.'),
+(3, 'Instrutora de Yoga e Pilates. Acredita que a mobilidade é a base de qualquer treino.'),
+(6, 'Treinador de treino funcional e boxe. Ex-atleta de competição.'),
+(7, 'Instrutora de Pilates e Zumba. Aulas cheias de energia.'),
+(8, 'Especialista em treino cardiovascular, Spinning e HIIT.'),
+(9, 'Professora de Yoga recém-chegada ao BioGym.');
 INSERT INTO Membro (idUtilizador, dataNascimento) VALUES
 (3, '1995-03-08'),
 (4, '1998-04-15'),

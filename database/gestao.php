@@ -18,7 +18,7 @@ function treinadorOcupado($db, $idTreinador, $data, $inicio, $fim, $ignorarAula 
           AND cancelada = 0 AND id <> ?
     ');
     $stmt->execute(array($idTreinador, $data, $fim, $inicio, $ignorarAula));
-    if ($stmt->fetchColumn() > 0) return true;
+    if (primeiroValor($stmt) > 0) return true;
 
     $stmt = $db->prepare("
         SELECT COUNT(*) FROM SessaoPT
@@ -26,7 +26,7 @@ function treinadorOcupado($db, $idTreinador, $data, $inicio, $fim, $ignorarAula 
           AND horaInicio < ? AND ? < horaFim
     ");
     $stmt->execute(array($idTreinador, $data, $fim, $inicio));
-    return $stmt->fetchColumn() > 0;
+    return primeiroValor($stmt) > 0;
 }
 
 function membroOcupado($db, $idMembro, $data, $inicio, $fim) {
@@ -38,7 +38,7 @@ function membroOcupado($db, $idMembro, $data, $inicio, $fim) {
           AND Aula.data = ? AND Aula.horaInicio < ? AND ? < Aula.horaFim
     ");
     $stmt->execute(array($idMembro, $data, $fim, $inicio));
-    if ($stmt->fetchColumn() > 0) return true;
+    if (primeiroValor($stmt) > 0) return true;
 
     $stmt = $db->prepare("
         SELECT COUNT(*) FROM SessaoPT
@@ -46,7 +46,7 @@ function membroOcupado($db, $idMembro, $data, $inicio, $fim) {
           AND horaInicio < ? AND ? < horaFim
     ");
     $stmt->execute(array($idMembro, $data, $fim, $inicio));
-    return $stmt->fetchColumn() > 0;
+    return primeiroValor($stmt) > 0;
 }
 
 function salaOcupada($db, $idSala, $data, $inicio, $fim, $ignorarAula = 0) {
@@ -56,7 +56,7 @@ function salaOcupada($db, $idSala, $data, $inicio, $fim, $ignorarAula = 0) {
           AND cancelada = 0 AND id <> ?
     ');
     $stmt->execute(array($idSala, $data, $fim, $inicio, $ignorarAula));
-    return $stmt->fetchColumn() > 0;
+    return primeiroValor($stmt) > 0;
 }
 
 // =====================================================================
@@ -94,20 +94,18 @@ function getSessoesTreinador($db, $idTreinador) {
 // O membro marca uma sessão (fica PENDENTE até o treinador confirmar).
 // Devolve null se correu bem ou o texto do erro.
 function criarSessaoPT($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
-    return emTransacao($db, function () use ($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
-        if (!treinadorExiste($db, $idTreinador)) return 'Treinador inválido.';
-        if ((int) $idMembro === (int) $idTreinador) return 'Não pode marcar uma sessão consigo próprio.';
-        if (!dataHoraNoFuturo($data, $inicio)) return 'A sessão tem de ser marcada para o futuro.';
-        if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
-        if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra aula ou sessão nesse horário.';
+    if (!treinadorExiste($db, $idTreinador)) return 'Treinador inválido.';
+    if ((int) $idMembro === (int) $idTreinador) return 'Não pode marcar uma sessão consigo próprio.';
+    if (!dataHoraNoFuturo($data, $inicio)) return 'A sessão tem de ser marcada para o futuro.';
+    if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
+    if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra aula ou sessão nesse horário.';
 
-        $stmt = $db->prepare("
-            INSERT INTO SessaoPT (data, horaInicio, horaFim, estado, idMembro, idTreinador)
-            VALUES (?, ?, ?, 'PENDENTE', ?, ?)
-        ");
-        $stmt->execute(array($data, $inicio, $fim, $idMembro, $idTreinador));
-        return null;
-    });
+    $stmt = $db->prepare("
+        INSERT INTO SessaoPT (data, horaInicio, horaFim, estado, idMembro, idTreinador)
+        VALUES (?, ?, ?, 'PENDENTE', ?, ?)
+    ");
+    $stmt->execute(array($data, $inicio, $fim, $idMembro, $idTreinador));
+    return null;
 }
 
 
@@ -169,9 +167,11 @@ function getPlanos($db, $idTreinador) {
     $stmt = $db->prepare('
         SELECT PlanoTreino.id, PlanoTreino.nome, PlanoTreino.objetivo,
                PlanoTreino.frequenciaSemanal, PlanoTreino.duracaoSemanas,
-               (SELECT COUNT(*) FROM ItemPlano WHERE ItemPlano.idPlanoTreino = PlanoTreino.id) AS totalExercicios
+               COUNT(ItemPlano.id) AS totalExercicios
         FROM PlanoTreino
+        LEFT JOIN ItemPlano ON ItemPlano.idPlanoTreino = PlanoTreino.id
         WHERE PlanoTreino.idTreinador = ?
+        GROUP BY PlanoTreino.id
         ORDER BY PlanoTreino.nome
     ');
     $stmt->execute(array($idTreinador));
@@ -201,17 +201,16 @@ function criarPlano($db, $idTreinador, $nome, $objetivo, $frequencia, $duracao) 
 
 // Acrescenta um exercício no fim de um plano do treinador
 function adicionarItemPlano($db, $idTreinador, $idPlano, $exercicio, $series, $repeticoes) {
-    return emTransacao($db, function () use ($db, $idTreinador, $idPlano, $exercicio, $series, $repeticoes) {
-        if (!getPlano($db, $idPlano, $idTreinador)) return 'O plano não existe.';
+    if (!getPlano($db, $idPlano, $idTreinador)) return 'O plano não existe.';
 
-        $stmt = $db->prepare('SELECT COALESCE(MAX(ordem), 0) + 1 FROM ItemPlano WHERE idPlanoTreino = ?');
-        $stmt->execute(array($idPlano));
-        $ordem = (int) $stmt->fetchColumn();
+    // O novo exercício fica a seguir ao último (MAX é NULL se o plano ainda não tem exercícios)
+    $stmt = $db->prepare('SELECT MAX(ordem) FROM ItemPlano WHERE idPlanoTreino = ?');
+    $stmt->execute(array($idPlano));
+    $ordem = (int) primeiroValor($stmt) + 1;
 
-        $stmt = $db->prepare('INSERT INTO ItemPlano (idPlanoTreino, ordem, exercicio, series, repeticoes) VALUES (?, ?, ?, ?, ?)');
-        $stmt->execute(array($idPlano, $ordem, $exercicio, $series, $repeticoes));
-        return null;
-    });
+    $stmt = $db->prepare('INSERT INTO ItemPlano (idPlanoTreino, ordem, exercicio, series, repeticoes) VALUES (?, ?, ?, ?, ?)');
+    $stmt->execute(array($idPlano, $ordem, $exercicio, $series, $repeticoes));
+    return null;
 }
 
 // Avaliações físicas
@@ -303,30 +302,45 @@ function criarCertificacao($db, $idTreinador, $idModalidade, $nome, $entidade, $
 }
 
 function getCertificacoesPendentes($db) {
-    return $db->query('
+    $stmt = $db->prepare('
         SELECT Certificacao.*, Modalidade.nome AS modalidade, Utilizador.nome AS treinador
         FROM Certificacao
         JOIN Modalidade ON Certificacao.idModalidade = Modalidade.id
         JOIN Utilizador ON Certificacao.idTreinador = Utilizador.id
         WHERE Certificacao.validada = 0
         ORDER BY Certificacao.dataObtencao
-    ')->fetchAll();
+    ');
+    $stmt->execute();
+    return $stmt->fetchAll();
+}
+
+// true se existe uma certificação com este id ainda por validar
+function certificacaoPorValidar($db, $idCertificacao) {
+    $stmt = $db->prepare('SELECT 1 FROM Certificacao WHERE id = ? AND validada = 0');
+    $stmt->execute(array($idCertificacao));
+    return $stmt->fetch() !== false;
 }
 
 function validarCertificacao($db, $idCertificacao) {
-    $stmt = $db->prepare('
-        UPDATE Certificacao SET validada = 1, dataValidacao = ?
-        WHERE id = ? AND validada = 0
-    ');
+    if (!certificacaoPorValidar($db, $idCertificacao)) return 'Certificação não encontrada ou já validada.';
+    $stmt = $db->prepare('UPDATE Certificacao SET validada = 1, dataValidacao = ? WHERE id = ?');
     $stmt->execute(array(date('Y-m-d'), $idCertificacao));
-    return $stmt->rowCount() > 0 ? null : 'Certificação não encontrada ou já validada.';
+    return null;
 }
 
 // Rejeitar = apagar uma certificação ainda por validar
 function rejeitarCertificacao($db, $idCertificacao) {
-    $stmt = $db->prepare('DELETE FROM Certificacao WHERE id = ? AND validada = 0');
+    if (!certificacaoPorValidar($db, $idCertificacao)) return 'Certificação não encontrada ou já validada.';
+    $stmt = $db->prepare('DELETE FROM Certificacao WHERE id = ?');
     $stmt->execute(array($idCertificacao));
-    return $stmt->rowCount() > 0 ? null : 'Certificação não encontrada ou já validada.';
+    return null;
+}
+
+// true se o equipamento existe
+function equipamentoExiste($db, $idEquipamento) {
+    $stmt = $db->prepare('SELECT 1 FROM Equipamento WHERE id = ?');
+    $stmt->execute(array($idEquipamento));
+    return $stmt->fetch() !== false;
 }
 
 // =====================================================================
@@ -336,12 +350,15 @@ function rejeitarCertificacao($db, $idCertificacao) {
 // Salas e equipamentos
 
 function getSalas($db) {
-    return $db->query('
-        SELECT Sala.id, Sala.nome, Sala.capacidade,
-               (SELECT COUNT(*) FROM Equipamento WHERE Equipamento.idSala = Sala.id) AS totalEquipamentos
+    $stmt = $db->prepare('
+        SELECT Sala.id, Sala.nome, Sala.capacidade, COUNT(Equipamento.id) AS totalEquipamentos
         FROM Sala
+        LEFT JOIN Equipamento ON Equipamento.idSala = Sala.id
+        GROUP BY Sala.id
         ORDER BY Sala.nome
-    ')->fetchAll();
+    ');
+    $stmt->execute();
+    return $stmt->fetchAll();
 }
 
 function criarSala($db, $nome, $capacidade) {
@@ -355,12 +372,14 @@ function criarSala($db, $nome, $capacidade) {
 }
 
 function getEquipamentos($db) {
-    return $db->query('
+    $stmt = $db->prepare('
         SELECT Equipamento.id, Equipamento.nome, Equipamento.estado, Equipamento.idSala, Sala.nome AS sala
         FROM Equipamento
         LEFT JOIN Sala ON Equipamento.idSala = Sala.id
         ORDER BY Equipamento.nome
-    ')->fetchAll();
+    ');
+    $stmt->execute();
+    return $stmt->fetchAll();
 }
 
 // $idSala pode ser null (equipamento sem sala atribuída)
@@ -376,9 +395,10 @@ function criarEquipamento($db, $nome, $estado, $idSala) {
 }
 
 function atualizarEstadoEquipamento($db, $idEquipamento, $estado) {
+    if (!equipamentoExiste($db, $idEquipamento)) return 'Equipamento não encontrado.';
     $stmt = $db->prepare('UPDATE Equipamento SET estado = ? WHERE id = ?');
     $stmt->execute(array($estado, $idEquipamento));
-    return $stmt->rowCount() > 0 ? null : 'Equipamento não encontrado.';
+    return null;
 }
 
 
@@ -389,25 +409,23 @@ function getSala($db, $idSala) {
 }
 
 function editarSala($db, $idSala, $nome, $capacidade) {
-    return emTransacao($db, function () use ($db, $idSala, $nome, $capacidade) {
-        if (!getSala($db, $idSala)) return 'A sala não existe.';
+    if (!getSala($db, $idSala)) return 'A sala não existe.';
 
-        $stmt = $db->prepare('SELECT 1 FROM Sala WHERE nome = ? AND id <> ?');
-        $stmt->execute(array($nome, $idSala));
-        if ($stmt->fetch()) return 'Já existe uma sala com esse nome.';
+    $stmt = $db->prepare('SELECT 1 FROM Sala WHERE nome = ? AND id <> ?');
+    $stmt->execute(array($nome, $idSala));
+    if ($stmt->fetch()) return 'Já existe uma sala com esse nome.';
 
-        // Não deixar baixar a capacidade abaixo da lotação das aulas futuras (regra do validarAula)
-        $stmt = $db->prepare('SELECT COALESCE(MAX(lotacao), 0) FROM Aula WHERE idSala = ? AND cancelada = 0 AND data >= ?');
-        $stmt->execute(array($idSala, date('Y-m-d')));
-        $maxLotacao = (int) $stmt->fetchColumn();
-        if ($capacidade < $maxLotacao) {
-            return 'Há aulas futuras nesta sala com ' . $maxLotacao . ' lugares: a capacidade não pode ser inferior.';
-        }
+    // Não deixar baixar a capacidade abaixo da lotação das aulas futuras (regra do validarAula)
+    $stmt = $db->prepare('SELECT MAX(lotacao) FROM Aula WHERE idSala = ? AND cancelada = 0 AND data >= ?');
+    $stmt->execute(array($idSala, date('Y-m-d')));
+    $maxLotacao = (int) primeiroValor($stmt);
+    if ($capacidade < $maxLotacao) {
+        return 'Há aulas futuras nesta sala com ' . $maxLotacao . ' lugares: a capacidade não pode ser inferior.';
+    }
 
-        $stmt = $db->prepare('UPDATE Sala SET nome = ?, capacidade = ? WHERE id = ?');
-        $stmt->execute(array($nome, $capacidade, $idSala));
-        return null;
-    });
+    $stmt = $db->prepare('UPDATE Sala SET nome = ?, capacidade = ? WHERE id = ?');
+    $stmt->execute(array($nome, $capacidade, $idSala));
+    return null;
 }
 
 // $idSala null = retirar o equipamento da sala
@@ -417,7 +435,8 @@ function mudarSalaEquipamento($db, $idEquipamento, $idSala) {
         $stmt->execute(array($idSala));
         if (!$stmt->fetch()) return 'Sala inválida.';
     }
+    if (!equipamentoExiste($db, $idEquipamento)) return 'Equipamento não encontrado.';
     $stmt = $db->prepare('UPDATE Equipamento SET idSala = ? WHERE id = ?');
     $stmt->execute(array($idSala, $idEquipamento));
-    return $stmt->rowCount() > 0 ? null : 'Equipamento não encontrado.';
+    return null;
 }

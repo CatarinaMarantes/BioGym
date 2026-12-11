@@ -20,7 +20,8 @@ if (!preg_match('/^(08|09|1[0-9]|20):00$/', $inicio)) $erros[] = 'Hora inválida
 terminarSeErros($erros, $destino);
 
 // A sessão dura 1 hora: se começa às 09:00, acaba às 10:00
-$fim = sprintf('%02d:00', (int) substr($inicio, 0, 2) + 1);
+$horaFim = (int) substr($inicio, 0, 2) + 1;
+$fim = ($horaFim < 10 ? '0' : '') . $horaFim . ':00';
 
 try {
     $db = getDatabaseConnection();

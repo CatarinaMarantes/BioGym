@@ -75,36 +75,36 @@ if ($veioDosTreinadores) {
                     <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
                 </header>
 
-                <dl>
-                    <div>
-                        <dt>
+                <ul class="detalhes">
+                    <li>
+                        <strong>
                             <?php drawIconePainel('calendario'); ?>
                             Data
-                        </dt>
-                        <dd><time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></dd>
-                    </div>
-                    <div>
-                        <dt>
+                        </strong>
+                        <span><time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></span>
+                    </li>
+                    <li>
+                        <strong>
                             <?php drawIconePainel('relogio'); ?>
                             Horário
-                        </dt>
-                        <dd><?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></dd>
-                    </div>
-                    <div>
-                        <dt>
+                        </strong>
+                        <span><?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></span>
+                    </li>
+                    <li>
+                        <strong>
                             <?php drawIconePainel('perfil'); ?>
                             Treinador
-                        </dt>
-                        <dd><?= e($aula['treinador']) ?></dd>
-                    </div>
-                    <div>
-                        <dt>
+                        </strong>
+                        <span><?= e($aula['treinador']) ?></span>
+                    </li>
+                    <li>
+                        <strong>
                             <?php drawIconePainel('localizacao'); ?>
                             Sala
-                        </dt>
-                        <dd><?= e($aula['sala']) ?></dd>
-                    </div>
-                </dl>
+                        </strong>
+                        <span><?= e($aula['sala']) ?></span>
+                    </li>
+                </ul>
 
                 <footer>
                     <?php if ($aula['vagas'] > 0) { ?>

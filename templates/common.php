@@ -24,6 +24,7 @@ function drawHeader($titulo) { ?>
     <link rel="stylesheet" href="css/tables.css">
     <link rel="stylesheet" href="css/cards.css">
     <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/inicio.css">
     <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
@@ -48,7 +49,9 @@ function drawHeader($titulo) { ?>
                     <button type="submit" class="botao-secundario">Sair</button>
                 </form>
             <?php } else { ?>
+                <a href="index.php">Início</a>
                 <a href="aulas.php">Aulas</a>
+                <a href="treinadores.php">Treinadores</a>
                 <a href="login.php">Entrar</a>
                 <a href="registo.php">Registar</a>
             <?php } ?>
@@ -121,8 +124,18 @@ function nomeNivel($nivel) {
     return isset($niveis[$nivel]) ? $niveis[$nivel] : $nivel;
 }
 
-// Estado de uma sessão de PT: devolve array(texto, tipo)
-function estadoSessaoPT($estado) {
+// Estado de uma sessão de PT: devolve array(texto, tipo).
+// Aceita o estado ('PENDENTE', ...) ou a linha inteira da sessão; com a linha inteira,
+// um pedido que ninguém confirmou antes da hora aparece como «Sem resposta».
+function estadoSessaoPT($sessao) {
+    if (is_array($sessao)) {
+        if ($sessao['estado'] === 'PENDENTE' && dataHoraJaComecou($sessao['data'], $sessao['horaInicio'])) {
+            return array('Sem resposta', 'neutro');
+        }
+        $estado = $sessao['estado'];
+    } else {
+        $estado = $sessao;
+    }
     $estados = array(
         'PENDENTE'   => array('Pendente', 'aviso'),
         'CONFIRMADA' => array('Confirmada', 'sucesso'),
@@ -141,25 +154,12 @@ function estadoEquipamento($estado) {
     return isset($estados[$estado]) ? $estados[$estado] : array($estado, 'neutro');
 }
 
-// Fotografia de perfil, ou as iniciais do nome se o utilizador não tiver fotografia
+// Fotografia de perfil, ou um ícone de pessoa se o utilizador não tiver fotografia
 function drawAvatar($idUtilizador, $temFoto, $nome) {
     if ($temFoto) { ?>
 <img class="avatar" src="foto.php?id=<?= e($idUtilizador) ?>" alt="Fotografia de <?= e($nome) ?>" width="72" height="72">
-<?php } else {
-        // Iniciais do primeiro e do último nome (sem depender da extensão mbstring)
-        preg_match_all('/\p{L}+/u', $nome, $palavras);
-        $palavras = $palavras[0];
-        $iniciais = '';
-        if (!empty($palavras)) {
-            preg_match('/^./su', $palavras[0], $primeira);
-            $iniciais = $primeira[0];
-            if (count($palavras) > 1) {
-                preg_match('/^./su', end($palavras), $ultima);
-                $iniciais .= $ultima[0];
-            }
-            $iniciais = strtoupper($iniciais);
-        } ?>
-<span class="avatar" role="img" aria-label="Sem fotografia de <?= e($nome) ?>"><?= e($iniciais) ?></span>
+<?php } else { ?>
+<span class="avatar"><?php drawIconePainel('perfil'); ?></span>
 <?php }
 }
 
@@ -173,36 +173,20 @@ function drawNota($nome, $rotulo) { ?>
 </fieldset>
 <?php }
 
-// Cartão de ligação da dashboard
-function drawCartaoPainel($titulo, $url, $icone = 'perfil', $descricao = '') { ?>
-    <a href="<?= e($url) ?>" class="painel-cartao">
-
-        <span class="painel-icone">
-            <?php drawIconePainel($icone); ?>
-        </span>
-
-        <span class="painel-cartao-conteudo">
-            <strong><?= e($titulo) ?></strong>
-
-            <?php if ($descricao !== '') { ?>
-                <small><?= e($descricao) ?></small>
-            <?php } ?>
-        </span>
-
-        <span class="painel-seta" aria-hidden="true">
-            &rarr;
-        </span>
-
-    </a>
-<?php }
-
-// Separadores de uma página com várias secções (admin.php, treinador.php)
-function drawSeparadores($pagina, $seccoes, $atual) { ?>
-<nav class="separadores" aria-label="Secções">
-    <?php foreach ($seccoes as $chave => $s) { ?>
-        <a href="<?= e($pagina) ?>?sec=<?= e($chave) ?>"<?= $chave === $atual ? ' class="ativo" aria-current="page"' : '' ?>><?= e($s[0]) ?></a>
+// Topo das áreas de membro e de treinador: linha de navegação, título e descrição.
+// $ligacoes: array(url => texto). $atual: o url da página onde estamos
+function drawTopoArea($ligacoes, $atual, $titulo, $descricao) { ?>
+<nav class="navegacao-area">
+    <a href="dashboard.php" class="voltar">&larr; Início</a>
+    <?php foreach ($ligacoes as $url => $texto) { ?>
+        <a href="<?= e($url) ?>"<?= $url === $atual ? ' class="atual"' : '' ?>><?= e($texto) ?></a>
     <?php } ?>
 </nav>
+
+<header class="cabecalho-pagina">
+    <h1><?= e($titulo) ?></h1>
+    <p><?= e($descricao) ?></p>
+</header>
 <?php }
 
 // Lê o número da página pedida por GET (?pagina=), entre 1 e $totalPaginas
@@ -215,22 +199,26 @@ function paginaAtual($totalPaginas) {
 // (por exemplo, os filtros), para não se perderem ao mudar de página.
 function drawPaginacao($url, $parametros, $pagina, $totalPaginas) {
     if ($totalPaginas <= 1) return;
-    // Início das ligações, com os filtros já incluídos (ex.: aulas.php?nivel=INICIANTE&pagina=)
-    $parametros['pagina'] = '';
-    $ligacao = $url . '?' . http_build_query($parametros); ?>
-<nav class="paginacao" aria-label="Páginas">
+    // Início das ligações, com os filtros já incluídos (ex.: aulas.php?nivel=INICIANTE&pagina=).
+    // urlencode() codifica os valores escritos pelo utilizador para poderem ir no URL.
+    $ligacao = $url . '?';
+    foreach ($parametros as $nome => $valor) {
+        $ligacao .= $nome . '=' . urlencode($valor) . '&';
+    }
+    $ligacao .= 'pagina='; ?>
+<nav class="paginacao">
     <?php if ($pagina > 1) { ?>
-        <a href="<?= e($ligacao . ($pagina - 1)) ?>" rel="prev">&larr; Anterior</a>
+        <a href="<?= e($ligacao . ($pagina - 1)) ?>">&larr; Anterior</a>
     <?php } ?>
     <?php for ($p = 1; $p <= $totalPaginas; $p++) { ?>
         <?php if ($p === $pagina) { ?>
-            <span aria-current="page"><?= $p ?></span>
+            <span class="atual"><?= $p ?></span>
         <?php } else { ?>
             <a href="<?= e($ligacao . $p) ?>"><?= $p ?></a>
         <?php } ?>
     <?php } ?>
     <?php if ($pagina < $totalPaginas) { ?>
-        <a href="<?= e($ligacao . ($pagina + 1)) ?>" rel="next">Seguinte &rarr;</a>
+        <a href="<?= e($ligacao . ($pagina + 1)) ?>">Seguinte &rarr;</a>
     <?php } ?>
 </nav>
 <?php }

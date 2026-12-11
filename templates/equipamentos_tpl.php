@@ -8,7 +8,6 @@
 
     <section class="tabela-scroll">
         <table class="tabela">
-            <caption>Equipamentos do ginásio</caption>
             <thead>
                 <tr>
                     <th>Equipamento</th>
