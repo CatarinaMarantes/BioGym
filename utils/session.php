@@ -11,13 +11,14 @@ date_default_timezone_set('Europe/Lisbon'); // para date() dar a hora de Portuga
 // Proteção contra CSRF (como nos slides de segurança): cada sessão recebe um token
 // aleatório, que vai escondido em todos os formulários. Um site atacante não conhece
 // o token, por isso não consegue fazer pedidos em nome do utilizador.
-if (!isset($_SESSION['csrf'])) {
-    $_SESSION['csrf'] = bin2hex(openssl_random_pseudo_bytes(32));
+if (empty($_SESSION['csrf'])) {
+    $_SESSION['csrf'] = bin2hex(random_bytes(32));
 }
 
 // Termina o pedido se o token CSRF enviado não coincidir com o da sessão
 function verificarCsrf() {
-    if (!isset($_POST['csrf']) || $_SESSION['csrf'] !== $_POST['csrf']) {
+    if (!isset($_POST['csrf']) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
+        http_response_code(403);
         die('Pedido inválido.');
     }
 }
