@@ -237,6 +237,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - O calendário de marcação de PT só oferece blocos de 1 hora livres: usa as mesmas verificações de sobreposição do treinador e do membro que a marcação (`treinadorOcupado()` e `membroOcupado()`).
 - Só se apaga uma sala que nunca teve aulas (as aulas antigas continuam a apontar para ela); os equipamentos que lá estavam passam para o armazém.
 - Não há duas modalidades com o mesmo nome; uma modalidade não se apaga, porque as aulas e as certificações antigas continuam a usá-la.
+- Um treinador só altera o nível e a lotação das suas próprias aulas, e só antes de começarem; as regras de lotação são as mesmas da administração (`editarAula`). Só o administrador cancela aulas.
 
 ---
 
@@ -299,10 +300,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - [x] Página inicial pública e página de treinadores visível sem sessão
 - [x] Calendário semanal de marcação de PT, com blocos de 1 hora e os horários ocupados do treinador e do membro já excluídos
 - [x] Gestão de modalidades pelo administrador (criar e editar)
-
-### Fora do âmbito
-
-- [ ] Recuperação de palavra-passe por email (exigiria um servidor de email, que a imagem Docker não tem)
+- [x] Edição das próprias aulas pelo treinador: botão «Editar» nas aulas futuras para alterar o nível e a lotação (a sala, a data, o horário e o cancelamento continuam a ser do administrador)
 
 ---
 

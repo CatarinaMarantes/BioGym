@@ -7,6 +7,7 @@ require_once __DIR__ . '/templates/common.php';
 
 requerPapel('TREINADOR');
 $separador = 'treinador_aulas.php';
+$editar = getInt('editar'); // id da aula cujo formulário de edição está aberto (0 = nenhum)
 
 $error_msg = null;
 try {

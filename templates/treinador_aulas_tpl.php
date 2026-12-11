@@ -13,7 +13,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <section class="grelha-aulas">
             <?php foreach ($lista as $aula) {
                 $inscritos = $inscritosPorAula[$aula['id']]; ?>
-                <article class="cartao-aula">
+                <article class="cartao-aula" id="aula-<?= e($aula['id']) ?>">
                     <?php drawIlustracaoAula($aula['modalidade']); ?>
                     <header>
                         <h3><?= e($aula['modalidade']) ?></h3>
@@ -45,6 +45,28 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                         <?php } ?>
                     </ul>
                     <footer>
+                        <?php if (!aulaJaComecou($aula) && !$aula['cancelada']) { ?>
+                            <?php if ($aula['id'] == $editar) { ?>
+                                <!-- Editar a aula: só o nível e a lotação (a sala e o horário são do administrador) -->
+                                <form action="actions/action_treinador_editar_aula.php" method="post">
+                                    <?php drawCsrf(); ?>
+                                    <input type="hidden" name="idAula" value="<?= e($aula['id']) ?>">
+                                    <label for="nivel">Nível</label>
+                                    <select id="nivel" name="nivel" required>
+                                        <?php foreach (array('INICIANTE', 'INTERMEDIO', 'AVANCADO') as $n) { ?>
+                                            <option value="<?= e($n) ?>"<?= $aula['nivel'] === $n ? ' selected' : '' ?>><?= e(nomeNivel($n)) ?></option>
+                                        <?php } ?>
+                                    </select>
+                                    <label for="lotacao">Lotação (máx. <?= e($aula['capacidadeSala']) ?>)</label>
+                                    <input type="number" id="lotacao" name="lotacao" value="<?= e($aula['lotacao']) ?>"
+                                        min="<?= max(1, count($inscritos)) ?>" max="<?= e($aula['capacidadeSala']) ?>" required>
+                                    <button type="submit" class="botao">Guardar alterações</button>
+                                </form>
+                                <p><a href="treinador_aulas.php#aula-<?= e($aula['id']) ?>">Cancelar</a></p>
+                            <?php } else { ?>
+                                <a href="treinador_aulas.php?editar=<?= e($aula['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Editar</a>
+                            <?php } ?>
+                        <?php } ?>
                         <?php if (empty($inscritos)) { ?>
                             <p class="nota-tabela">Sem membros inscritos.</p>
                         <?php } else { ?>
@@ -55,7 +77,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                             <ul class="lista-inscritos">
                                 <?php foreach ($inscritos as $m) { ?>
                                     <li>
-                                        <?= e($m['nome']) ?> · <?= e($m['telemovel']) ?>
+                                        <?= e($m['nome']) ?>
                                         <?php if ($registaPresencas) { ?>
                                             <span class="presenca">
                                                 <?php if ($m['presente'] === null) {

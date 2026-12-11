@@ -141,7 +141,7 @@ function getAulasTreinador($db, $idTreinador) {
 // Membros com inscrição ativa numa aula
 function getInscritosAula($db, $idAula) {
     $stmt = $db->prepare("
-        SELECT Utilizador.id, Utilizador.nome, Utilizador.email, Utilizador.telemovel,
+        SELECT Utilizador.id, Utilizador.nome,
                Inscricao.presente
         FROM Inscricao
         JOIN Utilizador ON Inscricao.idMembro = Utilizador.id
