@@ -218,6 +218,7 @@ As regras que envolvem mais do que uma tabela são garantidas em PHP, como nas a
 Algumas regras não podem ser impostas apenas com restrições SQL e são verificadas no código:
 
 - Um utilizador registado tem sempre pelo menos um papel (o registo cria `Utilizador` e logo a seguir `Membro`).
+- Só se registam membros com pelo menos 16 anos: a data de nascimento tem de ser válida e não pode ser posterior à data de há 16 anos (`actions/action_registo.php`; o campo do formulário tem o mesmo limite em `max`). Não é um `CHECK` em SQL porque o SQLite não permite `date('now')` em restrições `CHECK`, já que o resultado muda com o dia.
 - As vagas disponíveis de uma aula são derivadas: `lotacao` menos as inscrições com estado `ATIVA`.
 - O número de inscrições ativas numa aula não pode exceder a lotação.
 - A lotação de uma aula não pode exceder a capacidade da sala, e a capacidade de uma sala não pode descer abaixo da lotação das aulas futuras que lá decorrem.

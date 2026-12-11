@@ -19,10 +19,15 @@ if ($nome === '') $erros[] = 'O nome é obrigatório.';
 // Email: texto sem espaços, um @, e um domínio com pelo menos um ponto (ex.: ana@gmail.com)
 if (!preg_match('/^[^@\s]+@[^@\s]+\.[^@\s]+$/', $email)) $erros[] = 'Email inválido.';
 if (!preg_match('/^9[0-9]{8}$/', $telemovel)) $erros[] = 'O telemóvel deve ter 9 dígitos e começar por 9.';
-if (!dataValida($dataNascimento) || $dataNascimento > date('Y-m-d')) $erros[] = 'Data de nascimento inválida.';
+// Idade mínima para ser membro: quem nasceu depois desta data ainda não tem 16 anos
+$dataLimite = date('Y-m-d', strtotime('-16 years'));
+if (!dataValida($dataNascimento)) {
+    $erros[] = 'Data de nascimento inválida.';
+} elseif ($dataNascimento > $dataLimite) {
+    $erros[] = 'Tens de ter pelo menos 16 anos para te registares.';
+}
 if (strlen($password) < 8) $erros[] = 'A palavra-passe deve ter pelo menos 8 caracteres.';
 if ($password !== $confirmacao) $erros[] = 'As palavras-passe não coincidem.';
-
 if (empty($erros)) {
     try {
         $db = getDatabaseConnection();
