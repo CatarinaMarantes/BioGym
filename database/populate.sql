@@ -5,7 +5,7 @@
 --
 -- As datas de aulas, inscrições, sessões e avaliações são relativas ao dia
 -- em que a base de dados é criada (init.php): há sempre aulas já decorridas
--- (para testar avaliações) e aulas futuras até três meses depois.
+-- (para testar avaliações) e aulas futuras até quatro semanas depois.
 
 -- Utilizadores
 INSERT INTO Utilizador (id, nome, email, telemovel, passwordHash, fotografia, biografia, dataRegisto, ativo) VALUES

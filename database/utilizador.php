@@ -273,7 +273,7 @@ function temFotografia($db, $idUtilizador) {
     return (bool) $stmt->fetchColumn();
 }
 
-// Perfis públicos dos treinadores ativos, com certificações validadas e avaliação média
+
 // Perfis dos treinadores ativos, com as modalidades validadas e a avaliação média.
 // $pesquisa: parte do nome (opcional). $idModalidade: só quem tem certificação
 // validada nessa modalidade (0 = todas). $ordem: 'nome' ou 'avaliacao'.

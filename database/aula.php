@@ -289,7 +289,6 @@ function getModalidades($db) {
     return $db->query('SELECT id, nome FROM Modalidade ORDER BY nome')->fetchAll();
 }
 
-
 // Para a página de administração: cada modalidade com o número de aulas
 // e de treinadores com certificação validada
 function getModalidadesComTotais($db) {
