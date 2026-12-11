@@ -19,7 +19,7 @@ O BioGym é um website de gestão de um ginásio com três tipos de utilizadores
 
 - **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training num calendário semanal que só mostra os horários livres do treinador; acompanham as suas avaliações físicas e o plano de treino.
 - **Treinadores** — veem as suas aulas e os membros inscritos, registam as presenças, gerem as sessões de PT, registam avaliações físicas, criam planos de treino e registam as suas certificações.
-- **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem modalidades, salas e equipamentos (estado e localização) e validam ou rejeitam as certificações dos treinadores.
+- **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem modalidades, salas e equipamentos (criar, editar e apagar; estado e localização dos equipamentos) e validam ou rejeitam as certificações dos treinadores.
 
 Um utilizador pode acumular vários papéis (por exemplo, ser treinador e membro ao mesmo tempo), mas tem sempre pelo menos um.
 
@@ -146,7 +146,14 @@ html/
 │   ├── connection.php   Ligação PDO (cria a base de dados na primeira visita)
 │   ├── utilizador.php   Utilizadores, papéis, contas ativas/desativadas, perfil e fotografia
 │   ├── aula.php         Aulas, inscrições, avaliação de aulas, criar/editar/cancelar aulas
-│   └── gestao.php       Horários, personal training, avaliações, planos, certificações, salas e equipamentos
+│   ├── modalidade.php   Modalidades
+│   ├── horario.php      Horário de abertura do ginásio e sobreposições de horários
+│   ├── sessao_pt.php    Sessões de personal training
+│   ├── plano.php        Planos de treino e os seus exercícios
+│   ├── avaliacao.php    Avaliações físicas
+│   ├── certificacao.php Certificações dos treinadores
+│   ├── sala.php         Salas
+│   └── equipamento.php  Equipamentos
 └── utils/session.php    Sessão, CSRF, permissões e validação de dados
 ```
 
@@ -216,7 +223,8 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - A lotação de uma aula não pode exceder a capacidade da sala, e a capacidade de uma sala não pode descer abaixo da lotação das aulas futuras que lá decorrem.
 - O treinador regista as presenças das suas aulas depois de elas começarem; uma presença é definitiva, mas uma falta pode ser corrigida. O treinador não vê quem avaliou a aula: as avaliações e os comentários são anónimos.
 - Um membro só pode avaliar (uma vez) aulas que já terminaram e a que esteve presente; as notas vão de 1 a 5.
-- Uma sala ou um treinador não podem ter duas aulas/sessões sobrepostas, e um membro não pode ter duas atividades sobrepostas (`database/gestao.php`).
+- Uma sala ou um treinador não podem ter duas aulas/sessões sobrepostas, e um membro não pode ter duas atividades sobrepostas (`database/horario.php`).
+- As aulas decorrem dentro do horário de abertura do ginásio, das 07:00 às 22:00 (`dentroDoHorario()`, em `database/horario.php`). As sessões de PT já só podem ser marcadas das 08:00 às 21:00, pelo calendário.
 - Um treinador só pode dar aulas de modalidades em que tem certificação validada.
 - Só se pode inscrever ou cancelar uma aula que ainda não começou; um treinador não se pode inscrever nas suas próprias aulas.
 - Um membro que cancele uma inscrição pode voltar a inscrever-se (a inscrição cancelada é reativada, porque a chave é `(idMembro, idAula)`).
@@ -227,6 +235,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física, e só se o plano tiver pelo menos um exercício.
 - O nome e os papéis de quem tem sessão iniciada são relidos da base de dados em cada pedido (`atualizarSessao()`), por isso uma mudança de papéis vale logo, sem novo login.
 - O calendário de marcação de PT só oferece blocos de 1 hora livres: usa as mesmas verificações de sobreposição do treinador e do membro que a marcação (`treinadorOcupado()` e `membroOcupado()`).
+- Só se apaga uma sala que nunca teve aulas (as aulas antigas continuam a apontar para ela); os equipamentos que lá estavam passam para o armazém.
 - Não há duas modalidades com o mesmo nome; uma modalidade não se apaga, porque as aulas e as certificações antigas continuam a usá-la.
 
 ---
@@ -341,6 +350,8 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 26. Organização como nas aulas: as áreas de treinador e de administração passaram a ter uma página por secção, com o HTML em templates, e `action_gestao.php` foi dividido num ficheiro por operação, cada um com `try/catch`. Um pedido de PT que chega à hora sem resposta passa para o histórico como «Sem resposta».
 27. Revisão para usar só o que foi dado nas aulas: página inicial pública, treinadores visíveis sem sessão, avaliação de aulas numa página própria; CSS, HTML, SQL e PHP sem funcionalidades que não constam dos slides nem dos exemplos (por exemplo `box-shadow`, `<details>`, `GROUP_CONCAT`, `COALESCE`, transações e funções anónimas).
 28. Horários de quem é treinador e membro ao mesmo tempo: a verificação de sobreposições passa a contar os dois papéis da mesma pessoa (uma aula em que está inscrita bloqueia esse horário para dar aulas ou PT, e vice-versa).
+29. Funções de base de dados num ficheiro por entidade, como nos exemplos das aulas (`database/category.php`, `database/product.php`): `database/gestao.php` foi dividido em `horario.php`, `sessao_pt.php`, `plano.php`, `avaliacao.php`, `certificacao.php`, `sala.php` e `equipamento.php`, e as modalidades passaram de `aula.php` para `modalidade.php`.
+30. Melhorias na administração: telemóvel na lista de utilizadores; equipamentos numa tabela simples (nome, sala, estado) com «Editar» (nome, estado e sala num só formulário) e «Apagar»; apagar salas sem aulas; horário de abertura do ginásio (07:00–22:00) para as aulas.
 
 ---
 

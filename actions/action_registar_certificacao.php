@@ -2,7 +2,7 @@
 // O treinador regista uma certificação (fica por validar até um administrador a aprovar)
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
-require_once __DIR__ . '/../database/gestao.php';
+require_once __DIR__ . '/../database/certificacao.php';
 
 iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador
 

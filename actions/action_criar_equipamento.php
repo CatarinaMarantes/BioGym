@@ -2,7 +2,7 @@
 // O administrador acrescenta um equipamento (numa sala ou em armazém)
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
-require_once __DIR__ . '/../database/gestao.php';
+require_once __DIR__ . '/../database/equipamento.php';
 
 iniciarAction('ADMIN'); // só por POST, com token CSRF e papel de administrador
 

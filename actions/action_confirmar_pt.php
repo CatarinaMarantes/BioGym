@@ -2,7 +2,7 @@
 // O treinador confirma um pedido de sessão de personal training
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
-require_once __DIR__ . '/../database/gestao.php';
+require_once __DIR__ . '/../database/sessao_pt.php';
 
 iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador
 

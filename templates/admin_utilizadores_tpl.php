@@ -11,6 +11,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
                 <tr>
                     <th>Nome</th>
                     <th>Email</th>
+                    <th>Telemóvel</th>
                     <th>Registo</th>
                     <th>Papéis</th>
                     <th>Treinador</th>
@@ -23,6 +24,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
                     <tr>
                         <td><?= e($u['nome']) ?></td>
                         <td><?= e($u['email']) ?></td>
+                        <td><?= e($u['telemovel']) ?></td>
                         <td><time datetime="<?= e($u['dataRegisto']) ?>"><?= formatarData($u['dataRegisto']) ?></time></td>
                         <td>
                             <?php if ($u['membro']) drawEstado('Membro', 'neutro'); ?>
@@ -62,10 +64,4 @@ include __DIR__ . '/admin_separadores_tpl.php';
             </tbody>
         </table>
     </div>
-    <p class="nota-tabela">
-        Todos os utilizadores têm de ter pelo menos um papel. Um treinador com aulas, sessões,
-        certificações, avaliações ou planos de treino não pode deixar de o ser. Uma conta desativada não
-        consegue iniciar sessão: as inscrições e sessões futuras de um membro são canceladas, e um
-        treinador só pode ser desativado sem aulas nem sessões futuras.
-    </p>
 </section>

@@ -1,5 +1,5 @@
 <?php
-require_once __DIR__ . '/gestao.php';
+require_once __DIR__ . '/horario.php';
 require_once __DIR__ . '/utilizador.php';
 
 // Consulta base das aulas, com a modalidade, a sala, o treinador e as contagens de inscrições.
@@ -301,69 +301,6 @@ function avaliarAula($db, $idMembro, $idAula, $notaAula, $notaTreinador, $coment
 // Gestão de aulas (administração)
 // ---------------------------------------------------------------------
 
-function getModalidades($db) {
-    $stmt = $db->prepare('SELECT id, nome FROM Modalidade ORDER BY nome');
-    $stmt->execute();
-    return $stmt->fetchAll();
-}
-
-// Para a página de administração: cada modalidade com o número de aulas
-// e de treinadores com certificação validada
-function getModalidadesComTotais($db) {
-    // Cada subconsulta conta, por modalidade, as aulas e os treinadores com certificação validada
-    $stmt = $db->prepare('
-        SELECT Modalidade.id, Modalidade.nome, Modalidade.descricao,
-               Aulas.totalAulas, Treinadores.totalTreinadores
-        FROM Modalidade
-        LEFT JOIN (
-            SELECT idModalidade, COUNT(*) AS totalAulas FROM Aula GROUP BY idModalidade
-        ) AS Aulas ON Aulas.idModalidade = Modalidade.id
-        LEFT JOIN (
-            SELECT idModalidade, COUNT(DISTINCT idTreinador) AS totalTreinadores
-            FROM Certificacao WHERE validada = 1 GROUP BY idModalidade
-        ) AS Treinadores ON Treinadores.idModalidade = Modalidade.id
-        ORDER BY Modalidade.nome
-    ');
-    $stmt->execute();
-    $modalidades = $stmt->fetchAll();
-
-    // Sem aulas ou sem treinadores, o LEFT JOIN dá NULL: passa a 0
-    foreach ($modalidades as $i => $m) {
-        if ($m['totalAulas'] === null) $modalidades[$i]['totalAulas'] = 0;
-        if ($m['totalTreinadores'] === null) $modalidades[$i]['totalTreinadores'] = 0;
-    }
-    return $modalidades;
-}
-
-function getModalidade($db, $id) {
-    $stmt = $db->prepare('SELECT * FROM Modalidade WHERE id = ?');
-    $stmt->execute(array($id));
-    return $stmt->fetch();
-}
-
-// Devolve null se correu bem ou o texto do erro
-function criarModalidade($db, $nome, $descricao) {
-    $stmt = $db->prepare('SELECT 1 FROM Modalidade WHERE nome = ?');
-    $stmt->execute(array($nome));
-    if ($stmt->fetch()) return 'Já existe uma modalidade com esse nome.';
-
-    $stmt = $db->prepare('INSERT INTO Modalidade (nome, descricao) VALUES (?, ?)');
-    $stmt->execute(array($nome, $descricao === '' ? null : $descricao));
-    return null;
-}
-
-function editarModalidade($db, $id, $nome, $descricao) {
-    if (!getModalidade($db, $id)) return 'A modalidade não existe.';
-
-    $stmt = $db->prepare('SELECT 1 FROM Modalidade WHERE nome = ? AND id <> ?');
-    $stmt->execute(array($nome, $id));
-    if ($stmt->fetch()) return 'Já existe uma modalidade com esse nome.';
-
-    $stmt = $db->prepare('UPDATE Modalidade SET nome = ?, descricao = ? WHERE id = ?');
-    $stmt->execute(array($nome, $descricao === '' ? null : $descricao, $id));
-    return null;
-}
-
 // Validação comum a criar e editar uma aula. $c: modalidade, sala, treinador, data, inicio,
 // fim, nivel, lotacao. $ignorarAula: id da aula que está a ser editada (0 ao criar).
 // Devolve null se estiver tudo bem ou o texto do erro.
@@ -380,6 +317,8 @@ function validarAula($db, $c, $ignorarAula) {
     if (!treinadorExiste($db, $c['treinador'])) return 'Treinador inválido.';
     $treinador = getUtilizadorPorId($db, $c['treinador']);
     if (!$treinador['ativo']) return 'O treinador escolhido tem a conta desativada.';
+
+    if (!dentroDoHorario($c['inicio'], $c['fim'])) return 'A aula tem de ser dentro do horário do ginásio (07:00 às 22:00).';
 
     if ($c['lotacao'] < 1) return 'A lotação deve ser pelo menos 1.';
     if ($c['lotacao'] > $capacidade) return 'A lotação (' . $c['lotacao'] . ') não pode exceder a capacidade da sala (' . $capacidade . ').';

@@ -2,7 +2,7 @@
 // O administrador muda o nome ou a descrição de uma modalidade
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
-require_once __DIR__ . '/../database/aula.php';
+require_once __DIR__ . '/../database/modalidade.php';
 
 iniciarAction('ADMIN'); // só por POST, com token CSRF e papel de administrador
 

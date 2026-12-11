@@ -2,7 +2,7 @@
 // O administrador valida uma certificação de um treinador
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
-require_once __DIR__ . '/../database/gestao.php';
+require_once __DIR__ . '/../database/certificacao.php';
 
 iniciarAction('ADMIN'); // só por POST, com token CSRF e papel de administrador
 

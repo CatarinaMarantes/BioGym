@@ -2,7 +2,8 @@
 // Administração: salas e equipamentos
 require_once __DIR__ . '/utils/session.php';
 require_once __DIR__ . '/database/connection.php';
-require_once __DIR__ . '/database/gestao.php';
+require_once __DIR__ . '/database/sala.php';
+require_once __DIR__ . '/database/equipamento.php';
 require_once __DIR__ . '/templates/common.php';
 
 requerPapel('ADMIN');
@@ -20,6 +21,12 @@ try {
     $editarSala = null;
     if (getInt('editar_sala') > 0) {
         $editarSala = getSala($db, getInt('editar_sala'));
+    }
+
+    // ?editar_equipamento=ID mostra o formulário já preenchido com esse equipamento
+    $editarEquipamento = null;
+    if (getInt('editar_equipamento') > 0) {
+        $editarEquipamento = getEquipamento($db, getInt('editar_equipamento'));
     }
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as salas e os equipamentos.';

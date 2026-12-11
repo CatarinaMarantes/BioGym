@@ -80,11 +80,11 @@ if (!$edita) $v['nivel'] = 'INICIANTE';
                 </p>
                 <p>
                     <label for="horaInicio">Hora de início</label>
-                    <input type="time" id="horaInicio" name="horaInicio" value="<?= e($v['horaInicio']) ?>" required<?= $bloqueado ? ' readonly' : '' ?>>
+                    <input type="time" id="horaInicio" name="horaInicio" min="07:00" max="22:00" value="<?= e($v['horaInicio']) ?>" required<?= $bloqueado ? ' readonly' : '' ?>>
                 </p>
                 <p>
                     <label for="horaFim">Hora de fim</label>
-                    <input type="time" id="horaFim" name="horaFim" value="<?= e($v['horaFim']) ?>" required<?= $bloqueado ? ' readonly' : '' ?>>
+                    <input type="time" id="horaFim" name="horaFim" min="07:00" max="22:00" value="<?= e($v['horaFim']) ?>" required<?= $bloqueado ? ' readonly' : '' ?>>
                 </p>
             </fieldset>
 

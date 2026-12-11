@@ -2,7 +2,7 @@
 // O treinador regista uma avaliação física de um membro e atribui-lhe um plano de treino
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
-require_once __DIR__ . '/../database/gestao.php';
+require_once __DIR__ . '/../database/avaliacao.php';
 
 iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador
 

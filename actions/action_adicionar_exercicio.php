@@ -2,7 +2,7 @@
 // O treinador acrescenta um exercício no fim de um plano seu
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
-require_once __DIR__ . '/../database/gestao.php';
+require_once __DIR__ . '/../database/plano.php';
 
 iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador
 

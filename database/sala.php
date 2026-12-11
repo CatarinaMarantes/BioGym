@@ -1,0 +1,68 @@
+<?php
+// Funções de base de dados das salas (tabela Sala).
+
+function getSalas($db) {
+    $stmt = $db->prepare('
+        SELECT Sala.id, Sala.nome, Sala.capacidade, COUNT(Equipamento.id) AS totalEquipamentos
+        FROM Sala
+        LEFT JOIN Equipamento ON Equipamento.idSala = Sala.id
+        GROUP BY Sala.id
+        ORDER BY Sala.nome
+    ');
+    $stmt->execute();
+    return $stmt->fetchAll();
+}
+
+function getSala($db, $idSala) {
+    $stmt = $db->prepare('SELECT * FROM Sala WHERE id = ?');
+    $stmt->execute(array($idSala));
+    return $stmt->fetch();
+}
+
+function criarSala($db, $nome, $capacidade) {
+    $stmt = $db->prepare('SELECT 1 FROM Sala WHERE nome = ?');
+    $stmt->execute(array($nome));
+    if ($stmt->fetch()) return 'Já existe uma sala com esse nome.';
+
+    $stmt = $db->prepare('INSERT INTO Sala (nome, capacidade) VALUES (?, ?)');
+    $stmt->execute(array($nome, $capacidade));
+    return null;
+}
+
+function editarSala($db, $idSala, $nome, $capacidade) {
+    if (!getSala($db, $idSala)) return 'A sala não existe.';
+
+    $stmt = $db->prepare('SELECT 1 FROM Sala WHERE nome = ? AND id <> ?');
+    $stmt->execute(array($nome, $idSala));
+    if ($stmt->fetch()) return 'Já existe uma sala com esse nome.';
+
+    // Não deixar baixar a capacidade abaixo da lotação das aulas futuras (regra do validarAula)
+    $stmt = $db->prepare('SELECT MAX(lotacao) FROM Aula WHERE idSala = ? AND cancelada = 0 AND data >= ?');
+    $stmt->execute(array($idSala, date('Y-m-d')));
+    $maxLotacao = (int) primeiroValor($stmt);
+    if ($capacidade < $maxLotacao) {
+        return 'Há aulas futuras nesta sala com ' . $maxLotacao . ' lugares: a capacidade não pode ser inferior.';
+    }
+
+    $stmt = $db->prepare('UPDATE Sala SET nome = ?, capacidade = ? WHERE id = ?');
+    $stmt->execute(array($nome, $capacidade, $idSala));
+    return null;
+}
+
+// Apaga uma sala. Só é possível se nunca teve aulas: as aulas (mesmo as antigas) apontam
+// para a sala (chave estrangeira Aula.idSala). Os equipamentos que lá estavam passam para o
+// armazém (idSala a NULL), senão a chave estrangeira Equipamento.idSala impediria o DELETE.
+function apagarSala($db, $idSala) {
+    if (!getSala($db, $idSala)) return 'A sala não existe.';
+
+    $stmt = $db->prepare('SELECT 1 FROM Aula WHERE idSala = ?');
+    $stmt->execute(array($idSala));
+    if ($stmt->fetch()) return 'Não é possível apagar uma sala que já tem aulas.';
+
+    $stmt = $db->prepare('UPDATE Equipamento SET idSala = NULL WHERE idSala = ?');
+    $stmt->execute(array($idSala));
+
+    $stmt = $db->prepare('DELETE FROM Sala WHERE id = ?');
+    $stmt->execute(array($idSala));
+    return null;
+}
