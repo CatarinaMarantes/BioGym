@@ -1,0 +1,171 @@
+/* BioGym — página inicial pública (index.php) */
+
+/* Banner com o logótipo, a frase principal e os números do ginásio */
+.inicio-hero {
+    padding: 48px 40px 32px;
+    margin-bottom: 48px;
+    border-radius: 16px;
+    background: var(--cor-principal);
+    color: var(--cor-texto-claro);
+    text-align: center;
+}
+
+.inicio-logo {
+    width: 420px;
+    max-width: 100%;
+    height: auto;
+    margin: -20px auto 0;
+    display: block;
+}
+
+.inicio-hero h1 {
+    max-width: 700px;
+    margin: 0 auto 16px;
+    font-size: 36px;
+    color: var(--cor-texto-claro);
+}
+
+.inicio-hero > p {
+    max-width: 600px;
+    margin: 0 auto 28px;
+    font-size: 17px;
+    color: var(--cor-texto-claro-suave);
+}
+
+.inicio-hero .acoes {
+    justify-content: center;
+}
+
+/* Botão branco com contorno, para o fundo azul-escuro */
+.inicio-hero .botao-claro {
+    display: inline-block;
+    padding: 0.7em 1.2em;
+    border: 2px solid var(--cor-texto-claro);
+    border-radius: 6px;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--cor-texto-claro);
+    text-decoration: none;
+}
+
+.inicio-hero .botao-claro:hover {
+    background: var(--cor-texto-claro);
+    color: var(--cor-principal);
+}
+
+.inicio-numeros {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 40px 0 0;
+    padding: 28px 0 0;
+    border-top: 1px solid var(--cor-principal-clara);
+    list-style-type: none;
+}
+
+/* O número aparece por cima do texto */
+.inicio-numeros li {
+    display: flex;
+    flex-direction: column-reverse;
+}
+
+.inicio-numeros strong {
+    font-weight: normal;
+    font-size: 13px;
+    color: var(--cor-texto-claro-suave);
+}
+
+.inicio-numeros span {
+    margin: 0 0 4px;
+    font-size: 28px;
+    font-weight: bold;
+    color: var(--cor-destaque);
+}
+
+/* Três passos numerados */
+.inicio-passos {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 16px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.inicio-passos li {
+    padding: 24px;
+    background: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+}
+
+.inicio-passos .passo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    margin-bottom: 14px;
+    border-radius: 50%;
+    background: var(--cor-destaque);
+    color: var(--cor-principal);
+    font-weight: bold;
+}
+
+.inicio-passos strong {
+    color: var(--cor-principal);
+    font-size: 17px;
+}
+
+.inicio-passos p {
+    margin: 8px 0 0;
+    color: var(--cor-texto-suave);
+    font-size: 14px;
+}
+
+/* Lista das modalidades */
+.inicio-modalidades {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 16px 0 0;
+    padding: 0;
+    list-style-type: none;
+}
+
+.inicio-modalidades li {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 18px;
+    background: var(--cor-cartao);
+    border: 1px solid var(--cor-borda);
+    border-left: 4px solid var(--cor-destaque);
+    border-radius: 8px;
+}
+
+.inicio-modalidades strong {
+    color: var(--cor-principal);
+}
+
+.inicio-modalidades span {
+    font-size: 13px;
+    color: var(--cor-texto-suave);
+}
+
+/* Convite final para criar conta */
+.inicio-final {
+    padding: 40px;
+    border-radius: 16px;
+    background: var(--cor-destaque-fundo);
+    text-align: center;
+}
+
+.inicio-final h2 {
+    margin: 0 0 8px;
+}
+
+.inicio-final p {
+    margin: 0 0 20px;
+    color: var(--cor-texto-suave);
+}

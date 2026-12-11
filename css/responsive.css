@@ -6,11 +6,11 @@
 
 @media (max-width: 950px) {
     .painel-cinco {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: 1fr 1fr 1fr;
     }
 
     .grelha-aulas {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr 1fr;
     }
 }
 
@@ -28,7 +28,7 @@
     }
 
     .painel-area {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns: 1fr 1fr;
     }
 }
 

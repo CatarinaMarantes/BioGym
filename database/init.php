@@ -1,14 +1,16 @@
 <?php
-// constante nativa do PHP que indica que o script está a ser executado no terminal
-if (PHP_SAPI !== 'cli') {
-    http_response_code(403); // Forbidden
-    exit('Acesso proibido.'); // impede que um visitante apague e reinicie a base de dados do site
-}
+// (Re)cria a base de dados a partir de create.sql e populate.sql. Só corre na linha de comandos:
+//   docker exec -u www-data BioGym php /var/www/html/database/init.php
+// PHP_SAPI vale 'cli' quando o script é corrido no terminal; pelo browser, o script pára logo,
+// para que um visitante não consiga apagar a base de dados do site.
+if (PHP_SAPI !== 'cli') die('Acesso proibido.');
 
-$path = __DIR__ . '/biogym.db'; // garante que o script funciona independentemente da pasta de onde o comando é chamado
-if (file_exists($path)) unlink($path); // Se o ficheiro biogym.db já existir, unlink($path) apaga-o do disco para garantir uma criação limpa sem dados residuais
+$path = __DIR__ . '/biogym.db';
+if (file_exists($path)) unlink($path); // apaga a base de dados antiga
 
 require_once __DIR__ . '/connection.php';
-$db = getDatabaseConnection(); // como o ficheiro foi apagado, cria a base de dados de novo (ver connection.php)
+$db = getDatabaseConnection(); // como o ficheiro foi apagado, cria a base de dados de novo
 
-echo 'Base de dados criada. Utilizadores: ' . $db->query('SELECT COUNT(*) FROM Utilizador')->fetchColumn(); // extrai diretamente o valor da primeira coluna da primeira linha (o número total de utilizadores) e imprime a mensagem de confirmação no terminal.
+$stmt = $db->prepare('SELECT COUNT(*) AS total FROM Utilizador');
+$stmt->execute();
+echo 'Base de dados criada. Utilizadores: ' . $stmt->fetch()['total'] . "\n";

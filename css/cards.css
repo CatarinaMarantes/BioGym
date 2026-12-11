@@ -8,7 +8,7 @@
 
 .grelha-aulas {
     display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr;
     gap: 22px;
 }
 
@@ -19,13 +19,12 @@
     background: var(--cor-cartao);
     border: 1px solid var(--cor-borda);
     border-radius: 12px;
-    box-shadow: 0 4px 16px var(--cor-sombra);
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    transition: border-color 0.2s;
 }
 
+/* Com o rato em cima, a borda fica verde */
 .cartao-aula:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px var(--cor-sombra-forte);
+    border-color: var(--cor-destaque);
 }
 
 /* Faixa com o ícone da modalidade (drawIlustracaoAula) */
@@ -41,7 +40,6 @@
 .aula-ilustracao svg {
     width: 48px;
     height: 48px;
-    stroke-width: 1.3;
 }
 
 /* Título e nível: o nível aparece por cima do título */
@@ -59,13 +57,14 @@
     margin: 0;
 }
 
-/* Informações (data, horário, sala, ...) */
-.cartao-aula dl {
+/* Informações (data, horário, sala, ...): uma lista sem marcadores */
+.detalhes {
+    list-style-type: none;
     padding: 10px 22px 20px;
     margin: 0;
 }
 
-.cartao-aula dl > div {
+.detalhes li {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
@@ -74,7 +73,7 @@
     font-size: 13px;
 }
 
-.cartao-aula dt {
+.detalhes strong {
     display: flex;
     align-items: center;
     gap: 7px;
@@ -83,16 +82,15 @@
     color: var(--cor-texto-suave);
 }
 
-.cartao-aula dt svg {
+.detalhes strong svg {
     width: 16px;
     height: 16px;
     color: var(--cor-principal-clara);
 }
 
-.cartao-aula dd {
+.detalhes span {
     text-align: right;
     margin: 0;
-    overflow-wrap: anywhere;
 }
 
 /* Rodapé: vagas, botões, inscritos */
@@ -110,10 +108,11 @@
     margin: 0;
 }
 
-.cartao-aula footer .botao,
-.cartao-aula footer .botao-secundario,
-.cartao-aula footer .botao-perigo {
-    width: 100%;
+/* Os botões ocupam a largura toda do cartão: o formulário é uma flexbox em coluna,
+   e numa coluna os itens esticam até à largura do contentor (align-items: stretch) */
+.cartao-aula footer form {
+    display: flex;
+    flex-direction: column;
 }
 
 .vagas-disponiveis,
@@ -190,7 +189,6 @@
     padding-left: 12px;
     border-left: 3px solid var(--cor-destaque);
     font-size: 13px;
-    overflow-wrap: anywhere;
 }
 
 .comentarios blockquote p {

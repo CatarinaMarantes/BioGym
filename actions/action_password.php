@@ -24,7 +24,8 @@ try {
     $utilizador = getUtilizadorPorId($db, $_SESSION['id']);
     if (password_verify($atual, $utilizador['passwordHash'])) {
         alterarPassword($db, $_SESSION['id'], $nova);
-        session_regenerate_id(true); // novo id de sessão depois de mudar a palavra-passe
+        // Novo código de sessão depois de mudar a palavra-passe (ver o comentário em action_login.php)
+        session_regenerate_id(true);
     } else {
         $erro = 'A palavra-passe atual está incorreta.';
     }

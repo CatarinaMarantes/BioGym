@@ -27,6 +27,10 @@ if (!$utilizador['ativo']) {
     redirecionar('login.php');
 }
 
+// Proteção contra roubo de sessão (session fixation): o PHP identifica a sessão por um
+// código guardado num cookie. Se um atacante conseguisse pôr no browser da vítima um código
+// que ele conhece, ficaria com a sessão da vítima depois de ela entrar. Por isso, ao entrar,
+// session_regenerate_id(true) cria um código novo e apaga a sessão antiga.
 session_regenerate_id(true);
 $_SESSION['id'] = $utilizador['id']; // o nome e os papéis são lidos em atualizarSessao()
 

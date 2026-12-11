@@ -1,0 +1,22 @@
+<?php
+// O administrador cria uma aula e atribui-lhe um treinador
+require_once __DIR__ . '/../utils/session.php';
+require_once __DIR__ . '/../database/connection.php';
+require_once __DIR__ . '/../database/aula.php';
+
+iniciarAction('ADMIN'); // só por POST, com token CSRF e papel de administrador
+
+$destino = 'admin_aulas.php';
+
+$formulario = lerFormularioAula(); // array(campos, erros)
+$c = $formulario[0];
+terminarSeErros($formulario[1], $destino);
+
+try {
+    $db = getDatabaseConnection();
+    $erro = criarAula($db, $c['idModalidade'], $c['idSala'], $c['idTreinador'], $c['data'], $c['inicio'], $c['fim'], $c['nivel'], $c['lotacao']);
+} catch (PDOException $e) {
+    $erro = 'Não foi possível criar a aula.';
+}
+
+terminar($erro, 'Aula criada.', $destino);

@@ -52,8 +52,9 @@ try {
         // $calendario[hora][data] = estado do bloco de 1 hora (das 8h às 21h)
         $calendario = array();
         for ($h = 8; $h < 21; $h++) {
-            $inicio = sprintf('%02d:00', $h); // 8 → '08:00'
-            $fim = sprintf('%02d:00', $h + 1);
+            // 8 → '08:00' (com um zero à esquerda antes das 10h)
+            $inicio = ($h < 10 ? '0' : '') . $h . ':00';
+            $fim = ($h + 1 < 10 ? '0' : '') . ($h + 1) . ':00';
             foreach ($dias as $dia) {
                 $data = $dia['data'];
                 if (!dataHoraNoFuturo($data, $inicio)) {

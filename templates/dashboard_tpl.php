@@ -7,7 +7,7 @@
             <a href="aulas.php" class="botao">Explorar aulas &rarr;</a>
         <?php } ?>
     </div>
-    <div class="painel-hero-ilustracao" aria-hidden="true">
+    <div class="painel-hero-ilustracao">
         <?php drawIconePainel('treino'); ?>
     </div>
 </section>
@@ -56,14 +56,14 @@
     <section class="painel-area painel-cinco">
         <h2>Área de treinador</h2>
 
-        <a href="treinador.php?sec=aulas" class="painel-metrica">
+        <a href="treinador_aulas.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('calendario'); ?></span>
             <strong>Minhas aulas</strong>
             <span class="valor"><?= e($treinador['aulas']) ?></span>
             <small><?= $treinador['aulas'] === 1 ? 'próxima aula' : 'próximas aulas' ?></small>
         </a>
 
-        <a href="treinador.php?sec=pt" class="painel-metrica">
+        <a href="treinador_pt.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('treino'); ?></span>
             <strong>Sessões de PT</strong>
             <span class="valor"><?= e($treinador['sessoes']) ?></span>
@@ -71,21 +71,21 @@
             <?php if ($treinador['porConfirmar'] > 0) drawEstado($treinador['porConfirmar'] . ' por confirmar', 'aviso'); ?>
         </a>
 
-        <a href="treinador.php?sec=avaliacoes" class="painel-metrica">
+        <a href="treinador_avaliacoes.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('avaliacao'); ?></span>
             <strong>Avaliações físicas</strong>
             <span class="valor"><?= e($treinador['avaliacoes']) ?></span>
             <small><?= $treinador['avaliacoes'] === 1 ? 'avaliação registada' : 'avaliações registadas' ?></small>
         </a>
 
-        <a href="treinador.php?sec=planos" class="painel-metrica">
+        <a href="treinador_planos.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('plano'); ?></span>
             <strong>Planos de treino</strong>
             <span class="valor"><?= e($treinador['planos']) ?></span>
             <small><?= $treinador['planos'] === 1 ? 'plano criado' : 'planos criados' ?></small>
         </a>
 
-        <a href="treinador.php?sec=certificacoes" class="painel-metrica">
+        <a href="treinador_certificacoes.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('inscricoes'); ?></span>
             <strong>Certificações</strong>
             <span class="valor"><?= e($treinador['certificacoes']) ?></span>
@@ -99,7 +99,7 @@
     <section class="painel-area painel-cinco">
         <h2>Administração</h2>
 
-        <a href="admin.php?sec=utilizadores" class="painel-metrica">
+        <a href="admin_utilizadores.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('equipa'); ?></span>
             <strong>Utilizadores</strong>
             <span class="valor"><?= e($admin['ativos']) ?></span>
@@ -107,21 +107,21 @@
             <?php if ($admin['desativados'] > 0) drawEstado($admin['desativados'] . ($admin['desativados'] === 1 ? ' desativada' : ' desativadas'), 'neutro'); ?>
         </a>
 
-        <a href="admin.php?sec=aulas" class="painel-metrica">
+        <a href="admin_aulas.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('calendario'); ?></span>
             <strong>Gestão de aulas</strong>
             <span class="valor"><?= e($admin['aulas']) ?></span>
             <small><?= $admin['aulas'] === 1 ? 'próxima aula' : 'próximas aulas' ?></small>
         </a>
 
-        <a href="admin.php?sec=modalidades" class="painel-metrica">
+        <a href="admin_modalidades.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('treino'); ?></span>
             <strong>Modalidades</strong>
             <span class="valor"><?= e($admin['modalidades']) ?></span>
             <small><?= $admin['modalidades'] === 1 ? 'modalidade' : 'modalidades' ?></small>
         </a>
 
-        <a href="admin.php?sec=espacos" class="painel-metrica">
+        <a href="admin_espacos.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('equipamento'); ?></span>
             <strong>Salas e equipamentos</strong>
             <span class="valor"><?= e($admin['equipamentos']) ?></span>
@@ -129,7 +129,7 @@
             <?php if ($admin['manutencao'] > 0) drawEstado($admin['manutencao'] . ' em manutenção', 'aviso'); ?>
         </a>
 
-        <a href="admin.php?sec=certificacoes" class="painel-metrica">
+        <a href="admin_certificacoes.php" class="painel-metrica">
             <span class="painel-metrica-icone"><?php drawIconePainel('inscricoes'); ?></span>
             <strong>Certificações</strong>
             <span class="valor"><?= e($admin['porValidar']) ?></span>

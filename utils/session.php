@@ -2,20 +2,22 @@
 require_once __DIR__ . '/../database/connection.php';
 require_once __DIR__ . '/../database/utilizador.php';
 
-// Cookie de sessão HttpOnly: o browser não o deixa ler por JavaScript,
-// por isso um ataque XSS não consegue roubar a sessão
+// Cookie de sessão HttpOnly (slides de segurança): o último argumento (true) impede
+// que o cookie seja lido por JavaScript, por isso um ataque XSS não consegue roubar a sessão
 session_set_cookie_params(0, '/', '', false, true);
 session_start();
-date_default_timezone_set('Europe/Lisbon');
+date_default_timezone_set('Europe/Lisbon'); // para date() dar a hora de Portugal
 
+// Proteção contra CSRF (como nos slides de segurança): cada sessão recebe um token
+// aleatório, que vai escondido em todos os formulários. Um site atacante não conhece
+// o token, por isso não consegue fazer pedidos em nome do utilizador.
 if (!isset($_SESSION['csrf'])) {
-    $_SESSION['csrf'] = bin2hex(random_bytes(32));
+    $_SESSION['csrf'] = bin2hex(openssl_random_pseudo_bytes(32));
 }
 
 // Termina o pedido se o token CSRF enviado não coincidir com o da sessão
 function verificarCsrf() {
-    if (!isset($_POST['csrf']) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
-        http_response_code(403);
+    if (!isset($_POST['csrf']) || $_SESSION['csrf'] !== $_POST['csrf']) {
         die('Pedido inválido.');
     }
 }
@@ -28,12 +30,13 @@ function adicionarMensagem($tipo, $texto) {
 // Redireciona para outra página e termina o script.
 // $url é relativo à raiz do projeto (ex.: 'login.php'). Os ficheiros da pasta
 // actions/ estão uma pasta abaixo, por isso precisam de '../' antes do caminho.
+// $_SERVER['SCRIPT_NAME'] é o caminho do ficheiro PHP que está a correr.
 function redirecionar($url) {
-    if (basename(dirname($_SERVER['SCRIPT_NAME'])) === 'actions') {
+    if (strpos($_SERVER['SCRIPT_NAME'], '/actions/') !== false) {
         $url = '../' . $url;
     }
     header('Location: ' . $url);
-    exit();
+    die();
 }
 
 // ---------------------------------------------------------------------
@@ -49,6 +52,8 @@ function atualizarSessao() {
     $utilizador = getUtilizadorPorId(getDatabaseConnection(), $_SESSION['id']);
     if (!$utilizador || !$utilizador['ativo']) {
         unset($_SESSION['id'], $_SESSION['nome'], $_SESSION['papeis'], $_SESSION['temFoto']);
+        // A sessão deixa de ser de um utilizador: muda-se o identificador da sessão
+        // (ver o comentário em actions/action_login.php)
         session_regenerate_id(true);
         adicionarMensagem('erro', 'A tua sessão terminou: a conta já não está ativa.');
         return;
@@ -56,7 +61,7 @@ function atualizarSessao() {
 
     $_SESSION['nome'] = $utilizador['nome'];
     $_SESSION['papeis'] = getPapeis(getDatabaseConnection(), $utilizador['id']);
-    // Para o cabeçalho saber se mostra a fotografia ou as iniciais
+    // Para o cabeçalho saber se mostra a fotografia ou o ícone
     $_SESSION['temFoto'] = temFotografia(getDatabaseConnection(), $utilizador['id']);
 }
 
@@ -92,20 +97,6 @@ function iniciarAction($papel) {
     if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('index.php');
     verificarCsrf();
     requerPapel($papel);
-}
-
-// Como iniciarAction, mas para ficheiros que tratam várias operações.
-// $operacoes: array(operação => papel exigido). Devolve a operação pedida.
-function iniciarOperacao($operacoes) {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('index.php');
-    verificarCsrf();
-    $op = isset($_POST['op']) && is_string($_POST['op']) ? $_POST['op'] : '';
-    if (!isset($operacoes[$op])) {
-        adicionarMensagem('erro', 'Operação inválida.');
-        redirecionar('dashboard.php');
-    }
-    requerPapel($operacoes[$op]);
-    return $op;
 }
 
 // Guarda o resultado de uma operação (null = correu bem) e volta para $destino
@@ -163,9 +154,11 @@ function lerNumero($valor) {
     return is_numeric($valor) ? (float) $valor : null;
 }
 
+// true se $data tem o formato AAAA-MM-DD e é uma data que existe (não aceita 2026-02-30).
+// date() volta a escrever a data lida por strtotime(): se não for igual, a data não existe.
 function dataValida($data) {
-    $d = DateTime::createFromFormat('Y-m-d', $data);
-    return $d && $d->format('Y-m-d') === $data;
+    if (!preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/', $data)) return false;
+    return date('Y-m-d', strtotime($data)) === $data;
 }
 
 function horaValida($hora) {
@@ -180,4 +173,46 @@ function dataHoraNoFuturo($data, $hora) {
 // true se a data e hora (Y-m-d, H:i) já aconteceram ou estão a acontecer
 function dataHoraJaComecou($data, $hora) {
     return !dataHoraNoFuturo($data, $hora);
+}
+
+// Lê e valida os campos do formulário de uma aula (usado ao criar e ao editar).
+// Devolve array(campos, erros). As regras que precisam da base de dados
+// (sala livre, certificação, lotação, ...) são verificadas em validarAula (database/aula.php).
+function lerFormularioAula() {
+    $campos = array(
+        'idModalidade' => postInt('idModalidade'),
+        'idSala'       => postInt('idSala'),
+        'idTreinador'  => postInt('idTreinador'),
+        'data'         => post('data'),
+        'inicio'       => post('horaInicio'),
+        'fim'          => post('horaFim'),
+        'nivel'        => post('nivel'),
+        'lotacao'      => postInt('lotacao')
+    );
+    $erros = array();
+    if ($campos['idModalidade'] === 0 || $campos['idSala'] === 0 || $campos['idTreinador'] === 0) {
+        $erros[] = 'Preencha a modalidade, a sala e o treinador.';
+    }
+    if (!dataValida($campos['data'])) $erros[] = 'Data inválida.';
+    if (!horaValida($campos['inicio']) || !horaValida($campos['fim'])) {
+        $erros[] = 'Hora inválida.';
+    } elseif ($campos['fim'] <= $campos['inicio']) {
+        $erros[] = 'A hora de fim tem de ser depois da hora de início.';
+    }
+    if (!in_array($campos['nivel'], array('INICIANTE', 'INTERMEDIO', 'AVANCADO'))) $erros[] = 'Nível inválido.';
+    return array($campos, $erros);
+}
+
+// Lê uma medição opcional enviada por POST (vazio = não medida, devolve null).
+// Se o valor for inválido (não é número, <= 0 ou > $maximo), acrescenta um erro a $erros
+// ($erros é passado por referência, com &, para a função o poder alterar).
+function lerMedicao($nome, $rotulo, $maximo, &$erros) {
+    $texto = post($nome);
+    if ($texto === '') return null;
+    $valor = lerNumero($texto);
+    if ($valor === null || $valor <= 0 || $valor > $maximo) {
+        $erros[] = $rotulo . ' inválido.';
+        return null;
+    }
+    return $valor;
 }

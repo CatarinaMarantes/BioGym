@@ -141,7 +141,23 @@ body > footer p {
 }
 
 /* A página onde estamos */
-.navegacao-area a[aria-current] {
+.navegacao-area a.atual {
     color: var(--cor-principal);
     font-weight: bold;
+}
+
+
+/* Título de um bloco com um botão à direita (ex.: «Próximas aulas» e «Ver todas as aulas») */
+.bloco-topo {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.bloco-topo h2 {
+    margin: 0;
+    font-size: 22px;
 }

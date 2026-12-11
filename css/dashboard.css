@@ -17,7 +17,7 @@
 }
 
 .painel-hero-conteudo {
-    flex: 1;
+    flex-grow: 1;
     min-width: 0;
 }
 
@@ -25,7 +25,6 @@
     color: var(--cor-destaque);
     font-size: 11px;
     font-weight: bold;
-    letter-spacing: 2px;
     text-transform: uppercase;
     margin: 0 0 14px;
 }
@@ -34,7 +33,6 @@
     color: var(--cor-texto-claro);
     font-size: 32px;
     margin: 0 0 12px;
-    overflow-wrap: anywhere;
 }
 
 .painel-hero-descricao {
@@ -43,7 +41,7 @@
     margin: 0 0 24px;
 }
 
-.painel-hero .botao:focus-visible {
+.painel-hero .botao:focus {
     outline-color: var(--cor-texto-claro);
     outline-offset: 4px;
 }
@@ -69,7 +67,7 @@
 /* Áreas de membro, treinador e administração: cartões com um resumo, que são também as ligações */
 .painel-area {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr 1fr;
     gap: 16px;
     margin-bottom: 40px;
 }
@@ -87,17 +85,14 @@
     background: var(--cor-cartao);
     border: 1px solid var(--cor-borda);
     border-radius: 12px;
-    box-shadow: 0 4px 16px var(--cor-sombra);
     color: var(--cor-principal);
     text-decoration: none;
-    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .painel-metrica:hover {
     background: var(--cor-destaque-fundo);
     border-color: var(--cor-destaque);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px var(--cor-sombra-forte);
 }
 
 .painel-metrica-icone {
@@ -136,5 +131,5 @@
 
 /* Treinador e administração têm 5 cartões em vez de 4 */
 .painel-cinco {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
 }

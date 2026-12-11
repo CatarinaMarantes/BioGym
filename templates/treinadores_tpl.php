@@ -6,7 +6,7 @@
         <fieldset class="campos">
             <p>
                 <label for="q">Nome</label>
-                <input type="search" id="q" name="q" value="<?= e($pesquisa) ?>" maxlength="100" placeholder="Ex.: Ana">
+                <input type="search" id="q" name="q" value="<?= e($pesquisa) ?>" placeholder="Ex.: Ana">
             </p>
             <p>
                 <label for="modalidade">Modalidade</label>
@@ -54,23 +54,23 @@
                     <p><?= e($t['biografia']) ?></p>
                 <?php } ?>
 
-                <dl>
-                    <div>
-                        <dt>Modalidades</dt>
-                        <dd><?= $t['modalidades'] ? e($t['modalidades']) : '—' ?></dd>
-                    </div>
-                    <div>
-                        <dt>Avaliação</dt>
-                        <dd>
+                <ul class="detalhes">
+                    <li>
+                        <strong>Modalidades</strong>
+                        <span><?= $t['modalidades'] ? e($t['modalidades']) : '—' ?></span>
+                    </li>
+                    <li>
+                        <strong>Avaliação</strong>
+                        <span>
                             <?php if ($t['totalNotas'] > 0) { ?>
                                 <?= e(number_format($t['mediaNota'], 1, ',', '')) ?> / 5
                                 (<?= e($t['totalNotas']) ?> <?= (int) $t['totalNotas'] === 1 ? 'avaliação' : 'avaliações' ?>)
                             <?php } else { ?>
                                 Ainda sem avaliações
                             <?php } ?>
-                        </dd>
-                    </div>
-                </dl>
+                        </span>
+                    </li>
+                </ul>
 
                 <?php if (!empty($t['comentarios'])) { ?>
                     <section class="comentarios">

@@ -26,12 +26,7 @@
                        name="nome"
                        value="<?= e($valores['nome']) ?>"
                        placeholder="Nome completo"
-                       aria-describedby="erro-nome"
                        required>
-
-                <small class="erro-campo" id="erro-nome">
-                    Introduz o teu nome.
-                </small>
             </div>
 
             <!-- Email -->
@@ -43,13 +38,7 @@
                        name="email"
                        value="<?= e($valores['email']) ?>"
                        placeholder="exemplo@email.com"
-                       pattern="[^@\s]+@[^@\s]+\.[^@\s]+"
-                       aria-describedby="erro-email"
                        required>
-
-                <small class="erro-campo" id="erro-email">
-                    Introduz um endereço de email válido.
-                </small>
             </div>
 
             <!-- Telemóvel -->
@@ -60,14 +49,8 @@
                        id="telemovel"
                        name="telemovel"
                        value="<?= e($valores['telemovel']) ?>"
-                       pattern="9[0-9]{8}"
                        placeholder="912345678"
-                       aria-describedby="erro-telemovel"
                        required>
-
-                <small class="erro-campo" id="erro-telemovel">
-                    Deve ter 9 dígitos e começar por 9.
-                </small>
             </div>
 
             <!-- Data de nascimento -->
@@ -81,13 +64,7 @@
                        name="dataNascimento"
                        value="<?= e($valores['dataNascimento']) ?>"
                        max="<?= date('Y-m-d') ?>"
-                       aria-describedby="erro-data"
                        required>
-
-                <small class="erro-campo" id="erro-data">
-                    Introduz uma data de nascimento válida,
-                    não posterior a hoje.
-                </small>
             </div>
 
             <!-- Palavra-passe -->
@@ -97,11 +74,9 @@
                 <input type="password"
                        id="password"
                        name="password"
-                       minlength="8"
-                       aria-describedby="ajuda-password"
                        required>
 
-                <small class="ajuda-campo" id="ajuda-password">
+                <small class="ajuda-campo">
                     Mínimo de 8 caracteres.
                 </small>
             </div>
@@ -115,14 +90,7 @@
                 <input type="password"
                        id="confirmacao"
                        name="confirmacao"
-                       minlength="8"
-                       aria-describedby="erro-confirmacao"
                        required>
-
-                <small class="erro-campo" id="erro-confirmacao">
-                    Confirma a palavra-passe
-                    com pelo menos 8 caracteres.
-                </small>
             </div>
 
         </div>
