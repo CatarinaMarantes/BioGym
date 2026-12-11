@@ -340,6 +340,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 25. `Certificacao` com `id` próprio (feedback da 1.ª entrega): várias certificações da mesma modalidade por treinador.
 26. Organização como nas aulas: as áreas de treinador e de administração passaram a ter uma página por secção, com o HTML em templates, e `action_gestao.php` foi dividido num ficheiro por operação, cada um com `try/catch`. Um pedido de PT que chega à hora sem resposta passa para o histórico como «Sem resposta».
 27. Revisão para usar só o que foi dado nas aulas: página inicial pública, treinadores visíveis sem sessão, avaliação de aulas numa página própria; CSS, HTML, SQL e PHP sem funcionalidades que não constam dos slides nem dos exemplos (por exemplo `box-shadow`, `<details>`, `GROUP_CONCAT`, `COALESCE`, transações e funções anónimas).
+28. Horários de quem é treinador e membro ao mesmo tempo: a verificação de sobreposições passa a contar os dois papéis da mesma pessoa (uma aula em que está inscrita bloqueia esse horário para dar aulas ou PT, e vice-versa).
 
 ---
 

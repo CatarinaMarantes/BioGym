@@ -10,8 +10,22 @@ require_once __DIR__ . '/utilizador.php';
 // Verificações de sobreposição de horários.
 // Dois intervalos do mesmo dia sobrepõem-se se cada um começa antes de o outro acabar.
 
+// A mesma pessoa pode ser treinador e membro. Por isso, quem dá uma aula ou
+// uma sessão tem de estar livre também como membro, e vice-versa: as duas funções seguintes
+// verificam sempre os dois papéis.
 // $ignorarAula: id de uma aula a não contar (ao editá-la); aulas canceladas nunca contam.
 function treinadorOcupado($db, $idTreinador, $data, $inicio, $fim, $ignorarAula = 0) {
+    if (ocupadoComoTreinador($db, $idTreinador, $data, $inicio, $fim, $ignorarAula)) return true;
+    return ocupadoComoMembro($db, $idTreinador, $data, $inicio, $fim);
+}
+
+function membroOcupado($db, $idMembro, $data, $inicio, $fim) {
+    if (ocupadoComoMembro($db, $idMembro, $data, $inicio, $fim)) return true;
+    return ocupadoComoTreinador($db, $idMembro, $data, $inicio, $fim, 0);
+}
+
+// Aulas que a pessoa dá e sessões de PT em que é o treinador
+function ocupadoComoTreinador($db, $idTreinador, $data, $inicio, $fim, $ignorarAula) {
     $stmt = $db->prepare('
         SELECT COUNT(*) FROM Aula
         WHERE idTreinador = ? AND data = ? AND horaInicio < ? AND ? < horaFim
@@ -29,7 +43,8 @@ function treinadorOcupado($db, $idTreinador, $data, $inicio, $fim, $ignorarAula 
     return primeiroValor($stmt) > 0;
 }
 
-function membroOcupado($db, $idMembro, $data, $inicio, $fim) {
+// Aulas em que a pessoa está inscrita e sessões de PT em que é o membro
+function ocupadoComoMembro($db, $idMembro, $data, $inicio, $fim) {
     $stmt = $db->prepare("
         SELECT COUNT(*)
         FROM Inscricao
