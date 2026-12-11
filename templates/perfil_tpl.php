@@ -23,9 +23,11 @@
             </p>
         </fieldset>
 
-        <label for="biografia">Biografia</label>
-        <textarea id="biografia" name="biografia" rows="4" maxlength="500"><?= e($utilizador['biografia']) ?></textarea>
-        <small class="ajuda">Máximo 500 caracteres. Os treinadores aparecem com esta biografia na página de treinadores.</small>
+        <?php if (temPapel('TREINADOR')) { ?>
+            <label for="biografia">Biografia</label>
+            <textarea id="biografia" name="biografia" rows="4" maxlength="500"><?= e($biografia) ?></textarea>
+            <small class="ajuda">Máximo 500 caracteres. Os membros veem esta biografia na página de treinadores.</small>
+        <?php } ?>
 
         <label for="fotografia">Fotografia</label>
         <input type="file" id="fotografia" name="fotografia" accept="image/jpeg,image/png,image/webp">

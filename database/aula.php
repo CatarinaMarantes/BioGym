@@ -122,7 +122,7 @@ function getAulasTreinador($db, $idTreinador) {
 function getInscritosAula($db, $idAula) {
     $stmt = $db->prepare("
         SELECT Utilizador.id, Utilizador.nome, Utilizador.email, Utilizador.telemovel,
-               Inscricao.presente, Inscricao.notaAula
+               Inscricao.presente
         FROM Inscricao
         JOIN Utilizador ON Inscricao.idMembro = Utilizador.id
         WHERE Inscricao.idAula = ? AND Inscricao.estado = 'ATIVA'
@@ -215,18 +215,18 @@ function inscreverMembro($db, $idMembro, $idAula) {
 
 // O treinador regista se o membro esteve presente ($presente = 1) ou faltou (0).
 // Só o treinador da aula, só depois de a aula começar e só em aulas não canceladas.
-// Quem já avaliou a aula não pode ser marcado como ausente.
+// Uma presença é definitiva (o membro pode já ter avaliado a aula); uma falta pode ser corrigida.
 function registarPresenca($db, $idTreinador, $idAula, $idMembro, $presente) {
     $aula = getAulaPorId($db, $idAula);
     if (!$aula || (int) $aula['idTreinador'] !== (int) $idTreinador) return 'A aula não existe ou não é sua.';
     if ($aula['cancelada']) return 'Esta aula foi cancelada.';
     if (!aulaJaComecou($aula)) return 'Só pode registar presenças depois de a aula começar.';
 
-    $stmt = $db->prepare('SELECT estado, notaAula FROM Inscricao WHERE idMembro = ? AND idAula = ?');
+    $stmt = $db->prepare('SELECT estado, presente FROM Inscricao WHERE idMembro = ? AND idAula = ?');
     $stmt->execute(array($idMembro, $idAula));
     $inscricao = $stmt->fetch();
     if (!$inscricao || $inscricao['estado'] !== 'ATIVA') return 'Este membro não está inscrito na aula.';
-    if ($presente === 0 && $inscricao['notaAula'] !== null) return 'Este membro já avaliou a aula: não pode ser marcado como ausente.';
+    if ($presente === 0 && $inscricao['presente'] == 1) return 'A presença deste membro já foi registada e não pode ser retirada.';
 
     $stmt = $db->prepare('UPDATE Inscricao SET presente = ? WHERE idMembro = ? AND idAula = ?');
     $stmt->execute(array($presente, $idMembro, $idAula));
@@ -446,15 +446,14 @@ function apagarAula($db, $idAula) {
     return null;
 }
 
-// Os comentários mais recentes às aulas de um treinador
+// Os comentários mais recentes às aulas de um treinador (anónimos: sem o nome do membro)
 function getComentariosTreinador($db, $idTreinador, $quantos) {
     $stmt = $db->prepare("
         SELECT Inscricao.comentario, Inscricao.notaTreinador, Aula.data,
-               Modalidade.nome AS modalidade, Utilizador.nome AS membro
+               Modalidade.nome AS modalidade
         FROM Inscricao
         JOIN Aula ON Inscricao.idAula = Aula.id
         JOIN Modalidade ON Aula.idModalidade = Modalidade.id
-        JOIN Utilizador ON Inscricao.idMembro = Utilizador.id
         WHERE Aula.idTreinador = ?
           AND Inscricao.comentario IS NOT NULL AND Inscricao.comentario <> ''
         ORDER BY Aula.data DESC, Aula.horaInicio DESC

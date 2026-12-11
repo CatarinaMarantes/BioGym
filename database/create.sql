@@ -29,7 +29,6 @@ CREATE TABLE Utilizador (
     telemovel TEXT NOT NULL,
     passwordHash TEXT NOT NULL,
     fotografia BLOB,
-    biografia TEXT,
     dataRegisto TEXT NOT NULL,
     ativo INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0, 1))
 );
@@ -42,6 +41,7 @@ CREATE TABLE Membro (
 
 CREATE TABLE Treinador (
     idUtilizador INTEGER PRIMARY KEY,
+    biografia TEXT,
     FOREIGN KEY (idUtilizador) REFERENCES Utilizador(id)
 );
 

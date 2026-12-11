@@ -243,9 +243,9 @@ function tipoImagemFoto($dados) {
 }
 
 // Atualiza os dados do perfil. $foto: null (não mexer), '' (remover) ou os bytes da imagem.
-function atualizarPerfil($db, $idUtilizador, $nome, $telemovel, $biografia, $foto) {
-    $stmt = $db->prepare('UPDATE Utilizador SET nome = ?, telemovel = ?, biografia = ? WHERE id = ?');
-    $stmt->execute(array($nome, $telemovel, $biografia === '' ? null : $biografia, $idUtilizador));
+function atualizarPerfil($db, $idUtilizador, $nome, $telemovel, $foto) {
+    $stmt = $db->prepare('UPDATE Utilizador SET nome = ?, telemovel = ? WHERE id = ?');
+    $stmt->execute(array($nome, $telemovel, $idUtilizador));
 
     if ($foto === null) return;
     $stmt = $db->prepare('UPDATE Utilizador SET fotografia = ? WHERE id = ?');
@@ -256,6 +256,18 @@ function atualizarPerfil($db, $idUtilizador, $nome, $telemovel, $biografia, $fot
     }
     $stmt->bindValue(2, $idUtilizador, PDO::PARAM_INT);
     $stmt->execute();
+}
+
+// Biografia de um treinador (só os treinadores têm biografia)
+function getBiografia($db, $idTreinador) {
+    $stmt = $db->prepare('SELECT biografia FROM Treinador WHERE idUtilizador = ?');
+    $stmt->execute(array($idTreinador));
+    return $stmt->fetchColumn();
+}
+
+function atualizarBiografia($db, $idTreinador, $biografia) {
+    $stmt = $db->prepare('UPDATE Treinador SET biografia = ? WHERE idUtilizador = ?');
+    $stmt->execute(array($biografia === '' ? null : $biografia, $idTreinador));
 }
 
 // Bytes da fotografia (ou null). Nas versões antigas do PHP o PDO devolve um stream.
@@ -283,7 +295,7 @@ function getPerfisTreinadores($db, $pesquisa = '', $idModalidade = 0, $ordem = '
             SELECT
                 Utilizador.id,
                 Utilizador.nome,
-                Utilizador.biografia,
+                Treinador.biografia,
                 Utilizador.fotografia IS NOT NULL AS temFoto,
                 (
                     SELECT GROUP_CONCAT(Modalidade.nome, ', ')

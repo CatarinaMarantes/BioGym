@@ -7,15 +7,5 @@ $separadores = array(
     'membro_avaliacoes.php' => 'Avaliações físicas',
     'membro_plano.php'      => 'Plano de treino'
 );
+drawTopoArea($separadores, $separador, $titulo, $descricao);
 ?>
-<nav class="navegacao-membro" aria-label="Área de membro">
-    <a href="dashboard.php" class="voltar">&larr; Início</a>
-    <?php foreach ($separadores as $url => $texto) { ?>
-        <a href="<?= e($url) ?>"<?= $url === $separador ? ' aria-current="page"' : '' ?>><?= e($texto) ?></a>
-    <?php } ?>
-</nav>
-
-<header class="cabecalho-pagina">
-    <h1><?= e($titulo) ?></h1>
-    <p><?= e($descricao) ?></p>
-</header>

@@ -22,8 +22,14 @@ $seccoes = array(
 $sec = isset($_GET['sec']) && isset($seccoes[$_GET['sec']]) ? $_GET['sec'] : 'utilizadores';
 
 drawHeader($seccoes[$sec][1]);
-drawCabecalhoPagina('Administração', $seccoes[$sec][1], $seccoes[$sec][2]);
-drawSeparadores('admin.php', $seccoes, $sec);
+
+// Linha de navegação com todas as secções (igual às áreas de membro e de treinador)
+$ligacoes = array();
+foreach ($seccoes as $chave => $s) {
+    $ligacoes['admin.php?sec=' . $chave] = $s[0];
+}
+drawTopoArea($ligacoes, 'admin.php?sec=' . $sec, $seccoes[$sec][1], $seccoes[$sec][2]);
+
 $seccoes[$sec][3]($db);
 drawFooter();
 

@@ -205,6 +205,8 @@ Resposta aos comentários do professor à 1.ª entrega. O diagrama UML não foi 
 | Não é claro o que significa um equipamento sem sala | `Equipamento.idSala` a `NULL` significa que o equipamento está **em armazém**. O site mostra «Armazém» e o administrador pode mover equipamentos entre salas e o armazém. |
 | A descrição não referia as funcionalidades mínimas (registo, login, perfil, pesquisa de aulas e treinadores, equipamentos, administração) | Todas estão implementadas; ver a secção [Descrição](#descrição) e a lista de [Funcionalidades](#funcionalidades). |
 
+Além disso, `biografia` passou de `Utilizador` para `Treinador`, porque só os treinadores têm uma biografia visível no site.
+
 As regras que envolvem mais do que uma tabela são garantidas em PHP, como nas aulas; o SQL usa apenas `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE` e `CHECK`.
 
 ### Regras de negócio garantidas em PHP
@@ -215,7 +217,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - As vagas disponíveis de uma aula são derivadas: `lotacao` menos as inscrições com estado `ATIVA`.
 - O número de inscrições ativas numa aula não pode exceder a lotação (verificado numa transação `BEGIN IMMEDIATE`, para que duas inscrições em simultâneo não ultrapassem o limite).
 - A lotação de uma aula não pode exceder a capacidade da sala, e a capacidade de uma sala não pode descer abaixo da lotação das aulas futuras que lá decorrem.
-- O treinador regista as presenças das suas aulas depois de elas começarem; quem já avaliou não pode ser marcado como ausente.
+- O treinador regista as presenças das suas aulas depois de elas começarem; uma presença é definitiva, mas uma falta pode ser corrigida. O treinador não vê quem avaliou a aula: as avaliações e os comentários são anónimos.
 - Um membro só pode avaliar (uma vez) aulas que já terminaram e a que esteve presente; as notas vão de 1 a 5.
 - Uma sala ou um treinador não podem ter duas aulas/sessões sobrepostas, e um membro não pode ter duas atividades sobrepostas (`database/gestao.php`).
 - Um treinador só pode dar aulas de modalidades em que tem certificação validada.

@@ -10,7 +10,7 @@ requerLogin();
 
 $nome      = post('nome');
 $telemovel = post('telemovel');
-$biografia = post('biografia');
+$biografia = post('biografia'); // só os treinadores têm este campo
 
 $erros = array();
 if ($nome === '') $erros[] = 'O nome é obrigatório.';
@@ -47,7 +47,9 @@ terminarSeErros($erros, 'perfil.php');
 
 $erro = null;
 try {
-    atualizarPerfil(getDatabaseConnection(), $_SESSION['id'], $nome, $telemovel, $biografia, $foto);
+    $db = getDatabaseConnection();
+    atualizarPerfil($db, $_SESSION['id'], $nome, $telemovel, $foto);
+    if (temPapel('TREINADOR')) atualizarBiografia($db, $_SESSION['id'], $biografia);
 } catch (PDOException $e) {
     $erro = 'Não foi possível atualizar o perfil.';
 }

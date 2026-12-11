@@ -1,4 +1,4 @@
-/* BioGym — cabeçalho, rodapé e separadores */
+/* BioGym — cabeçalho, rodapé e navegação das áreas */
 
 /* =====================================
    Cabeçalho e rodapé do site
@@ -109,42 +109,12 @@ body > footer p {
 }
 
 
-/* =====================================
-   Separadores (áreas de membro, treinador e admin)
-===================================== */
-
-.separadores {
+/* Linha de navegação no topo das áreas de membro, treinador e administração:
+   só texto, para não competir com o conteúdo */
+.navegacao-area {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px;
-    margin-bottom: 1.5em;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--cor-borda);
-}
-
-.separadores a {
-    padding: 8px 16px;
-    border: 1px solid var(--cor-borda);
-    border-radius: 6px;
-    background: var(--cor-cartao);
-    color: var(--cor-principal);
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.separadores a:hover {
-    background: var(--cor-neutro-fundo);
-}
-
-.separadores a.ativo {
-    background: var(--cor-principal);
-    border-color: var(--cor-principal);
-    color: var(--cor-texto-claro);
-}
-
-/* Linha de navegação no topo das páginas de membro:
-   só texto, para não competir com o conteúdo */
-.navegacao-membro {
+    align-items: center;
     gap: 8px 24px;
     margin-bottom: 28px;
     padding-bottom: 12px;
@@ -152,18 +122,18 @@ body > footer p {
     font-size: 14px;
 }
 
-.navegacao-membro a {
+.navegacao-area a {
     color: var(--cor-texto-suave);
     text-decoration: none;
 }
 
-.navegacao-membro a:hover {
+.navegacao-area a:hover {
     color: var(--cor-principal);
     text-decoration: underline;
 }
 
 /* Voltar ao início, separado das outras ligações */
-.navegacao-membro .voltar {
+.navegacao-area .voltar {
     padding-right: 24px;
     border-right: 1px solid var(--cor-borda);
     color: var(--cor-principal);
@@ -171,7 +141,7 @@ body > footer p {
 }
 
 /* A página onde estamos */
-.navegacao-membro a[aria-current] {
+.navegacao-area a[aria-current] {
     color: var(--cor-principal);
     font-weight: bold;
 }

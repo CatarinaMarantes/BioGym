@@ -22,8 +22,14 @@ $seccoes = array(
 $sec = isset($_GET['sec']) && isset($seccoes[$_GET['sec']]) ? $_GET['sec'] : 'aulas';
 
 drawHeader($seccoes[$sec][1]);
-drawCabecalhoPagina('Área de treinador', $seccoes[$sec][1], $seccoes[$sec][2]);
-drawSeparadores('treinador.php', $seccoes, $sec);
+
+// Linha de navegação com todas as secções (igual à da área de membro)
+$ligacoes = array();
+foreach ($seccoes as $chave => $s) {
+    $ligacoes['treinador.php?sec=' . $chave] = $s[0];
+}
+drawTopoArea($ligacoes, 'treinador.php?sec=' . $sec, $seccoes[$sec][1], $seccoes[$sec][2]);
+
 $seccoes[$sec][3]($db);
 drawFooter();
 
@@ -94,7 +100,7 @@ foreach ($grupos as $titulo => $lista) { ?>
                         <?php } else { ?>
                             <?php $registaPresencas = aulaJaComecou($aula) && !$aula['cancelada']; ?>
                             <?php if ($registaPresencas) { ?>
-                                <p class="nota-tabela">Regista quem esteve presente: só esses membros podem avaliar a aula.</p>
+                                <p class="nota-tabela">Regista quem esteve presente: só esses membros podem avaliar a aula. Depois de marcada, uma presença não pode ser retirada.</p>
                             <?php } ?>
                             <ul class="lista-inscritos">
                                 <?php foreach ($inscritos as $m) { ?>
@@ -112,7 +118,7 @@ foreach ($grupos as $titulo => $lista) { ?>
                                                 <?php if ($m['presente'] === null || (int) $m['presente'] === 0) {
                                                     drawFormAcao('actions/action_gestao.php', array('op' => 'presenca', 'idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 1), 'Marcar presente', 'botao-secundario');
                                                 } ?>
-                                                <?php if (($m['presente'] === null || (int) $m['presente'] === 1) && $m['notaAula'] === null) {
+                                                <?php if ($m['presente'] === null) {
                                                     drawFormAcao('actions/action_gestao.php', array('op' => 'presenca', 'idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
                                                 } ?>
                                             </span>

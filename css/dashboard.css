@@ -66,33 +66,15 @@
     transform: rotate(-35deg);
 }
 
-/* Secções: a própria secção é a grelha dos cartões.
-   O cabeçalho ocupa a largura toda. */
-.painel-seccao {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 16px;
-    margin-bottom: 40px;
-}
-
-.painel-seccao > header {
-    grid-column: 1 / -1;
-}
-
-.painel-seccao > header h2 {
-    font-size: 23px;
-    margin: 0 0 6px;
-}
-
-/* Área de membro: 4 cartões com um resumo, que são também as ligações */
-.painel-membro {
+/* Áreas de membro, treinador e administração: cartões com um resumo, que são também as ligações */
+.painel-area {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 16px;
     margin-bottom: 40px;
 }
 
-.painel-membro h2 {
+.painel-area h2 {
     grid-column: 1 / -1;
     font-size: 23px;
     margin: 0 0 6px;
@@ -146,60 +128,13 @@
     color: var(--cor-texto-suave);
 }
 
-/* Cartões de ligação (drawCartaoPainel) */
-.painel-cartao {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-    min-height: 90px;
-    padding: 18px;
-    background: var(--cor-cartao);
-    border: 1px solid var(--cor-borda);
-    border-radius: 12px;
-    text-decoration: none;
-    color: var(--cor-principal);
-    box-shadow: 0 4px 16px var(--cor-sombra);
-    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+/* Aviso dentro do cartão (ex.: «1 por confirmar») */
+.painel-metrica .estado {
+    align-self: flex-start;
+    margin-top: 10px;
 }
 
-.painel-cartao:hover {
-    background: var(--cor-destaque-fundo);
-    border-color: var(--cor-destaque);
-    transform: translateY(-3px);
-    box-shadow: 0 8px 20px var(--cor-sombra-forte);
-}
-
-.painel-icone {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 46px;
-    height: 46px;
-    flex-shrink: 0;
-    background: var(--cor-neutro-fundo);
-    color: var(--cor-principal);
-    border-radius: 10px;
-}
-
-.painel-cartao-conteudo {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-    flex: 1;
-    min-width: 0;
-}
-
-.painel-cartao-conteudo strong {
-    font-size: 15px;
-}
-
-.painel-cartao-conteudo small {
-    font-size: 13px;
-    color: var(--cor-texto-suave);
-}
-
-.painel-seta {
-    font-size: 22px;
-    color: var(--cor-principal-clara);
-    margin-left: auto;
+/* Treinador e administração têm 5 cartões em vez de 4 */
+.painel-cinco {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
 }

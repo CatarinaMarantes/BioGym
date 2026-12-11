@@ -173,36 +173,20 @@ function drawNota($nome, $rotulo) { ?>
 </fieldset>
 <?php }
 
-// Cartão de ligação da dashboard
-function drawCartaoPainel($titulo, $url, $icone = 'perfil', $descricao = '') { ?>
-    <a href="<?= e($url) ?>" class="painel-cartao">
-
-        <span class="painel-icone">
-            <?php drawIconePainel($icone); ?>
-        </span>
-
-        <span class="painel-cartao-conteudo">
-            <strong><?= e($titulo) ?></strong>
-
-            <?php if ($descricao !== '') { ?>
-                <small><?= e($descricao) ?></small>
-            <?php } ?>
-        </span>
-
-        <span class="painel-seta" aria-hidden="true">
-            &rarr;
-        </span>
-
-    </a>
-<?php }
-
-// Separadores de uma página com várias secções (admin.php, treinador.php)
-function drawSeparadores($pagina, $seccoes, $atual) { ?>
-<nav class="separadores" aria-label="Secções">
-    <?php foreach ($seccoes as $chave => $s) { ?>
-        <a href="<?= e($pagina) ?>?sec=<?= e($chave) ?>"<?= $chave === $atual ? ' class="ativo" aria-current="page"' : '' ?>><?= e($s[0]) ?></a>
+// Topo das áreas de membro e de treinador: linha de navegação, título e descrição.
+// $ligacoes: array(url => texto). $atual: o url da página onde estamos
+function drawTopoArea($ligacoes, $atual, $titulo, $descricao) { ?>
+<nav class="navegacao-area" aria-label="Secções">
+    <a href="dashboard.php" class="voltar">&larr; Início</a>
+    <?php foreach ($ligacoes as $url => $texto) { ?>
+        <a href="<?= e($url) ?>"<?= $url === $atual ? ' aria-current="page"' : '' ?>><?= e($texto) ?></a>
     <?php } ?>
 </nav>
+
+<header class="cabecalho-pagina">
+    <h1><?= e($titulo) ?></h1>
+    <p><?= e($descricao) ?></p>
+</header>
 <?php }
 
 // Lê o número da página pedida por GET (?pagina=), entre 1 e $totalPaginas

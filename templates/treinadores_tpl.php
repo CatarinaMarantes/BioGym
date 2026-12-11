@@ -79,7 +79,7 @@
                             <blockquote>
                                 <p>«<?= e($c['comentario']) ?>»</p>
                                 <footer>
-                                    <?= e(explode(' ', $c['membro'])[0]) ?> · <?= e($c['modalidade']) ?> · <?= e($c['notaTreinador']) ?>/5
+                                    <?= e($c['modalidade']) ?> · <?= e($c['notaTreinador']) ?>/5
                                 </footer>
                             </blockquote>
                         <?php } ?>
