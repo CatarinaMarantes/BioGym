@@ -225,6 +225,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - Um membro só pode avaliar (uma vez) aulas que já terminaram e a que esteve presente; as notas vão de 1 a 5.
 - Uma sala ou um treinador não podem ter duas aulas/sessões sobrepostas, e um membro não pode ter duas atividades sobrepostas (`database/horario.php`).
 - As aulas decorrem dentro do horário de abertura do ginásio, das 07:00 às 22:00 (`dentroDoHorario()`, em `database/horario.php`). As sessões de PT já só podem ser marcadas das 08:00 às 21:00, pelo calendário.
+- Uma aula dura entre 30 minutos e 1 hora (`minutosDoDia()`, em `database/horario.php`, converte as horas em minutos para calcular a duração).
 - Um treinador só pode dar aulas de modalidades em que tem certificação validada.
 - Só se pode inscrever ou cancelar uma aula que ainda não começou; um treinador não se pode inscrever nas suas próprias aulas.
 - Um membro que cancele uma inscrição pode voltar a inscrever-se (a inscrição cancelada é reativada, porque a chave é `(idMembro, idAula)`).
@@ -351,6 +352,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 29. Funções de base de dados num ficheiro por entidade, como nos exemplos das aulas (`database/category.php`, `database/product.php`): `database/gestao.php` foi dividido em `horario.php`, `sessao_pt.php`, `plano.php`, `avaliacao.php`, `certificacao.php`, `sala.php` e `equipamento.php`, e as modalidades passaram de `aula.php` para `modalidade.php`.
 30. Melhorias na administração: telemóvel na lista de utilizadores; equipamentos numa tabela simples (nome, sala, estado) com «Editar» (nome, estado e sala num só formulário) e «Apagar»; apagar salas sem aulas; horário de abertura do ginásio (07:00–22:00) para as aulas.
 31. Planos de treino editáveis: o treinador muda os dados do plano (nome, objetivo, frequência, duração) e edita ou remove exercícios; um plano já atribuído numa avaliação física fica sempre com pelo menos um exercício.
+32. Gestão de aulas do administrador dividida em «Próximas aulas» (da mais próxima para a mais distante) e «Aulas passadas» (da mais recente para a mais antiga); cada aula dura entre 30 minutos e 1 hora.
 
 ---
 

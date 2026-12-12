@@ -8,6 +8,12 @@ function dentroDoHorario($inicio, $fim) {
     return $inicio >= '07:00' && $fim <= '22:00';
 }
 
+// Converte uma hora "HH:MM" em minutos desde a meia-noite (ex.: "09:30" -> 570),
+// para se poder calcular a duração de uma aula com uma subtração.
+function minutosDoDia($hora) {
+    return (int) substr($hora, 0, 2) * 60 + (int) substr($hora, 3, 2);
+}
+
 // Dois intervalos do mesmo dia sobrepõem-se se cada um começa antes de o outro acabar.
 
 // A mesma pessoa pode ser treinador e membro (ex.: Ana Rocha). Por isso, quem dá uma aula ou

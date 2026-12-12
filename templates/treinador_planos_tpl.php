@@ -64,6 +64,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <?php } ?>
 
 <?php if ($plano) { ?>
+<p><a href="treinador_planos.php" class="botao-secundario">← Voltar aos meus planos</a></p>
 <section class="bloco">
     <h2><?= e($plano['nome']) ?></h2>
     <p>
@@ -130,8 +131,8 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <button type="submit" class="botao">Adicionar ao plano</button>
     </form>
 </section>
-<?php } ?>
-
+<?php } else { ?>
+<!-- Sem ?id= mostra a lista dos planos e o formulário para criar um novo -->
 <section class="bloco">
     <h2>Os meus planos</h2>
     <?php if (empty($planos)) { ?>
@@ -191,3 +192,4 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <button type="submit" class="botao">Criar plano</button>
     </form>
 </section>
+<?php } ?>
