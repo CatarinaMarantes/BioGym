@@ -63,6 +63,7 @@
                        id="dataNascimento"
                        name="dataNascimento"
                        value="<?= e($valores['dataNascimento']) ?>"
+                       min="<?= date('Y-m-d', strtotime('-100 years')) ?>"
                        max="<?= date('Y-m-d', strtotime('-16 years')) ?>"
                        required>
             </div>

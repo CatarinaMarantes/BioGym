@@ -6,8 +6,8 @@ require_once __DIR__ . '/../database/utilizador.php';
 
 iniciarAction('ADMIN'); // só por POST, com token CSRF e papel de administrador
 
-$destino = 'admin_utilizadores.php';
 $idAlvo  = postInt('idUtilizador');
+$destino = 'admin_utilizador.php?id=' . $idAlvo; // volta à página desse utilizador
 $acao    = post('acao');
 if ($acao !== 'adicionar' && $acao !== 'remover') terminar('Ação inválida.', '', $destino);
 

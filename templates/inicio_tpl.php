@@ -2,10 +2,6 @@
 <section class="inicio-hero">
     <img src="images/logo-biogym-inicio.png" alt="BioGym" class="inicio-logo" width="2172" height="724">
     <h1>Treina ao teu ritmo, com quem percebe do assunto.</h1>
-    <p>
-        Aulas de grupo, personal training e avaliações físicas com acompanhamento,
-        tudo marcado aqui.
-    </p>
     <div class="acoes">
         <a href="registo.php" class="botao">Criar conta</a>
         <a href="login.php" class="botao-claro">Já tenho conta</a>
@@ -15,27 +11,6 @@
         <li><strong>Treinadores</strong><span><?= $totalTreinadores ?></span></li>
         <li><strong>Aulas agendadas</strong><span><?= $totalAulas ?></span></li>
         <li><strong>Aberto todos os dias</strong><span>07:00–22:00</span></li>
-    </ul>
-</section>
-
-<section class="bloco">
-    <h2>Como funciona</h2>
-    <ul class="inicio-passos">
-        <li>
-            <span class="passo">1</span>
-            <strong>Cria a tua conta</strong>
-            <p>Só precisas do nome, email, telemóvel e data de nascimento.</p>
-        </li>
-        <li>
-            <span class="passo">2</span>
-            <strong>Inscreve-te nas aulas</strong>
-            <p>Filtra por modalidade, nível, dia ou treinador e vê logo quantas vagas há.</p>
-        </li>
-        <li>
-            <span class="passo">3</span>
-            <strong>Treina com acompanhamento</strong>
-            <p>Marca sessões de personal training e avaliações físicas e recebe um plano de treino feito para ti.</p>
-        </li>
     </ul>
 </section>
 
@@ -93,10 +68,4 @@
             <?php } ?>
         </section>
     <?php } ?>
-</section>
-
-<section class="inicio-final">
-    <h2>Pronto para começar?</h2>
-    <p>Cria a tua conta e marca já a primeira aula.</p>
-    <a href="registo.php" class="botao">Criar conta</a>
 </section>

@@ -20,16 +20,9 @@
 
 .inicio-hero h1 {
     max-width: 700px;
-    margin: 0 auto 16px;
+    margin: 0 auto 28px;
     font-size: 36px;
     color: var(--cor-texto-claro);
-}
-
-.inicio-hero > p {
-    max-width: 600px;
-    margin: 0 auto 28px;
-    font-size: 17px;
-    color: var(--cor-texto-claro-suave);
 }
 
 .inicio-hero .acoes {
@@ -82,47 +75,6 @@
     color: var(--cor-destaque);
 }
 
-/* Três passos numerados */
-.inicio-passos {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 16px;
-    margin: 16px 0 0;
-    padding: 0;
-    list-style-type: none;
-}
-
-.inicio-passos li {
-    padding: 24px;
-    background: var(--cor-cartao);
-    border: 1px solid var(--cor-borda);
-    border-radius: 12px;
-}
-
-.inicio-passos .passo {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 36px;
-    height: 36px;
-    margin-bottom: 14px;
-    border-radius: 50%;
-    background: var(--cor-destaque);
-    color: var(--cor-principal);
-    font-weight: bold;
-}
-
-.inicio-passos strong {
-    color: var(--cor-principal);
-    font-size: 17px;
-}
-
-.inicio-passos p {
-    margin: 8px 0 0;
-    color: var(--cor-texto-suave);
-    font-size: 14px;
-}
-
 /* Lista das modalidades */
 .inicio-modalidades {
     display: grid;
@@ -150,22 +102,5 @@
 
 .inicio-modalidades span {
     font-size: 13px;
-    color: var(--cor-texto-suave);
-}
-
-/* Convite final para criar conta */
-.inicio-final {
-    padding: 40px;
-    border-radius: 16px;
-    background: var(--cor-destaque-fundo);
-    text-align: center;
-}
-
-.inicio-final h2 {
-    margin: 0 0 8px;
-}
-
-.inicio-final p {
-    margin: 0 0 20px;
     color: var(--cor-texto-suave);
 }

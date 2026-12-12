@@ -21,10 +21,14 @@ if (!preg_match('/^[^@\s]+@[^@\s]+\.[^@\s]+$/', $email)) $erros[] = 'Email invá
 if (!preg_match('/^9[0-9]{8}$/', $telemovel)) $erros[] = 'O telemóvel deve ter 9 dígitos e começar por 9.';
 // Idade mínima para ser membro: quem nasceu depois desta data ainda não tem 16 anos
 $dataLimite = date('Y-m-d', strtotime('-16 years'));
+// Idade máxima aceite (100 anos): evita datas impossíveis, como um ano de 1800
+$dataMaisAntiga = date('Y-m-d', strtotime('-100 years'));
 if (!dataValida($dataNascimento)) {
     $erros[] = 'Data de nascimento inválida.';
 } elseif ($dataNascimento > $dataLimite) {
     $erros[] = 'Tens de ter pelo menos 16 anos para te registares.';
+} elseif ($dataNascimento < $dataMaisAntiga) {
+    $erros[] = 'Data de nascimento inválida: confirma o ano.';
 }
 if (strlen($password) < 8) $erros[] = 'A palavra-passe deve ter pelo menos 8 caracteres.';
 if ($password !== $confirmacao) $erros[] = 'As palavras-passe não coincidem.';

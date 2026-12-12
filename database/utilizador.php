@@ -104,8 +104,10 @@ function getMembros($db, $excluirId = 0) {
 // Administração de utilizadores
 // ---------------------------------------------------------------------
 
-function getUtilizadoresComPapeis($db) {
-    $stmt = $db->prepare('
+// Consulta base dos utilizadores com os seus papéis (1 = tem o papel, 0 = não tem).
+// LEFT JOIN: quem não é treinador também aparece, com Treinador.idUtilizador a NULL.
+function sqlUtilizadoresComPapeis() {
+    return '
         SELECT
             Utilizador.id,
             Utilizador.nome,
@@ -113,6 +115,9 @@ function getUtilizadoresComPapeis($db) {
             Utilizador.telemovel,
             Utilizador.dataRegisto,
             Utilizador.ativo,
+            Utilizador.fotografia IS NOT NULL AS temFoto,
+            Membro.dataNascimento,
+            Treinador.biografia,
             Membro.idUtilizador IS NOT NULL AS membro,
             Treinador.idUtilizador IS NOT NULL AS treinador,
             Administrador.idUtilizador IS NOT NULL AS admin
@@ -120,10 +125,29 @@ function getUtilizadoresComPapeis($db) {
         LEFT JOIN Membro ON Membro.idUtilizador = Utilizador.id
         LEFT JOIN Treinador ON Treinador.idUtilizador = Utilizador.id
         LEFT JOIN Administrador ON Administrador.idUtilizador = Utilizador.id
-        ORDER BY Utilizador.nome
-    ');
-    $stmt->execute();
+    ';
+}
+
+// Lista da administração. $pesquisa: parte do email ou do telemóvel (LIKE; vazia = todos,
+// porque '%%' corresponde a qualquer texto); $papel: MEMBRO, TREINADOR, ADMIN ou '' (todos).
+function getUtilizadoresComPapeis($db, $pesquisa = '', $papel = '') {
+    $sql = sqlUtilizadoresComPapeis() . ' WHERE (Utilizador.email LIKE ? OR Utilizador.telemovel LIKE ?)';
+    $params = array('%' . $pesquisa . '%', '%' . $pesquisa . '%');
+
+    if ($papel === 'MEMBRO') $sql .= ' AND Membro.idUtilizador IS NOT NULL';
+    if ($papel === 'TREINADOR') $sql .= ' AND Treinador.idUtilizador IS NOT NULL';
+    if ($papel === 'ADMIN') $sql .= ' AND Administrador.idUtilizador IS NOT NULL';
+
+    $stmt = $db->prepare($sql . ' ORDER BY Utilizador.nome');
+    $stmt->execute($params);
     return $stmt->fetchAll();
+}
+
+// Um utilizador com todos os dados (para a página de detalhe da administração)
+function getUtilizadorComPapeis($db, $id) {
+    $stmt = $db->prepare(sqlUtilizadoresComPapeis() . ' WHERE Utilizador.id = ?');
+    $stmt->execute(array($id));
+    return $stmt->fetch();
 }
 
 // Dá ou retira o papel de treinador/administrador. Devolve null se correu bem ou o texto do erro.

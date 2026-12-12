@@ -353,6 +353,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 30. Melhorias na administração: telemóvel na lista de utilizadores; equipamentos numa tabela simples (nome, sala, estado) com «Editar» (nome, estado e sala num só formulário) e «Apagar»; apagar salas sem aulas; horário de abertura do ginásio (07:00–22:00) para as aulas.
 31. Planos de treino editáveis: o treinador muda os dados do plano (nome, objetivo, frequência, duração) e edita ou remove exercícios; um plano já atribuído numa avaliação física fica sempre com pelo menos um exercício.
 32. Gestão de aulas do administrador dividida em «Próximas aulas» (da mais próxima para a mais distante) e «Aulas passadas» (da mais recente para a mais antiga); cada aula dura entre 30 minutos e 1 hora.
+33. Utilizadores da administração mais simples: lista com nome, email, papéis e conta, pesquisa por email ou telemóvel (`LIKE`) e filtro por papel; cada utilizador tem uma página própria (`admin_utilizador.php`) com a fotografia, todos os dados (incluindo a biografia dos treinadores) e os botões para gerir papéis e conta.
 
 ---
 
