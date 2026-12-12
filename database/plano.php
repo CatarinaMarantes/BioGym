@@ -51,3 +51,44 @@ function adicionarItemPlano($db, $idTreinador, $idPlano, $exercicio, $series, $r
     $stmt->execute(array($idPlano, $ordem, $exercicio, $series, $repeticoes));
     return null;
 }
+
+// Muda os dados de um plano do treinador. Devolve null se correu bem ou o texto do erro.
+function editarPlano($db, $idTreinador, $idPlano, $nome, $objetivo, $frequencia, $duracao) {
+    if (!getPlano($db, $idPlano, $idTreinador)) return 'O plano não existe.';
+    $stmt = $db->prepare('UPDATE PlanoTreino SET nome = ?, objetivo = ?, frequenciaSemanal = ?, duracaoSemanas = ? WHERE id = ?');
+    $stmt->execute(array($nome, $objetivo, $frequencia, $duracao, $idPlano));
+    return null;
+}
+
+// Um exercício, só se pertencer ao plano indicado (para o formulário de edição)
+function getItemPlano($db, $idItem, $idPlano) {
+    $stmt = $db->prepare('SELECT * FROM ItemPlano WHERE id = ? AND idPlanoTreino = ?');
+    $stmt->execute(array($idItem, $idPlano));
+    return $stmt->fetch();
+}
+
+// Muda o nome, as séries e as repetições de um exercício de um plano do treinador
+function editarItemPlano($db, $idTreinador, $idPlano, $idItem, $exercicio, $series, $repeticoes) {
+    if (!getPlano($db, $idPlano, $idTreinador)) return 'O plano não existe.';
+    if (!getItemPlano($db, $idItem, $idPlano)) return 'O exercício não existe.';
+    $stmt = $db->prepare('UPDATE ItemPlano SET exercicio = ?, series = ?, repeticoes = ? WHERE id = ?');
+    $stmt->execute(array($exercicio, $series, $repeticoes, $idItem));
+    return null;
+}
+
+// Remove um exercício de um plano do treinador. Um plano já atribuído numa avaliação física
+// tem de continuar a ter pelo menos um exercício (regra 1..* da 1.ª entrega).
+function removerItemPlano($db, $idTreinador, $idPlano, $idItem) {
+    if (!getPlano($db, $idPlano, $idTreinador)) return 'O plano não existe.';
+    if (!getItemPlano($db, $idItem, $idPlano)) return 'O exercício não existe.';
+
+    if (count(getItensPlano($db, $idPlano)) === 1) {
+        $stmt = $db->prepare('SELECT 1 FROM AvaliacaoFisica WHERE idPlanoTreino = ?');
+        $stmt->execute(array($idPlano));
+        if ($stmt->fetch()) return 'Este plano já foi atribuído numa avaliação física: tem de ficar com pelo menos um exercício.';
+    }
+
+    $stmt = $db->prepare('DELETE FROM ItemPlano WHERE id = ?');
+    $stmt->execute(array($idItem));
+    return null;
+}

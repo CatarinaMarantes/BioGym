@@ -232,7 +232,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - Um utilizador tem sempre pelo menos um papel; um administrador não se retira a si próprio; um treinador com aulas, sessões, certificações, avaliações ou planos de treino não deixa de o ser.
 - Só se editam aulas futuras. Com inscritos, a modalidade, a data e o horário ficam bloqueados e a lotação não pode ficar abaixo do número de inscritos. Cancelar uma aula cancela as inscrições ativas e liberta a sala e o treinador.
 - Uma conta desativada não inicia sessão e, se já tinha sessão, perde-a no pedido seguinte. Ninguém desativa a própria conta, tem de sobrar um administrador ativo, e um treinador com aulas ou sessões futuras não pode ser desativado. Ao desativar um membro, cancelam-se as suas inscrições e sessões de PT futuras.
-- Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física, e só se o plano tiver pelo menos um exercício.
+- Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física, e só se o plano tiver pelo menos um exercício. Pode ser editado a qualquer momento, mas um plano já atribuído numa avaliação física não pode ficar sem exercícios.
 - O nome e os papéis de quem tem sessão iniciada são relidos da base de dados em cada pedido (`atualizarSessao()`), por isso uma mudança de papéis vale logo, sem novo login.
 - O calendário de marcação de PT só oferece blocos de 1 hora livres: usa as mesmas verificações de sobreposição do treinador e do membro que a marcação (`treinadorOcupado()` e `membroOcupado()`).
 - Só se apaga uma sala que nunca teve aulas (as aulas antigas continuam a apontar para ela); os equipamentos que lá estavam passam para o armazém.
@@ -350,6 +350,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 28. Horários de quem é treinador e membro ao mesmo tempo: a verificação de sobreposições passa a contar os dois papéis da mesma pessoa (uma aula em que está inscrita bloqueia esse horário para dar aulas ou PT, e vice-versa).
 29. Funções de base de dados num ficheiro por entidade, como nos exemplos das aulas (`database/category.php`, `database/product.php`): `database/gestao.php` foi dividido em `horario.php`, `sessao_pt.php`, `plano.php`, `avaliacao.php`, `certificacao.php`, `sala.php` e `equipamento.php`, e as modalidades passaram de `aula.php` para `modalidade.php`.
 30. Melhorias na administração: telemóvel na lista de utilizadores; equipamentos numa tabela simples (nome, sala, estado) com «Editar» (nome, estado e sala num só formulário) e «Apagar»; apagar salas sem aulas; horário de abertura do ginásio (07:00–22:00) para as aulas.
+31. Planos de treino editáveis: o treinador muda os dados do plano (nome, objetivo, frequência, duração) e edita ou remove exercícios; um plano já atribuído numa avaliação física fica sempre com pelo menos um exercício.
 
 ---
 
