@@ -17,8 +17,8 @@ Mestrado em Bioengenharia — Engenharia Biomédica · Turma M.BIOM.EBM_1B
 
 O BioGym é um website de gestão de um ginásio com três tipos de utilizadores:
 
-- **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training num calendário semanal que só mostra os horários livres do treinador; acompanham as suas avaliações físicas e o plano de treino.
-- **Treinadores** — veem as suas aulas e os membros inscritos, registam as presenças, gerem as sessões de PT, registam avaliações físicas, criam planos de treino e registam as suas certificações.
+- **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training num calendário semanal que só mostra os horários livres do treinador; marcam avaliações físicas com um treinador (no mesmo calendário) e acompanham as suas medições e o plano de treino.
+- **Treinadores** — veem as suas aulas e os membros inscritos, registam as presenças, gerem as sessões de PT, confirmam as avaliações físicas marcadas e registam-nas, criam planos de treino e registam as suas certificações.
 - **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem modalidades, salas e equipamentos (criar, editar e apagar; estado e localização dos equipamentos) e validam ou rejeitam as certificações dos treinadores.
 
 Um utilizador pode acumular vários papéis (por exemplo, ser treinador e membro ao mesmo tempo), mas tem sempre pelo menos um.
@@ -186,7 +186,7 @@ O modelo é composto por 14 tabelas:
 | Utilizadores e papéis | `Utilizador`, `Membro`, `Treinador`, `Administrador` |
 | Espaços e equipamentos | `Sala`, `Equipamento` |
 | Aulas | `Modalidade`, `Aula`, `Inscricao` |
-| Treinadores | `Certificacao`, `SessaoPT` |
+| Treinadores | `Certificacao`, `SessaoPT` (sessões de PT e marcações de avaliações físicas, distinguidas por `tipo`) |
 | Acompanhamento físico | `AvaliacaoFisica`, `PlanoTreino`, `ItemPlano` |
 
 Os papéis são modelados como uma generalização: `Membro`, `Treinador` e `Administrador` usam o `id` do `Utilizador` como chave primária e estrangeira.
@@ -354,13 +354,14 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 31. Planos de treino editáveis: o treinador muda os dados do plano (nome, objetivo, frequência, duração) e edita ou remove exercícios; um plano já atribuído numa avaliação física fica sempre com pelo menos um exercício.
 32. Gestão de aulas do administrador dividida em «Próximas aulas» (da mais próxima para a mais distante) e «Aulas passadas» (da mais recente para a mais antiga); cada aula dura entre 30 minutos e 1 hora.
 33. Utilizadores da administração mais simples: lista com nome, email, papéis e conta, pesquisa por email ou telemóvel (`LIKE`) e filtro por papel; cada utilizador tem uma página própria (`admin_utilizador.php`) com a fotografia, todos os dados (incluindo a biografia dos treinadores) e os botões para gerir papéis e conta.
+34. Agendamento de avaliações físicas: `SessaoPT.tipo` (`'PT'` ou `'AVALIACAO'`) e `AvaliacaoFisica.idSessao`. O membro marca num calendário semanal, o treinador confirma ou recusa e, depois de a avaliação acontecer, regista as medições a partir da marcação (que fica concluída). Área do treinador reorganizada (marcações, formulário e histórico; planos com a edição no sítio certo) e palavra-passe do perfil só aparece quando a pessoa a quer alterar.
 
 ---
 
 ## Notas
 
 - As datas dos dados de teste são relativas ao dia em que o `biogym.db` é criado e vão até quatro semanas depois. Por isso, **não incluir o `biogym.db` no ZIP**: assim a base de dados é criada no dia em que o professor abrir o site, com datas atuais.
-- Esta versão alterou o esquema (`Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
+- Esta versão alterou o esquema (`SessaoPT.tipo`, `AvaliacaoFisica.idSessao`, `Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
 - O código não usa as extensões `mbstring` nem `gd`, que podem não existir na imagem Docker.
 - O código usa só o que foi dado nas aulas (slides de HTML, CSS, SQL, PHP e segurança, e os exemplos das aulas T e TP). As consultas SQL usam `JOIN`, `LEFT JOIN`, subconsultas em `FROM` e em `WHERE ... IN`, `GROUP BY` e funções de agregação.
 - A imagem Docker usa **PHP 7.3**, por isso não são usadas funcionalidades de versões posteriores (`fn() =>`, `match`, `str_contains`, `?->`, argumentos com nome).
