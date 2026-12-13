@@ -2,6 +2,7 @@
 // Funções de base de dados das avaliações físicas (tabela AvaliacaoFisica).
 require_once __DIR__ . '/utilizador.php';
 require_once __DIR__ . '/plano.php';
+require_once __DIR__ . '/sessao_pt.php';
 
 function getAvaliacoesMembro($db, $idMembro) {
     $stmt = $db->prepare('
@@ -34,7 +35,18 @@ function getAvaliacoesRegistadasPor($db, $idTreinador) {
 }
 
 // $d: array com data, peso, altura, gordura, cintura, peito, braco, coxa (os últimos 5 podem ser null)
-function criarAvaliacao($db, $idMembro, $idTreinador, $idPlano, $d) {
+// $idSessao: marcação da avaliação (SessaoPT com tipo 'AVALIACAO') a que esta avaliação responde,
+// ou 0 se o membro não marcou. Com marcação, o membro é o da marcação e esta fica CONCLUIDA.
+function criarAvaliacao($db, $idMembro, $idTreinador, $idPlano, $d, $idSessao = 0) {
+    if ($idSessao > 0) {
+        $sessao = getSessaoPT($db, $idSessao);
+        if (!$sessao || $sessao['tipo'] !== 'AVALIACAO' || (int) $sessao['idTreinador'] !== (int) $idTreinador) {
+            return 'Marcação não encontrada.';
+        }
+        if ($sessao['estado'] !== 'CONFIRMADA') return 'Só se pode registar a avaliação de uma marcação confirmada.';
+        if (!dataHoraJaComecou($sessao['data'], $sessao['horaInicio'])) return 'A avaliação marcada ainda não começou.';
+        $idMembro = $sessao['idMembro'];
+    }
     if (!membroExiste($db, $idMembro)) return 'Membro inválido.';
     if ((int) $idMembro === (int) $idTreinador) return 'Não pode registar uma avaliação a si próprio.';
     if (!getPlano($db, $idPlano, $idTreinador)) return 'Plano de treino inválido.';
@@ -44,13 +56,15 @@ function criarAvaliacao($db, $idMembro, $idTreinador, $idPlano, $d) {
     $stmt = $db->prepare('
         INSERT INTO AvaliacaoFisica
             (data, peso, altura, percentagemGordura, perimetroCintura, perimetroPeito,
-             perimetroBraco, perimetroCoxa, idMembro, idTreinador, idPlanoTreino)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+             perimetroBraco, perimetroCoxa, idMembro, idTreinador, idPlanoTreino, idSessao)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
     ');
     $stmt->execute(array(
         $d['data'], $d['peso'], $d['altura'], $d['gordura'], $d['cintura'],
-        $d['peito'], $d['braco'], $d['coxa'], $idMembro, $idTreinador, $idPlano
+        $d['peito'], $d['braco'], $d['coxa'], $idMembro, $idTreinador, $idPlano,
+        $idSessao > 0 ? $idSessao : null
     ));
+    if ($idSessao > 0) atualizarEstadoSessao($db, $idSessao, 'CONCLUIDA');
     return null;
 }
 

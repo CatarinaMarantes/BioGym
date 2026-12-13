@@ -161,3 +161,23 @@ body > footer p {
     margin: 0;
     font-size: 22px;
 }
+
+
+/* Ligação «← Voltar» no topo de uma página de detalhe (ex.: um plano de treino) */
+.ligacao-voltar {
+    display: inline-block;
+    color: var(--cor-principal);
+    font-size: 14px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.ligacao-voltar:hover {
+    text-decoration: underline;
+}
+
+/* Resumo por baixo do título de um bloco (ex.: objetivo, frequência e duração do plano) */
+.resumo-plano {
+    margin: 0 0 16px;
+    color: var(--cor-texto-suave);
+}

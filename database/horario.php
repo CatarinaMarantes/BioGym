@@ -79,3 +79,38 @@ function salaOcupada($db, $idSala, $data, $inicio, $fim, $ignorarAula = 0) {
     $stmt->execute(array($idSala, $data, $fim, $inicio, $ignorarAula));
     return primeiroValor($stmt) > 0;
 }
+
+// Calendário de uma semana para o membro marcar uma sessão de PT ou uma avaliação física com um treinador.
+// $semana: 0 = esta semana, 1 = a seguinte, ... Devolve array($dias, $calendario):
+// $dias = os 7 dias (nome e data, a começar na segunda-feira);
+// $calendario[hora][data] = estado do bloco de 1 hora (das 8h às 21h):
+// 'passado', 'ocupado' (treinador), 'membro_ocupado' ou 'livre'.
+function getCalendarioSemana($db, $idTreinador, $idMembro, $semana) {
+    $nomesDias = array('Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom');
+    $segunda = strtotime('monday this week +' . ($semana * 7) . ' days');
+    $dias = array();
+    for ($d = 0; $d < 7; $d++) {
+        $dias[] = array('nome' => $nomesDias[$d], 'data' => date('Y-m-d', strtotime('+' . $d . ' days', $segunda)));
+    }
+
+    $calendario = array();
+    for ($h = 8; $h < 21; $h++) {
+        // 8 → '08:00' (com um zero à esquerda antes das 10h)
+        $inicio = ($h < 10 ? '0' : '') . $h . ':00';
+        $fim = ($h + 1 < 10 ? '0' : '') . ($h + 1) . ':00';
+        foreach ($dias as $dia) {
+            $data = $dia['data'];
+            if (!dataHoraNoFuturo($data, $inicio)) {
+                $estado = 'passado';
+            } elseif (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) {
+                $estado = 'ocupado';
+            } elseif (membroOcupado($db, $idMembro, $data, $inicio, $fim)) {
+                $estado = 'membro_ocupado';
+            } else {
+                $estado = 'livre';
+            }
+            $calendario[$inicio][$data] = $estado;
+        }
+    }
+    return array($dias, $calendario);
+}

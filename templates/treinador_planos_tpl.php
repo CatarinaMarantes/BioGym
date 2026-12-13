@@ -4,8 +4,12 @@ $descricao = 'Cria planos e define os exercícios. Depois atribui-os numa avalia
 include __DIR__ . '/treinador_separadores_tpl.php';
 ?>
 
-<!-- Os formulários de edição ficam no topo da página: ao carregar em «Editar», a página
-     abre de novo e o formulário é a primeira coisa que aparece. -->
+<?php if ($plano) { ?>
+<p><a href="treinador_planos.php" class="ligacao-voltar">&larr; Voltar aos meus planos</a></p>
+
+<!-- Um plano por página: dados do plano, lista de exercícios e, por baixo, o formulário de
+     adicionar (ou de editar) um exercício. Os formulários de edição aparecem no sítio dos dados
+     que estão a ser editados, por isso a página não «salta» para o topo. -->
 <?php if ($editarPlano) { ?>
 <section class="formulario largo">
     <h2>Editar plano</h2>
@@ -36,8 +40,58 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 </section>
 <?php } ?>
 
+<section class="bloco">
+    <?php if (!$editarPlano) { ?>
+    <div class="bloco-topo">
+        <h2><?= e($plano['nome']) ?></h2>
+        <a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_plano=1" class="botao-secundario">Editar plano</a>
+    </div>
+    <p class="resumo-plano">
+        <?php if ($plano['objetivo']) { ?><?= e($plano['objetivo']) ?> · <?php } ?>
+        <?= e($plano['frequenciaSemanal']) ?>× por semana · <?= e($plano['duracaoSemanas']) ?> semanas
+    </p>
+    <?php } else { ?>
+    <h2>Exercícios</h2>
+    <?php } ?>
+
+    <?php if (empty($itens)) { ?>
+        <p class="vazio">Este plano ainda não tem exercícios. Adiciona o primeiro no formulário abaixo.</p>
+    <?php } else { ?>
+        <div class="tabela-scroll">
+            <table class="tabela">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Exercício</th>
+                        <th>Séries</th>
+                        <th>Repetições</th>
+                        <th>Ações</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <?php $numero = 1; // número de cada exercício na lista (1, 2, 3, ...)
+                    foreach ($itens as $item) { ?>
+                        <tr>
+                            <td><?= $numero++ ?></td>
+                            <td><?= e($item['exercicio']) ?></td>
+                            <td><?= e($item['series']) ?></td>
+                            <td><?= e($item['repeticoes']) ?></td>
+                            <td>
+                                <span class="acoes">
+                                    <a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_item=<?= e($item['id']) ?>#exercicio" class="botao-secundario">Editar</a>
+                                    <?php drawFormAcao('actions/action_remover_exercicio.php', array('idPlano' => $plano['id'], 'idItem' => $item['id']), 'Remover', 'botao-perigo'); ?>
+                                </span>
+                            </td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+    <?php } ?>
+</section>
+
 <?php if ($editarItem) { ?>
-<section class="formulario largo">
+<section class="formulario largo" id="exercicio">
     <h2>Editar exercício</h2>
     <form action="actions/action_editar_exercicio.php" method="post">
         <?php drawCsrf(); ?>
@@ -61,55 +115,8 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <a href="treinador_planos.php?id=<?= e($plano['id']) ?>" class="botao-secundario">Cancelar</a>
     </form>
 </section>
-<?php } ?>
-
-<?php if ($plano) { ?>
-<p><a href="treinador_planos.php" class="botao-secundario">← Voltar aos meus planos</a></p>
-<section class="bloco">
-    <h2><?= e($plano['nome']) ?></h2>
-    <p>
-        <?php if ($plano['objetivo']) { ?><?= e($plano['objetivo']) ?> · <?php } ?>
-        <?= e($plano['frequenciaSemanal']) ?>× por semana · <?= e($plano['duracaoSemanas']) ?> semanas
-    </p>
-    <p><a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_plano=1" class="botao-secundario">Editar plano</a></p>
-
-    <?php if (empty($itens)) { ?>
-        <p class="vazio">Este plano ainda não tem exercícios.</p>
-    <?php } else { ?>
-        <div class="tabela-scroll">
-            <table class="tabela">
-                <thead>
-                    <tr>
-                        <th>#</th>
-                        <th>Exercício</th>
-                        <th>Séries</th>
-                        <th>Repetições</th>
-                        <th>Ações</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <?php $numero = 1; // número de cada exercício na lista (1, 2, 3, ...)
-                    foreach ($itens as $item) { ?>
-                        <tr>
-                            <td><?= $numero++ ?></td>
-                            <td><?= e($item['exercicio']) ?></td>
-                            <td><?= e($item['series']) ?></td>
-                            <td><?= e($item['repeticoes']) ?></td>
-                            <td>
-                                <span class="acoes">
-                                    <a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_item=<?= e($item['id']) ?>" class="botao-secundario">Editar</a>
-                                    <?php drawFormAcao('actions/action_remover_exercicio.php', array('idPlano' => $plano['id'], 'idItem' => $item['id']), 'Remover', 'botao-perigo'); ?>
-                                </span>
-                            </td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
-    <?php } ?>
-</section>
-
-<section class="formulario largo">
+<?php } else { ?>
+<section class="formulario largo" id="exercicio">
     <h2>Adicionar exercício</h2>
     <form action="actions/action_adicionar_exercicio.php" method="post">
         <?php drawCsrf(); ?>
@@ -131,6 +138,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <button type="submit" class="botao">Adicionar ao plano</button>
     </form>
 </section>
+<?php } ?>
 <?php } else { ?>
 <!-- Sem ?id= mostra a lista dos planos e o formulário para criar um novo -->
 <section class="bloco">

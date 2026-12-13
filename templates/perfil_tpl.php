@@ -44,9 +44,14 @@
     </form>
 </section>
 
-<section class="formulario largo">
-    <h2>Alterar palavra-passe</h2>
+<section class="formulario largo" id="palavra-passe">
+    <h2>Palavra-passe</h2>
 
+    <?php if (!$mostrarPassword) { ?>
+        <!-- O formulário só aparece quando a pessoa quer mudar a palavra-passe -->
+        <p>Para a alterares vais precisar da palavra-passe atual.</p>
+        <p class="acoes-formulario"><a href="perfil.php?alterar_password=1#palavra-passe" class="botao-secundario">Alterar palavra-passe</a></p>
+    <?php } else { ?>
     <form action="actions/action_password.php" method="post">
         <?php drawCsrf(); ?>
 
@@ -66,5 +71,7 @@
         <small class="ajuda">Mínimo 8 caracteres.</small>
 
         <button type="submit" class="botao">Alterar palavra-passe</button>
+        <a href="perfil.php" class="botao-secundario">Cancelar</a>
     </form>
+    <?php } ?>
 </section>

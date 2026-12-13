@@ -13,6 +13,7 @@ $formulario = 'admin_aulas.php?editar=' . $idAula; // volta ao formulário se ho
 if ($idAula === 0) terminar('Aula inválida.', '', $destino);
 $campos = lerFormularioAula(); // array(campos, erros)
 $c = $campos[0];
+if (!empty($campos[1])) guardarFormAula($c, $idAula); // para repor os campos
 terminarSeErros($campos[1], $formulario);
 
 try {
@@ -22,4 +23,5 @@ try {
     $erro = 'Não foi possível guardar a aula.';
 }
 
+if ($erro !== null) guardarFormAula($c, $idAula);
 terminar($erro, 'Aula atualizada.', $erro === null ? $destino : $formulario);

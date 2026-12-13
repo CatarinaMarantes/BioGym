@@ -388,7 +388,7 @@ function getResumoMembro($db, $idMembro) {
     $sql = '
         SELECT COUNT(*)
         FROM SessaoPT
-        WHERE idMembro = ?
+        WHERE idMembro = ? AND tipo = \'PT\'
           AND estado IN (\'PENDENTE\', \'CONFIRMADA\')
           AND (data > ? OR (data = ? AND horaInicio > ?))
     ';
