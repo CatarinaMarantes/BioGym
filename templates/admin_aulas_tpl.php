@@ -26,9 +26,7 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
                         <th>Modalidade</th>
                         <th>Data</th>
                         <th>Horário</th>
-                        <th>Sala</th>
                         <th>Treinador</th>
-                        <th>Inscritos</th>
                         <th>Estado</th>
                         <th>Ação</th>
                     </tr>
@@ -39,9 +37,7 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
                             <td><?= e($a['modalidade']) ?> <span class="nota-tabela">(<?= e(nomeNivel($a['nivel'])) ?>)</span></td>
                             <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
                             <td><?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></td>
-                            <td><?= e($a['sala']) ?></td>
                             <td><?= e($a['treinador']) ?></td>
-                            <td><?= e($a['totalInscritos']) ?> / <?= e($a['lotacao']) ?></td>
                             <td>
                                 <?php if ($a['cancelada']) {
                                     drawEstado('Cancelada', 'erro');
@@ -51,19 +47,7 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
                                     drawEstado('Agendada', 'sucesso');
                                 } ?>
                             </td>
-                            <td>
-                                <?php if (!$a['cancelada'] && !aulaJaComecou($a)) { ?>
-                                    <span class="acoes">
-                                        <a href="admin_aulas.php?editar=<?= e($a['id']) ?>" class="botao-secundario">Editar</a>
-                                        <?php drawFormAcao('actions/action_cancelar_aula.php', array('idAula' => $a['id']), 'Cancelar aula', 'botao-perigo'); ?>
-                                        <?php if ($a['totalRegistos'] == 0) {
-                                            drawFormAcao('actions/action_apagar_aula.php', array('idAula' => $a['id']), 'Apagar', 'botao-perigo');
-                                        } ?>
-                                    </span>
-                                <?php } else { ?>
-                                    <span class="nota-tabela">—</span>
-                                <?php } ?>
-                            </td>
+                            <td><a href="admin_aula.php?id=<?= e($a['id']) ?>" class="botao-secundario">Ver</a></td>
                         </tr>
                     <?php } ?>
                 </tbody>

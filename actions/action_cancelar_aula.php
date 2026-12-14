@@ -13,4 +13,4 @@ try {
     $erro = 'Não foi possível cancelar a aula.';
 }
 
-terminar($erro, 'Aula cancelada. As inscrições ativas foram canceladas.', 'admin_aulas.php');
+terminar($erro, 'Aula cancelada. As inscrições ativas foram canceladas.', 'admin_aula.php?id=' . postInt('idAula'));
