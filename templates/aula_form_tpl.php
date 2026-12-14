@@ -111,9 +111,7 @@ if (isset($_SESSION['formAula'])) {
 
             <span class="acoes">
                 <button type="submit" class="botao"><?= $edita ? 'Guardar alterações' : 'Criar aula' ?></button>
-                <?php if ($edita) { ?>
-                    <a href="admin_aulas.php" class="botao-secundario">Voltar</a>
-                <?php } ?>
+                <a href="admin_aulas.php" class="botao-secundario">Cancelar</a>
             </span>
         </form>
     <?php } ?>

@@ -4,7 +4,11 @@ $descricao = 'Cria aulas e atribui treinadores. O treinador precisa de certifica
 include __DIR__ . '/admin_separadores_tpl.php';
 ?>
 
-<?php include __DIR__ . '/aula_form_tpl.php'; ?>
+<?php if ($mostrarFormulario) { ?>
+    <?php include __DIR__ . '/aula_form_tpl.php'; ?>
+<?php } else { ?>
+    <p><a href="admin_aulas.php?nova=1" class="botao">+ Nova aula</a></p>
+<?php } ?>
 
 <?php
 // Duas tabelas iguais: primeiro as próximas aulas, depois as que já passaram

@@ -11,7 +11,7 @@ $destino = 'admin_aulas.php';
 $formulario = lerFormularioAula(); // array(campos, erros)
 $c = $formulario[0];
 if (!empty($formulario[1])) guardarFormAula($c, 0); // para repor os campos
-terminarSeErros($formulario[1], $destino);
+terminarSeErros($formulario[1], 'admin_aulas.php?nova=1'); // volta ao formulário aberto
 
 try {
     $db = getDatabaseConnection();
@@ -21,4 +21,4 @@ try {
 }
 
 if ($erro !== null) guardarFormAula($c, 0);
-terminar($erro, 'Aula criada.', $destino);
+terminar($erro, 'Aula criada.', $erro === null ? $destino : 'admin_aulas.php?nova=1');

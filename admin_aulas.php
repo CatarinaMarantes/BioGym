@@ -25,6 +25,8 @@ try {
         $aula = getAulaPorId($db, getInt('editar'));
         if (!$aula || $aula['cancelada'] || aulaJaComecou($aula)) $aula = null;
     }
+    // O formulário só aparece ao editar ou depois de carregar em «Nova aula» (?nova=1)
+    $mostrarFormulario = $aula !== null || getInt('nova') === 1;
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as aulas.';
 }
