@@ -32,13 +32,13 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                             <td>
                                 <div class="acoes">
                                     <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
-                                        drawFormAcao('actions/action_confirmar_avaliacao.php', array('idSessao' => $s['id']), 'Confirmar');
+                                        drawFormAcao('actions/action_confirmar_avaliacao.php', array('idAvaliacao' => $s['id']), 'Confirmar');
                                     }
                                     if ($s['estado'] === 'CONFIRMADA' && $comecou) { ?>
-                                        <a href="treinador_avaliacoes.php?sessao=<?= e($s['id']) ?>#registar" class="botao">Registar</a>
+                                        <a href="treinador_avaliacoes.php?avaliacao=<?= e($s['id']) ?>#registar" class="botao">Registar</a>
                                     <?php }
                                     if (!$comecou) {
-                                        drawFormAcao('actions/action_recusar_avaliacao.php', array('idSessao' => $s['id']), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo');
+                                        drawFormAcao('actions/action_recusar_avaliacao.php', array('idAvaliacao' => $s['id']), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo');
                                     } ?>
                                 </div>
                             </td>
@@ -53,38 +53,21 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <section class="formulario largo" id="registar">
     <h2>Registar avaliação</h2>
 
-    <?php if (empty($planos)) { ?>
+    <?php if ($marcacaoEscolhida === null) { ?>
+        <p>As medições registam-se a partir de uma avaliação marcada: quando uma avaliação confirmada começa, carrega em «Registar» na tabela acima.</p>
+    <?php } elseif (empty($planos)) { ?>
         <p>Para registar uma avaliação é preciso ter pelo menos um plano de treino com exercícios, porque cada avaliação atribui um plano ao membro.</p>
         <p><a href="treinador_planos.php" class="botao">Gerir planos de treino</a></p>
-    <?php } elseif (empty($membros)) { ?>
-        <p>Não existem membros registados.</p>
     <?php } else { ?>
+        <p>
+            Avaliação de <strong><?= e($marcacaoEscolhida['membro']) ?></strong>,
+            marcada para <?= formatarData($marcacaoEscolhida['data']) ?>, <?= e($marcacaoEscolhida['horaInicio']) ?>–<?= e($marcacaoEscolhida['horaFim']) ?>.
+        </p>
         <form action="actions/action_registar_avaliacao.php" method="post">
             <?php drawCsrf(); ?>
-
-            <?php if ($sessaoEscolhida) { ?>
-                <input type="hidden" name="idSessao" value="<?= e($sessaoEscolhida['id']) ?>">
-            <?php } ?>
+            <input type="hidden" name="idAvaliacao" value="<?= e($marcacaoEscolhida['id']) ?>">
 
             <fieldset class="campos">
-                <p>
-                    <?php if ($sessaoEscolhida) { ?>
-                        <label for="membroMarcado">Membro</label>
-                        <input type="text" id="membroMarcado" value="<?= e($sessaoEscolhida['membro']) ?>" disabled>
-                        <small class="ajuda">
-                            Avaliação marcada para <?= formatarData($sessaoEscolhida['data']) ?>, <?= e($sessaoEscolhida['horaInicio']) ?>.
-                            <a href="treinador_avaliacoes.php#registar">Registar outra</a>
-                        </small>
-                    <?php } else { ?>
-                        <label for="idMembro">Membro</label>
-                        <select id="idMembro" name="idMembro" required>
-                            <option value="">Escolher…</option>
-                            <?php foreach ($membros as $m) { ?>
-                                <option value="<?= e($m['id']) ?>"><?= e($m['nome']) ?> (<?= e($m['email']) ?>)</option>
-                            <?php } ?>
-                        </select>
-                    <?php } ?>
-                </p>
                 <p>
                     <label for="idPlano">Plano de treino</label>
                     <select id="idPlano" name="idPlano" required>
@@ -93,10 +76,6 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                             <option value="<?= e($p['id']) ?>"><?= e($p['nome']) ?></option>
                         <?php } ?>
                     </select>
-                </p>
-                <p>
-                    <label for="data">Data</label>
-                    <input type="date" id="data" name="data" value="<?= $sessaoEscolhida ? e($sessaoEscolhida['data']) : date('Y-m-d') ?>" max="<?= date('Y-m-d') ?>" required>
                 </p>
             </fieldset>
 
@@ -135,6 +114,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
             </fieldset>
 
             <button type="submit" class="botao">Registar avaliação</button>
+            <a href="treinador_avaliacoes.php" class="botao-secundario">Cancelar</a>
         </form>
     <?php } ?>
 </section>

@@ -108,7 +108,7 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 - **22 utilizadores**: 1 administrador, 6 treinadores e 16 membros (uma treinadora também é membro; um membro tem a conta desativada).
 - **9 modalidades** (Jump ainda não tem aulas nem treinadores), **6 salas** e **16 equipamentos** (disponíveis ou em manutenção), um deles em armazém (sem sala).
 - **36 aulas**: 12 já decorridas, com presenças e avaliações (a mais recente ainda tem presenças por registar, para testar como treinadora Ana Rocha), e 24 futuras, até quatro semanas depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
-- **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **4 marcações de avaliações físicas**, **7 planos de treino** com 33 exercícios e **18 avaliações físicas**.
+- **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **7 planos de treino** com 33 exercícios e **22 avaliações físicas** (18 realizadas, com medições, e 4 marcações pendentes ou confirmadas).
 - Os dados respeitam as regras da aplicação: lotação dentro da capacidade da sala, só membros presentes têm avaliações, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez.
 
 ---
@@ -147,9 +147,9 @@ html/
 │   ├── aula.php         Aulas, inscrições, avaliação de aulas, criar/editar/cancelar aulas
 │   ├── modalidade.php   Modalidades
 │   ├── horario.php      Horário de abertura do ginásio e sobreposições de horários
-│   ├── sessao_pt.php    Sessões de personal training e marcações de avaliações físicas
+│   ├── sessao_pt.php    Sessões de personal training
 │   ├── plano.php        Planos de treino e os seus exercícios
-│   ├── avaliacao.php    Avaliações físicas
+│   ├── avaliacao.php    Avaliações físicas (marcação, confirmação e registo das medições)
 │   ├── certificacao.php Certificações dos treinadores
 │   ├── sala.php         Salas
 │   └── equipamento.php  Equipamentos
@@ -186,10 +186,12 @@ O modelo é composto por 14 tabelas:
 | Utilizadores e papéis | `Utilizador`, `Membro`, `Treinador`, `Administrador` |
 | Espaços e equipamentos | `Sala`, `Equipamento` |
 | Aulas | `Modalidade`, `Aula`, `Inscricao` |
-| Treinadores | `Certificacao`, `SessaoPT` (sessões de PT e marcações de avaliações físicas, distinguidas por `tipo`) |
-| Acompanhamento físico | `AvaliacaoFisica`, `PlanoTreino`, `ItemPlano` |
+| Treinadores | `Certificacao`, `SessaoPT` (só sessões de personal training) |
+| Acompanhamento físico | `AvaliacaoFisica` (marcação e medições), `PlanoTreino`, `ItemPlano` |
 
 Os papéis são modelados como uma generalização: `Membro`, `Treinador` e `Administrador` usam o `id` do `Utilizador` como chave primária e estrangeira.
+
+O personal training e a avaliação física são **dois processos independentes**, cada um na sua tabela. Uma `AvaliacaoFisica` guarda a marcação (`data`, `horaInicio`, `horaFim`) e um `estado`: o membro marca-a (`PENDENTE`), o treinador confirma-a ou recusa-a (`CONFIRMADA` / `CANCELADA`) e, depois de ela acontecer, regista as medições e atribui um plano de treino (`REALIZADA`). Por isso as medições e `idPlanoTreino` só ficam preenchidos quando a avaliação é realizada, regra garantida por `CHECK (estado <> 'REALIZADA' OR (peso IS NOT NULL AND altura IS NOT NULL AND idPlanoTreino IS NOT NULL))`.
 
 ### Alterações ao modelo desde a 1.ª entrega
 
@@ -202,8 +204,8 @@ Resposta aos comentários do professor à 1.ª entrega. O diagrama UML não foi 
 | O treinador de uma aula tem de estar certificado na modalidade; só certificações validadas? | Sim, só certificações com `validada = 1`. Verificado em PHP ao criar e editar aulas (`validarAula`); os perfis e a pesquisa de treinadores também só mostram modalidades validadas. |
 | A `Certificacao` deveria ter identificador próprio, porque um treinador pode ter várias certificações da mesma modalidade | **Corrigido:** a `Certificacao` passou a ter `id` próprio (chave primária). Um treinador pode registar várias certificações da mesma modalidade e o administrador valida ou rejeita cada uma pelo seu `id`. |
 | `PlanoTreino.objetivo` sem `NOT NULL` | Passou a `NOT NULL` e o campo é obrigatório no formulário. |
-| `NOT NULL` em `AvaliacaoFisica.idPlanoTreino` e `ItemPlano.idPlanoTreino`; `UNIQUE(idPlanoTreino, ordem)` | Já estavam no `create.sql`. |
-| Um plano deve ter pelo menos um exercício (`1..*`) | O plano é criado primeiro e os exercícios acrescentados a seguir, por isso pode estar vazio enquanto é preparado. Só planos com pelo menos um exercício podem ser atribuídos numa avaliação física (`criarAvaliacao` e lista do formulário). |
+| `NOT NULL` em `AvaliacaoFisica.idPlanoTreino` e `ItemPlano.idPlanoTreino`; `UNIQUE(idPlanoTreino, ordem)` | `ItemPlano.idPlanoTreino NOT NULL` e o `UNIQUE` já estavam no `create.sql`. Como a `AvaliacaoFisica` passou a guardar também a marcação (que existe antes de haver medições), `idPlanoTreino` só pode ser `NULL` enquanto a avaliação não está realizada: uma avaliação `REALIZADA` tem sempre plano, peso e altura (`CHECK` na tabela e `registarAvaliacao` em PHP). |
+| Um plano deve ter pelo menos um exercício (`1..*`) | O plano é criado primeiro e os exercícios acrescentados a seguir, por isso pode estar vazio enquanto é preparado. Só planos com pelo menos um exercício podem ser atribuídos numa avaliação física (`registarAvaliacao` e lista do formulário). |
 | `frequenciaSemanal <= 7` não estava justificado | Regra do ginásio: um plano prevê no máximo um treino por dia, logo até 7 por semana. |
 | Não é claro o que significa um equipamento sem sala | `Equipamento.idSala` a `NULL` significa que o equipamento está **em armazém**. O site mostra «Armazém» e o administrador pode mover equipamentos entre salas e o armazém. |
 | A descrição não referia as funcionalidades mínimas (registo, login, perfil, pesquisa de aulas e treinadores, equipamentos, administração) | Todas estão implementadas; ver a secção [Descrição](#descrição) e a lista de [Funcionalidades](#funcionalidades). |
@@ -363,13 +365,14 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 36. Avaliação de aulas de novo na própria linha do Histórico («Avaliar» abre o formulário nessa linha, com `?avaliar=ID`); o treinador deixa de ver o telemóvel dos inscritos; idade aceite no registo entre 16 e 100 anos.
 37. Gestão de aulas do administrador como a de utilizadores: a lista mostra só modalidade, data, horário, treinador e estado, com «Ver» para a página da aula (`admin_aula.php`: dados, inscritos e ações), e o formulário só aparece com «+ Nova aula» (`?nova=1`), voltando preenchido quando há um erro.
 38. `connection.php` simplificado: retirado o código que atualizava bases de dados antigas (`ALTER TABLE`, `PRAGMA table_info`), que não foi dado nas aulas; um `biogym.db` antigo recria-se com o passo 4.
+39. Avaliação física separada do personal training, por conselho do professor: o agendamento passou da `SessaoPT` (que perdeu a coluna `tipo`) para a própria `AvaliacaoFisica` (`data`, `horaInicio`, `horaFim`, `estado`; deixa de existir `idSessao`). Funções próprias em `database/avaliacao.php` (`marcarAvaliacao`, `cancelarAvaliacaoMembro`, `atualizarAvaliacaoTreinador`, `registarAvaliacao`); o treinador regista as medições sempre a partir de uma marcação confirmada.
 
 ---
 
 ## Notas
 
 - As datas dos dados de teste são relativas ao dia em que o `biogym.db` é criado e vão até quatro semanas depois. Por isso, **não incluir o `biogym.db` no ZIP**: assim a base de dados é criada no dia em que o professor abrir o site, com datas atuais.
-- Esta versão alterou o esquema (`SessaoPT.tipo`, `AvaliacaoFisica.idSessao`, `Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
+- Esta versão alterou o esquema (marcação e `estado` em `AvaliacaoFisica`, que deixou de usar a `SessaoPT`, `Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
 - O código não usa as extensões `mbstring` nem `gd`, que podem não existir na imagem Docker.
 - O código usa só o que foi dado nas aulas (slides de HTML, CSS, SQL, PHP e segurança, e os exemplos das aulas T e TP). As consultas SQL usam `JOIN`, `LEFT JOIN`, subconsultas em `FROM` e em `WHERE ... IN`, `GROUP BY` e funções de agregação.
 - A imagem Docker usa **PHP 7.3**, por isso não são usadas funcionalidades de versões posteriores (`fn() =>`, `match`, `str_contains`, `?->`, argumentos com nome).

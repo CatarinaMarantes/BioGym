@@ -140,7 +140,8 @@ function estadoSessaoPT($sessao) {
         'PENDENTE'   => array('Pendente', 'aviso'),
         'CONFIRMADA' => array('Confirmada', 'sucesso'),
         'CANCELADA'  => array('Cancelada', 'erro'),
-        'CONCLUIDA'  => array('Concluída', 'neutro')
+        'CONCLUIDA'  => array('Concluída', 'neutro'),
+        'REALIZADA'  => array('Realizada', 'neutro')
     );
     return isset($estados[$estado]) ? $estados[$estado] : array($estado, 'neutro');
 }

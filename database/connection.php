@@ -15,27 +15,7 @@ function getDatabaseConnection() {
         $db->exec(file_get_contents(__DIR__ . '/create.sql'));
         $db->exec(file_get_contents(__DIR__ . '/populate.sql'));
     }
-    if (!$criar) atualizarEsquema($db);
     return $db;
-}
-
-// Bases de dados criadas antes do agendamento de avaliações físicas não têm SessaoPT.tipo nem
-// AvaliacaoFisica.idSessao: acrescenta-as (sem apagar dados), para não ser preciso recriar o biogym.db.
-function atualizarEsquema($db) {
-    if (!temColuna($db, 'SessaoPT', 'tipo')) {
-        $db->exec("ALTER TABLE SessaoPT ADD COLUMN tipo TEXT NOT NULL DEFAULT 'PT' CHECK (tipo IN ('PT', 'AVALIACAO'))");
-    }
-    if (!temColuna($db, 'AvaliacaoFisica', 'idSessao')) {
-        $db->exec('ALTER TABLE AvaliacaoFisica ADD COLUMN idSessao INTEGER REFERENCES SessaoPT(id)');
-        $db->exec('CREATE UNIQUE INDEX IF NOT EXISTS indiceAvaliacaoSessao ON AvaliacaoFisica(idSessao)');
-    }
-}
-
-function temColuna($db, $tabela, $coluna) {
-    foreach ($db->query('PRAGMA table_info(' . $tabela . ')') as $c) {
-        if ($c['name'] === $coluna) return true;
-    }
-    return false;
 }
 
 // Primeiro valor da primeira linha de um resultado (por exemplo, o número dado por um COUNT(*)),

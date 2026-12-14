@@ -239,8 +239,12 @@ function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
         $stmt->execute(array($idAlvo, $hoje, $hoje, $agora));
         $sessoes = primeiroValor($stmt);
 
-        if ($aulas > 0 || $sessoes > 0) {
-            return 'O treinador tem aulas ou sessões futuras. Cancele-as antes de desativar a conta.';
+        $stmt = $db->prepare("SELECT COUNT(*) FROM AvaliacaoFisica WHERE idTreinador = ? AND estado IN ('PENDENTE', 'CONFIRMADA') AND (data > ? OR (data = ? AND horaInicio > ?))");
+        $stmt->execute(array($idAlvo, $hoje, $hoje, $agora));
+        $avaliacoes = primeiroValor($stmt);
+
+        if ($aulas > 0 || $sessoes > 0 || $avaliacoes > 0) {
+            return 'O treinador tem aulas, sessões de PT ou avaliações físicas futuras. Cancele-as antes de desativar a conta.';
         }
     }
 
@@ -254,6 +258,13 @@ function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
 
         $stmt = $db->prepare("
             UPDATE SessaoPT SET estado = 'CANCELADA'
+            WHERE idMembro = ? AND estado IN ('PENDENTE', 'CONFIRMADA')
+              AND (data > ? OR (data = ? AND horaInicio > ?))
+        ");
+        $stmt->execute(array($idAlvo, $hoje, $hoje, $agora));
+
+        $stmt = $db->prepare("
+            UPDATE AvaliacaoFisica SET estado = 'CANCELADA'
             WHERE idMembro = ? AND estado IN ('PENDENTE', 'CONFIRMADA')
               AND (data > ? OR (data = ? AND horaInicio > ?))
         ");
@@ -388,7 +399,7 @@ function getResumoMembro($db, $idMembro) {
     $sql = '
         SELECT COUNT(*)
         FROM SessaoPT
-        WHERE idMembro = ? AND tipo = \'PT\'
+        WHERE idMembro = ?
           AND estado IN (\'PENDENTE\', \'CONFIRMADA\')
           AND (data > ? OR (data = ? AND horaInicio > ?))
     ';
@@ -400,7 +411,7 @@ function getResumoMembro($db, $idMembro) {
     $sql = '
         SELECT data, peso, altura, percentagemGordura
         FROM AvaliacaoFisica
-        WHERE idMembro = ?
+        WHERE idMembro = ? AND estado = \'REALIZADA\'
         ORDER BY data DESC, id DESC
         LIMIT 1
     ';

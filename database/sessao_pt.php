@@ -1,50 +1,48 @@
 <?php
-// Funções de base de dados das sessões de personal training e das marcações de avaliações físicas
-// (tabela SessaoPT; a coluna tipo é 'PT' ou 'AVALIACAO').
+// Funções de base de dados das sessões de personal training (tabela SessaoPT).
 require_once __DIR__ . '/utilizador.php';
 require_once __DIR__ . '/horario.php';
 
-function getSessoesMembro($db, $idMembro, $tipo = 'PT') {
+function getSessoesMembro($db, $idMembro) {
     $stmt = $db->prepare('
         SELECT SessaoPT.id, SessaoPT.data, SessaoPT.horaInicio, SessaoPT.horaFim, SessaoPT.estado,
                SessaoPT.idTreinador, Utilizador.nome AS treinador
         FROM SessaoPT
         JOIN Utilizador ON SessaoPT.idTreinador = Utilizador.id
-        WHERE SessaoPT.idMembro = ? AND SessaoPT.tipo = ?
+        WHERE SessaoPT.idMembro = ?
         ORDER BY SessaoPT.data ASC, SessaoPT.horaInicio ASC
     ');
-    $stmt->execute(array($idMembro, $tipo));
+    $stmt->execute(array($idMembro));
     return $stmt->fetchAll();
 }
 
-function getSessoesTreinador($db, $idTreinador, $tipo = 'PT') {
+function getSessoesTreinador($db, $idTreinador) {
     $stmt = $db->prepare('
         SELECT SessaoPT.id, SessaoPT.data, SessaoPT.horaInicio, SessaoPT.horaFim, SessaoPT.estado,
                 SessaoPT.idMembro, Utilizador.nome AS membro
         FROM SessaoPT
         JOIN Utilizador ON SessaoPT.idMembro = Utilizador.id
-        WHERE SessaoPT.idTreinador = ? AND SessaoPT.tipo = ?
+        WHERE SessaoPT.idTreinador = ?
         ORDER BY SessaoPT.data ASC, SessaoPT.horaInicio ASC
     ');
-    $stmt->execute(array($idTreinador, $tipo));
+    $stmt->execute(array($idTreinador));
     return $stmt->fetchAll();
 }
 
-// O membro marca uma sessão de PT ou uma avaliação física (fica PENDENTE até o treinador confirmar).
-// $tipo: 'PT' ou 'AVALIACAO'. Devolve null se correu bem ou o texto do erro.
-function criarSessaoPT($db, $idMembro, $idTreinador, $data, $inicio, $fim, $tipo = 'PT') {
-    $nome = $tipo === 'AVALIACAO' ? 'avaliação' : 'sessão'; // as duas palavras são femininas
+// O membro marca uma sessão (fica PENDENTE até o treinador confirmar).
+// Devolve null se correu bem ou o texto do erro.
+function criarSessaoPT($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
     if (!treinadorExiste($db, $idTreinador)) return 'Treinador inválido.';
-    if ((int) $idMembro === (int) $idTreinador) return 'Não pode marcar uma ' . $nome . ' consigo próprio.';
-    if (!dataHoraNoFuturo($data, $inicio)) return 'A ' . $nome . ' tem de ser marcada para o futuro.';
+    if ((int) $idMembro === (int) $idTreinador) return 'Não pode marcar uma sessão consigo próprio.';
+    if (!dataHoraNoFuturo($data, $inicio)) return 'A sessão tem de ser marcada para o futuro.';
     if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
     if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra aula ou sessão nesse horário.';
 
     $stmt = $db->prepare("
-        INSERT INTO SessaoPT (data, horaInicio, horaFim, estado, tipo, idMembro, idTreinador)
-        VALUES (?, ?, ?, 'PENDENTE', ?, ?, ?)
+        INSERT INTO SessaoPT (data, horaInicio, horaFim, estado, idMembro, idTreinador)
+        VALUES (?, ?, ?, 'PENDENTE', ?, ?)
     ");
-    $stmt->execute(array($data, $inicio, $fim, $tipo, $idMembro, $idTreinador));
+    $stmt->execute(array($data, $inicio, $fim, $idMembro, $idTreinador));
     return null;
 }
 

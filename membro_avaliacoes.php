@@ -4,7 +4,6 @@ require_once __DIR__ . '/utils/session.php';
 require_once __DIR__ . '/database/connection.php';
 require_once __DIR__ . '/database/utilizador.php';
 require_once __DIR__ . '/database/horario.php';
-require_once __DIR__ . '/database/sessao_pt.php';
 require_once __DIR__ . '/database/avaliacao.php';
 require_once __DIR__ . '/templates/common.php';
 
@@ -24,7 +23,7 @@ try {
     // Marcações: as próximas (pendentes ou confirmadas que ainda não começaram) e o histórico
     $proximas = array();
     $historico = array();
-    foreach (getSessoesMembro($db, $_SESSION['id'], 'AVALIACAO') as $s) {
+    foreach (getMarcacoesMembro($db, $_SESSION['id']) as $s) {
         if (in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) && dataHoraNoFuturo($s['data'], $s['horaInicio'])) {
             $proximas[] = $s;
         } else {

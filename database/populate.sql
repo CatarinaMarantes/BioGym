@@ -291,26 +291,31 @@ INSERT INTO ItemPlano (id, idPlanoTreino, ordem, exercicio, series, repeticoes) 
 (32, 7, 4, 'Mountain Climbers', 4, 20),
 (33, 7, 5, 'Elíptica (minutos)', 1, 25);
 
--- Avaliações Físicas (várias por membro, para se ver a evolução)
-INSERT INTO AvaliacaoFisica (id, data, peso, altura, percentagemGordura, perimetroCintura, perimetroPeito, perimetroBraco, perimetroCoxa, idMembro, idTreinador, idPlanoTreino) VALUES
-(1, date('now', '-120 days'), 78.2, 1.78, 19.0, 86.0, 97.0, 33.0, 57.0, 4, 2, 1),
-(2, date('now', '-90 days'), 77.0, 1.78, 17.8, 84.5, 98.0, 33.5, 57.0, 4, 2, 1),
-(3, date('now', '-60 days'), 75.5, 1.78, 16.5, 82.0, 98.0, 34.0, 56.0, 4, 2, 1),
-(4, date('now', '-30 days'), 75.9, 1.78, 15.4, 81.0, 99.5, 34.8, 57.5, 4, 2, 1),
-(5, date('now', '-100 days'), 61.0, 1.65, 24.5, 72.0, 88.0, 27.0, 54.0, 5, 8, 6),
-(6, date('now', '-50 days'), 59.8, 1.65, 23.1, 70.5, 87.5, 26.8, 53.0, 5, 8, 6),
-(7, date('now', '-10 days'), 59.1, 1.65, 22.0, 69.5, 87.0, 26.5, 52.5, 5, 8, 6),
-(8, date('now', '-45 days'), 64.3, 1.7, 27.0, 76.0, NULL, NULL, NULL, 10, 7, 5),
-(9, date('now', '-5 days'), 63.1, 1.7, 25.8, 74.0, NULL, NULL, NULL, 10, 7, 5),
-(10, date('now', '-40 days'), 82.4, 1.82, 21.5, 92.0, 101.0, 33.0, 58.0, 11, 2, 3),
-(11, date('now', '-12 days'), 81.0, 1.82, 20.4, 90.0, 101.5, 33.6, 58.0, 11, 2, 3),
-(12, date('now', '-35 days'), 90.2, 1.8, 26.0, 98.0, 106.0, 35.0, 62.0, 13, 6, 4),
-(13, date('now', '-3 days'), 87.9, 1.8, 24.6, 95.0, 105.0, 35.0, 61.0, 13, 6, 4),
-(14, date('now', '-20 days'), 55.0, 1.6, 21.0, NULL, NULL, NULL, NULL, 14, 3, 2),
-(15, date('now', '-60 days'), 98.5, 1.76, 30.2, 104.0, 110.0, 36.0, 64.0, 15, 8, 7),
-(16, date('now', '-25 days'), 95.1, 1.76, 28.7, 101.0, 108.0, 35.5, 63.0, 15, 8, 7),
-(17, date('now', '-15 days'), 58.4, 1.63, 23.5, 68.0, NULL, NULL, NULL, 16, 7, 5),
-(18, date('now', '-30 days'), 68.7, 1.72, NULL, NULL, NULL, NULL, NULL, 18, 8, 6);
+-- Avaliações físicas: as realizadas (várias por membro, para se ver a evolução) e, no fim, marcações ainda sem medições
+INSERT INTO AvaliacaoFisica (id, data, horaInicio, horaFim, estado, peso, altura, percentagemGordura, perimetroCintura, perimetroPeito, perimetroBraco, perimetroCoxa, idMembro, idTreinador, idPlanoTreino) VALUES
+(1, date('now', '-120 days'), '14:00', '15:00', 'REALIZADA', 78.2, 1.78, 19.0, 86.0, 97.0, 33.0, 57.0, 4, 2, 1),
+(2, date('now', '-90 days'), '14:00', '15:00', 'REALIZADA', 77.0, 1.78, 17.8, 84.5, 98.0, 33.5, 57.0, 4, 2, 1),
+(3, date('now', '-60 days'), '14:00', '15:00', 'REALIZADA', 75.5, 1.78, 16.5, 82.0, 98.0, 34.0, 56.0, 4, 2, 1),
+(4, date('now', '-30 days'), '14:00', '15:00', 'REALIZADA', 75.9, 1.78, 15.4, 81.0, 99.5, 34.8, 57.5, 4, 2, 1),
+(5, date('now', '-100 days'), '14:00', '15:00', 'REALIZADA', 61.0, 1.65, 24.5, 72.0, 88.0, 27.0, 54.0, 5, 8, 6),
+(6, date('now', '-50 days'), '14:00', '15:00', 'REALIZADA', 59.8, 1.65, 23.1, 70.5, 87.5, 26.8, 53.0, 5, 8, 6),
+(7, date('now', '-10 days'), '14:00', '15:00', 'REALIZADA', 59.1, 1.65, 22.0, 69.5, 87.0, 26.5, 52.5, 5, 8, 6),
+(8, date('now', '-45 days'), '14:00', '15:00', 'REALIZADA', 64.3, 1.7, 27.0, 76.0, NULL, NULL, NULL, 10, 7, 5),
+(9, date('now', '-5 days'), '14:00', '15:00', 'REALIZADA', 63.1, 1.7, 25.8, 74.0, NULL, NULL, NULL, 10, 7, 5),
+(10, date('now', '-40 days'), '14:00', '15:00', 'REALIZADA', 82.4, 1.82, 21.5, 92.0, 101.0, 33.0, 58.0, 11, 2, 3),
+(11, date('now', '-12 days'), '14:00', '15:00', 'REALIZADA', 81.0, 1.82, 20.4, 90.0, 101.5, 33.6, 58.0, 11, 2, 3),
+(12, date('now', '-35 days'), '14:00', '15:00', 'REALIZADA', 90.2, 1.8, 26.0, 98.0, 106.0, 35.0, 62.0, 13, 6, 4),
+(13, date('now', '-3 days'), '14:00', '15:00', 'REALIZADA', 87.9, 1.8, 24.6, 95.0, 105.0, 35.0, 61.0, 13, 6, 4),
+(14, date('now', '-20 days'), '14:00', '15:00', 'REALIZADA', 55.0, 1.6, 21.0, NULL, NULL, NULL, NULL, 14, 3, 2),
+(15, date('now', '-60 days'), '14:00', '15:00', 'REALIZADA', 98.5, 1.76, 30.2, 104.0, 110.0, 36.0, 64.0, 15, 8, 7),
+(16, date('now', '-25 days'), '14:00', '15:00', 'REALIZADA', 95.1, 1.76, 28.7, 101.0, 108.0, 35.5, 63.0, 15, 8, 7),
+(17, date('now', '-15 days'), '14:00', '15:00', 'REALIZADA', 58.4, 1.63, 23.5, 68.0, NULL, NULL, NULL, 16, 7, 5),
+(18, date('now', '-30 days'), '14:00', '15:00', 'REALIZADA', 68.7, 1.72, NULL, NULL, NULL, NULL, NULL, 18, 8, 6),
+-- Marcações ainda sem medições: a 19 já aconteceu e está por registar (testar como treinadora Ana Rocha)
+(19, date('now', '-2 days'), '15:00', '16:00', 'CONFIRMADA', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 12, 3, NULL),
+(20, date('now', '+4 days'), '09:00', '10:00', 'CONFIRMADA', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 5,  3, NULL),
+(21, date('now', '+5 days'), '15:00', '16:00', 'PENDENTE',   NULL, NULL, NULL, NULL, NULL, NULL, NULL, 4,  2, NULL),
+(22, date('now', '+8 days'), '11:00', '12:00', 'PENDENTE',   NULL, NULL, NULL, NULL, NULL, NULL, NULL, 10, 3, NULL);
 
 -- Sessões de Personal Training (PT)
 INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, idMembro, idTreinador) VALUES
@@ -329,10 +334,3 @@ INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, idMembro, idTreinad
 (13, date('now', '+10 days'), '17:00', '18:00', 'PENDENTE',   19, 3),
 (14, date('now', '+12 days'), '19:00', '20:00', 'CANCELADA',  21, 6);
 
--- Marcações de avaliações físicas (tipo 'AVALIACAO'), com a mesma lógica das sessões de PT:
--- a 15 já aconteceu e está por registar (testar como treinadora Ana Rocha)
-INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, tipo, idMembro, idTreinador) VALUES
-(15, date('now', '-2 days'), '15:00', '16:00', 'CONFIRMADA', 'AVALIACAO', 12, 3),
-(16, date('now', '+4 days'), '09:00', '10:00', 'CONFIRMADA', 'AVALIACAO', 5,  3),
-(17, date('now', '+5 days'), '15:00', '16:00', 'PENDENTE',   'AVALIACAO', 4,  2),
-(18, date('now', '+8 days'), '11:00', '12:00', 'PENDENTE',   'AVALIACAO', 10, 3);

@@ -30,7 +30,7 @@ function membroOcupado($db, $idMembro, $data, $inicio, $fim) {
     return ocupadoComoTreinador($db, $idMembro, $data, $inicio, $fim, 0);
 }
 
-// Aulas que a pessoa dá e sessões de PT em que é o treinador
+// Aulas que a pessoa dá, sessões de PT e avaliações físicas em que é o treinador
 function ocupadoComoTreinador($db, $idTreinador, $data, $inicio, $fim, $ignorarAula) {
     $stmt = $db->prepare('
         SELECT COUNT(*) FROM Aula
@@ -46,10 +46,18 @@ function ocupadoComoTreinador($db, $idTreinador, $data, $inicio, $fim, $ignorarA
           AND horaInicio < ? AND ? < horaFim
     ");
     $stmt->execute(array($idTreinador, $data, $fim, $inicio));
+    if (primeiroValor($stmt) > 0) return true;
+
+    $stmt = $db->prepare("
+        SELECT COUNT(*) FROM AvaliacaoFisica
+        WHERE idTreinador = ? AND data = ? AND estado IN ('PENDENTE', 'CONFIRMADA')
+          AND horaInicio < ? AND ? < horaFim
+    ");
+    $stmt->execute(array($idTreinador, $data, $fim, $inicio));
     return primeiroValor($stmt) > 0;
 }
 
-// Aulas em que a pessoa está inscrita e sessões de PT em que é o membro
+// Aulas em que a pessoa está inscrita, sessões de PT e avaliações físicas em que é o membro
 function ocupadoComoMembro($db, $idMembro, $data, $inicio, $fim) {
     $stmt = $db->prepare("
         SELECT COUNT(*)
@@ -63,6 +71,14 @@ function ocupadoComoMembro($db, $idMembro, $data, $inicio, $fim) {
 
     $stmt = $db->prepare("
         SELECT COUNT(*) FROM SessaoPT
+        WHERE idMembro = ? AND data = ? AND estado IN ('PENDENTE', 'CONFIRMADA')
+          AND horaInicio < ? AND ? < horaFim
+    ");
+    $stmt->execute(array($idMembro, $data, $fim, $inicio));
+    if (primeiroValor($stmt) > 0) return true;
+
+    $stmt = $db->prepare("
+        SELECT COUNT(*) FROM AvaliacaoFisica
         WHERE idMembro = ? AND data = ? AND estado IN ('PENDENTE', 'CONFIRMADA')
           AND horaInicio < ? AND ? < horaFim
     ");

@@ -2,13 +2,13 @@
 // O treinador recusa um pedido ou cancela uma avaliação física marcada que ainda não começou
 require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
-require_once __DIR__ . '/../database/sessao_pt.php';
+require_once __DIR__ . '/../database/avaliacao.php';
 
 iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador
 
 try {
     $db = getDatabaseConnection();
-    $erro = atualizarSessaoTreinador($db, postInt('idSessao'), $_SESSION['id'], 'recusar');
+    $erro = atualizarAvaliacaoTreinador($db, postInt('idAvaliacao'), $_SESSION['id'], 'recusar');
 } catch (PDOException $e) {
     $erro = 'Não foi possível atualizar a avaliação.';
 }

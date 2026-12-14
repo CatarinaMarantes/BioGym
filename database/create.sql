@@ -113,9 +113,6 @@ CREATE TABLE SessaoPT (
     horaInicio TEXT NOT NULL,
     horaFim TEXT NOT NULL,
     estado TEXT NOT NULL CHECK (estado IN ('PENDENTE', 'CONFIRMADA', 'CANCELADA', 'CONCLUIDA')),
-    -- 'PT' = sessão de personal training; 'AVALIACAO' = marcação de uma avaliação física.
-    -- Partilham a mesma tabela para evitar sobreposições de horário numa única verificação (horario.php).
-    tipo TEXT NOT NULL DEFAULT 'PT' CHECK (tipo IN ('PT', 'AVALIACAO')),
     idMembro INTEGER NOT NULL,
     idTreinador INTEGER NOT NULL,
     CHECK (horaFim > horaInicio),
@@ -146,7 +143,7 @@ CREATE TABLE PlanoTreino (
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador)
 );
 
--- Um plano cria-se vazio e os exercícios são adicionados a seguir, mas criarAvaliacao()
+-- Um plano cria-se vazio e os exercícios são adicionados a seguir, mas registarAvaliacao()
 -- exige pelo menos 1 exercício antes de o atribuir a um membro (multiplicidade 1..*).
 CREATE TABLE ItemPlano (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -161,9 +158,15 @@ CREATE TABLE ItemPlano (
 
 CREATE TABLE AvaliacaoFisica (
     id  INTEGER PRIMARY KEY AUTOINCREMENT,
+    -- Marcação: o membro escolhe o treinador, o dia e a hora; o treinador confirma ou recusa.
+    -- Depois de a avaliação acontecer, o treinador regista as medições e ela fica REALIZADA.
     data TEXT NOT NULL,
-    peso REAL NOT NULL CHECK (peso > 0),
-    altura REAL NOT NULL CHECK (altura > 0),
+    horaInicio TEXT NOT NULL,
+    horaFim TEXT NOT NULL,
+    estado TEXT NOT NULL CHECK (estado IN ('PENDENTE', 'CONFIRMADA', 'CANCELADA', 'REALIZADA')),
+    -- Medições: só existem depois de a avaliação ser realizada (até lá ficam a NULL)
+    peso REAL CHECK (peso > 0),
+    altura REAL CHECK (altura > 0),
     percentagemGordura REAL CHECK (percentagemGordura >= 0 AND percentagemGordura <= 100),
     perimetroCintura REAL CHECK (perimetroCintura > 0),
     perimetroPeito REAL CHECK (perimetroPeito > 0),
@@ -171,11 +174,11 @@ CREATE TABLE AvaliacaoFisica (
     perimetroCoxa REAL CHECK (perimetroCoxa > 0),
     idMembro INTEGER NOT NULL,
     idTreinador INTEGER NOT NULL,
-    idPlanoTreino INTEGER NOT NULL,
-    -- Marcação (SessaoPT com tipo 'AVALIACAO') a que esta avaliação responde; NULL = avaliação sem marcação
-    idSessao INTEGER UNIQUE,
+    idPlanoTreino INTEGER,
+    CHECK (horaFim > horaInicio),
+    -- Uma avaliação realizada tem sempre peso, altura e o plano de treino atribuído
+    CHECK (estado <> 'REALIZADA' OR (peso IS NOT NULL AND altura IS NOT NULL AND idPlanoTreino IS NOT NULL)),
     FOREIGN KEY (idMembro) REFERENCES Membro(idUtilizador),
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador),
-    FOREIGN KEY (idPlanoTreino) REFERENCES PlanoTreino(id),
-    FOREIGN KEY (idSessao) REFERENCES SessaoPT(id)
+    FOREIGN KEY (idPlanoTreino) REFERENCES PlanoTreino(id)
 );

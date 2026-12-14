@@ -53,7 +53,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
                             <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
                             <td><?= e($s['treinador']) ?></td>
                             <td><?php drawEstado($estado[0], $estado[1]); ?></td>
-                            <td><?php drawFormAcao('actions/action_cancelar_avaliacao.php', array('idSessao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
+                            <td><?php drawFormAcao('actions/action_cancelar_avaliacao.php', array('idAvaliacao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
                         </tr>
                     <?php } ?>
                 </tbody>
