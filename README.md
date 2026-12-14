@@ -18,7 +18,7 @@ Mestrado em Bioengenharia — Engenharia Biomédica · Turma M.BIOM.EBM_1B
 O BioGym é um website de gestão de um ginásio com três tipos de utilizadores:
 
 - **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training num calendário semanal que só mostra os horários livres do treinador; marcam avaliações físicas com um treinador (no mesmo calendário) e acompanham as suas medições e o plano de treino.
-- **Treinadores** — veem as suas aulas e os membros inscritos, registam as presenças, gerem as sessões de PT, confirmam as avaliações físicas marcadas e registam-nas, criam planos de treino e registam as suas certificações.
+- **Treinadores** — veem as suas aulas e os membros inscritos, alteram o nível e a lotação das próximas aulas, registam as presenças, gerem as sessões de PT, confirmam as avaliações físicas marcadas e registam-nas, criam planos de treino e registam as suas certificações.
 - **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem modalidades, salas e equipamentos (criar, editar e apagar; estado e localização dos equipamentos) e validam ou rejeitam as certificações dos treinadores.
 
 Um utilizador pode acumular vários papéis (por exemplo, ser treinador e membro ao mesmo tempo), mas tem sempre pelo menos um.
@@ -108,7 +108,7 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 - **22 utilizadores**: 1 administrador, 6 treinadores e 16 membros (uma treinadora também é membro; um membro tem a conta desativada).
 - **9 modalidades** (Jump ainda não tem aulas nem treinadores), **6 salas** e **16 equipamentos** (disponíveis ou em manutenção), um deles em armazém (sem sala).
 - **36 aulas**: 12 já decorridas, com presenças e avaliações (a mais recente ainda tem presenças por registar, para testar como treinadora Ana Rocha), e 24 futuras, até quatro semanas depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
-- **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **7 planos de treino** com 33 exercícios e **18 avaliações físicas**.
+- **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **4 marcações de avaliações físicas**, **7 planos de treino** com 33 exercícios e **18 avaliações físicas**.
 - Os dados respeitam as regras da aplicação: lotação dentro da capacidade da sala, só membros presentes têm avaliações, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez.
 
 ---
@@ -129,7 +129,7 @@ html/
 ├── foto.php             Devolve a fotografia de perfil (as dos treinadores são públicas; as outras só com sessão)
 ├── membro_*.php         (membro) As minhas aulas, personal training, avaliações físicas, plano de treino
 ├── treinador_*.php      (treinador) Aulas e presenças, sessões de PT, avaliações físicas, planos de treino, certificações
-├── admin_*.php          (administrador) Utilizadores, aulas, modalidades, salas e equipamentos, certificações
+├── admin_*.php          (administrador) Utilizadores e aulas (lista + página de detalhe com «Ver»), modalidades, salas e equipamentos, certificações
 ├── actions/             Um ficheiro por operação (ex.: action_inscrever.php, action_criar_aula.php,
 │                        action_presenca.php), cada um com try/catch
 ├── templates/           O HTML de cada página (um *_tpl.php por página), common.php (cabeçalho,
@@ -147,7 +147,7 @@ html/
 │   ├── aula.php         Aulas, inscrições, avaliação de aulas, criar/editar/cancelar aulas
 │   ├── modalidade.php   Modalidades
 │   ├── horario.php      Horário de abertura do ginásio e sobreposições de horários
-│   ├── sessao_pt.php    Sessões de personal training
+│   ├── sessao_pt.php    Sessões de personal training e marcações de avaliações físicas
 │   ├── plano.php        Planos de treino e os seus exercícios
 │   ├── avaliacao.php    Avaliações físicas
 │   ├── certificacao.php Certificações dos treinadores
@@ -217,11 +217,11 @@ As regras que envolvem mais do que uma tabela são garantidas em PHP, como nas a
 Algumas regras não podem ser impostas apenas com restrições SQL e são verificadas no código:
 
 - Um utilizador registado tem sempre pelo menos um papel (o registo cria `Utilizador` e logo a seguir `Membro`).
-- Só se registam membros com pelo menos 16 anos: a data de nascimento tem de ser válida e não pode ser posterior à data de há 16 anos (`actions/action_registo.php`; o campo do formulário tem o mesmo limite em `max`). Não é um `CHECK` em SQL porque o SQLite não permite `date('now')` em restrições `CHECK`, já que o resultado muda com o dia.
+- Só se registam membros com pelo menos 16 anos: a data de nascimento tem de ser válida e não pode ser posterior à data de há 16 anos (`actions/action_registo.php`; o campo do formulário tem o mesmo limite em `max`). Não é um `CHECK` em SQL porque o SQLite não permite `date('now')` em restrições `CHECK`, já que o resultado muda com o dia. Também não se aceitam datas de há mais de 100 anos.
 - As vagas disponíveis de uma aula são derivadas: `lotacao` menos as inscrições com estado `ATIVA`.
 - O número de inscrições ativas numa aula não pode exceder a lotação.
 - A lotação de uma aula não pode exceder a capacidade da sala, e a capacidade de uma sala não pode descer abaixo da lotação das aulas futuras que lá decorrem.
-- O treinador regista as presenças das suas aulas depois de elas começarem; uma presença é definitiva, mas uma falta pode ser corrigida. O treinador não vê quem avaliou a aula: as avaliações e os comentários são anónimos.
+- O treinador regista as presenças das suas aulas depois de elas começarem; uma presença é definitiva (por isso «Marcar presente» pede confirmação), mas uma falta pode ser corrigida. O treinador não vê quem avaliou a aula: as avaliações e os comentários são anónimos.
 - Um membro só pode avaliar (uma vez) aulas que já terminaram e a que esteve presente; as notas vão de 1 a 5.
 - Uma sala ou um treinador não podem ter duas aulas/sessões sobrepostas, e um membro não pode ter duas atividades sobrepostas (`database/horario.php`).
 - As aulas decorrem dentro do horário de abertura do ginásio, das 07:00 às 22:00 (`dentroDoHorario()`, em `database/horario.php`). As sessões de PT já só podem ser marcadas das 08:00 às 21:00, pelo calendário.
@@ -302,6 +302,10 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - [x] Calendário semanal de marcação de PT, com blocos de 1 hora e os horários ocupados do treinador e do membro já excluídos
 - [x] Gestão de modalidades pelo administrador (criar e editar)
 - [x] Edição das próprias aulas pelo treinador: botão «Editar» nas aulas futuras para alterar o nível e a lotação (a sala, a data, o horário e o cancelamento continuam a ser do administrador)
+- [x] Confirmação antes de marcar uma presença (uma presença não pode ser retirada)
+- [x] Marcação de avaliações físicas pelo membro num calendário semanal; o treinador confirma ou recusa e regista as medições a partir da marcação
+- [x] Planos de treino editáveis (dados do plano, editar e remover exercícios)
+- [x] Administração com páginas de detalhe: lista de utilizadores com pesquisa (email ou telemóvel) e filtro por papel, e lista de aulas com «Ver» e botão «+ Nova aula»
 
 ---
 
@@ -355,6 +359,10 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 32. Gestão de aulas do administrador dividida em «Próximas aulas» (da mais próxima para a mais distante) e «Aulas passadas» (da mais recente para a mais antiga); cada aula dura entre 30 minutos e 1 hora.
 33. Utilizadores da administração mais simples: lista com nome, email, papéis e conta, pesquisa por email ou telemóvel (`LIKE`) e filtro por papel; cada utilizador tem uma página própria (`admin_utilizador.php`) com a fotografia, todos os dados (incluindo a biografia dos treinadores) e os botões para gerir papéis e conta.
 34. Agendamento de avaliações físicas: `SessaoPT.tipo` (`'PT'` ou `'AVALIACAO'`) e `AvaliacaoFisica.idSessao`. O membro marca num calendário semanal, o treinador confirma ou recusa e, depois de a avaliação acontecer, regista as medições a partir da marcação (que fica concluída). Área do treinador reorganizada (marcações, formulário e histórico; planos com a edição no sítio certo) e palavra-passe do perfil só aparece quando a pessoa a quer alterar.
+35. Confirmação de presença: «Marcar presente» pede confirmação («Confirmar presença» ou «Cancelar»), porque uma presença não pode ser retirada; a página volta ao cartão da aula (`#aula-ID`).
+36. Avaliação de aulas de novo na própria linha do Histórico («Avaliar» abre o formulário nessa linha, com `?avaliar=ID`); o treinador deixa de ver o telemóvel dos inscritos; idade aceite no registo entre 16 e 100 anos.
+37. Gestão de aulas do administrador como a de utilizadores: a lista mostra só modalidade, data, horário, treinador e estado, com «Ver» para a página da aula (`admin_aula.php`: dados, inscritos e ações), e o formulário só aparece com «+ Nova aula» (`?nova=1`), voltando preenchido quando há um erro.
+38. `connection.php` simplificado: retirado o código que atualizava bases de dados antigas (`ALTER TABLE`, `PRAGMA table_info`), que não foi dado nas aulas; um `biogym.db` antigo recria-se com o passo 4.
 
 ---
 

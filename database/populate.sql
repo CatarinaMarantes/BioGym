@@ -335,4 +335,4 @@ INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, tipo, idMembro, idT
 (15, date('now', '-2 days'), '15:00', '16:00', 'CONFIRMADA', 'AVALIACAO', 12, 3),
 (16, date('now', '+4 days'), '09:00', '10:00', 'CONFIRMADA', 'AVALIACAO', 5,  3),
 (17, date('now', '+5 days'), '15:00', '16:00', 'PENDENTE',   'AVALIACAO', 4,  2),
-(18, date('now', '+8 days'), '09:00', '10:00', 'PENDENTE',   'AVALIACAO', 10, 3);
+(18, date('now', '+8 days'), '11:00', '12:00', 'PENDENTE',   'AVALIACAO', 10, 3);
