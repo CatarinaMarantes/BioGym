@@ -16,7 +16,7 @@ $erros = array();
 if (strlen($nova) < 8) $erros[] = 'A nova palavra-passe deve ter pelo menos 8 caracteres.';
 if ($nova !== $confirmacao) $erros[] = 'As novas palavras-passe não coincidem.';
 if ($nova === $atual) $erros[] = 'A nova palavra-passe tem de ser diferente da atual.';
-terminarSeErros($erros, 'perfil.php');
+terminarSeErros($erros, 'perfil.php?alterar_password=1'); // volta ao formulário aberto
 
 $erro = null;
 try {
@@ -32,4 +32,4 @@ try {
 } catch (PDOException $e) {
     $erro = 'Não foi possível alterar a palavra-passe.';
 }
-terminar($erro, 'Palavra-passe alterada.', 'perfil.php');
+terminar($erro, 'Palavra-passe alterada.', $erro === null ? 'perfil.php' : 'perfil.php?alterar_password=1');

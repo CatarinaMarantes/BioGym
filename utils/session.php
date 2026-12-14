@@ -194,7 +194,11 @@ function lerFormularioAula() {
     if ($campos['idModalidade'] === 0 || $campos['idSala'] === 0 || $campos['idTreinador'] === 0) {
         $erros[] = 'Preencha a modalidade, a sala e o treinador.';
     }
-    if (!dataValida($campos['data'])) $erros[] = 'Data inválida.';
+    if (!dataValida($campos['data'])) {
+        $erros[] = 'Data inválida.';
+    } elseif ($campos['data'] > date('Y-m-d', strtotime('+1 year'))) {
+        $erros[] = 'Só se podem agendar aulas com, no máximo, 1 ano de antecedência.';
+    }
     if (!horaValida($campos['inicio']) || !horaValida($campos['fim'])) {
         $erros[] = 'Hora inválida.';
     } elseif ($campos['fim'] <= $campos['inicio']) {
@@ -202,6 +206,13 @@ function lerFormularioAula() {
     }
     if (!in_array($campos['nivel'], array('INICIANTE', 'INTERMEDIO', 'AVANCADO'))) $erros[] = 'Nível inválido.';
     return array($campos, $erros);
+}
+
+// Guarda o que foi escrito no formulário de aula (depois de um erro) para o repor, em vez de o
+// administrador ter de preencher tudo outra vez. $idAula = 0 se for uma aula nova.
+function guardarFormAula($campos, $idAula) {
+    $_SESSION['formAula'] = $campos;
+    $_SESSION['formAula']['idAula'] = $idAula;
 }
 
 // Lê uma medição opcional enviada por POST (vazio = não medida, devolve null).

@@ -13,4 +13,4 @@ try {
     $erro = 'Não foi possível alterar a conta.';
 }
 
-terminar($erro, 'Conta desativada.', 'admin_utilizadores.php');
+terminar($erro, 'Conta desativada.', 'admin_utilizador.php?id=' . postInt('idUtilizador'));

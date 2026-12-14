@@ -7,6 +7,9 @@ require_once __DIR__ . '/templates/common.php';
 
 requerLogin();
 
+// A palavra-passe só se altera quando a pessoa o pede (perfil.php?alterar_password=1)
+$mostrarPassword = getInt('alterar_password') === 1;
+
 $error_msg = null;
 try {
     $db = getDatabaseConnection();

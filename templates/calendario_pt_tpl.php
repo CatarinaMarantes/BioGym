@@ -1,11 +1,18 @@
-<!-- Calendário de uma semana: cada bloco livre é um formulário que marca a sessão -->
+<!-- Calendário de uma semana: cada bloco livre é um formulário que marca a sessão.
+     Usado em membro_pt.php (por omissão) e em membro_avaliacoes.php, que definem antes
+     $urlCalendario (a página), $acaoMarcar (a action) e $textoPendente. -->
+<?php
+if (!isset($urlCalendario)) $urlCalendario = 'membro_pt.php';
+if (!isset($acaoMarcar)) $acaoMarcar = 'actions/action_marcar_pt.php';
+if (!isset($textoPendente)) $textoPendente = 'A sessão fica pendente até o treinador a confirmar.';
+?>
 <div class="semanas">
     <?php if ($semana > 0) { ?>
-        <a class="botao-secundario" href="membro_pt.php?treinador=<?= e($idTreinador) ?>&amp;semana=<?= $semana - 1 ?>">← Semana anterior</a>
+        <a class="botao-secundario" href="<?= e($urlCalendario) ?>?treinador=<?= e($idTreinador) ?>&amp;semana=<?= $semana - 1 ?>">← Semana anterior</a>
     <?php } ?>
     <strong>Semana de <?= date('d/m', strtotime($dias[0]['data'])) ?> a <?= date('d/m', strtotime($dias[6]['data'])) ?></strong>
     <?php if ($semana < 3) { ?>
-        <a class="botao-secundario" href="membro_pt.php?treinador=<?= e($idTreinador) ?>&amp;semana=<?= $semana + 1 ?>">Semana seguinte →</a>
+        <a class="botao-secundario" href="<?= e($urlCalendario) ?>?treinador=<?= e($idTreinador) ?>&amp;semana=<?= $semana + 1 ?>">Semana seguinte →</a>
     <?php } ?>
 </div>
 
@@ -32,7 +39,7 @@
                             <td class="bloco-ocupado">Tens outra marcação</td>
                         <?php } else { ?>
                             <td class="bloco-livre">
-                                <?php drawFormAcao('actions/action_marcar_pt.php', array(
+                                <?php drawFormAcao($acaoMarcar, array(
                                     'idTreinador' => $idTreinador, 'semana' => $semana,
                                     'data' => $data, 'horaInicio' => $hora
                                 ), 'Marcar'); ?>
@@ -44,4 +51,4 @@
         </tbody>
     </table>
 </div>
-<p class="ajuda">A sessão fica pendente até o treinador a confirmar.</p>
+<p class="ajuda"><?= e($textoPendente) ?></p>

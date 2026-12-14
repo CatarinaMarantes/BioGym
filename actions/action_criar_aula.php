@@ -10,6 +10,7 @@ $destino = 'admin_aulas.php';
 
 $formulario = lerFormularioAula(); // array(campos, erros)
 $c = $formulario[0];
+if (!empty($formulario[1])) guardarFormAula($c, 0); // para repor os campos
 terminarSeErros($formulario[1], $destino);
 
 try {
@@ -19,4 +20,5 @@ try {
     $erro = 'Não foi possível criar a aula.';
 }
 
+if ($erro !== null) guardarFormAula($c, 0);
 terminar($erro, 'Aula criada.', $destino);

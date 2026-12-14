@@ -10,6 +10,22 @@ foreach (array('idModalidade', 'idTreinador', 'nivel', 'idSala', 'lotacao', 'dat
     $v[$campo] = $edita ? $aula[$campo] : '';
 }
 if (!$edita) $v['nivel'] = 'INICIANTE';
+
+// Depois de um erro ao guardar, repõe o que o administrador tinha escrito (ver guardarFormAula)
+if (isset($_SESSION['formAula'])) {
+    $g = $_SESSION['formAula'];
+    unset($_SESSION['formAula']);
+    if ((int) $g['idAula'] === ($edita ? (int) $aula['id'] : 0)) {
+        $v['idModalidade'] = $g['idModalidade'];
+        $v['idTreinador']  = $g['idTreinador'];
+        $v['nivel']        = $g['nivel'];
+        $v['idSala']       = $g['idSala'];
+        $v['lotacao']      = $g['lotacao'];
+        $v['data']         = $g['data'];
+        $v['horaInicio']   = $g['inicio'];
+        $v['horaFim']      = $g['fim'];
+    }
+}
 ?>
 <section class="formulario largo">
     <h2><?= $edita ? 'Editar aula' : 'Nova aula' ?></h2>
@@ -76,7 +92,7 @@ if (!$edita) $v['nivel'] = 'INICIANTE';
             <fieldset class="campos">
                 <p>
                     <label for="data">Data</label>
-                    <input type="date" id="data" name="data" value="<?= e($v['data']) ?>"<?= $edita ? '' : ' min="' . date('Y-m-d') . '"' ?> required<?= $bloqueado ? ' readonly' : '' ?>>
+                    <input type="date" id="data" name="data" value="<?= e($v['data']) ?>"<?= $edita ? '' : ' min="' . date('Y-m-d') . '"' ?> max="<?= date('Y-m-d', strtotime('+1 year')) ?>" required<?= $bloqueado ? ' readonly' : '' ?>>
                 </p>
                 <p>
                     <label for="horaInicio">Hora de início</label>

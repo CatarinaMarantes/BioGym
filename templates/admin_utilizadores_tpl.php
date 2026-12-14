@@ -1,67 +1,67 @@
 <?php
 $titulo = 'Utilizadores';
-$descricao = 'Consulta os utilizadores e gere os papéis de treinador e administrador.';
+$descricao = 'Procura um utilizador e abre-o para ver os dados e gerir os papéis e a conta.';
 include __DIR__ . '/admin_separadores_tpl.php';
 ?>
 
+<section class="formulario largo">
+    <h2>Procurar utilizadores</h2>
+    <form action="admin_utilizadores.php" method="get">
+        <fieldset class="campos">
+            <p>
+                <label for="q">Email ou telemóvel</label>
+                <input type="search" id="q" name="q" value="<?= e($pesquisa) ?>" placeholder="Ex.: ana@ ou 912">
+            </p>
+            <p>
+                <label for="papel">Papel</label>
+                <select id="papel" name="papel">
+                    <?php foreach ($papeis as $valor => $texto) { ?>
+                        <option value="<?= e($valor) ?>"<?= $valor === $papel ? ' selected' : '' ?>><?= e($texto) ?></option>
+                    <?php } ?>
+                </select>
+            </p>
+        </fieldset>
+        <div class="acoes">
+            <button type="submit" class="botao">Procurar</button>
+            <?php if ($temFiltros) { ?>
+                <a href="admin_utilizadores.php" class="botao-secundario">Limpar</a>
+            <?php } ?>
+        </div>
+    </form>
+</section>
+
 <section class="bloco">
-    <div class="tabela-scroll">
-        <table class="tabela">
-            <thead>
-                <tr>
-                    <th>Nome</th>
-                    <th>Email</th>
-                    <th>Telemóvel</th>
-                    <th>Registo</th>
-                    <th>Papéis</th>
-                    <th>Treinador</th>
-                    <th>Administrador</th>
-                    <th>Conta</th>
-                </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($utilizadores as $u) { ?>
+    <?php if (empty($utilizadores)) { ?>
+        <p class="vazio">Nenhum utilizador corresponde à pesquisa.</p>
+    <?php } else { ?>
+        <p class="resultados"><?= count($utilizadores) ?> <?= count($utilizadores) === 1 ? 'utilizador' : 'utilizadores' ?></p>
+        <div class="tabela-scroll">
+            <table class="tabela">
+                <thead>
                     <tr>
-                        <td><?= e($u['nome']) ?></td>
-                        <td><?= e($u['email']) ?></td>
-                        <td><?= e($u['telemovel']) ?></td>
-                        <td><time datetime="<?= e($u['dataRegisto']) ?>"><?= formatarData($u['dataRegisto']) ?></time></td>
-                        <td>
-                            <?php if ($u['membro']) drawEstado('Membro', 'neutro'); ?>
-                            <?php if ($u['treinador']) drawEstado('Treinador', 'sucesso'); ?>
-                            <?php if ($u['admin']) drawEstado('Admin', 'aviso'); ?>
-                        </td>
-                        <td>
-                            <?php if ($u['treinador']) {
-                                drawFormAcao('actions/action_alterar_papel.php', array('idUtilizador' => $u['id'], 'papel' => 'TREINADOR', 'acao' => 'remover'), 'Retirar', 'botao-perigo');
-                            } else {
-                                drawFormAcao('actions/action_alterar_papel.php', array('idUtilizador' => $u['id'], 'papel' => 'TREINADOR', 'acao' => 'adicionar'), 'Tornar treinador', 'botao-secundario');
-                            } ?>
-                        </td>
-                        <td>
-                            <?php if ($u['admin']) {
-                                if ((int) $u['id'] !== (int) $_SESSION['id']) {
-                                    drawFormAcao('actions/action_alterar_papel.php', array('idUtilizador' => $u['id'], 'papel' => 'ADMIN', 'acao' => 'remover'), 'Retirar', 'botao-perigo');
-                                } else { ?>
-                                    <span class="nota-tabela">És tu</span>
-                                <?php }
-                            } else {
-                                drawFormAcao('actions/action_alterar_papel.php', array('idUtilizador' => $u['id'], 'papel' => 'ADMIN', 'acao' => 'adicionar'), 'Tornar admin', 'botao-secundario');
-                            } ?>
-                        </td>
-                        <td>
-                            <?php if ((int) $u['id'] === (int) $_SESSION['id']) { ?>
-                                <?php drawEstado('Ativa', 'sucesso'); ?>
-                            <?php } elseif ($u['ativo']) { ?>
-                                <?php drawFormAcao('actions/action_desativar_conta.php', array('idUtilizador' => $u['id']), 'Desativar', 'botao-perigo'); ?>
-                            <?php } else { ?>
-                                <?php drawEstado('Desativada', 'erro'); ?>
-                                <?php drawFormAcao('actions/action_ativar_conta.php', array('idUtilizador' => $u['id']), 'Reativar', 'botao-secundario'); ?>
-                            <?php } ?>
-                        </td>
+                        <th>Nome</th>
+                        <th>Email</th>
+                        <th>Papéis</th>
+                        <th>Conta</th>
+                        <th>Ação</th>
                     </tr>
-                <?php } ?>
-            </tbody>
-        </table>
-    </div>
+                </thead>
+                <tbody>
+                    <?php foreach ($utilizadores as $u) { ?>
+                        <tr>
+                            <td><?= e($u['nome']) ?></td>
+                            <td><?= e($u['email']) ?></td>
+                            <td>
+                                <?php if ($u['membro']) drawEstado('Membro', 'neutro'); ?>
+                                <?php if ($u['treinador']) drawEstado('Treinador', 'sucesso'); ?>
+                                <?php if ($u['admin']) drawEstado('Admin', 'aviso'); ?>
+                            </td>
+                            <td><?php if ($u['ativo']) drawEstado('Ativa', 'sucesso'); else drawEstado('Desativada', 'erro'); ?></td>
+                            <td><a href="admin_utilizador.php?id=<?= e($u['id']) ?>" class="botao-secundario">Ver</a></td>
+                        </tr>
+                    <?php } ?>
+                </tbody>
+            </table>
+        </div>
+    <?php } ?>
 </section>

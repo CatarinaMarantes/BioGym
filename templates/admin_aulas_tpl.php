@@ -6,10 +6,14 @@ include __DIR__ . '/admin_separadores_tpl.php';
 
 <?php include __DIR__ . '/aula_form_tpl.php'; ?>
 
+<?php
+// Duas tabelas iguais: primeiro as próximas aulas, depois as que já passaram
+$grupos = array('Próximas aulas' => $proximas, 'Aulas passadas' => $passadas);
+foreach ($grupos as $tituloGrupo => $aulas) { ?>
 <section class="bloco">
-    <h2>Todas as aulas</h2>
+    <h2><?= e($tituloGrupo) ?></h2>
     <?php if (empty($aulas)) { ?>
-        <p class="vazio">Ainda não existem aulas.</p>
+        <p class="vazio">Não há aulas.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
             <table class="tabela">
@@ -63,3 +67,4 @@ include __DIR__ . '/admin_separadores_tpl.php';
         </div>
     <?php } ?>
 </section>
+<?php } ?>

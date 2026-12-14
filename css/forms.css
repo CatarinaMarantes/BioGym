@@ -90,6 +90,11 @@
     margin-top: 1.5em;
 }
 
+/* «Cancelar» por baixo do botão de submeter, com um espaço entre os dois */
+.formulario form > .botao-secundario {
+    margin-top: 0.75em;
+}
+
 .formulario .acoes {
     margin-top: 1.5em;
 }
@@ -103,6 +108,19 @@
 
 .formulario > p a {
     font-weight: bold;
+}
+
+/* Mensagem dentro de um formulário largo (ex.: «é preciso criar um plano primeiro»):
+   alinhada à esquerda e com o tamanho normal, ao contrário do texto por baixo do login */
+.formulario.largo > p {
+    text-align: left;
+    font-size: inherit;
+    margin: 0.5em 0 1em;
+}
+
+/* Ações de uma página de perfil (ex.: botão que abre o formulário da palavra-passe) */
+.formulario .acoes-formulario {
+    margin-top: 1em;
 }
 
 /* Campos lado a lado nos formulários largos: cada campo tem pelo menos 200px

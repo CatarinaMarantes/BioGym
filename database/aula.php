@@ -126,9 +126,17 @@ function getAulaPorId($db, $idAula) {
 }
 
 // Todas as aulas (passadas e futuras), para a administração
-function getTodasAulas($db) {
-    $stmt = $db->prepare(sqlAulas() . ' ORDER BY Aula.data DESC, Aula.horaInicio DESC');
-    $stmt->execute();
+// Para a administração: as aulas de hoje em diante, da mais próxima para a mais distante
+function getProximasAulas($db) {
+    $stmt = $db->prepare(sqlAulas() . ' WHERE Aula.data >= ? ORDER BY Aula.data ASC, Aula.horaInicio ASC');
+    $stmt->execute(array(date('Y-m-d')));
+    return completarAulas($stmt->fetchAll());
+}
+
+// Para a administração: as aulas que já passaram, da mais recente para a mais antiga
+function getAulasPassadas($db) {
+    $stmt = $db->prepare(sqlAulas() . ' WHERE Aula.data < ? ORDER BY Aula.data DESC, Aula.horaInicio DESC');
+    $stmt->execute(array(date('Y-m-d')));
     return completarAulas($stmt->fetchAll());
 }
 
@@ -319,6 +327,8 @@ function validarAula($db, $c, $ignorarAula) {
     if (!$treinador['ativo']) return 'O treinador escolhido tem a conta desativada.';
 
     if (!dentroDoHorario($c['inicio'], $c['fim'])) return 'A aula tem de ser dentro do horário do ginásio (07:00 às 22:00).';
+    $duracao = minutosDoDia($c['fim']) - minutosDoDia($c['inicio']);
+    if ($duracao < 30 || $duracao > 60) return 'A aula tem de durar entre 30 minutos e 1 hora.';
 
     if ($c['lotacao'] < 1) return 'A lotação deve ser pelo menos 1.';
     if ($c['lotacao'] > $capacidade) return 'A lotação (' . $c['lotacao'] . ') não pode exceder a capacidade da sala (' . $capacidade . ').';

@@ -19,6 +19,14 @@ try {
         if ($plano) $itens = getItensPlano($db, $plano['id']);
     }
 
+    // ?editar_plano=1 mostra o formulário com os dados do plano;
+    // ?editar_item=ID mostra o formulário já preenchido com esse exercício
+    $editarPlano = $plano && getInt('editar_plano') === 1;
+    $editarItem = null;
+    if ($plano && getInt('editar_item') > 0) {
+        $editarItem = getItemPlano($db, getInt('editar_item'), $plano['id']);
+    }
+
     $planos = getPlanos($db, $_SESSION['id']);
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar os planos de treino.';

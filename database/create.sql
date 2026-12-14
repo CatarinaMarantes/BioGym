@@ -113,7 +113,9 @@ CREATE TABLE SessaoPT (
     horaInicio TEXT NOT NULL,
     horaFim TEXT NOT NULL,
     estado TEXT NOT NULL CHECK (estado IN ('PENDENTE', 'CONFIRMADA', 'CANCELADA', 'CONCLUIDA')),
-    -- Partilham a mesma tabela para evitar sobreposições de horário numa única verificação (gestao.php).
+    -- 'PT' = sessão de personal training; 'AVALIACAO' = marcação de uma avaliação física.
+    -- Partilham a mesma tabela para evitar sobreposições de horário numa única verificação (horario.php).
+    tipo TEXT NOT NULL DEFAULT 'PT' CHECK (tipo IN ('PT', 'AVALIACAO')),
     idMembro INTEGER NOT NULL,
     idTreinador INTEGER NOT NULL,
     CHECK (horaFim > horaInicio),
@@ -170,7 +172,10 @@ CREATE TABLE AvaliacaoFisica (
     idMembro INTEGER NOT NULL,
     idTreinador INTEGER NOT NULL,
     idPlanoTreino INTEGER NOT NULL,
+    -- Marcação (SessaoPT com tipo 'AVALIACAO') a que esta avaliação responde; NULL = avaliação sem marcação
+    idSessao INTEGER UNIQUE,
     FOREIGN KEY (idMembro) REFERENCES Membro(idUtilizador),
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador),
-    FOREIGN KEY (idPlanoTreino) REFERENCES PlanoTreino(id)
+    FOREIGN KEY (idPlanoTreino) REFERENCES PlanoTreino(id),
+    FOREIGN KEY (idSessao) REFERENCES SessaoPT(id)
 );

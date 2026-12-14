@@ -144,7 +144,9 @@ function drawIlustracaoAula($modalidade) {
         'Yoga'             => 'yoga',
         'Zumba'            => 'danca'
     );
-    $icone = isset($icones[$modalidade]) ? $icones[$modalidade] : 'treino'; ?>
+    // Uma modalidade nova (criada pelo administrador) ainda não está na lista acima:
+    // usa o ícone genérico de aula de grupo, diferente do da Musculação
+    $icone = isset($icones[$modalidade]) ? $icones[$modalidade] : 'equipa'; ?>
 <div class="aula-ilustracao">
     <?php drawIconePainel($icone); ?>
 </div>

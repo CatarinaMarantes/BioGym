@@ -328,3 +328,11 @@ INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, idMembro, idTreinad
 (12, date('now', '+9 days'),  '12:00', '13:00', 'CONFIRMADA', 11, 2),
 (13, date('now', '+10 days'), '17:00', '18:00', 'PENDENTE',   19, 3),
 (14, date('now', '+12 days'), '19:00', '20:00', 'CANCELADA',  21, 6);
+
+-- Marcações de avaliações físicas (tipo 'AVALIACAO'), com a mesma lógica das sessões de PT:
+-- a 15 já aconteceu e está por registar (testar como treinadora Ana Rocha)
+INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, tipo, idMembro, idTreinador) VALUES
+(15, date('now', '-2 days'), '15:00', '16:00', 'CONFIRMADA', 'AVALIACAO', 12, 3),
+(16, date('now', '+4 days'), '09:00', '10:00', 'CONFIRMADA', 'AVALIACAO', 5,  3),
+(17, date('now', '+5 days'), '15:00', '16:00', 'PENDENTE',   'AVALIACAO', 4,  2),
+(18, date('now', '+8 days'), '09:00', '10:00', 'PENDENTE',   'AVALIACAO', 10, 3);

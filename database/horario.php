@@ -8,6 +8,12 @@ function dentroDoHorario($inicio, $fim) {
     return $inicio >= '07:00' && $fim <= '22:00';
 }
 
+// Converte uma hora "HH:MM" em minutos desde a meia-noite (ex.: "09:30" -> 570),
+// para se poder calcular a duração de uma aula com uma subtração.
+function minutosDoDia($hora) {
+    return (int) substr($hora, 0, 2) * 60 + (int) substr($hora, 3, 2);
+}
+
 // Dois intervalos do mesmo dia sobrepõem-se se cada um começa antes de o outro acabar.
 
 // A mesma pessoa pode ser treinador e membro (ex.: Ana Rocha). Por isso, quem dá uma aula ou
@@ -72,4 +78,39 @@ function salaOcupada($db, $idSala, $data, $inicio, $fim, $ignorarAula = 0) {
     ');
     $stmt->execute(array($idSala, $data, $fim, $inicio, $ignorarAula));
     return primeiroValor($stmt) > 0;
+}
+
+// Calendário de uma semana para o membro marcar uma sessão de PT ou uma avaliação física com um treinador.
+// $semana: 0 = esta semana, 1 = a seguinte, ... Devolve array($dias, $calendario):
+// $dias = os 7 dias (nome e data, a começar na segunda-feira);
+// $calendario[hora][data] = estado do bloco de 1 hora (das 8h às 21h):
+// 'passado', 'ocupado' (treinador), 'membro_ocupado' ou 'livre'.
+function getCalendarioSemana($db, $idTreinador, $idMembro, $semana) {
+    $nomesDias = array('Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb', 'Dom');
+    $segunda = strtotime('monday this week +' . ($semana * 7) . ' days');
+    $dias = array();
+    for ($d = 0; $d < 7; $d++) {
+        $dias[] = array('nome' => $nomesDias[$d], 'data' => date('Y-m-d', strtotime('+' . $d . ' days', $segunda)));
+    }
+
+    $calendario = array();
+    for ($h = 8; $h < 21; $h++) {
+        // 8 → '08:00' (com um zero à esquerda antes das 10h)
+        $inicio = ($h < 10 ? '0' : '') . $h . ':00';
+        $fim = ($h + 1 < 10 ? '0' : '') . ($h + 1) . ':00';
+        foreach ($dias as $dia) {
+            $data = $dia['data'];
+            if (!dataHoraNoFuturo($data, $inicio)) {
+                $estado = 'passado';
+            } elseif (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) {
+                $estado = 'ocupado';
+            } elseif (membroOcupado($db, $idMembro, $data, $inicio, $fim)) {
+                $estado = 'membro_ocupado';
+            } else {
+                $estado = 'livre';
+            }
+            $calendario[$inicio][$data] = $estado;
+        }
+    }
+    return array($dias, $calendario);
 }

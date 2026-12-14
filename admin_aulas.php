@@ -13,7 +13,8 @@ $separador = 'admin_aulas.php';
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
-    $aulas = getTodasAulas($db);
+    $proximas = getProximasAulas($db);
+    $passadas = getAulasPassadas($db);
     $modalidades = getModalidades($db);
     $salas = getSalas($db);
     $treinadores = getTreinadores($db);

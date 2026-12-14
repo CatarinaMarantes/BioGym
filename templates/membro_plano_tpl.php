@@ -27,9 +27,10 @@ include __DIR__ . '/membro_separadores_tpl.php';
                         </tr>
                     </thead>
                     <tbody>
-                        <?php foreach ($exercicios as $x) { ?>
+                        <?php $numero = 1; // numeração sem buracos, mesmo que o treinador tenha removido exercícios
+                        foreach ($exercicios as $x) { ?>
                             <tr>
-                                <td><?= e($x['ordem']) ?></td>
+                                <td><?= $numero++ ?></td>
                                 <td><?= e($x['exercicio']) ?></td>
                                 <td><?= e($x['series']) ?></td>
                                 <td><?= e($x['repeticoes']) ?></td>

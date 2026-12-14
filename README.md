@@ -17,8 +17,8 @@ Mestrado em Bioengenharia — Engenharia Biomédica · Turma M.BIOM.EBM_1B
 
 O BioGym é um website de gestão de um ginásio com três tipos de utilizadores:
 
-- **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training num calendário semanal que só mostra os horários livres do treinador; acompanham as suas avaliações físicas e o plano de treino.
-- **Treinadores** — veem as suas aulas e os membros inscritos, registam as presenças, gerem as sessões de PT, registam avaliações físicas, criam planos de treino e registam as suas certificações.
+- **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training num calendário semanal que só mostra os horários livres do treinador; marcam avaliações físicas com um treinador (no mesmo calendário) e acompanham as suas medições e o plano de treino.
+- **Treinadores** — veem as suas aulas e os membros inscritos, registam as presenças, gerem as sessões de PT, confirmam as avaliações físicas marcadas e registam-nas, criam planos de treino e registam as suas certificações.
 - **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem modalidades, salas e equipamentos (criar, editar e apagar; estado e localização dos equipamentos) e validam ou rejeitam as certificações dos treinadores.
 
 Um utilizador pode acumular vários papéis (por exemplo, ser treinador e membro ao mesmo tempo), mas tem sempre pelo menos um.
@@ -186,7 +186,7 @@ O modelo é composto por 14 tabelas:
 | Utilizadores e papéis | `Utilizador`, `Membro`, `Treinador`, `Administrador` |
 | Espaços e equipamentos | `Sala`, `Equipamento` |
 | Aulas | `Modalidade`, `Aula`, `Inscricao` |
-| Treinadores | `Certificacao`, `SessaoPT` |
+| Treinadores | `Certificacao`, `SessaoPT` (sessões de PT e marcações de avaliações físicas, distinguidas por `tipo`) |
 | Acompanhamento físico | `AvaliacaoFisica`, `PlanoTreino`, `ItemPlano` |
 
 Os papéis são modelados como uma generalização: `Membro`, `Treinador` e `Administrador` usam o `id` do `Utilizador` como chave primária e estrangeira.
@@ -225,6 +225,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - Um membro só pode avaliar (uma vez) aulas que já terminaram e a que esteve presente; as notas vão de 1 a 5.
 - Uma sala ou um treinador não podem ter duas aulas/sessões sobrepostas, e um membro não pode ter duas atividades sobrepostas (`database/horario.php`).
 - As aulas decorrem dentro do horário de abertura do ginásio, das 07:00 às 22:00 (`dentroDoHorario()`, em `database/horario.php`). As sessões de PT já só podem ser marcadas das 08:00 às 21:00, pelo calendário.
+- Uma aula dura entre 30 minutos e 1 hora (`minutosDoDia()`, em `database/horario.php`, converte as horas em minutos para calcular a duração).
 - Um treinador só pode dar aulas de modalidades em que tem certificação validada.
 - Só se pode inscrever ou cancelar uma aula que ainda não começou; um treinador não se pode inscrever nas suas próprias aulas.
 - Um membro que cancele uma inscrição pode voltar a inscrever-se (a inscrição cancelada é reativada, porque a chave é `(idMembro, idAula)`).
@@ -232,7 +233,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - Um utilizador tem sempre pelo menos um papel; um administrador não se retira a si próprio; um treinador com aulas, sessões, certificações, avaliações ou planos de treino não deixa de o ser.
 - Só se editam aulas futuras. Com inscritos, a modalidade, a data e o horário ficam bloqueados e a lotação não pode ficar abaixo do número de inscritos. Cancelar uma aula cancela as inscrições ativas e liberta a sala e o treinador.
 - Uma conta desativada não inicia sessão e, se já tinha sessão, perde-a no pedido seguinte. Ninguém desativa a própria conta, tem de sobrar um administrador ativo, e um treinador com aulas ou sessões futuras não pode ser desativado. Ao desativar um membro, cancelam-se as suas inscrições e sessões de PT futuras.
-- Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física, e só se o plano tiver pelo menos um exercício.
+- Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física, e só se o plano tiver pelo menos um exercício. Pode ser editado a qualquer momento, mas um plano já atribuído numa avaliação física não pode ficar sem exercícios.
 - O nome e os papéis de quem tem sessão iniciada são relidos da base de dados em cada pedido (`atualizarSessao()`), por isso uma mudança de papéis vale logo, sem novo login.
 - O calendário de marcação de PT só oferece blocos de 1 hora livres: usa as mesmas verificações de sobreposição do treinador e do membro que a marcação (`treinadorOcupado()` e `membroOcupado()`).
 - Só se apaga uma sala que nunca teve aulas (as aulas antigas continuam a apontar para ela); os equipamentos que lá estavam passam para o armazém.
@@ -350,13 +351,17 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 28. Horários de quem é treinador e membro ao mesmo tempo: a verificação de sobreposições passa a contar os dois papéis da mesma pessoa (uma aula em que está inscrita bloqueia esse horário para dar aulas ou PT, e vice-versa).
 29. Funções de base de dados num ficheiro por entidade, como nos exemplos das aulas (`database/category.php`, `database/product.php`): `database/gestao.php` foi dividido em `horario.php`, `sessao_pt.php`, `plano.php`, `avaliacao.php`, `certificacao.php`, `sala.php` e `equipamento.php`, e as modalidades passaram de `aula.php` para `modalidade.php`.
 30. Melhorias na administração: telemóvel na lista de utilizadores; equipamentos numa tabela simples (nome, sala, estado) com «Editar» (nome, estado e sala num só formulário) e «Apagar»; apagar salas sem aulas; horário de abertura do ginásio (07:00–22:00) para as aulas.
+31. Planos de treino editáveis: o treinador muda os dados do plano (nome, objetivo, frequência, duração) e edita ou remove exercícios; um plano já atribuído numa avaliação física fica sempre com pelo menos um exercício.
+32. Gestão de aulas do administrador dividida em «Próximas aulas» (da mais próxima para a mais distante) e «Aulas passadas» (da mais recente para a mais antiga); cada aula dura entre 30 minutos e 1 hora.
+33. Utilizadores da administração mais simples: lista com nome, email, papéis e conta, pesquisa por email ou telemóvel (`LIKE`) e filtro por papel; cada utilizador tem uma página própria (`admin_utilizador.php`) com a fotografia, todos os dados (incluindo a biografia dos treinadores) e os botões para gerir papéis e conta.
+34. Agendamento de avaliações físicas: `SessaoPT.tipo` (`'PT'` ou `'AVALIACAO'`) e `AvaliacaoFisica.idSessao`. O membro marca num calendário semanal, o treinador confirma ou recusa e, depois de a avaliação acontecer, regista as medições a partir da marcação (que fica concluída). Área do treinador reorganizada (marcações, formulário e histórico; planos com a edição no sítio certo) e palavra-passe do perfil só aparece quando a pessoa a quer alterar.
 
 ---
 
 ## Notas
 
 - As datas dos dados de teste são relativas ao dia em que o `biogym.db` é criado e vão até quatro semanas depois. Por isso, **não incluir o `biogym.db` no ZIP**: assim a base de dados é criada no dia em que o professor abrir o site, com datas atuais.
-- Esta versão alterou o esquema (`Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
+- Esta versão alterou o esquema (`SessaoPT.tipo`, `AvaliacaoFisica.idSessao`, `Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
 - O código não usa as extensões `mbstring` nem `gd`, que podem não existir na imagem Docker.
 - O código usa só o que foi dado nas aulas (slides de HTML, CSS, SQL, PHP e segurança, e os exemplos das aulas T e TP). As consultas SQL usam `JOIN`, `LEFT JOIN`, subconsultas em `FROM` e em `WHERE ... IN`, `GROUP BY` e funções de agregação.
 - A imagem Docker usa **PHP 7.3**, por isso não são usadas funcionalidades de versões posteriores (`fn() =>`, `match`, `str_contains`, `?->`, argumentos com nome).
