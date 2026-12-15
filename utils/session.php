@@ -30,7 +30,7 @@ function adicionarMensagem($tipo, $texto) {
 
 // Redireciona para outra página e termina o script.
 // $url é relativo à raiz do projeto (ex.: 'login.php'). Os ficheiros da pasta
-// actions/ estão uma pasta abaixo, por isso precisam de '../' antes do caminho.
+// string position. Procura um pedaço de texto dentro de outro e devolve a posição onde o encontrou, ou false se não o encontrar.
 // $_SERVER['SCRIPT_NAME'] é o caminho do ficheiro PHP que está a correr.
 function redirecionar($url) {
     if (strpos($_SERVER['SCRIPT_NAME'], '/actions/') !== false) {

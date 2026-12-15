@@ -28,7 +28,7 @@ function getPapeis($db, $idUtilizador) {
 }
 
 // Cria o utilizador e o respetivo membro. A palavra-passe é guardada com password_hash()
-// (slides de segurança): o hash inclui um salt aleatório e não pode ser revertido.
+// O hash inclui um salt aleatório e não pode ser revertido.
 function criarMembro($db, $nome, $email, $telemovel, $password, $dataNascimento) {
     $stmt = $db->prepare('INSERT INTO Utilizador (nome, email, telemovel, passwordHash, dataRegisto) VALUES (?, ?, ?, ?, ?)');
     $stmt->execute(array($nome, $email, $telemovel, password_hash($password, PASSWORD_DEFAULT), date('Y-m-d')));
