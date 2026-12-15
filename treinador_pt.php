@@ -9,6 +9,7 @@ requerPapel('TREINADOR');
 $separador = 'treinador_pt.php';
 
 $error_msg = null;
+// busca as sessões deste treinador
 try {
     $db = getDatabaseConnection();
     $sessoes = getSessoesTreinador($db, $_SESSION['id']);

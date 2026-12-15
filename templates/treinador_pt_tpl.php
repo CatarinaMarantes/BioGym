@@ -9,7 +9,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php if (empty($ativas)) { ?>
         <p class="vazio">Não tens sessões pendentes ou confirmadas.</p>
     <?php } else { ?>
-        <div class="tabela-scroll">
+        <div class="tabela-scroll"> 
             <table class="tabela">
                 <thead>
                     <tr>
@@ -30,7 +30,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                             <td><?= e($s['membro']) ?></td>                          
                             <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                             <td>
-                                <div class="acoes">
+                                <div class="acoes"> 
                                     <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
                                         drawFormAcao('actions/action_confirmar_pt.php', array('idSessao' => $s['id']), 'Confirmar');
                                     }

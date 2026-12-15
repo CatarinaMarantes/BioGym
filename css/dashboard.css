@@ -49,7 +49,7 @@
 /* Áreas de membro, treinador e administração: cartões com um resumo, que são também as ligações */
 .painel-area {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 cartões por linha */
     gap: 16px;
     margin-bottom: 40px;
 }

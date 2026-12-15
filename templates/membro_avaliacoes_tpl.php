@@ -95,7 +95,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
                             <td><?= valorOuTraco($a['perimetroPeito'], 'cm') ?></td>
                             <td><?= valorOuTraco($a['perimetroBraco'], 'cm') ?></td>
                             <td><?= valorOuTraco($a['perimetroCoxa'], 'cm') ?></td>
-                            <td><?= e($a['treinador']) ?></td>
+                            <td><?= e($a['treinador']) ?></td> 
                         </tr>
                     <?php } ?>
                 </tbody>

@@ -18,7 +18,7 @@ if ($semana > 3) $semana = 0; // só se pode marcar com 4 semanas de antecedênc
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
-    $avaliacoes = getAvaliacoesMembro($db, $_SESSION['id']);
+    $avaliacoes = getAvaliacoesMembro($db, $_SESSION['id']); // as medições
 
     // Marcações: as próximas (pendentes ou confirmadas que ainda não começaram) e o histórico
     $proximas = array();
