@@ -42,7 +42,7 @@ try {
     $error_msg = 'Não foi possível carregar as aulas.';
 }
 
-drawHeader('Gestão de aulas');
+drawHeader();
 
 // Se correu tudo bem, carrega o template de gestão com as variáveis preparadas;
 // se deu erro na BD, carrega o template de erro.

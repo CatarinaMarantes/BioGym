@@ -65,7 +65,7 @@ try {
     $error_msg = 'Não foi possível carregar as aulas.';
 }
 
-drawHeader('Aulas');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/aulas_tpl.php';
 } else {

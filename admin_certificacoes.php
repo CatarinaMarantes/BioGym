@@ -16,7 +16,7 @@ try {
     $error_msg = 'Não foi possível carregar as certificações.';
 }
 
-drawHeader('Validar certificações');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/admin_certificacoes_tpl.php';
 } else {

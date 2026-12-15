@@ -33,7 +33,7 @@ try {
     $error_msg = 'Não foi possível carregar os treinadores.';
 }
 
-drawHeader('Treinadores');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/treinadores_tpl.php';
 } else {

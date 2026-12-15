@@ -38,7 +38,7 @@ try {
     $error_msg = 'Não foi possível carregar as avaliações físicas.';
 }
 
-drawHeader('Avaliações físicas');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/treinador_avaliacoes_tpl.php';
 } else {

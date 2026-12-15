@@ -17,7 +17,7 @@ try {
     $error_msg = 'Não foi possível carregar o utilizador.';
 }
 
-drawHeader('Utilizador');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/admin_utilizador_tpl.php';
 } else {

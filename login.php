@@ -5,6 +5,6 @@ require_once __DIR__ . '/templates/common.php';
 
 if (isset($_SESSION['id'])) redirecionar('dashboard.php');
 
-drawHeader('Entrar');
+drawHeader();
 include __DIR__ . '/templates/login_tpl.php';
 drawFooter();

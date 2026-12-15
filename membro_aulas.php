@@ -38,7 +38,7 @@ try {
     $error_msg = 'Não foi possível carregar as tuas aulas.';
 }
 
-drawHeader('As minhas aulas');
+drawHeader();
 // Se não houve erro, entrega $proximas, $historico e $avaliar ao template;
 // se deu erro na BD, carrega o template de erro.
 if ($error_msg === null) {

@@ -20,7 +20,7 @@ try {
     $error_msg = 'Não foi possível carregar os equipamentos.';
 }
 
-drawHeader('Equipamentos');
+drawHeader();
 
 // Se não houve erro, renderiza o template dos equipamentos passando $equipamentos;
 // caso contrário, mostra o template de erro com $error_msg.

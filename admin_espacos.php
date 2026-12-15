@@ -45,7 +45,7 @@ try {
     $error_msg = 'Não foi possível carregar as salas e os equipamentos.';
 }
 
-drawHeader('Salas e equipamentos');
+drawHeader();
 // Se não houve erro, renderiza o template de gestão de espaços com os 
 // dados carregados;
 // caso contrário, mostra o template de erro.

@@ -26,7 +26,7 @@ try {
     $error_msg = 'Não foi possível carregar as modalidades.';
 }
 
-drawHeader('Modalidades');
+drawHeader();
 // Se não houve falhas, mostra o template das modalidades com $modalidades e $editar;
 // se houve erro de BD, mostra o template de erro com $error_msg.
 if ($error_msg === null) {

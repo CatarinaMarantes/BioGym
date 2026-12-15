@@ -48,7 +48,7 @@ try {
     $error_msg = 'Não foi possível carregar as tuas sessões.';
 }
 
-drawHeader('Personal Training');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/membro_pt_tpl.php';
 } else {

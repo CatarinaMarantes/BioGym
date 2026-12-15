@@ -33,7 +33,7 @@ try {
     $error_msg = 'Não foi possível carregar a aula.';
 }
 
-drawHeader('Aula');
+drawHeader();
 // Se não houve erro, mostra o template com os dados da aula ($a) e inscritos ($inscritos);
 // caso contrário, mostra o template de erro com a mensagem ($error_msg).
 if ($error_msg === null) {

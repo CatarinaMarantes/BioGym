@@ -43,7 +43,7 @@ try {
     $error_msg = 'Não foi possível carregar as tuas aulas.';
 }
 
-drawHeader('Minhas aulas');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/treinador_aulas_tpl.php';
 } else {

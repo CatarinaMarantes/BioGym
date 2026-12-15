@@ -32,7 +32,7 @@ try {
     $error_msg = 'Não foi possível carregar os planos de treino.';
 }
 
-drawHeader('Planos de treino');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/treinador_planos_tpl.php';
 } else {

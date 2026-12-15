@@ -20,7 +20,7 @@ try {
     $error_msg = 'Não foi possível carregar o teu perfil.';
 }
 
-drawHeader('O meu perfil');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/perfil_tpl.php';
 } else {

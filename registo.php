@@ -12,6 +12,6 @@ if (isset($_SESSION['formRegisto'])) {
     unset($_SESSION['formRegisto']);
 }
 
-drawHeader('Registar');
+drawHeader();
 include __DIR__ . '/templates/registo_tpl.php';
 drawFooter();

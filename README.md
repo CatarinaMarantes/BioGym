@@ -162,7 +162,7 @@ Cada área (membro, treinador e administração) tem uma página por secção, c
 
 - **`database/`** — todo o SQL está aqui, em funções agrupadas por entidade (ex.: `utilizador.php`). As páginas nunca escrevem SQL diretamente, exceto em consultas simples.
 - **HTML e CSS separados** — o HTML descreve só a estrutura, com elementos semânticos (`header`, `nav`, `main`, `section`, `article`, `footer`, `dl`, `time`). Toda a aparência está em `css/style.css`, sem atributos `style`, e as cores estão definidas como variáveis CSS no início do ficheiro.
-- **`templates/`** — HTML reutilizável. Todas as páginas usam `drawHeader($titulo)` e `drawFooter()`.
+- **`templates/`** — HTML reutilizável. Todas as páginas usam `drawHeader()` e `drawFooter()`.
 - **`actions/`** — um ficheiro por operação. Recebem formulários `POST`, verificam o token CSRF e o papel (`iniciarAction()`), validam os dados, alteram a base de dados dentro de um `try/catch` e redirecionam (padrão *Post/Redirect/Get*). Não produzem HTML.
 - **Páginas na raiz** — seguem sempre a mesma estrutura:
   ```php
@@ -170,7 +170,7 @@ Cada área (membro, treinador e administração) tem uma página por secção, c
   require_once __DIR__ . '/database/connection.php';
   require_once __DIR__ . '/templates/common.php';
   // lógica e consultas
-  drawHeader('Título');
+  drawHeader();
   // conteúdo
   drawFooter();
   ```

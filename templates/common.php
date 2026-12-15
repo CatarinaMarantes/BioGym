@@ -10,7 +10,7 @@ function formatarData($data) {
     return date('d/m/Y', strtotime($data));
 }
 
-function drawHeader($titulo) { ?>
+function drawHeader() { ?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -33,20 +33,25 @@ function drawHeader($titulo) { ?>
                 class="header-logo"> <!-- o nome que o CSS usa para definir o tamanho do logótipo -->
         </a>
         <nav>
-            <?php if (isset($_SESSION['id'])) { ?>
+             <?php // $_SESSION é uma superglobal do PHP que guarda os dados da pessoa entre páginas
+                  // se existe um id na sessão, a pessoa tem login feito
+            if (isset($_SESSION['id'])) { ?>
+                <!-- Menu de quem tem login feito -->
                 <a href="dashboard.php">Início</a>
                 <a href="aulas.php">Aulas</a>
                 <a href="treinadores.php">Treinadores</a>
                 <a href="equipamentos.php">Equipamentos</a>
                 <!-- Fotografia (ou iniciais) em vez do nome; leva ao perfil -->
                 <a href="perfil.php" class="perfil-cabecalho" title="O meu perfil">
-                    <?php drawAvatar($_SESSION['id'], $_SESSION['temFoto'], $_SESSION['nome']); ?>
+                    <?php // mostra a foto da pessoa ou as iniciais, com os dados da sessão
+                    drawAvatar($_SESSION['id'], $_SESSION['temFoto'], $_SESSION['nome']); ?>
                 </a>
+                <!-- Logout: formulário por POST, protegido com o token CSRF -->
                 <form action="actions/action_logout.php" method="post">
                     <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
                     <button type="submit" class="botao-secundario">Sair</button>
                 </form>
-            <?php } else { ?>
+            <?php } else { // não há id na sessão: visitante sem login ?>
                 <a href="index.php">Início</a>
                 <a href="aulas.php">Aulas</a>
                 <a href="treinadores.php">Treinadores</a>
@@ -60,35 +65,43 @@ function drawHeader($titulo) { ?>
 <?php }
 
 function drawMensagens() {
-    if (empty($_SESSION['mensagens'])) return;
-    foreach ($_SESSION['mensagens'] as $mensagem) { ?>
-        <p class="mensagem <?= e($mensagem['tipo']) ?>"><?= e($mensagem['texto']) ?></p>
+    if (empty($_SESSION['mensagens'])) return; // se não houver mensagens guardadas na sessão, sai da função e não mostra nada
+    foreach ($_SESSION['mensagens'] as $mensagem) { ?> <!-- percorre a lista de mensagens, uma de cada vez -->
+        <p class="mensagem <?= e($mensagem['tipo']) ?>"><?= e($mensagem['texto']) ?></p>  <!-- cada mensagem tem um tipo, ex: sucesso, erro -->
     <?php }
-    unset($_SESSION['mensagens']);
+    unset($_SESSION['mensagens']); // apaga as mensagens da sessão, para não voltarem a aparecer quando mudas de página
 }
 
 function drawFooter() { ?>
     </main>
     <footer>
-        <p>&copy; 2026/27 BioGym · Projeto ESIN</p>
+        <p>BioGym · Projeto ESIN 2026/27</p>
     </footer>
 </body>
 </html>
 <?php }
 
 // Cabeçalho de uma página: ligação para voltar, etiqueta pequena, título e descrição
+// Usado nas páginas Aulas, Treinadores, Equipamentos e Perfil (as áreas pessoais usam drawTopoArea)
+// Os parâmetros com "= ..." são opcionais: se a página não os passar, usam esse valor por defeito
 function drawCabecalhoPagina($etiqueta, $titulo, $descricao = '', $urlVoltar = 'dashboard.php', $textoVoltar = 'Voltar ao início') { ?>
+<!-- Caixa do topo da página; a classe serve para o CSS a estilizar -->
 <header class="cabecalho-pagina">
-    <?php if (isset($_SESSION['id'])) { ?>
+    <?php // o link de voltar só aparece a quem tem login feito (o dashboard é só para membros)
+    if (isset($_SESSION['id'])) { ?>
+        <!-- &larr; é a seta ←; o destino e o texto vêm dos parâmetros -->
         <a href="<?= e($urlVoltar) ?>" class="voltar">&larr; <?= e($textoVoltar) ?></a>
     <?php } ?>
+    <!-- Texto pequeno por cima do título (ex.: "BioGym · Equipa") -->
     <p class="etiqueta"><?= e($etiqueta) ?></p>
+    <!-- Título principal da página -->
     <h1><?= e($titulo) ?></h1>
-    <?php if ($descricao !== '') { ?>
+    <?php // a descrição só aparece se a página a tiver passado
+    if ($descricao !== '') { ?>
         <p><?= e($descricao) ?></p>
     <?php } ?>
 </header>
-<?php }
+<?php } 
 
 // Campo escondido com o token CSRF (para usar dentro de formulários POST)
 function drawCsrf() { ?>

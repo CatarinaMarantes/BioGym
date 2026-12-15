@@ -9,7 +9,7 @@
     color: var(--cor-texto-claro);
     text-align: center;
 }
-
+/* o tamanho do logótipo grande*/
 .inicio-logo {
     width: 420px;
     max-width: 100%;
@@ -17,14 +17,14 @@
     margin: -20px auto 0;
     display: block;
 }
-
+/* o estilo do título "Treina ao teu ritmo..." */
 .inicio-hero h1 {
     max-width: 700px;
     margin: 0 auto 28px;
     font-size: 36px;
     color: var(--cor-texto-claro);
 }
-
+/*põe os dois botões lado a lado*/
 .inicio-hero .acoes {
     justify-content: center;
 }
@@ -41,11 +41,13 @@
     text-decoration: none;
 }
 
+/* ao passar o rato: o botão fica branco e o texto azul */
 .inicio-hero .botao-claro:hover {
     background: var(--cor-texto-claro);
     color: var(--cor-principal);
 }
 
+/* Fila dos 4 números do ginásio, em 4 colunas iguais, com uma linha por cima */
 .inicio-numeros {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr 1fr;
@@ -62,12 +64,14 @@
     flex-direction: column-reverse;
 }
 
+/* o rótulo (ex.: "Treinadores"): letra pequena e mais clara */
 .inicio-numeros strong {
     font-weight: normal;
     font-size: 13px;
     color: var(--cor-texto-claro-suave);
 }
 
+/* o número: grande, a negrito e na cor de destaque (verde) */
 .inicio-numeros span {
     margin: 0 0 4px;
     font-size: 28px;
@@ -75,7 +79,7 @@
     color: var(--cor-destaque);
 }
 
-/* Lista das modalidades */
+/* Lista das modalidades: cartões em 3 colunas, sem as bolinhas da lista */
 .inicio-modalidades {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
@@ -85,6 +89,7 @@
     list-style-type: none;
 }
 
+/* cada cartão: nome por cima da descrição, com fundo, contorno e uma barra verde à esquerda */
 .inicio-modalidades li {
     display: flex;
     flex-direction: column;
@@ -96,10 +101,12 @@
     border-radius: 8px;
 }
 
+/* nome da modalidade, na cor principal */
 .inicio-modalidades strong {
     color: var(--cor-principal);
 }
 
+/* descrição da modalidade: letra pequena e mais suave */
 .inicio-modalidades span {
     font-size: 13px;
     color: var(--cor-texto-suave);

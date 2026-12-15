@@ -24,7 +24,7 @@ try {
     $error_msg = 'Não foi possível carregar o teu plano de treino.';
 }
 
-drawHeader('Plano de treino');
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/membro_plano_tpl.php';
 } else {
