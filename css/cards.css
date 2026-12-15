@@ -27,21 +27,6 @@
     border-color: var(--cor-destaque);
 }
 
-/* Faixa com o ícone da modalidade (drawIlustracaoAula) */
-.aula-ilustracao {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    height: 100px;
-    background: var(--cor-destaque-fundo);
-    color: var(--cor-principal);
-}
-
-.aula-ilustracao svg {
-    width: 48px;
-    height: 48px;
-}
-
 /* Título e nível: o nível aparece por cima do título */
 .cartao-aula > header {
     display: flex;
@@ -74,18 +59,9 @@
 }
 
 .detalhes strong {
-    display: flex;
-    align-items: center;
-    gap: 7px;
     flex-shrink: 0;
     font-weight: bold;
     color: var(--cor-texto-suave);
-}
-
-.detalhes strong svg {
-    width: 16px;
-    height: 16px;
-    color: var(--cor-principal-clara);
 }
 
 .detalhes span {

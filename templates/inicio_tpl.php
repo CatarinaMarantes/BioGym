@@ -37,22 +37,21 @@
         <section class="grelha-aulas">
             <?php foreach ($proximasAulas as $aula) { ?>
                 <article class="cartao-aula">
-                    <?php drawIlustracaoAula($aula['modalidade']); ?>
                     <header>
                         <h3><?= e($aula['modalidade']) ?></h3>
                         <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
                     </header>
                     <ul class="detalhes">
                         <li>
-                            <strong><?php drawIconePainel('calendario'); ?> Data</strong>
+                            <strong>Data</strong>
                             <span><time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></span>
                         </li>
                         <li>
-                            <strong><?php drawIconePainel('relogio'); ?> Horário</strong>
+                            <strong>Horário</strong>
                             <span><?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></span>
                         </li>
                         <li>
-                            <strong><?php drawIconePainel('perfil'); ?> Treinador</strong>
+                            <strong>Treinador</strong>
                             <span><?= e($aula['treinador']) ?></span>
                         </li>
                     </ul>

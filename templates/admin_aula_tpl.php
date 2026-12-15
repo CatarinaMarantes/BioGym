@@ -1,8 +1,10 @@
 <?php
+
 $titulo = 'Gestão de aulas';
 $descricao = 'Dados da aula, membros inscritos e ações.';
 include __DIR__ . '/admin_separadores_tpl.php';
-$futura = !$a['cancelada'] && !aulaJaComecou($a); // só se editam e cancelam aulas que ainda não começaram
+// Verifica se a aula ainda pode ser alterada: só se não estiver cancelada e ainda não tiver começado.
+$futura = !$a['cancelada'] && !aulaJaComecou($a); 
 ?>
 
 <p><a href="admin_aulas.php" class="botao-secundario">← Voltar às aulas</a></p>
@@ -10,7 +12,6 @@ $futura = !$a['cancelada'] && !aulaJaComecou($a); // só se editam e cancelam au
 <!-- Dois cartões lado a lado, como na página de um utilizador -->
 <section class="grelha-aulas">
     <article class="cartao-aula">
-        <?php drawIlustracaoAula($a['modalidade']); ?>
         <header>
             <h2><?= e($a['modalidade']) ?></h2>
             <span class="etiqueta-nivel"><?= e(nomeNivel($a['nivel'])) ?></span>

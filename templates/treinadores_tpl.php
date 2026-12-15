@@ -1,5 +1,7 @@
 <?php drawCabecalhoPagina('BioGym · Equipa', 'Os nossos treinadores', 'Conhece quem te acompanha e as modalidades em que têm certificação validada.'); ?>
 
+<!-- Formulário de pesquisa, filtragem por modalidade e ordenação -->
+
 <section class="formulario largo">
     <h2>Procurar treinadores</h2>
     <form action="treinadores.php" method="get">
@@ -27,6 +29,7 @@
         </fieldset>
         <div class="acoes">
             <button type="submit" class="botao">Procurar</button>
+            <!-- O botão "Limpar" só aparece quando há pesquisa, filtro ou ordenação diferente do padrão -->
             <?php if ($temFiltros) { ?>
                 <a href="treinadores.php" class="botao-secundario">Limpar</a>
             <?php } ?>
@@ -34,14 +37,17 @@
     </form>
 </section>
 
+<!-- Verifica se a consulta devolveu treinadores ou se a lista veio vazia -->
+
 <?php if (empty($treinadores)) { ?>
 
+<!-- Distingue se não houve resultados por causa dos filtros ou por não existirem treinadores na BD -->
     <p class="vazio"><?= $temFiltros ? 'Nenhum treinador corresponde à pesquisa.' : 'Ainda não há treinadores registados.' ?></p>
 
 <?php } else { ?>
-
+<!-- Contador de resultados com concordância singular/plural -->
     <p class="resultados"><?= count($treinadores) ?> <?= count($treinadores) === 1 ? 'treinador' : 'treinadores' ?></p>
-
+<!-- Grelha de cartões de perfil dos treinadores -->
     <section class="grelha-aulas">
         <?php foreach ($treinadores as $t) { ?>
             <article class="cartao-aula perfil-treinador">

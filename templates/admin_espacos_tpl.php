@@ -6,6 +6,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 
 <!-- Os formulários de edição ficam no topo da página: ao carregar em «Editar», a página
      abre de novo e o formulário é a primeira coisa que aparece. -->
+
 <?php if ($editarSala) { ?>
 <section class="formulario largo">
     <h2>Editar sala</h2>
@@ -28,6 +29,8 @@ include __DIR__ . '/admin_separadores_tpl.php';
 </section>
 <?php } ?>
 
+
+<!-- Formulário de edição de equipamento: só aparece quando $editarEquipamento está preenchido -->
 <?php if ($editarEquipamento) { ?>
 <section class="formulario largo">
     <h2>Editar equipamento</h2>
@@ -63,6 +66,8 @@ include __DIR__ . '/admin_separadores_tpl.php';
 </section>
 <?php } ?>
 
+
+<!-- Tabela de salas existentes -->
 <section class="bloco">
     <h2>Salas</h2>
     <?php if (empty($salas)) { ?>
@@ -98,6 +103,8 @@ include __DIR__ . '/admin_separadores_tpl.php';
     <?php } ?>
 </section>
 
+
+<!-- Formulário para criar uma nova sala -->
 <section class="formulario largo">
     <h2>Nova sala</h2>
     <form action="actions/action_criar_sala.php" method="post">
@@ -116,6 +123,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
     </form>
 </section>
 
+<!-- Tabela de equipamentos existentes -->
 <section class="bloco">
     <h2>Equipamentos</h2>
     <?php if (empty($equipamentos)) { ?>
@@ -152,6 +160,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
     <?php } ?>
 </section>
 
+<!-- Formulário para adicionar um novo equipamento -->
 <section class="formulario largo">
     <h2>Novo equipamento</h2>
     <form action="actions/action_criar_equipamento.php" method="post">

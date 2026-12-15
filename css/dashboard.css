@@ -46,24 +46,6 @@
     outline-offset: 4px;
 }
 
-.painel-hero-ilustracao {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 150px;
-    height: 150px;
-    flex-shrink: 0;
-    border: 2px solid var(--cor-principal-clara);
-    border-radius: 50%;
-    color: var(--cor-destaque);
-}
-
-.painel-hero-ilustracao svg {
-    width: 85px;
-    height: 85px;
-    transform: rotate(-35deg);
-}
-
 /* Áreas de membro, treinador e administração: cartões com um resumo, que são também as ligações */
 .painel-area {
     display: grid;
@@ -93,23 +75,6 @@
 .painel-metrica:hover {
     background: var(--cor-destaque-fundo);
     border-color: var(--cor-destaque);
-}
-
-.painel-metrica-icone {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 44px;
-    height: 44px;
-    margin-bottom: 16px;
-    border-radius: 10px;
-    background: var(--cor-destaque-fundo);
-    color: var(--cor-principal-clara);
-}
-
-.painel-metrica:hover .painel-metrica-icone {
-    background: var(--cor-destaque);
-    color: var(--cor-principal);
 }
 
 .painel-metrica .valor {

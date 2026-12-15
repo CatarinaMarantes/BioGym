@@ -1,12 +1,18 @@
 <?php
 $titulo = 'Explora as nossas aulas';
 $descricao = 'Encontra a atividade ideal para ti e desafia os teus limites.';
+
+// Se o utilizador veio da página de treinadores (?origem=treinadores), desenha o cabeçalho com um botão de retorno;
+// caso contrário, desenha o cabeçalho padrão sem link de voltar.
+
 if ($veioDosTreinadores) {
     drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao, 'treinadores.php', 'Voltar aos treinadores');
 } else {
     drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
 }
 ?>
+
+<!-- Secção do formulário de filtros -->
 
 <section class="formulario largo">
     <h2>Filtrar aulas</h2>
@@ -18,6 +24,9 @@ if ($veioDosTreinadores) {
                 <select id="modalidade" name="modalidade">
                     <option value="">Todas</option>
                     <?php foreach ($modalidades as $m) { ?>
+
+                    <!-- Mantém selecionada a modalidade filtrada anteriormente -->
+
                         <option value="<?= e($m['id']) ?>"<?= $filtros['modalidade'] === (int) $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
                     <?php } ?>
                 </select>
@@ -47,6 +56,7 @@ if ($veioDosTreinadores) {
         </fieldset>
         <div class="acoes">
             <button type="submit" class="botao">Filtrar</button>
+            <!-- O botão "Limpar filtros" só aparece quando há pelo menos um filtro ativo -->
             <?php if (!empty($filtrosAtivos)) { ?>
                 <a href="aulas.php" class="botao-secundario">Limpar filtros</a>
             <?php } ?>
@@ -54,21 +64,23 @@ if ($veioDosTreinadores) {
     </form>
 </section>
 
+<!-- Verifica se vieram aulas para mostrar ou se a lista está vazia -->
 <?php if (empty($aulas)) { ?>
+<!-- Adapta a mensagem vazia consoante existam filtros ativos ou não haja mesmo aulas no sistema -->
 
     <p class="vazio"><?= !empty($filtrosAtivos) ? 'Nenhuma aula corresponde aos filtros escolhidos.' : 'Não existem aulas agendadas.' ?></p>
 
 <?php } else { ?>
+<!-- Resumo do total de resultados encontrados (singular/plural) e indicação da página atual se houver mais que uma -->
 
     <p class="resultados"><?= $totalAulas ?> <?= $totalAulas === 1 ? 'aula encontrada' : 'aulas encontradas' ?><?= $totalPaginas > 1 ? ' · página ' . $pagina . ' de ' . $totalPaginas : '' ?></p>
-
+<!-- Grelha de cartões das aulas da página atual -->
     <section class="grelha-aulas">
 
         <?php foreach ($aulas as $aula) { ?>
 
             <article class="cartao-aula">
 
-                <?php drawIlustracaoAula($aula['modalidade']); ?>
 
                 <header>
                     <h2><?= e($aula['modalidade']) ?></h2>
@@ -77,31 +89,19 @@ if ($veioDosTreinadores) {
 
                 <ul class="detalhes">
                     <li>
-                        <strong>
-                            <?php drawIconePainel('calendario'); ?>
-                            Data
-                        </strong>
+                        <strong>Data</strong>
                         <span><time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></span>
                     </li>
                     <li>
-                        <strong>
-                            <?php drawIconePainel('relogio'); ?>
-                            Horário
-                        </strong>
+                        <strong>Horário</strong>
                         <span><?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></span>
                     </li>
                     <li>
-                        <strong>
-                            <?php drawIconePainel('perfil'); ?>
-                            Treinador
-                        </strong>
+                        <strong>Treinador</strong>
                         <span><?= e($aula['treinador']) ?></span>
                     </li>
                     <li>
-                        <strong>
-                            <?php drawIconePainel('localizacao'); ?>
-                            Sala
-                        </strong>
+                        <strong>Sala</strong>
                         <span><?= e($aula['sala']) ?></span>
                     </li>
                 </ul>

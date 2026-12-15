@@ -1,14 +1,18 @@
 <?php
 // Formulário de criar uma aula ou de editar uma aula futura (incluído em admin_aulas_tpl.php).
 // A página define $modalidades, $salas, $treinadores e $aula (a aula a editar, ou null).
-// Se a aula já tem inscritos, a modalidade, a data e o horário ficam só de leitura.
+
 $edita = $aula !== null;
+// Se estivermos a editar uma aula que já tem inscritos, certos campos críticos ficam bloqueados
+// para não mudar de repente o horário/data/modalidade a quem já se inscreveu.
 $bloqueado = $edita && $aula['totalInscritos'] > 0;
 // Valores dos campos: os da aula a editar, ou vazios numa aula nova
 $v = array();
 foreach (array('idModalidade', 'idTreinador', 'nivel', 'idSala', 'lotacao', 'data', 'horaInicio', 'horaFim') as $campo) {
     $v[$campo] = $edita ? $aula[$campo] : '';
 }
+
+// Numa aula nova, define 'INICIANTE' como nível por defeito
 if (!$edita) $v['nivel'] = 'INICIANTE';
 
 // Depois de um erro ao guardar, repõe o que o administrador tinha escrito (ver guardarFormAula)
@@ -28,7 +32,9 @@ if (isset($_SESSION['formAula'])) {
 }
 ?>
 <section class="formulario largo">
+    <!-- Título muda conforme seja edição ou criação -->
     <h2><?= $edita ? 'Editar aula' : 'Nova aula' ?></h2>
+    <!-- Só mostra o formulário se existirem dados base mínimos para escolher (modalidade, sala e treinador) -->
     <?php if (empty($modalidades) || empty($salas) || empty($treinadores)) { ?>
         <p>É preciso existir pelo menos uma modalidade, uma sala e um treinador.</p>
     <?php } else { ?>
@@ -37,6 +43,8 @@ if (isset($_SESSION['formAula'])) {
             <?php if ($edita) { ?>
                 <input type="hidden" name="idAula" value="<?= e($aula['id']) ?>">
             <?php } ?>
+
+    <!-- Grupo 1: modalidade, treinador e nível -->
 
             <fieldset class="campos">
                 <p>
@@ -72,6 +80,7 @@ if (isset($_SESSION['formAula'])) {
                 </p>
             </fieldset>
 
+<!-- Grupo 2: sala e lotação -->
             <fieldset class="campos">
                 <p>
                     <label for="idSala">Sala</label>
@@ -84,14 +93,19 @@ if (isset($_SESSION['formAula'])) {
                 </p>
                 <p>
                     <label for="lotacao">Lotação (n.º máximo de participantes)</label>
+       <!-- Na edição, o mínimo não pode ser inferior ao número de inscritos já existentes (e nunca < 1) -->             
                     <input type="number" id="lotacao" name="lotacao" min="<?= $edita ? max(1, (int) $aula['totalInscritos']) : 1 ?>" value="<?= e($v['lotacao']) ?>" required>
                     <small class="ajuda">Máximo: a capacidade da sala.<?= $edita ? ' Mínimo: o número de inscritos (' . e($aula['totalInscritos']) . ').' : '' ?></small>
                 </p>
             </fieldset>
 
+    <!-- Grupo 3: data e horário -->
+
             <fieldset class="campos">
                 <p>
                     <label for="data">Data</label>
+    <!-- Em aula nova, impede datas anteriores a hoje (min); em edição, não força min="hoje" caso a data original seja passada/especial,
+                         e limita sempre até 1 ano à frente (max) -->
                     <input type="date" id="data" name="data" value="<?= e($v['data']) ?>"<?= $edita ? '' : ' min="' . date('Y-m-d') . '"' ?> max="<?= date('Y-m-d', strtotime('+1 year')) ?>" required<?= $bloqueado ? ' readonly' : '' ?>>
                 </p>
                 <p>
@@ -103,12 +117,12 @@ if (isset($_SESSION['formAula'])) {
                     <input type="time" id="horaFim" name="horaFim" min="07:00" max="22:00" value="<?= e($v['horaFim']) ?>" required<?= $bloqueado ? ' readonly' : '' ?>>
                 </p>
             </fieldset>
-
+<!-- Aviso geral de disponibilidade e aviso específico quando há inscritos -->
             <small class="ajuda">
                 A sala e o treinador têm de estar livres nesse horário.
                 <?= $bloqueado ? 'Esta aula tem inscritos, por isso a modalidade, a data e o horário não podem ser alterados: cancele a aula e crie outra.' : '' ?>
             </small>
-
+<!-- Botões de submissão e cancelamento -->
             <span class="acoes">
                 <button type="submit" class="botao"><?= $edita ? 'Guardar alterações' : 'Criar aula' ?></button>
                 <a href="admin_aulas.php" class="botao-secundario">Cancelar</a>

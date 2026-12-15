@@ -133,8 +133,8 @@ html/
 ├── actions/             Um ficheiro por operação (ex.: action_inscrever.php, action_criar_aula.php,
 │                        action_presenca.php), cada um com try/catch
 ├── templates/           O HTML de cada página (um *_tpl.php por página), common.php (cabeçalho,
-│                        rodapé e componentes), icones.php e os topos das áreas (*_separadores_tpl.php)
-├── css/                 style, layout, forms, tables, cards, dashboard, inicio e responsive
+│                        rodapé e componentes) e os topos das áreas (*_separadores_tpl.php)
+├── css/                 style, layout, forms, tables, cards, dashboard e inicio
 ├── images/              Logótipos do BioGym (cabeçalho e página inicial)
 ├── database/
 │   ├── .htaccess        Bloqueia o acesso à pasta a partir do browser
@@ -299,7 +299,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - [x] Alteração da palavra-passe pelo próprio utilizador (exige a atual)
 - [x] O formulário de registo mantém os dados escritos quando há um erro (exceto as palavras-passe)
 - [x] Registo de presenças nas aulas pelo treinador; só os membros presentes podem avaliar a aula
-- [x] Fotografia de perfil (ou um ícone) no cabeçalho, com ligação para o perfil
+- [x] Fotografia de perfil (ou as iniciais do nome) no cabeçalho, com ligação para o perfil
 - [x] Página inicial pública e página de treinadores visível sem sessão
 - [x] Calendário semanal de marcação de PT, com blocos de 1 hora e os horários ocupados do treinador e do membro já excluídos
 - [x] Gestão de modalidades pelo administrador (criar e editar)
@@ -366,6 +366,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 37. Gestão de aulas do administrador como a de utilizadores: a lista mostra só modalidade, data, horário, treinador e estado, com «Ver» para a página da aula (`admin_aula.php`: dados, inscritos e ações), e o formulário só aparece com «+ Nova aula» (`?nova=1`), voltando preenchido quando há um erro.
 38. `connection.php` simplificado: retirado o código que atualizava bases de dados antigas (`ALTER TABLE`, `PRAGMA table_info`), que não foi dado nas aulas; um `biogym.db` antigo recria-se com o passo 4.
 39. Avaliação física separada do personal training, por conselho do professor: o agendamento passou da `SessaoPT` (que perdeu a coluna `tipo`) para a própria `AvaliacaoFisica` (`data`, `horaInicio`, `horaFim`, `estado`; deixa de existir `idSessao`). Funções próprias em `database/avaliacao.php` (`marcarAvaliacao`, `cancelarAvaliacaoMembro`, `atualizarAvaliacaoTreinador`, `registarAvaliacao`); o treinador regista as medições sempre a partir de uma marcação confirmada.
+40. Retirado o que não foi dado nas aulas: o *responsive design* (`css/responsive.css`, as regras `@media` e o `<meta name="viewport">`) e os ícones em SVG (`templates/icones.php`, `drawIconePainel`, `drawIlustracaoAula` e o CSS associado). Sem fotografia, o avatar mostra as iniciais do nome.
 
 ---
 

@@ -1,12 +1,11 @@
 <?php
 // Cabeçalho, rodapé e pequenos componentes usados em todas as páginas
-require_once __DIR__ . '/icones.php';
 
 // Escapa texto para HTML
 function e($texto) {
     return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
 }
-
+// Data em formato português
 function formatarData($data) {
     return date('d/m/Y', strtotime($data));
 }
@@ -15,9 +14,9 @@ function drawHeader($titulo) { ?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title><?= e($titulo) ?> · BioGym</title>
+    <meta charset="utf-8"> <!-- os acentos aparecem bem -->
+    <title>BioGym</title>
+    <!-- folhas de estilo de todas as páginas, divididas por assunto -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/forms.css">
@@ -25,14 +24,13 @@ function drawHeader($titulo) { ?>
     <link rel="stylesheet" href="css/cards.css">
     <link rel="stylesheet" href="css/dashboard.css">
     <link rel="stylesheet" href="css/inicio.css">
-    <link rel="stylesheet" href="css/responsive.css">
 </head>
 <body>
     <header>
-        <a href="index.php" class="logo">
+        <a href="index.php"> <!-- Logótipo do BioGym, clicar na imagem leva à página inicial -->
             <img src="images/logo-biogym.png"
                 alt="BioGym"
-                class="header-logo">
+                class="header-logo"> <!-- o nome que o CSS usa para definir o tamanho do logótipo -->
         </a>
         <nav>
             <?php if (isset($_SESSION['id'])) { ?>
@@ -72,7 +70,7 @@ function drawMensagens() {
 function drawFooter() { ?>
     </main>
     <footer>
-        <p>&copy; 2026 BioGym · Projeto ESIN</p>
+        <p>&copy; 2026/27 BioGym · Projeto ESIN</p>
     </footer>
 </body>
 </html>
@@ -155,12 +153,25 @@ function estadoEquipamento($estado) {
     return isset($estados[$estado]) ? $estados[$estado] : array($estado, 'neutro');
 }
 
-// Fotografia de perfil, ou um ícone de pessoa se o utilizador não tiver fotografia
+// Iniciais do nome (primeira letra do primeiro e do último nome), ex.: «Ana Silva» -> «AS»
+function iniciais($nome) {
+    $partes = preg_split('/\s+/', trim($nome));
+    $escolhidas = array($partes[0]);
+    if (count($partes) > 1) $escolhidas[] = end($partes);
+    $iniciais = '';
+    foreach ($escolhidas as $parte) {
+        // /u: lê letras com acento (ex.: «É») como um só carácter
+        if (preg_match('/^./u', $parte, $letra)) $iniciais .= $letra[0];
+    }
+    return $iniciais;
+}
+
+// Fotografia de perfil, ou as iniciais do nome se o utilizador não tiver fotografia
 function drawAvatar($idUtilizador, $temFoto, $nome) {
     if ($temFoto) { ?>
 <img class="avatar" src="foto.php?id=<?= e($idUtilizador) ?>" alt="Fotografia de <?= e($nome) ?>" width="72" height="72">
 <?php } else { ?>
-<span class="avatar"><?php drawIconePainel('perfil'); ?></span>
+<span class="avatar"><?= e(iniciais($nome)) ?></span>
 <?php }
 }
 

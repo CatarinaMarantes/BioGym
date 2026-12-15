@@ -4,9 +4,11 @@ $descricao = 'Consulta e gere as tuas inscrições.';
 include __DIR__ . '/membro_separadores_tpl.php';
 ?>
 
+<!-- SECÇÃO 1: Aulas futuras com inscrição ativa -->
 <section class="bloco">
     <h2>Próximas aulas</h2>
     <?php if (empty($proximas)) { ?>
+    <!-- Se não houver aulas futuras, dá logo um atalho para a página de aulas disponíveis -->
         <p class="vazio">Não tens inscrições em aulas futuras. <a href="aulas.php">Ver aulas disponíveis</a>.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
@@ -38,6 +40,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
     <?php } ?>
 </section>
 
+<!-- SECÇÃO 2: Histórico de aulas (já realizadas, canceladas ou com falta) -->
 <section class="bloco">
     <h2>Histórico</h2>
     <?php if (empty($historico)) { ?>
@@ -63,6 +66,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
                             <td><?= e($i['horaInicio']) ?>–<?= e($i['horaFim']) ?></td>
                             <td><?= e($i['treinador']) ?></td>
                             <td>
+                    <!-- Coluna Estado: avalia por ordem de prioridade o que aconteceu à aula/inscrição -->
                                 <?php if ($i['cancelada']) {
                                     drawEstado('Aula cancelada', 'erro');
                                 } elseif ($i['estado'] === 'CANCELADA') {
@@ -74,6 +78,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
                                 } else {
                                     drawEstado('Faltou', 'erro');
                                 } ?>
+                    <!-- Coluna Avaliação: gere 4 estados possíveis para cada linha -->
                             </td>
                             <td>
                                 <?php if (!$i['podeAvaliar']) { ?>

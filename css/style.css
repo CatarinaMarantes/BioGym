@@ -9,7 +9,7 @@
 :root {
     /* Cores da marca */
     --cor-principal: #1c2942;          /* azul-escuro: títulos, rodapé */
-    --cor-principal-clara: #526b18;    /* verde-escuro: ligações, ícones */
+    --cor-principal-clara: #526b18;    /* verde-escuro: ligações */
     --cor-destaque: #a2c637;           /* verde BioGym: botões principais */
     --cor-destaque-escura: #91b52a;    /* verde do botão ao passar o rato */
     --cor-destaque-fundo: #edf4d8;     /* verde muito claro: fundos de destaque */
@@ -272,12 +272,8 @@ h3 {
     flex-shrink: 0;
     background-color: var(--cor-principal);
     color: var(--cor-texto-claro);
-}
-
-/* Ícone de pessoa quando não há fotografia */
-.avatar svg {
-    width: 50%;
-    height: 50%;
+    font-size: 24px;
+    font-weight: bold;
 }
 
 .formulario > .avatar {

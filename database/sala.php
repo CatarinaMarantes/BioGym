@@ -1,7 +1,9 @@
 <?php
 // Funções de base de dados das salas (tabela Sala).
 
+// Devolve todas as salas ordenadas alfabeticamente, com o total de equipamentos associados a cada uma.
 function getSalas($db) {
+    // LEFT JOIN mantém salas sem equipamentos (totalEquipamentos = 0); GROUP BY Sala.id agrega por sala.
     $stmt = $db->prepare('
         SELECT Sala.id, Sala.nome, Sala.capacidade, COUNT(Equipamento.id) AS totalEquipamentos
         FROM Sala
@@ -13,13 +15,16 @@ function getSalas($db) {
     return $stmt->fetchAll();
 }
 
+// Obtém os dados de uma sala pelo ID (ou false se não existir).
 function getSala($db, $idSala) {
     $stmt = $db->prepare('SELECT * FROM Sala WHERE id = ?');
     $stmt->execute(array($idSala));
     return $stmt->fetch();
 }
 
+// Cria uma sala garantindo nome único; devolve null se correu bem ou a mensagem de erro.
 function criarSala($db, $nome, $capacidade) {
+    // Impede duplicação de nomes de salas.
     $stmt = $db->prepare('SELECT 1 FROM Sala WHERE nome = ?');
     $stmt->execute(array($nome));
     if ($stmt->fetch()) return 'Já existe uma sala com esse nome.';
@@ -29,9 +34,11 @@ function criarSala($db, $nome, $capacidade) {
     return null;
 }
 
+// Atualiza nome e capacidade de uma sala existente; devolve null se correu bem ou o texto do erro.
 function editarSala($db, $idSala, $nome, $capacidade) {
+    // Garante que a sala existe antes de validar ou atualizar
     if (!getSala($db, $idSala)) return 'A sala não existe.';
-
+// Impede que outra sala (id <> ?) já use o mesmo nome.
     $stmt = $db->prepare('SELECT 1 FROM Sala WHERE nome = ? AND id <> ?');
     $stmt->execute(array($nome, $idSala));
     if ($stmt->fetch()) return 'Já existe uma sala com esse nome.';

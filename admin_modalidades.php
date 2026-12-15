@@ -1,19 +1,24 @@
 <?php
-// Administração: modalidades
+
+// Página de administração para gerir modalidades (listar, criar, 
+// editar e remover via template/ações).
 require_once __DIR__ . '/utils/session.php';
 require_once __DIR__ . '/database/connection.php';
 require_once __DIR__ . '/database/modalidade.php';
 require_once __DIR__ . '/templates/common.php';
 
 requerPapel('ADMIN');
+// Define o separador «Modalidades» como ativo na barra de navegação.
 $separador = 'admin_modalidades.php';
 
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
     $modalidades = getModalidadesComTotais($db);
-    // ?editar=ID mostra o formulário já preenchido com essa modalidade
+    // Começa sem nenhuma modalidade selecionada para edição.
     $editar = null;
+    // Se vier ?editar=ID no URL com um número inteiro maior que 0,
+    // carrega os dados dessa modalidade para pré-preencher o formulário no template.
     if (getInt('editar') > 0) {
         $editar = getModalidade($db, getInt('editar'));
     }
@@ -22,6 +27,8 @@ try {
 }
 
 drawHeader('Modalidades');
+// Se não houve falhas, mostra o template das modalidades com $modalidades e $editar;
+// se houve erro de BD, mostra o template de erro com $error_msg.
 if ($error_msg === null) {
     include __DIR__ . '/templates/admin_modalidades_tpl.php';
 } else {

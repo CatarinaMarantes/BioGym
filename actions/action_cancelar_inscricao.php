@@ -8,8 +8,10 @@ iniciarAction('MEMBRO'); // só por POST, com token CSRF e papel de membro
 
 try {
     $db = getDatabaseConnection();
+    // Cancela a inscrição do membro autenticado ($_SESSION['id']) na aula indicada por POST (idAula).
     $erro = cancelarInscricao($db, $_SESSION['id'], postInt('idAula'));
 } catch (PDOException $e) {
+    // Em caso de falha técnica na base de dados
     $erro = 'Não foi possível cancelar a inscrição.';
 }
 

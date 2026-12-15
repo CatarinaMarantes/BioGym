@@ -7,9 +7,6 @@
             <a href="aulas.php" class="botao">Explorar aulas &rarr;</a>
         <?php } ?>
     </div>
-    <div class="painel-hero-ilustracao">
-        <?php drawIconePainel('treino'); ?>
-    </div>
 </section>
 
 <?php if (temPapel('MEMBRO')) { ?>
@@ -18,21 +15,18 @@
         <h2>A minha área</h2>
 
         <a href="membro_aulas.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('calendario'); ?></span>
             <strong>As minhas aulas</strong>
             <span class="valor"><?= e($resumo['aulas']) ?></span>
             <small><?= $resumo['aulas'] == 1 ? 'próxima aula inscrita' : 'próximas aulas inscritas' ?></small>
         </a>
 
         <a href="membro_pt.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('treino'); ?></span>
             <strong>Personal training</strong>
             <span class="valor"><?= e($resumo['sessoes']) ?></span>
             <small><?= $resumo['sessoes'] == 1 ? 'sessão agendada' : 'sessões agendadas' ?></small>
         </a>
 
         <a href="membro_avaliacoes.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('avaliacao'); ?></span>
             <strong>Avaliações físicas</strong>
             <?php if ($resumo['avaliacao']) { ?>
                 <span class="valor"><?= valorOuTraco($resumo['avaliacao']['peso'], 'kg') ?></span>
@@ -44,7 +38,6 @@
         </a>
 
         <a href="membro_plano.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('plano'); ?></span>
             <strong>Plano de treino</strong>
             <span class="valor"><?= $plano ? e($plano['frequenciaSemanal']) . '×' : '—' ?></span>
             <small><?= $plano ? 'por semana · ' . e($plano['nome']) : 'sem plano atribuído' ?></small>
@@ -57,14 +50,12 @@
         <h2>Área de treinador</h2>
 
         <a href="treinador_aulas.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('calendario'); ?></span>
             <strong>Minhas aulas</strong>
             <span class="valor"><?= e($treinador['aulas']) ?></span>
             <small><?= $treinador['aulas'] === 1 ? 'próxima aula' : 'próximas aulas' ?></small>
         </a>
 
         <a href="treinador_pt.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('treino'); ?></span>
             <strong>Sessões de PT</strong>
             <span class="valor"><?= e($treinador['sessoes']) ?></span>
             <small><?= $treinador['sessoes'] === 1 ? 'sessão confirmada' : 'sessões confirmadas' ?></small>
@@ -72,21 +63,18 @@
         </a>
 
         <a href="treinador_avaliacoes.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('avaliacao'); ?></span>
             <strong>Avaliações físicas</strong>
             <span class="valor"><?= e($treinador['avaliacoes']) ?></span>
             <small><?= $treinador['avaliacoes'] === 1 ? 'avaliação registada' : 'avaliações registadas' ?></small>
         </a>
 
         <a href="treinador_planos.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('plano'); ?></span>
             <strong>Planos de treino</strong>
             <span class="valor"><?= e($treinador['planos']) ?></span>
             <small><?= $treinador['planos'] === 1 ? 'plano criado' : 'planos criados' ?></small>
         </a>
 
         <a href="treinador_certificacoes.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('inscricoes'); ?></span>
             <strong>Certificações</strong>
             <span class="valor"><?= e($treinador['certificacoes']) ?></span>
             <small><?= $treinador['certificacoes'] === 1 ? 'certificação validada' : 'certificações validadas' ?></small>
@@ -100,7 +88,6 @@
         <h2>Administração</h2>
 
         <a href="admin_utilizadores.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('equipa'); ?></span>
             <strong>Utilizadores</strong>
             <span class="valor"><?= e($admin['ativos']) ?></span>
             <small><?= $admin['ativos'] === 1 ? 'conta ativa' : 'contas ativas' ?></small>
@@ -108,21 +95,18 @@
         </a>
 
         <a href="admin_aulas.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('calendario'); ?></span>
             <strong>Gestão de aulas</strong>
             <span class="valor"><?= e($admin['aulas']) ?></span>
             <small><?= $admin['aulas'] === 1 ? 'próxima aula' : 'próximas aulas' ?></small>
         </a>
 
         <a href="admin_modalidades.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('treino'); ?></span>
             <strong>Modalidades</strong>
             <span class="valor"><?= e($admin['modalidades']) ?></span>
             <small><?= $admin['modalidades'] === 1 ? 'modalidade' : 'modalidades' ?></small>
         </a>
 
         <a href="admin_espacos.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('equipamento'); ?></span>
             <strong>Salas e equipamentos</strong>
             <span class="valor"><?= e($admin['equipamentos']) ?></span>
             <small><?= $admin['equipamentos'] === 1 ? 'equipamento' : 'equipamentos' ?></small>
@@ -130,7 +114,6 @@
         </a>
 
         <a href="admin_certificacoes.php" class="painel-metrica">
-            <span class="painel-metrica-icone"><?php drawIconePainel('inscricoes'); ?></span>
             <strong>Certificações</strong>
             <span class="valor"><?= e($admin['porValidar']) ?></span>
             <small><?= $admin['porValidar'] === 1 ? 'por validar' : 'por validar' ?></small>

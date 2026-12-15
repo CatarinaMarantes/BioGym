@@ -4,6 +4,8 @@ $descricao = 'As aulas que lecionas e os membros inscritos em cada uma.';
 include __DIR__ . '/treinador_separadores_tpl.php';
 ?>
 
+<!-- Percorre os dois grupos preparados no controlador: 'Próximas aulas' e 'Aulas já realizadas' -->
+
 <?php foreach ($grupos as $tituloGrupo => $lista) { ?>
 <section class="bloco">
     <h2><?= e($tituloGrupo) ?></h2>
@@ -12,34 +14,35 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php } else { ?>
         <section class="grelha-aulas">
             <?php foreach ($lista as $aula) {
+                // Vai buscar a lista de inscritos desta aula ao mapa pré-carregado no controlador
                 $inscritos = $inscritosPorAula[$aula['id']]; ?>
                 <article class="cartao-aula" id="aula-<?= e($aula['id']) ?>">
-                    <?php drawIlustracaoAula($aula['modalidade']); ?>
                     <header>
                         <h3><?= e($aula['modalidade']) ?></h3>
                         <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
                         <?php if ($aula['cancelada']) drawEstado('Cancelada', 'erro'); ?>
                     </header>
+                    <!-- Detalhes principais da aula -->
                     <ul class="detalhes">
                         <li>
-                            <strong><?php drawIconePainel('calendario'); ?> Data</strong>
+                            <strong>Data</strong>
                             <span><time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></span>
                         </li>
                         <li>
-                            <strong><?php drawIconePainel('relogio'); ?> Horário</strong>
+                            <strong>Horário</strong>
                             <span><?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></span>
                         </li>
                         <li>
-                            <strong><?php drawIconePainel('localizacao'); ?> Sala</strong>
+                            <strong>Sala</strong>
                             <span><?= e($aula['sala']) ?></span>
                         </li>
                         <li>
-                            <strong><?php drawIconePainel('equipa'); ?> Inscritos</strong>
+                            <strong>Inscritos</strong>
                             <span><?= count($inscritos) ?> / <?= e($aula['lotacao']) ?></span>
                         </li>
                         <?php if ($aula['totalNotas'] > 0) { ?>
                             <li>
-                                <strong><?php drawIconePainel('avaliacao'); ?> Avaliação média</strong>
+                                <strong>Avaliação média</strong>
                                 <span><?= e(number_format($aula['mediaAula'], 1, ',', '')) ?> / 5 (<?= e($aula['totalNotas']) ?>)</span>
                             </li>
                         <?php } ?>
@@ -67,6 +70,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                 <a href="treinador_aulas.php?editar=<?= e($aula['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Editar</a>
                             <?php } ?>
                         <?php } ?>
+                        <!-- 2) LISTA DE INSCRITOS E REGISTO DE PRESENÇAS -->
                         <?php if (empty($inscritos)) { ?>
                             <p class="nota-tabela">Sem membros inscritos.</p>
                         <?php } else { ?>

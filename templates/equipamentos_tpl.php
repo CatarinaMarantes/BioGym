@@ -1,11 +1,12 @@
 <?php drawCabecalhoPagina('BioGym · Espaços', 'Estado dos equipamentos', 'Vê o que está disponível ou em manutenção antes de vires treinar.'); ?>
 
+<!-- Se não existirem equipamentos carregados na BD, mostra uma mensagem vazia -->
 <?php if (empty($equipamentos)) { ?>
 
     <p class="vazio">Ainda não há equipamentos registados.</p>
 
 <?php } else { ?>
-
+<!-- Contentor com scroll horizontal para não quebrar a tabela em ecrãs mais estreitos -->
     <section class="tabela-scroll">
         <table class="tabela">
             <thead>

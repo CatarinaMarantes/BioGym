@@ -62,7 +62,7 @@ function atualizarSessao() {
 
     $_SESSION['nome'] = $utilizador['nome'];
     $_SESSION['papeis'] = getPapeis(getDatabaseConnection(), $utilizador['id']);
-    // Para o cabeçalho saber se mostra a fotografia ou o ícone
+    // Para o cabeçalho saber se mostra a fotografia ou as iniciais
     $_SESSION['temFoto'] = temFotografia(getDatabaseConnection(), $utilizador['id']);
 }
 

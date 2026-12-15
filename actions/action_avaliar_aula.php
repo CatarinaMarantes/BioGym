@@ -13,6 +13,8 @@ $comentario    = post('comentario');
 
 try {
     $db = getDatabaseConnection();
+    // Tenta guardar a avaliação para o membro autenticado ($_SESSION['id']);
+    // a função valida se a aula já terminou, se teve presença e se as notas são válidas, devolvendo null ou mensagem de erro.
     $erro = avaliarAula($db, $_SESSION['id'], $idAula, $notaAula, $notaTreinador, $comentario);
 } catch (PDOException $e) {
     $erro = 'Não foi possível registar a avaliação.';

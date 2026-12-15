@@ -1,5 +1,7 @@
 <?php
-// Perfis dos treinadores, com pesquisa (página pública: não é preciso ter sessão)
+// Página pública dos perfis dos treinadores, com pesquisa por texto, 
+// filtro por modalidade e ordenação. 
+
 require_once __DIR__ . '/utils/session.php';
 require_once __DIR__ . '/database/connection.php';
 require_once __DIR__ . '/database/utilizador.php';
@@ -11,12 +13,16 @@ require_once __DIR__ . '/templates/common.php';
 $pesquisa = substr(get('q'), 0, 100);
 $idModalidade = getInt('modalidade');
 $ordem = get('ordem') === 'avaliacao' ? 'avaliacao' : 'nome';
+
+// Indica se o utilizador aplicou alguma pesquisa, filtro ou ordenação diferente do padrão
 $temFiltros = $pesquisa !== '' || $idModalidade > 0 || $ordem !== 'nome';
 
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
+    // Vai buscar os perfis dos treinadores já filtrados e ordenados segundo os critérios escolhidos.
     $treinadores = getPerfisTreinadores($db, $pesquisa, $idModalidade, $ordem);
+    // Carrega todas as modalidades para preencher o filtro/select no template.
     $modalidades = getModalidades($db);
 
     // Acrescenta a cada treinador os 2 comentários mais recentes

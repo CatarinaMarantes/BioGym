@@ -1,9 +1,12 @@
 <?php
+// Define o cabeçalho interno da secção de administração (título, descrição e separadores).
 $titulo = 'Gestão de aulas';
 $descricao = 'Cria aulas e atribui treinadores. O treinador precisa de certificação validada para a modalidade.';
 include __DIR__ . '/admin_separadores_tpl.php';
 ?>
 
+<!-- Mostra o formulário (para criar nova aula ou editar uma existente) 
+ ou apenas o botão para abrir o modo de criação -->
 <?php if ($mostrarFormulario) { ?>
     <?php include __DIR__ . '/aula_form_tpl.php'; ?>
 <?php } else { ?>
