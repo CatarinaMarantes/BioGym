@@ -8,7 +8,7 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('perfil.php');
 verificarCsrf();
 requerLogin();
 
-$nome      = post('nome');
+$nome = post('nome');
 $telemovel = post('telemovel');
 $biografia = post('biografia'); // só os treinadores têm este campo
 

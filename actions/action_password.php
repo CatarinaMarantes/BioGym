@@ -8,8 +8,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('perfil.php');
 verificarCsrf();
 requerLogin();
 
-$atual       = postPassword('passwordAtual');
-$nova        = postPassword('passwordNova');
+$atual = postPassword('passwordAtual');
+$nova = postPassword('passwordNova');
 $confirmacao = postPassword('confirmacao');
 
 $erros = array();
