@@ -41,7 +41,7 @@ function drawHeader() { ?>
                 <a href="aulas.php">Aulas</a>
                 <a href="treinadores.php">Treinadores</a>
                 <a href="equipamentos.php">Equipamentos</a>
-                <!-- Fotografia (ou iniciais) em vez do nome; leva ao perfil -->
+                <!-- fotografia (ou iniciais) em vez do nome; leva ao perfil -->
                 <a href="perfil.php" class="perfil-cabecalho" title="O meu perfil">
                     <?php // mostra a foto da pessoa ou as iniciais, com os dados da sessão
                     drawAvatar($_SESSION['id'], $_SESSION['nome']); ?>
