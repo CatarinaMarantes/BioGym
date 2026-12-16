@@ -56,9 +56,9 @@ function editarSala($db, $idSala, $nome, $capacidade) {
     return null;
 }
 
-// Apaga uma sala. Só é possível se nunca teve aulas: as aulas (mesmo as antigas) apontam
-// para a sala (chave estrangeira Aula.idSala). Os equipamentos que lá estavam passam para o
-// armazém (idSala a NULL), senão a chave estrangeira Equipamento.idSala impediria o DELETE.
+// Apaga uma sala. Só é possível se nunca teve aulas e se já não tem equipamentos: as aulas
+// (mesmo as antigas) e os equipamentos apontam para a sala (chaves estrangeiras Aula.idSala
+// e Equipamento.idSala). Os equipamentos têm de ser mudados de sala ou apagados primeiro.
 function apagarSala($db, $idSala) {
     if (!getSala($db, $idSala)) return 'A sala não existe.';
 
@@ -66,8 +66,9 @@ function apagarSala($db, $idSala) {
     $stmt->execute(array($idSala));
     if ($stmt->fetch()) return 'Não é possível apagar uma sala que já tem aulas.';
 
-    $stmt = $db->prepare('UPDATE Equipamento SET idSala = NULL WHERE idSala = ?');
+    $stmt = $db->prepare('SELECT 1 FROM Equipamento WHERE idSala = ?');
     $stmt->execute(array($idSala));
+    if ($stmt->fetch()) return 'Não é possível apagar uma sala com equipamentos: muda-os de sala ou apaga-os primeiro.';
 
     $stmt = $db->prepare('DELETE FROM Sala WHERE id = ?');
     $stmt->execute(array($idSala));

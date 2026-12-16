@@ -22,6 +22,10 @@ try {
     if (getInt('editar') > 0) {
         $editar = getModalidade($db, getInt('editar'));
     }
+    // Se a modalidade a editar já tem aulas ou certificações, o nome fica bloqueado (só a descrição muda)
+    $nomeBloqueado = $editar && modalidadeEmUso($db, $editar['id']);
+    // ?nova=1 abre o formulário de criação (como o botão «+ Nova aula» em admin_aulas.php)
+    $nova = getInt('nova') === 1;
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as modalidades.';
 }

@@ -1,11 +1,7 @@
 -- =====================================================================
--- Dados de Teste (Seed Data)
+-- Dados de Teste
 -- =====================================================================
 -- Palavra-passe de teste para todos os utilizadores: password123
---
--- As datas de aulas, inscrições, sessões e avaliações são relativas ao dia
--- em que a base de dados é criada (init.php): há sempre aulas já decorridas
--- (para testar avaliações) e aulas futuras até quatro semanas depois.
 
 -- Utilizadores
 INSERT INTO Utilizador (id, nome, email, telemovel, passwordHash, fotografia, dataRegisto, ativo) VALUES
@@ -80,7 +76,7 @@ INSERT INTO Sala (id, nome, capacidade) VALUES
 (5, 'Box de Treino Funcional', 18),
 (6, 'Sala de Combate', 12);
 
--- Equipamentos (o último está em armazém, sem sala)
+-- Equipamentos (todos estão numa sala)
 INSERT INTO Equipamento (id, nome, estado, idSala) VALUES
 (1, 'Leg Press 45º', 'EM_MANUTENCAO', 1),
 (2, 'Leg Extension', 'DISPONIVEL', 1),
@@ -97,7 +93,27 @@ INSERT INTO Equipamento (id, nome, estado, idSala) VALUES
 (13, 'Sistema de Som Principal', 'DISPONIVEL', 4),
 (14, 'Trenó de Carga (Prowler)', 'DISPONIVEL', 5),
 (15, 'Rack Olímpica de Agachamento', 'DISPONIVEL', 5),
-(16, 'Saco de Boxe Pesado 180 cm', 'DISPONIVEL', NULL);
+(16, 'Saco de Boxe Pesado 180 cm', 'DISPONIVEL', 6),
+(17, 'Bicicleta de Cycling 01', 'DISPONIVEL', 3),
+(18, 'Bicicleta de Cycling 02', 'DISPONIVEL', 3),
+(19, 'Bicicleta de Cycling 03', 'DISPONIVEL', 3),
+(20, 'Bicicleta de Cycling 04', 'DISPONIVEL', 3),
+(21, 'Bicicleta de Cycling 05', 'DISPONIVEL', 3),
+(22, 'Bicicleta de Cycling 06', 'DISPONIVEL', 3),
+(23, 'Bicicleta de Cycling 07', 'EM_MANUTENCAO', 3),
+(24, 'Bicicleta de Cycling 08', 'DISPONIVEL', 3),
+(25, 'Bicicleta de Cycling 09', 'DISPONIVEL', 3),
+(26, 'Bicicleta de Cycling 10', 'DISPONIVEL', 3),
+(27, 'Bicicleta de Cycling 11', 'DISPONIVEL', 3),
+(28, 'Bicicleta de Cycling 12', 'DISPONIVEL', 3),
+(29, 'Bicicleta de Cycling 13', 'DISPONIVEL', 3),
+(30, 'Bicicleta de Cycling 14', 'DISPONIVEL', 3),
+(31, 'Bicicleta de Cycling 15', 'DISPONIVEL', 3),
+(32, 'Bicicleta de Cycling 16', 'DISPONIVEL', 3),
+(33, 'Bicicleta de Cycling 17', 'DISPONIVEL', 3),
+(34, 'Bicicleta de Cycling 18', 'DISPONIVEL', 3),
+(35, 'Bicicleta de Cycling 19', 'DISPONIVEL', 3),
+(36, 'Bicicleta de Cycling 20', 'DISPONIVEL', 3);
 
 
 -- Certificações (as que têm validada = 0 aguardam validação do administrador)

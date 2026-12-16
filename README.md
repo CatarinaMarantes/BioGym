@@ -19,7 +19,7 @@ O BioGym é um website de gestão de um ginásio com três tipos de utilizadores
 
 - **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training num calendário semanal que só mostra os horários livres do treinador; marcam avaliações físicas com um treinador (no mesmo calendário) e acompanham as suas medições e o plano de treino.
 - **Treinadores** — veem as suas aulas e os membros inscritos, alteram o nível e a lotação das próximas aulas, registam as presenças, gerem as sessões de PT, confirmam as avaliações físicas marcadas e registam-nas, criam planos de treino e registam as suas certificações.
-- **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem modalidades, salas e equipamentos (criar, editar e apagar; estado e localização dos equipamentos) e validam ou rejeitam as certificações dos treinadores.
+- **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem modalidades, salas e equipamentos (criar, editar e apagar; estado e localização dos equipamentos) e validam ou rejeitam as certificações dos treinadores (e consultam as já validadas, por modalidade ou na ficha de cada treinador).
 
 Um utilizador pode acumular vários papéis (por exemplo, ser treinador e membro ao mesmo tempo), mas tem sempre pelo menos um.
 
@@ -106,7 +106,7 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 ### Resumo dos dados de teste
 
 - **22 utilizadores**: 1 administrador, 6 treinadores e 16 membros (uma treinadora também é membro; um membro tem a conta desativada).
-- **9 modalidades** (Jump ainda não tem aulas nem treinadores), **6 salas** e **16 equipamentos** (disponíveis ou em manutenção), um deles em armazém (sem sala).
+- **9 modalidades** (Jump ainda não tem aulas nem treinadores), **6 salas** e **36 equipamentos** (disponíveis ou em manutenção; a Sala de Cycling tem uma bicicleta por lugar). Todos os equipamentos estão numa sala.
 - **36 aulas**: 12 já decorridas, com presenças e avaliações (a mais recente ainda tem presenças por registar, para testar como treinadora Ana Rocha), e 24 futuras, até quatro semanas depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
 - **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **7 planos de treino** com 33 exercícios e **22 avaliações físicas** (18 realizadas, com medições, e 4 marcações pendentes ou confirmadas).
 - Os dados respeitam as regras da aplicação: lotação dentro da capacidade da sala, só membros presentes têm avaliações, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez.
@@ -207,7 +207,7 @@ Resposta aos comentários do professor à 1.ª entrega. O diagrama UML não foi 
 | `NOT NULL` em `AvaliacaoFisica.idPlanoTreino` e `ItemPlano.idPlanoTreino`; `UNIQUE(idPlanoTreino, ordem)` | `ItemPlano.idPlanoTreino NOT NULL` e o `UNIQUE` já estavam no `create.sql`. Como a `AvaliacaoFisica` passou a guardar também a marcação (que existe antes de haver medições), `idPlanoTreino` só pode ser `NULL` enquanto a avaliação não está realizada: uma avaliação `REALIZADA` tem sempre plano, peso e altura (`CHECK` na tabela e `registarAvaliacao` em PHP). |
 | Um plano deve ter pelo menos um exercício (`1..*`) | O plano é criado primeiro e os exercícios acrescentados a seguir, por isso pode estar vazio enquanto é preparado. Só planos com pelo menos um exercício podem ser atribuídos numa avaliação física (`registarAvaliacao` e lista do formulário). |
 | `frequenciaSemanal <= 7` não estava justificado | Regra do ginásio: um plano prevê no máximo um treino por dia, logo até 7 por semana. |
-| Não é claro o que significa um equipamento sem sala | `Equipamento.idSala` a `NULL` significa que o equipamento está **em armazém**. O site mostra «Armazém» e o administrador pode mover equipamentos entre salas e o armazém. |
+| Não é claro o que significa um equipamento sem sala | `Equipamento.idSala` passou a `NOT NULL`: todo o equipamento está numa das salas do ginásio. O administrador pode mudar um equipamento de sala. |
 | A descrição não referia as funcionalidades mínimas (registo, login, perfil, pesquisa de aulas e treinadores, equipamentos, administração) | Todas estão implementadas; ver a secção [Descrição](#descrição) e a lista de [Funcionalidades](#funcionalidades). |
 
 Além disso, `biografia` passou de `Utilizador` para `Treinador`, porque só os treinadores têm uma biografia visível no site.
@@ -238,8 +238,8 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - Cada plano de treino pertence ao treinador que o criou: só esse treinador o vê, o edita e o atribui numa avaliação física, e só se o plano tiver pelo menos um exercício. Pode ser editado a qualquer momento, mas um plano já atribuído numa avaliação física não pode ficar sem exercícios.
 - O nome e os papéis de quem tem sessão iniciada são relidos da base de dados em cada pedido (`atualizarSessao()`), por isso uma mudança de papéis vale logo, sem novo login.
 - O calendário de marcação de PT só oferece blocos de 1 hora livres: usa as mesmas verificações de sobreposição do treinador e do membro que a marcação (`treinadorOcupado()` e `membroOcupado()`).
-- Só se apaga uma sala que nunca teve aulas (as aulas antigas continuam a apontar para ela); os equipamentos que lá estavam passam para o armazém.
-- Não há duas modalidades com o mesmo nome; uma modalidade não se apaga, porque as aulas e as certificações antigas continuam a usá-la.
+- Só se apaga uma sala que nunca teve aulas (as aulas antigas continuam a apontar para ela); também não pode ter equipamentos (têm de ser mudados de sala ou apagados primeiro).
+- Não há duas modalidades com o mesmo nome; uma modalidade não se apaga, porque as aulas e as certificações antigas continuam a usá-la, e pela mesma razão o nome de uma modalidade com aulas ou certificações não pode mudar (só a descrição).
 - Um treinador só altera o nível e a lotação das suas próprias aulas, e só antes de começarem; as regras de lotação são as mesmas da administração (`editarAula`). Só o administrador cancela aulas.
 
 ---
@@ -347,7 +347,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 18. Código: planos de treino com dono (`idTreinador` em `PlanoTreino`), ligação PDO única por pedido, campos de formulário em `fieldset`/`p` em vez de `div`, cores soltas passadas para variáveis CSS.
 19. Dados de teste com datas relativas (`date('now', '+3 days')`), para haver sempre aulas e sessões futuras.
 20. Revisão final: paginação das aulas (`LIMIT`/`OFFSET`, com a condição dos filtros partilhada entre a contagem e a listagem), pesquisa de treinadores (`LIKE`), alteração da palavra-passe, registo que repõe os campos após um erro, resumo do membro sem aulas canceladas nem já começadas, leitura dos campos de login/registo com `post()` e remoção de código duplicado (`database/dashboard.php`).
-21. Resposta ao feedback da 1.ª entrega: `Aula.vagas` passou a `Aula.lotacao` (vagas disponíveis derivadas), presenças nas aulas (`Inscricao.presente`) como condição para avaliar, `PlanoTreino.objetivo` obrigatório, planos sem exercícios não podem ser atribuídos, equipamentos sem sala mostrados como «Armazém». Ver [Alterações ao modelo desde a 1.ª entrega](#alterações-ao-modelo-desde-a-1ª-entrega).
+21. Resposta ao feedback da 1.ª entrega: `Aula.vagas` passou a `Aula.lotacao` (vagas disponíveis derivadas), presenças nas aulas (`Inscricao.presente`) como condição para avaliar, `PlanoTreino.objetivo` obrigatório, planos sem exercícios não podem ser atribuídos, todos os equipamentos numa sala (`Equipamento.idSala NOT NULL`). Ver [Alterações ao modelo desde a 1.ª entrega](#alterações-ao-modelo-desde-a-1ª-entrega).
 22. Estilo unificado em todas as páginas (botões principais verdes, cores só em variáveis CSS) e fotografia no cabeçalho.
 23. Marcação de PT num calendário semanal (só blocos livres), gestão de modalidades pelo administrador e cookie de sessão `HttpOnly`.
 24. Revisão dos dados de teste: equipamentos só disponíveis ou em manutenção, 1 administrador, aulas num padrão semanal até quatro semanas.

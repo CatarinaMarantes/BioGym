@@ -13,14 +13,28 @@ requerPapel('ADMIN');
 // Marca o separador «Aulas» como ativo no cabeçalho/navegação.
 $separador = 'admin_aulas.php';
 
+// Filtros da pesquisa de aulas (no URL), como na página pública de aulas;
+// os valores inválidos são ignorados
+$niveis = array('INICIANTE', 'INTERMEDIO', 'AVANCADO');
+$filtros = array(
+    'modalidade' => getInt('modalidade'),
+    'treinador'  => getInt('treinador'),
+    'nivel'      => get('nivel'),
+    'data'       => get('data')
+);
+if (!in_array($filtros['nivel'], $niveis)) $filtros['nivel'] = '';
+if (!dataValida($filtros['data'])) $filtros['data'] = '';
+$temFiltros = $filtros['modalidade'] > 0 || $filtros['treinador'] > 0
+    || $filtros['nivel'] !== '' || $filtros['data'] !== '';
+
 // Variável de controlo de erro; se ficar a null, a página carrega o template normal.
 $error_msg = null;
 try {
 
     $db = getDatabaseConnection();
     // Vai buscar as listas necessárias para mostrar as aulas e preencher os campos do formulário.
-    $proximas = getProximasAulas($db);
-    $passadas = getAulasPassadas($db);
+    $proximas = getProximasAulas($db, $filtros);
+    $passadas = getAulasPassadas($db, $filtros);
     $modalidades = getModalidades($db);
     $salas = getSalas($db);
     $treinadores = getTreinadores($db);

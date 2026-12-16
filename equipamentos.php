@@ -5,17 +5,28 @@
 require_once __DIR__ . '/utils/session.php';
 require_once __DIR__ . '/database/connection.php';
 require_once __DIR__ . '/database/equipamento.php';
+require_once __DIR__ . '/database/sala.php';
 require_once __DIR__ . '/templates/common.php';
 
 // Exige apenas que o utilizador esteja autenticado
 requerLogin();
+
+// Filtros da lista de equipamentos (no URL), como nas outras pesquisas do site;
+// os valores inválidos são ignorados
+$estadosEquipamento = array('DISPONIVEL' => 'Disponível', 'EM_MANUTENCAO' => 'Em manutenção');
+$filtroEstado = get('estado');
+if (!isset($estadosEquipamento[$filtroEstado])) $filtroEstado = '';
+$filtroSala = getInt('sala');
+$temFiltros = $filtroEstado !== '' || $filtroSala > 0;
 
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
     // Vai buscar a lista completa de equipamentos 
     // (com respetivos estados, salas, etc. conforme definido na query).
-    $equipamentos = getEquipamentos($db);
+    $equipamentos = getEquipamentos($db, $filtroEstado, $filtroSala);
+    // As salas para preencher o filtro
+    $salas = getSalas($db);
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar os equipamentos.';
 }

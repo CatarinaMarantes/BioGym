@@ -3,6 +3,7 @@
 require_once __DIR__ . '/utils/session.php';
 require_once __DIR__ . '/database/connection.php';
 require_once __DIR__ . '/database/utilizador.php';
+require_once __DIR__ . '/database/certificacao.php';
 require_once __DIR__ . '/templates/common.php';
 
 requerPapel('ADMIN');
@@ -13,6 +14,9 @@ try {
     $db = getDatabaseConnection();
     $u = getUtilizadorComPapeis($db, getInt('id'));
     if (!$u) $error_msg = 'O utilizador não existe.';
+    // Se for treinador, mostra também as certificações validadas dele
+    // (as por validar só aparecem depois de o administrador as validar)
+    $certificacoes = ($u && $u['treinador']) ? getCertificacoesValidadasTreinador($db, $u['id']) : array();
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar o utilizador.';
 }

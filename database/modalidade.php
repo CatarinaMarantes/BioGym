@@ -52,8 +52,27 @@ function criarModalidade($db, $nome, $descricao) {
     return null;
 }
 
+// true se a modalidade já tem aulas ou certificações (mesmo antigas, canceladas ou por validar)
+function modalidadeEmUso($db, $id) {
+    $stmt = $db->prepare('
+        SELECT 1 FROM Aula WHERE idModalidade = ?
+        UNION
+        SELECT 1 FROM Certificacao WHERE idModalidade = ?
+    ');
+    $stmt->execute(array($id, $id));
+    return $stmt->fetch() !== false;
+}
+
 function editarModalidade($db, $id, $nome, $descricao) {
-    if (!getModalidade($db, $id)) return 'A modalidade não existe.';
+    $modalidade = getModalidade($db, $id);
+    if (!$modalidade) return 'A modalidade não existe.';
+
+    // Mudar o nome de uma modalidade em uso mudaria o significado das aulas e das certificações
+    // que já existem (ex.: Boxe -> Karaté deixaria um treinador de boxe a dar aulas de karaté).
+    // Nesse caso só a descrição pode mudar.
+    if ($nome !== $modalidade['nome'] && modalidadeEmUso($db, $id)) {
+        return 'Esta modalidade já tem aulas ou certificações: só podes mudar a descrição.';
+    }
 
     $stmt = $db->prepare('SELECT 1 FROM Modalidade WHERE nome = ? AND id <> ?');
     $stmt->execute(array($nome, $id));

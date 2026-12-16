@@ -66,8 +66,8 @@ CREATE TABLE Equipamento (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,
     estado TEXT NOT NULL CHECK (estado IN ('DISPONIVEL', 'EM_MANUTENCAO')),
-    -- idSala a NULL significa que o equipamento está em armazém (mostrado em equipamentos.php)
-    idSala INTEGER,
+    -- Todo o equipamento está numa das salas do ginásio
+    idSala INTEGER NOT NULL,
     FOREIGN KEY (idSala) REFERENCES Sala(id)
 );
 

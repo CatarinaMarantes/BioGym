@@ -17,7 +17,7 @@ if ($nome === '') $erros[] = 'O nome da sala é obrigatório.';
 if ($capacidade < 1) $erros[] = 'A capacidade deve ser pelo menos 1.';
 
 // Se houver erros de validação, guarda-os na sessão e redireciona logo para $destino.
-terminarSeErros($erros, $destino);
+terminarSeErros($erros, 'admin_espacos.php?nova_sala=1');
 
 try {
     // Abre a ligação à base de dados e cria a sala com o nome e capacidade indicados.
@@ -27,4 +27,4 @@ try {
     $erro = 'Não foi possível criar a sala.';
 }
 
-terminar($erro, 'Sala criada.', $destino);
+terminar($erro, 'Sala criada.', $erro === null ? $destino : 'admin_espacos.php?nova_sala=1');

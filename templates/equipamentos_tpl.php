@@ -1,9 +1,12 @@
 <?php drawCabecalhoPagina('BioGym · Espaços', 'Estado dos equipamentos', 'Vê o que está disponível ou em manutenção antes de vires treinar.'); ?>
 
-<!-- Se não existirem equipamentos carregados na BD, mostra uma mensagem vazia -->
+<!-- Filtros por estado e por sala: o formulário está em drawFiltroEquipamentos() (common.php) -->
+<?php drawFiltroEquipamentos('equipamentos.php', $salas, $estadosEquipamento, $filtroEstado, $filtroSala); ?>
+
+<!-- Se não houver equipamentos (ou nenhum corresponder aos filtros), mostra uma mensagem vazia -->
 <?php if (empty($equipamentos)) { ?>
 
-    <p class="vazio">Ainda não há equipamentos registados.</p>
+    <p class="vazio"><?= $temFiltros ? 'Nenhum equipamento corresponde à pesquisa.' : 'Ainda não há equipamentos registados.' ?></p>
 
 <?php } else { ?>
 <!-- Contentor com scroll horizontal para não quebrar a tabela em ecrãs mais estreitos -->
@@ -18,12 +21,10 @@
             </thead>
             <tbody>
                 <?php foreach ($equipamentos as $q) {
-                    $estado = estadoEquipamento($q['estado']);
-                    // Um equipamento em armazém (sem sala) não pode ser usado, mesmo que funcione
-                    if (!$q['sala']) $estado = array('Indisponível', 'neutro'); ?>
+                    $estado = estadoEquipamento($q['estado']); ?>
                     <tr>
                         <td><?= e($q['nome']) ?></td>
-                        <td><?= $q['sala'] ? e($q['sala']) : 'Armazém' ?></td>
+                        <td><?= e($q['sala']) ?></td>
                         <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                     </tr>
                 <?php } ?>

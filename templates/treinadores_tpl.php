@@ -78,6 +78,20 @@
                     </li>
                 </ul>
 
+                <!-- Certificações validadas, com o mesmo aspeto dos «Comentários recentes»
+                     (mesmas classes, sem CSS novo): nome da certificação e, por baixo, a entidade -->
+                <?php if (!empty($t['certificacoes'])) { ?>
+                    <section class="comentarios">
+                        <h3>Certificações</h3>
+                        <?php foreach ($t['certificacoes'] as $c) { ?>
+                            <blockquote>
+                                <p><?= e($c['nome']) ?></p>
+                                <footer><?= e($c['entidadeEmissora']) ?> · <?= e($c['modalidade']) ?></footer>
+                            </blockquote>
+                        <?php } ?>
+                    </section>
+                <?php } ?>
+
                 <?php if (!empty($t['comentarios'])) { ?>
                     <section class="comentarios">
                         <h3>Comentários recentes</h3>
