@@ -15,25 +15,21 @@ $avaliar = getInt('avaliar');
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
-    // Vai buscar todas as inscrições do membro autenticado 
-    // (com dados da aula, horários, presença, etc.).
-    $inscricoes = getInscricoesMembro($db, $_SESSION['id']);
-
-    // Próximas: inscrição ativa numa aula que ainda não começou. O resto é histórico.
+    // As inscrições do membro autenticado (com dados da aula, horários, presença, etc.), em duas consultas:
+    // Próximas: inscrição ativa numa aula que ainda não começou, da mais próxima para a mais distante.
     $proximas = array();
-    $historico = array();
-    foreach ($inscricoes as $i) {
-        // Separa as inscrições em dois grupos para o template mostrar em blocos distintos.
-        if ($i['estado'] === 'ATIVA' && dataHoraNoFuturo($i['data'], $i['horaInicio'])) {
-            $proximas[] = $i;
-        } else {
-            // Só se avalia uma aula que já terminou e a que o membro esteve presente
-            $i['podeAvaliar'] = $i['estado'] === 'ATIVA' && !$i['cancelada'] && $i['presente'] == 1
-                && dataHoraJaComecou($i['data'], $i['horaFim']);
-            $historico[] = $i;
-        }
+    foreach (getInscricoesMembro($db, $_SESSION['id']) as $i) {
+        if ($i['estado'] === 'ATIVA' && dataHoraNoFuturo($i['data'], $i['horaInicio'])) $proximas[] = $i;
     }
-    $historico = array_reverse($historico); // as mais recentes primeiro
+    // Histórico: o resto, com as mais recentes primeiro (ORDER BY ... DESC)
+    $historico = array();
+    foreach (getInscricoesMembro($db, $_SESSION['id'], true) as $i) {
+        if ($i['estado'] === 'ATIVA' && dataHoraNoFuturo($i['data'], $i['horaInicio'])) continue; // é uma das próximas
+        // Só se avalia uma aula que já terminou e a que o membro esteve presente
+        $i['podeAvaliar'] = $i['estado'] === 'ATIVA' && !$i['cancelada'] && $i['presente'] == 1
+            && dataHoraJaComecou($i['data'], $i['horaFim']);
+        $historico[] = $i;
+    }
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as tuas aulas.';
 }

@@ -33,67 +33,67 @@ function membroOcupado($db, $idMembro, $data, $inicio, $fim) {
 // Aulas que a pessoa dá, sessões de PT e avaliações físicas em que é o treinador
 function ocupadoComoTreinador($db, $idTreinador, $data, $inicio, $fim, $ignorarAula) {
     $stmt = $db->prepare('
-        SELECT COUNT(*) FROM Aula
+        SELECT COUNT(*) AS total FROM Aula
         WHERE idTreinador = ? AND data = ? AND horaInicio < ? AND ? < horaFim
           AND cancelada = 0 AND id <> ?
     ');
     $stmt->execute(array($idTreinador, $data, $fim, $inicio, $ignorarAula));
-    if (primeiroValor($stmt) > 0) return true;
+    if ($stmt->fetch()['total'] > 0) return true;
 
     $stmt = $db->prepare("
-        SELECT COUNT(*) FROM SessaoPT
+        SELECT COUNT(*) AS total FROM SessaoPT
         WHERE idTreinador = ? AND data = ? AND estado IN ('PENDENTE', 'CONFIRMADA')
           AND horaInicio < ? AND ? < horaFim
     ");
     $stmt->execute(array($idTreinador, $data, $fim, $inicio));
-    if (primeiroValor($stmt) > 0) return true;
+    if ($stmt->fetch()['total'] > 0) return true;
 
     $stmt = $db->prepare("
-        SELECT COUNT(*) FROM AvaliacaoFisica
+        SELECT COUNT(*) AS total FROM AvaliacaoFisica
         WHERE idTreinador = ? AND data = ? AND estado IN ('PENDENTE', 'CONFIRMADA')
           AND horaInicio < ? AND ? < horaFim
     ");
     $stmt->execute(array($idTreinador, $data, $fim, $inicio));
-    return primeiroValor($stmt) > 0;
+    return $stmt->fetch()['total'] > 0;
 }
 
 // Aulas em que a pessoa está inscrita, sessões de PT e avaliações físicas em que é o membro
 function ocupadoComoMembro($db, $idMembro, $data, $inicio, $fim) {
     $stmt = $db->prepare("
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS total
         FROM Inscricao
         JOIN Aula ON Inscricao.idAula = Aula.id
         WHERE Inscricao.idMembro = ? AND Inscricao.estado = 'ATIVA' AND Aula.cancelada = 0
           AND Aula.data = ? AND Aula.horaInicio < ? AND ? < Aula.horaFim
     ");
     $stmt->execute(array($idMembro, $data, $fim, $inicio));
-    if (primeiroValor($stmt) > 0) return true;
+    if ($stmt->fetch()['total'] > 0) return true;
 
     $stmt = $db->prepare("
-        SELECT COUNT(*) FROM SessaoPT
+        SELECT COUNT(*) AS total FROM SessaoPT
         WHERE idMembro = ? AND data = ? AND estado IN ('PENDENTE', 'CONFIRMADA')
           AND horaInicio < ? AND ? < horaFim
     ");
     $stmt->execute(array($idMembro, $data, $fim, $inicio));
-    if (primeiroValor($stmt) > 0) return true;
+    if ($stmt->fetch()['total'] > 0) return true;
 
     $stmt = $db->prepare("
-        SELECT COUNT(*) FROM AvaliacaoFisica
+        SELECT COUNT(*) AS total FROM AvaliacaoFisica
         WHERE idMembro = ? AND data = ? AND estado IN ('PENDENTE', 'CONFIRMADA')
           AND horaInicio < ? AND ? < horaFim
     ");
     $stmt->execute(array($idMembro, $data, $fim, $inicio));
-    return primeiroValor($stmt) > 0;
+    return $stmt->fetch()['total'] > 0;
 }
 
 function salaOcupada($db, $idSala, $data, $inicio, $fim, $ignorarAula = 0) {
     $stmt = $db->prepare('
-        SELECT COUNT(*) FROM Aula
+        SELECT COUNT(*) AS total FROM Aula
         WHERE idSala = ? AND data = ? AND horaInicio < ? AND ? < horaFim
           AND cancelada = 0 AND id <> ?
     ');
     $stmt->execute(array($idSala, $data, $fim, $inicio, $ignorarAula));
-    return primeiroValor($stmt) > 0;
+    return $stmt->fetch()['total'] > 0;
 }
 
 // Calendário de uma semana para o membro marcar uma sessão de PT ou uma avaliação física com um treinador.

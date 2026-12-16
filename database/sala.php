@@ -44,9 +44,9 @@ function editarSala($db, $idSala, $nome, $capacidade) {
     if ($stmt->fetch()) return 'Já existe uma sala com esse nome.';
 
     // Não deixar baixar a capacidade abaixo da lotação das aulas futuras (regra do validarAula)
-    $stmt = $db->prepare('SELECT MAX(lotacao) FROM Aula WHERE idSala = ? AND cancelada = 0 AND data >= ?');
+    $stmt = $db->prepare('SELECT MAX(lotacao) AS maximo FROM Aula WHERE idSala = ? AND cancelada = 0 AND data >= ?');
     $stmt->execute(array($idSala, date('Y-m-d')));
-    $maxLotacao = (int) primeiroValor($stmt);
+    $maxLotacao = (int) $stmt->fetch()['maximo'];
     if ($capacidade < $maxLotacao) {
         return 'Há aulas futuras nesta sala com ' . $maxLotacao . ' lugares: a capacidade não pode ser inferior.';
     }

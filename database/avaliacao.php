@@ -40,15 +40,22 @@ function getAvaliacoesRegistadasPor($db, $idTreinador) {
 }
 
 // Todas as marcações de um membro (pendentes, confirmadas, canceladas e realizadas)
-function getMarcacoesMembro($db, $idMembro) {
-    $stmt = $db->prepare("
+function getMarcacoesMembro($db, $idMembro, $maisRecentesPrimeiro = false) {
+    $sql = "
         SELECT AvaliacaoFisica.id, AvaliacaoFisica.data, AvaliacaoFisica.horaInicio, AvaliacaoFisica.horaFim,
                AvaliacaoFisica.estado, AvaliacaoFisica.idTreinador, Utilizador.nome AS treinador
         FROM AvaliacaoFisica
         JOIN Utilizador ON AvaliacaoFisica.idTreinador = Utilizador.id
         WHERE AvaliacaoFisica.idMembro = ?
-        ORDER BY AvaliacaoFisica.data ASC, AvaliacaoFisica.horaInicio ASC
-    ");
+    ";
+    // Por omissão, da mais antiga para a mais recente; com $maisRecentesPrimeiro = true, ao contrário
+    // (é assim que se obtém o histórico com as mais recentes primeiro)
+    if ($maisRecentesPrimeiro) {
+        $sql .= ' ORDER BY AvaliacaoFisica.data DESC, AvaliacaoFisica.horaInicio DESC';
+    } else {
+        $sql .= ' ORDER BY AvaliacaoFisica.data ASC, AvaliacaoFisica.horaInicio ASC';
+    }
+    $stmt = $db->prepare($sql);
     $stmt->execute(array($idMembro));
     return $stmt->fetchAll();
 }

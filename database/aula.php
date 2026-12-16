@@ -106,9 +106,9 @@ function contarAulasDisponiveis($db, $filtros = array()) {
     $condicao = condicaoAulasDisponiveis($filtros);
     $where = $condicao[0];
     $params = $condicao[1];
-    $stmt = $db->prepare('SELECT COUNT(*) FROM Aula ' . $where);
+    $stmt = $db->prepare('SELECT COUNT(*) AS total FROM Aula ' . $where);
     $stmt->execute($params);
-    return (int) primeiroValor($stmt);
+    return (int) $stmt->fetch()['total'];
 }
 
 // Uma página de aulas disponíveis, por ordem de data e hora.
@@ -161,8 +161,15 @@ function getAulasPassadas($db, $filtros = array()) {
     return completarAulas($stmt->fetchAll());
 }
 
-function getAulasTreinador($db, $idTreinador) {
-    $stmt = $db->prepare(sqlAulas() . ' WHERE Aula.idTreinador = ? ORDER BY Aula.data DESC, Aula.horaInicio DESC');
+function getAulasTreinador($db, $idTreinador, $maisRecentesPrimeiro = false) {
+    $sql = sqlAulas() . ' WHERE Aula.idTreinador = ?';
+    // Por omissão, da mais antiga para a mais recente; com $maisRecentesPrimeiro = true, ao contrário
+    if ($maisRecentesPrimeiro) {
+        $sql .= ' ORDER BY Aula.data DESC, Aula.horaInicio DESC';
+    } else {
+        $sql .= ' ORDER BY Aula.data ASC, Aula.horaInicio ASC';
+    }
+    $stmt = $db->prepare($sql);
     $stmt->execute(array($idTreinador));
     return completarAulas($stmt->fetchAll());
 }
@@ -206,8 +213,8 @@ function getEstadosInscricao($db, $idMembro) {
 }
 
 // Todas as inscrições do membro, com a informação da aula
-function getInscricoesMembro($db, $idMembro) {
-    $stmt = $db->prepare('
+function getInscricoesMembro($db, $idMembro, $maisRecentesPrimeiro = false) {
+    $sql = '
         SELECT
             Inscricao.idAula,
             Inscricao.estado,
@@ -228,8 +235,15 @@ function getInscricoesMembro($db, $idMembro) {
         JOIN Sala ON Aula.idSala = Sala.id
         JOIN Utilizador ON Aula.idTreinador = Utilizador.id
         WHERE Inscricao.idMembro = ?
-        ORDER BY Aula.data ASC, Aula.horaInicio ASC
-    ');
+    ';
+    // Por omissão, da mais antiga para a mais recente; com $maisRecentesPrimeiro = true, ao contrário
+    // (é assim que se obtém o histórico com as mais recentes primeiro)
+    if ($maisRecentesPrimeiro) {
+        $sql .= ' ORDER BY Aula.data DESC, Aula.horaInicio DESC';
+    } else {
+        $sql .= ' ORDER BY Aula.data ASC, Aula.horaInicio ASC';
+    }
+    $stmt = $db->prepare($sql);
     $stmt->execute(array($idMembro));
     return $stmt->fetchAll();
 }
@@ -246,7 +260,8 @@ function inscreverMembro($db, $idMembro, $idAula) {
 
     $stmt = $db->prepare('SELECT estado FROM Inscricao WHERE idMembro = ? AND idAula = ?');
     $stmt->execute(array($idMembro, $idAula));
-    $estado = primeiroValor($stmt);
+    $inscricao = $stmt->fetch();
+    $estado = $inscricao ? $inscricao['estado'] : null; // null se nunca se inscreveu
 
     if ($estado === 'ATIVA') return 'Já está inscrito nesta aula.';
     if ($aula['totalInscritos'] >= $aula['lotacao']) return 'A aula está lotada.';
@@ -290,7 +305,8 @@ function cancelarInscricao($db, $idMembro, $idAula) {
     $aula = getAulaPorId($db, $idAula);
     $stmt = $db->prepare('SELECT estado FROM Inscricao WHERE idMembro = ? AND idAula = ?');
     $stmt->execute(array($idMembro, $idAula));
-    $estado = primeiroValor($stmt);
+    $inscricao = $stmt->fetch();
+    $estado = $inscricao ? $inscricao['estado'] : null; // null se nunca se inscreveu
 
     if (!$aula || $estado !== 'ATIVA') return 'Não tem uma inscrição ativa nesta aula.';
     if (aulaJaComecou($aula)) return 'A aula já começou ou já decorreu; já não é possível cancelar.';
@@ -345,8 +361,9 @@ function validarAula($db, $c, $ignorarAula) {
 
     $stmt = $db->prepare('SELECT capacidade FROM Sala WHERE id = ?');
     $stmt->execute(array($c['sala']));
-    $capacidade = primeiroValor($stmt);
-    if ($capacidade === null) return 'Sala inválida.';
+    $sala = $stmt->fetch();
+    if (!$sala) return 'Sala inválida.';
+    $capacidade = $sala['capacidade'];
 
     if (!treinadorExiste($db, $c['treinador'])) return 'Treinador inválido.';
     $treinador = getUtilizadorPorId($db, $c['treinador']);

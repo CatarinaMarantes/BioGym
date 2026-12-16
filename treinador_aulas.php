@@ -19,25 +19,24 @@ $confirmarMembro = getInt('confirmarMembro');
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
-    $aulas = getAulasTreinador($db, $_SESSION['id']);
-
-   // Separa as aulas entre as que já começaram e as que ainda não começaram.
+    // Próximas: as que ainda não começaram, da mais próxima para a mais distante (ORDER BY ... ASC)
     $proximas = array();
-    $passadas = array();
-    foreach ($aulas as $aula) {
-        if (aulaJaComecou($aula)) {
-            $passadas[] = $aula;
-        } else {
-            $proximas[] = $aula;
-        }
+    foreach (getAulasTreinador($db, $_SESSION['id']) as $aula) {
+        if (!aulaJaComecou($aula)) $proximas[] = $aula;
     }
-    $proximas = array_reverse($proximas);
+    // Já realizadas: as que já começaram, da mais recente para a mais antiga (ORDER BY ... DESC)
+    $passadas = array();
+    foreach (getAulasTreinador($db, $_SESSION['id'], true) as $aula) {
+        if (aulaJaComecou($aula)) $passadas[] = $aula;
+    }
     $grupos = array('Próximas aulas' => $proximas, 'Aulas já realizadas' => $passadas);
 
     // Os membros inscritos em cada aula (o template não vai à base de dados)
     $inscritosPorAula = array();
-    foreach ($aulas as $aula) {
-        $inscritosPorAula[$aula['id']] = getInscritosAula($db, $aula['id']);
+    foreach ($grupos as $lista) {
+        foreach ($lista as $aula) {
+            $inscritosPorAula[$aula['id']] = getInscritosAula($db, $aula['id']);
+        }
     }
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as tuas aulas.';

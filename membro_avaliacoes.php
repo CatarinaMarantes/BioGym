@@ -20,16 +20,15 @@ try {
     $avaliacoes = getAvaliacoesMembro($db, $_SESSION['id']);
 
     // Marcações: as próximas (pendentes ou confirmadas que ainda não começaram) e o histórico
+    // (duas consultas: as próximas por ordem de data e o histórico com as mais recentes primeiro)
     $proximas = array();
-    $historico = array();
     foreach (getMarcacoesMembro($db, $_SESSION['id']) as $s) {
-        if (in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) && dataHoraNoFuturo($s['data'], $s['horaInicio'])) {
-            $proximas[] = $s;
-        } else {
-            $historico[] = $s;
-        }
+        if (in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) && dataHoraNoFuturo($s['data'], $s['horaInicio'])) $proximas[] = $s;
     }
-    $historico = array_reverse($historico); // as mais recentes primeiro
+    $historico = array();
+    foreach (getMarcacoesMembro($db, $_SESSION['id'], true) as $s) {
+        if (!in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) || !dataHoraNoFuturo($s['data'], $s['horaInicio'])) $historico[] = $s;
+    }
 
     // O treinador (PT) do membro, sorteado quando se registou. Se ainda não tiver
     // (não havia treinadores nessa altura), garantirTreinador() sorteia um agora.
@@ -40,7 +39,10 @@ try {
     // O calendário só aparece se o membro tiver treinador
     $mostrarCalendario = $treinador !== false;
     if ($mostrarCalendario) {
-        list($dias, $calendario) = getCalendarioSemana($db, $idTreinador, $_SESSION['id'], $semana);
+        // getCalendarioSemana devolve array(dias, calendario)
+        $semanaEscolhida = getCalendarioSemana($db, $idTreinador, $_SESSION['id'], $semana);
+        $dias = $semanaEscolhida[0];
+        $calendario = $semanaEscolhida[1];
     }
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as tuas avaliações físicas.';

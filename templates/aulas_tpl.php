@@ -75,11 +75,11 @@ if ($veioDosTreinadores) {
 
     <p class="resultados"><?= $totalAulas ?> <?= $totalAulas === 1 ? 'aula encontrada' : 'aulas encontradas' ?><?= $totalPaginas > 1 ? ' · página ' . $pagina . ' de ' . $totalPaginas : '' ?></p>
 <!-- Grelha de cartões das aulas da página atual -->
-    <section class="grelha-aulas">
+    <ul class="grelha-aulas">
 
         <?php foreach ($aulas as $aula) { ?>
 
-            <article class="cartao-aula">
+            <li><article class="cartao-aula">
 
 
                 <header>
@@ -125,11 +125,11 @@ if ($veioDosTreinadores) {
                     <?php } ?>
                 </footer>
 
-            </article>
+            </article></li>
 
         <?php } ?>
 
-    </section>
+    </ul>
 
     <?php drawPaginacao('aulas.php', $filtrosAtivos, $pagina, $totalPaginas); ?>
 

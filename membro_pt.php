@@ -17,19 +17,16 @@ if ($semana > 3) $semana = 0; // só se pode marcar com 4 semanas de antecedênc
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
-    $sessoes = getSessoesMembro($db, $_SESSION['id']);
-
-    // Próximas: pendentes ou confirmadas que ainda não começaram. O resto é histórico.
+    // Próximas: pendentes ou confirmadas que ainda não começaram, da mais próxima para a mais distante
     $proximas = array();
-    $historico = array();
-    foreach ($sessoes as $s) {
-        if (in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) && dataHoraNoFuturo($s['data'], $s['horaInicio'])) {
-            $proximas[] = $s;
-        } else {
-            $historico[] = $s;
-        }
+    foreach (getSessoesMembro($db, $_SESSION['id']) as $s) {
+        if (in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) && dataHoraNoFuturo($s['data'], $s['horaInicio'])) $proximas[] = $s;
     }
-    $historico = array_reverse($historico); // as mais recentes primeiro
+    // Histórico: o resto, com as mais recentes primeiro (segunda consulta, com ORDER BY ... DESC)
+    $historico = array();
+    foreach (getSessoesMembro($db, $_SESSION['id'], true) as $s) {
+        if (!in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) || !dataHoraNoFuturo($s['data'], $s['horaInicio'])) $historico[] = $s;
+    }
 
     // O treinador (PT) do membro, sorteado quando se registou. Se ainda não tiver
     // (não havia treinadores nessa altura), garantirTreinador() sorteia um agora.
@@ -41,7 +38,10 @@ try {
     $mostrarCalendario = $treinador !== false;
 
     if ($mostrarCalendario) {
-        list($dias, $calendario) = getCalendarioSemana($db, $idTreinador, $_SESSION['id'], $semana);
+        // getCalendarioSemana devolve array(dias, calendario)
+        $semanaEscolhida = getCalendarioSemana($db, $idTreinador, $_SESSION['id'], $semana);
+        $dias = $semanaEscolhida[0];
+        $calendario = $semanaEscolhida[1];
     }
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as tuas sessões.';

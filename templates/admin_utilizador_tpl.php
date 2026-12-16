@@ -8,7 +8,7 @@ $eu = (int) $u['id'] === (int) $_SESSION['id']; // o administrador não altera a
 <p><a href="admin_utilizadores.php">← Voltar aos utilizadores</a></p>
 
 <!-- Página simples: só os dados, sem cartões -->
-<?php drawAvatar($u['id'], $u['temFoto'], $u['nome']); ?>
+<?php drawAvatar($u['id'], $u['nome']); ?>
 <h2><?= e($u['nome']) ?></h2>
 
 <?php if ($u['treinador'] && $u['biografia']) { ?>

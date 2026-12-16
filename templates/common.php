@@ -44,7 +44,7 @@ function drawHeader() { ?>
                 <!-- Fotografia (ou iniciais) em vez do nome; leva ao perfil -->
                 <a href="perfil.php" class="perfil-cabecalho" title="O meu perfil">
                     <?php // mostra a foto da pessoa ou as iniciais, com os dados da sessão
-                    drawAvatar($_SESSION['id'], $_SESSION['temFoto'], $_SESSION['nome']); ?>
+                    drawAvatar($_SESSION['id'], $_SESSION['nome']); ?>
                 </a>
                 <!-- Logout: formulário por POST, protegido com o token CSRF -->
                 <form action="actions/action_logout.php" method="post">
@@ -219,10 +219,10 @@ function drawFiltroEquipamentos($pagina, $salas, $estados, $filtroEstado, $filtr
 </section>
 <?php }
 
-// Fotografia de perfil, ou as iniciais do nome se o utilizador não tiver fotografia
-function drawAvatar($idUtilizador, $temFoto, $nome) {
-    if ($temFoto) { ?>
-<img class="avatar" src="foto.php?id=<?= e($idUtilizador) ?>" alt="Fotografia de <?= e($nome) ?>" width="72" height="72">
+// Fotografia de perfil (images/utilizadores/ID.jpg), ou as iniciais do nome se o utilizador não tiver fotografia
+function drawAvatar($idUtilizador, $nome) {
+    if (temFotografia($idUtilizador)) { ?>
+<img class="avatar" src="<?= e(caminhoFotografia($idUtilizador)) ?>" alt="Fotografia de <?= e($nome) ?>" width="72" height="72">
 <?php } else { ?>
 <span class="avatar"><?= e(iniciais($nome)) ?></span>
 <?php }

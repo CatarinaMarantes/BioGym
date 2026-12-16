@@ -28,7 +28,6 @@ CREATE TABLE Utilizador (
     email TEXT NOT NULL UNIQUE,
     telemovel TEXT NOT NULL,
     passwordHash TEXT NOT NULL,
-    fotografia BLOB,
     dataRegisto TEXT NOT NULL,
     ativo INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0, 1))
 );

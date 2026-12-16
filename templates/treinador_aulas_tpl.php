@@ -12,11 +12,11 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php if (empty($lista)) { ?>
         <p class="vazio">Não há aulas nesta secção.</p>
     <?php } else { ?>
-        <section class="grelha-aulas">
+        <ul class="grelha-aulas">
             <?php foreach ($lista as $aula) {
                 // Vai buscar a lista de inscritos desta aula ao mapa pré-carregado no controlador
                 $inscritos = $inscritosPorAula[$aula['id']]; ?>
-                <article class="cartao-aula" id="aula-<?= e($aula['id']) ?>">
+                <li><article class="cartao-aula" id="aula-<?= e($aula['id']) ?>">
                     <header>
                         <h3><?= e($aula['modalidade']) ?></h3>
                         <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
@@ -118,9 +118,9 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                             </ul>
                         <?php } ?>
                     </footer>
-                </article>
+                </article></li>
             <?php } ?>
-        </section>
+        </ul>
     <?php } ?>
 </section>
 <?php } ?>

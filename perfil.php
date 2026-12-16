@@ -14,7 +14,7 @@ $error_msg = null;
 try {
     $db = getDatabaseConnection();
     $utilizador = getUtilizadorPorId($db, $_SESSION['id']);
-    $temFoto = temFotografia($db, $_SESSION['id']);
+    $temFoto = temFotografia($_SESSION['id']);
     if (temPapel('TREINADOR')) $biografia = getBiografia($db, $_SESSION['id']);
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar o teu perfil.';
