@@ -17,6 +17,8 @@ try {
     // Se for treinador, mostra também as certificações validadas dele
     // (as por validar só aparecem depois de o administrador as validar)
     $certificacoes = ($u && $u['treinador']) ? getCertificacoesValidadasTreinador($db, $u['id']) : array();
+    // Se for membro, mostra também o seu treinador (PT); false se não tiver
+    $pt = ($u && $u['membro']) ? getTreinadorDoMembro($db, $u['id']) : false;
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar o utilizador.';
 }

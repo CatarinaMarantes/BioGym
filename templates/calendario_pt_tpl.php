@@ -8,11 +8,11 @@ if (!isset($textoPendente)) $textoPendente = 'A sessão fica pendente até o tre
 ?>
 <div class="semanas">
     <?php if ($semana > 0) { ?>
-        <a class="botao-secundario" href="<?= e($urlCalendario) ?>?treinador=<?= e($idTreinador) ?>&amp;semana=<?= $semana - 1 ?>">← Semana anterior</a>
+        <a class="botao-secundario" href="<?= e($urlCalendario) ?>?semana=<?= $semana - 1 ?>">← Semana anterior</a>
     <?php } ?>
     <strong>Semana de <?= date('d/m', strtotime($dias[0]['data'])) ?> a <?= date('d/m', strtotime($dias[6]['data'])) ?></strong>
     <?php if ($semana < 3) { ?>
-        <a class="botao-secundario" href="<?= e($urlCalendario) ?>?treinador=<?= e($idTreinador) ?>&amp;semana=<?= $semana + 1 ?>">Semana seguinte →</a>
+        <a class="botao-secundario" href="<?= e($urlCalendario) ?>?semana=<?= $semana + 1 ?>">Semana seguinte →</a>
     <?php } ?>
 </div>
 
@@ -39,9 +39,9 @@ if (!isset($textoPendente)) $textoPendente = 'A sessão fica pendente até o tre
                             <td class="bloco-ocupado">Tens outra marcação</td>
                         <?php } else { ?>
                             <td class="bloco-livre">
-                                <?php drawFormAcao($acaoMarcar, array(
-                                    'idTreinador' => $idTreinador, 'semana' => $semana,
-                                    'data' => $data, 'horaInicio' => $hora
+                                <?php // o treinador não vai no formulário: a action usa sempre o treinador do membro
+                                drawFormAcao($acaoMarcar, array(
+                                    'semana' => $semana, 'data' => $data, 'horaInicio' => $hora
                                 ), 'Marcar'); ?>
                             </td>
                         <?php } ?>

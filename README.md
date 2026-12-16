@@ -17,7 +17,7 @@ Mestrado em Bioengenharia — Engenharia Biomédica · Turma M.BIOM.EBM_1B
 
 O BioGym é um website de gestão de um ginásio com três tipos de utilizadores:
 
-- **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; marcam sessões de personal training num calendário semanal que só mostra os horários livres do treinador; marcam avaliações físicas com um treinador (no mesmo calendário) e acompanham as suas medições e o plano de treino.
+- **Membros** — registam-se, iniciam e terminam sessão e editam o perfil (dados, fotografia e palavra-passe); pesquisam e filtram aulas (modalidade, nível, data, treinador) e inscrevem-se ou cancelam a inscrição; avaliam as aulas a que estiveram presentes; consultam e pesquisam os perfis dos treinadores (nome, modalidade, avaliação); consultam a disponibilidade dos equipamentos; têm um treinador (PT) próprio, sorteado quando se registam; marcam sessões de personal training com esse treinador num calendário semanal que só mostra os horários livres dele; marcam avaliações físicas com o mesmo treinador (no mesmo calendário) e acompanham as suas medições e o plano de treino.
 - **Treinadores** — veem as suas aulas e os membros inscritos, alteram o nível e a lotação das próximas aulas, registam as presenças, gerem as sessões de PT, confirmam as avaliações físicas marcadas e registam-nas, criam planos de treino e registam as suas certificações.
 - **Administradores** — gerem utilizadores (ativar/desativar contas, atribuir papéis, incluindo promover a treinador ou a administrador), criam, editam e cancelam aulas e atribuem-lhes sala e treinador, gerem modalidades, salas e equipamentos (criar, editar e apagar; estado e localização dos equipamentos) e validam ou rejeitam as certificações dos treinadores (e consultam as já validadas, por modalidade ou na ficha de cada treinador).
 
@@ -109,7 +109,7 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 - **9 modalidades** (Jump ainda não tem aulas nem treinadores), **6 salas** e **36 equipamentos** (disponíveis ou em manutenção; a Sala de Cycling tem uma bicicleta por lugar). Todos os equipamentos estão numa sala.
 - **36 aulas**: 12 já decorridas, com presenças e avaliações (a mais recente ainda tem presenças por registar, para testar como treinadora Ana Rocha), e 24 futuras, até quatro semanas depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
 - **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **7 planos de treino** com 33 exercícios e **22 avaliações físicas** (18 realizadas, com medições, e 4 marcações pendentes ou confirmadas).
-- Os dados respeitam as regras da aplicação: lotação dentro da capacidade da sala, só membros presentes têm avaliações, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez.
+- Os dados respeitam as regras da aplicação: lotação dentro da capacidade da sala, só membros presentes têm avaliações, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez. Cada membro tem um treinador (PT) fixo, e todas as suas sessões de PT e avaliações físicas são com esse treinador.
 
 ---
 
@@ -191,6 +191,8 @@ O modelo é composto por 14 tabelas:
 
 Os papéis são modelados como uma generalização: `Membro`, `Treinador` e `Administrador` usam o `id` do `Utilizador` como chave primária e estrangeira.
 
+Cada membro tem **um treinador (PT) atribuído**: `Membro.idTreinador` é uma chave estrangeira para `Treinador` (associação «acompanha», `Membro *` — `0..1 Treinador`). Quando o membro se regista, `criarMembro()` sorteia um treinador entre os treinadores ativos (`sortearTreinador()`, com `ORDER BY RANDOM() LIMIT 1`). As sessões de PT e as avaliações físicas do membro são sempre com esse treinador. A coluna pode ficar `NULL` se, no momento do registo, não houver nenhum treinador ativo. `SessaoPT` e `AvaliacaoFisica` continuam a guardar o seu `idTreinador`, para o histórico não mudar se o membro passar para outro treinador.
+
 O personal training e a avaliação física são **dois processos independentes**, cada um na sua tabela. Uma `AvaliacaoFisica` guarda a marcação (`data`, `horaInicio`, `horaFim`) e um `estado`: o membro marca-a (`PENDENTE`), o treinador confirma-a ou recusa-a (`CONFIRMADA` / `CANCELADA`) e, depois de ela acontecer, regista as medições e atribui um plano de treino (`REALIZADA`). Por isso as medições e `idPlanoTreino` só ficam preenchidos quando a avaliação é realizada, regra garantida por `CHECK (estado <> 'REALIZADA' OR (peso IS NOT NULL AND altura IS NOT NULL AND idPlanoTreino IS NOT NULL))`.
 
 ### Alterações ao modelo desde a 1.ª entrega
@@ -210,7 +212,7 @@ Resposta aos comentários do professor à 1.ª entrega. O diagrama UML não foi 
 | Não é claro o que significa um equipamento sem sala | `Equipamento.idSala` passou a `NOT NULL`: todo o equipamento está numa das salas do ginásio. O administrador pode mudar um equipamento de sala. |
 | A descrição não referia as funcionalidades mínimas (registo, login, perfil, pesquisa de aulas e treinadores, equipamentos, administração) | Todas estão implementadas; ver a secção [Descrição](#descrição) e a lista de [Funcionalidades](#funcionalidades). |
 
-Além disso, `biografia` passou de `Utilizador` para `Treinador`, porque só os treinadores têm uma biografia visível no site.
+Além disso, `biografia` passou de `Utilizador` para `Treinador`, porque só os treinadores têm uma biografia visível no site, e foi acrescentada a associação entre `Membro` e `Treinador` (`Membro.idTreinador`, o PT de cada membro).
 
 As regras que envolvem mais do que uma tabela são garantidas em PHP, como nas aulas; o SQL usa apenas `PRIMARY KEY`, `FOREIGN KEY`, `NOT NULL`, `UNIQUE` e `CHECK`.
 
@@ -231,6 +233,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - Um treinador só pode dar aulas de modalidades em que tem certificação validada.
 - Só se pode inscrever ou cancelar uma aula que ainda não começou; um treinador não se pode inscrever nas suas próprias aulas.
 - Um membro que cancele uma inscrição pode voltar a inscrever-se (a inscrição cancelada é reativada, porque a chave é `(idMembro, idAula)`).
+- Cada membro tem um treinador (PT) sorteado entre os treinadores ativos quando se regista (nunca ele próprio, se também for treinador). Só pode marcar sessões de PT e avaliações físicas com esse treinador: as páginas já não deixam escolher outro, e `criarSessaoPT()` e `marcarAvaliacao()` recusam qualquer outro, mesmo que o pedido seja alterado. Se no registo não havia treinadores, o sorteio repete-se quando o membro abre as páginas de PT ou de avaliações (`garantirTreinador()`). Quando um treinador é desativado ou deixa de ser treinador, cada um dos seus membros recebe outro treinador sorteado (`redistribuirMembros()`); se não sobrar nenhum, fica sem treinador até haver um.
 - Uma sessão de PT é criada como `PENDENTE`; o treinador confirma ou recusa, e só pode concluir sessões confirmadas que já começaram.
 - Um utilizador tem sempre pelo menos um papel; um administrador não se retira a si próprio; um treinador com aulas, sessões, certificações, avaliações ou planos de treino não deixa de o ser.
 - Só se editam aulas futuras. Com inscritos, a modalidade, a data e o horário ficam bloqueados e a lotação não pode ficar abaixo do número de inscritos. Cancelar uma aula cancela as inscrições ativas e liberta a sala e o treinador.
@@ -306,6 +309,7 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 - [x] Edição das próprias aulas pelo treinador: botão «Editar» nas aulas futuras para alterar o nível e a lotação (a sala, a data, o horário e o cancelamento continuam a ser do administrador)
 - [x] Confirmação antes de marcar uma presença (uma presença não pode ser retirada)
 - [x] Marcação de avaliações físicas pelo membro num calendário semanal; o treinador confirma ou recusa e regista as medições a partir da marcação
+- [x] Treinador (PT) atribuído a cada membro por sorteio no registo; as sessões de PT e as avaliações físicas são sempre com esse treinador
 - [x] Planos de treino editáveis (dados do plano, editar e remover exercícios)
 - [x] Administração com páginas de detalhe: lista de utilizadores com pesquisa (email ou telemóvel) e filtro por papel, e lista de aulas com «Ver» e botão «+ Nova aula»
 
@@ -367,13 +371,14 @@ Algumas regras não podem ser impostas apenas com restrições SQL e são verifi
 38. `connection.php` simplificado: retirado o código que atualizava bases de dados antigas (`ALTER TABLE`, `PRAGMA table_info`), que não foi dado nas aulas; um `biogym.db` antigo recria-se com o passo 4.
 39. Avaliação física separada do personal training, por conselho do professor: o agendamento passou da `SessaoPT` (que perdeu a coluna `tipo`) para a própria `AvaliacaoFisica` (`data`, `horaInicio`, `horaFim`, `estado`; deixa de existir `idSessao`). Funções próprias em `database/avaliacao.php` (`marcarAvaliacao`, `cancelarAvaliacaoMembro`, `atualizarAvaliacaoTreinador`, `registarAvaliacao`); o treinador regista as medições sempre a partir de uma marcação confirmada.
 40. Retirado o que não foi dado nas aulas: o *responsive design* (`css/responsive.css`, as regras `@media` e o `<meta name="viewport">`) e os ícones em SVG (`templates/icones.php`, `drawIconePainel`, `drawIlustracaoAula` e o CSS associado). Sem fotografia, o avatar mostra as iniciais do nome.
+41. Associação membro–treinador: cada membro tem um PT (`Membro.idTreinador`), sorteado no registo entre os treinadores ativos; as sessões de PT e as avaliações físicas são sempre com ele (deixa de se escolher o treinador nessas páginas). Membros redistribuídos quando o treinador é desativado ou perde o papel; a página do utilizador na administração mostra o PT de cada membro.
 
 ---
 
 ## Notas
 
 - As datas dos dados de teste são relativas ao dia em que o `biogym.db` é criado e vão até quatro semanas depois. Por isso, **não incluir o `biogym.db` no ZIP**: assim a base de dados é criada no dia em que o professor abrir o site, com datas atuais.
-- Esta versão alterou o esquema (marcação e `estado` em `AvaliacaoFisica`, que deixou de usar a `SessaoPT`, `Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
+- Esta versão alterou o esquema (marcação e `estado` em `AvaliacaoFisica`, que deixou de usar a `SessaoPT`, `Utilizador.ativo`, `Aula.cancelada`, `PlanoTreino.idTreinador`, `Aula.lotacao`, `Inscricao.presente`, `PlanoTreino.objetivo NOT NULL`, `Membro.idTreinador`): quem tiver um `biogym.db` antigo tem de o recriar com o passo 4.
 - O código não usa as extensões `mbstring` nem `gd`, que podem não existir na imagem Docker.
 - O código usa só o que foi dado nas aulas (slides de HTML, CSS, SQL, PHP e segurança, e os exemplos das aulas T e TP). As consultas SQL usam `JOIN`, `LEFT JOIN`, subconsultas em `FROM` e em `WHERE ... IN`, `GROUP BY` e funções de agregação.
 - A imagem Docker usa **PHP 7.3**, por isso não são usadas funcionalidades de versões posteriores (`fn() =>`, `match`, `str_contains`, `?->`, argumentos com nome).

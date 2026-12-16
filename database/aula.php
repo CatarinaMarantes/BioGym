@@ -185,6 +185,11 @@ function aulaJaComecou($aula) {
     return dataHoraJaComecou($aula['data'], $aula['horaInicio']);
 }
 
+// true se ainda falta pelo menos 1 dia (24 horas) para a aula começar
+function faltaUmDiaParaAula($aula) {
+    return $aula['data'] . ' ' . $aula['horaInicio'] >= date('Y-m-d H:i', strtotime('+1 day'));
+}
+
 // ---------------------------------------------------------------------
 // Inscrições
 // ---------------------------------------------------------------------

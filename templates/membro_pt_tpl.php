@@ -1,25 +1,18 @@
 <?php
 $titulo = 'Personal training';
-$descricao = 'Agenda sessões individuais com os nossos treinadores.';
+$descricao = 'Agenda sessões individuais com o teu treinador.';
 include __DIR__ . '/membro_separadores_tpl.php';
 ?>
 
 <section class="formulario largo">
     <h2>Marcar sessão</h2>
-    <?php if (empty($treinadores)) { ?>
-        <p>Não existem treinadores disponíveis.</p>
+    <?php if (!$treinador) { ?>
+        <p>Ainda não tens um treinador atribuído, porque de momento não há treinadores disponíveis.</p>
     <?php } else { ?>
-        <!-- 1.º passo: escolher o treinador (uma ligação para cada um) -->
-        <p>Escolhe o treinador:</p>
-        <div class="escolher-treinador">
-            <?php foreach ($treinadores as $t) {
-                // O treinador escolhido fica com o botão verde
-                $classe = $t['id'] == $idTreinador ? 'botao' : 'botao-secundario'; ?>
-                <a class="<?= $classe ?>" href="membro_pt.php?treinador=<?= e($t['id']) ?>"><?= e($t['nome']) ?></a>
-            <?php } ?>
-        </div>
+        <!-- O treinador é sempre o do membro (Membro.idTreinador), sorteado quando se registou -->
+        <p>O teu treinador: <strong><?= e($treinador['nome']) ?></strong></p>
 
-        <!-- 2.º passo: escolher um bloco livre no calendário -->
+        <!-- Escolher um bloco livre no calendário do teu treinador -->
         <?php if ($mostrarCalendario) include __DIR__ . '/calendario_pt_tpl.php'; ?>
     <?php } ?>
 </section>

@@ -7,7 +7,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <section class="bloco">
     <h2>Avaliações marcadas</h2>
     <?php if (empty($marcacoes)) { ?>
-        <p class="vazio">Não tens avaliações marcadas por tratar. Os membros marcam-nas na página «Avaliações físicas» da sua área.</p>
+        <p class="vazio">Não tens avaliações marcadas por tratar.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
             <table class="tabela">
@@ -50,12 +50,14 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php } ?>
 </section>
 
+<?php
+// O formulário só aparece depois de carregar em «Registar» numa avaliação confirmada que já
+// começou (?avaliacao=ID). Sem nenhuma escolhida, a caixa não é mostrada.
+if ($marcacaoEscolhida !== null) { ?>
 <section class="formulario largo" id="registar">
     <h2>Registar avaliação</h2>
 
-    <?php if ($marcacaoEscolhida === null) { ?>
-        <p>As medições registam-se a partir de uma avaliação marcada: quando uma avaliação confirmada começa, carrega em «Registar» na tabela acima.</p>
-    <?php } elseif (empty($planos)) { ?>
+    <?php if (empty($planos)) { ?>
         <p>Para registar uma avaliação é preciso ter pelo menos um plano de treino com exercícios, porque cada avaliação atribui um plano ao membro.</p>
         <p><a href="treinador_planos.php" class="botao">Gerir planos de treino</a></p>
     <?php } else { ?>
@@ -118,6 +120,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         </form>
     <?php } ?>
 </section>
+<?php } ?>
 
 <section class="bloco">
     <h2>Avaliações registadas por mim</h2>

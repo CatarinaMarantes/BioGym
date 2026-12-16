@@ -83,6 +83,9 @@ function atualizarEstadoAvaliacao($db, $idAvaliacao, $novoEstado) {
 function marcarAvaliacao($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
     if (!treinadorExiste($db, $idTreinador)) return 'Treinador inválido.';
     if ((int) $idMembro === (int) $idTreinador) return 'Não pode marcar uma avaliação consigo próprio.';
+    // Só com o treinador atribuído ao membro (Membro.idTreinador)
+    $pt = getTreinadorDoMembro($db, $idMembro);
+    if (!$pt || (int) $pt['id'] !== (int) $idTreinador) return 'Só pode marcar uma avaliação com o seu treinador.';
     if (!dataHoraNoFuturo($data, $inicio)) return 'A avaliação tem de ser marcada para o futuro.';
     if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
     if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra atividade nesse horário.';

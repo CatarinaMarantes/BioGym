@@ -34,6 +34,9 @@ function getSessoesTreinador($db, $idTreinador) {
 function criarSessaoPT($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
     if (!treinadorExiste($db, $idTreinador)) return 'Treinador inválido.';
     if ((int) $idMembro === (int) $idTreinador) return 'Não pode marcar uma sessão consigo próprio.';
+    // Só com o treinador atribuído ao membro (Membro.idTreinador)
+    $pt = getTreinadorDoMembro($db, $idMembro);
+    if (!$pt || (int) $pt['id'] !== (int) $idTreinador) return 'Só pode marcar uma sessão com o seu treinador.';
     if (!dataHoraNoFuturo($data, $inicio)) return 'A sessão tem de ser marcada para o futuro.';
     if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
     if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra aula ou sessão nesse horário.';

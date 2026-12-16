@@ -20,6 +20,7 @@ $eu = (int) $u['id'] === (int) $_SESSION['id']; // o administrador não altera a
 <p><strong>Registo:</strong> <time datetime="<?= e($u['dataRegisto']) ?>"><?= formatarData($u['dataRegisto']) ?></time></p>
 <?php if ($u['membro']) { ?>
     <p><strong>Nascimento:</strong> <time datetime="<?= e($u['dataNascimento']) ?>"><?= formatarData($u['dataNascimento']) ?></time></p>
+    <p><strong>Treinador (PT):</strong> <?= $pt ? e($pt['nome']) : 'Sem treinador atribuído' ?></p>
 <?php } ?>
 
 <?php

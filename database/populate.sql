@@ -37,23 +37,26 @@ INSERT INTO Treinador (idUtilizador, biografia) VALUES
 (7, 'Instrutora de Pilates e Zumba. Aulas cheias de energia.'),
 (8, 'Especialista em treino cardiovascular, Spinning e HIIT.'),
 (9, 'Professora de Yoga recém-chegada ao BioGym.');
-INSERT INTO Membro (idUtilizador, dataNascimento) VALUES
-(3, '1995-03-08'),
-(4, '1998-04-15'),
-(5, '2001-09-22'),
-(10, '1993-07-30'),
-(11, '1979-12-05'),
-(12, '2000-02-14'),
-(13, '1988-10-09'),
-(14, '1997-05-27'),
-(15, '1985-01-19'),
-(16, '2002-08-11'),
-(17, '1991-11-23'),
-(18, '1994-06-02'),
-(19, '1983-09-17'),
-(20, '1976-04-04'),
-(21, '1999-03-21'),
-(22, '2004-12-12');
+-- Cada membro tem o seu treinador (PT): na aplicação é sorteado no registo; aqui fica fixo
+-- para os dados de teste serem sempre os mesmos. Todas as sessões de PT e avaliações físicas
+-- de um membro são com o treinador dele. A Ana Rocha (3) é treinadora e membro: o PT dela é outro (Carlos).
+INSERT INTO Membro (idUtilizador, dataNascimento, idTreinador) VALUES
+(3, '1995-03-08', 2),
+(4, '1998-04-15', 2),
+(5, '2001-09-22', 8),
+(10, '1993-07-30', 7),
+(11, '1979-12-05', 2),
+(12, '2000-02-14', 3),
+(13, '1988-10-09', 6),
+(14, '1997-05-27', 3),
+(15, '1985-01-19', 8),
+(16, '2002-08-11', 7),
+(17, '1991-11-23', 6),
+(18, '1994-06-02', 8),
+(19, '1983-09-17', 3),
+(20, '1976-04-04', 9),
+(21, '1999-03-21', 6),
+(22, '2004-12-12', 9);
 
 -- Modalidades (Jump ainda não tem aulas nem treinadores)
 INSERT INTO Modalidade (id, nome, descricao) VALUES
@@ -329,9 +332,9 @@ INSERT INTO AvaliacaoFisica (id, data, horaInicio, horaFim, estado, peso, altura
 (18, date('now', '-30 days'), '14:00', '15:00', 'REALIZADA', 68.7, 1.72, NULL, NULL, NULL, NULL, NULL, 18, 8, 6),
 -- Marcações ainda sem medições: a 19 já aconteceu e está por registar (testar como treinadora Ana Rocha)
 (19, date('now', '-2 days'), '15:00', '16:00', 'CONFIRMADA', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 12, 3, NULL),
-(20, date('now', '+4 days'), '09:00', '10:00', 'CONFIRMADA', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 5,  3, NULL),
+(20, date('now', '+4 days'), '09:00', '10:00', 'CONFIRMADA', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 5,  8, NULL),
 (21, date('now', '+5 days'), '15:00', '16:00', 'PENDENTE',   NULL, NULL, NULL, NULL, NULL, NULL, NULL, 4,  2, NULL),
-(22, date('now', '+8 days'), '11:00', '12:00', 'PENDENTE',   NULL, NULL, NULL, NULL, NULL, NULL, NULL, 10, 3, NULL);
+(22, date('now', '+8 days'), '11:00', '12:00', 'PENDENTE',   NULL, NULL, NULL, NULL, NULL, NULL, NULL, 10, 7, NULL);
 
 -- Sessões de Personal Training (PT)
 INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, idMembro, idTreinador) VALUES
@@ -342,10 +345,10 @@ INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, idMembro, idTreinad
 (5,  date('now', '-4 days'),  '12:00', '13:00', 'CANCELADA',  15, 8),
 (6,  date('now', '-1 days'),  '10:00', '11:00', 'CONFIRMADA', 16, 7),
 (7,  date('now', '+2 days'),  '11:00', '12:00', 'CONFIRMADA', 4,  2),
-(8,  date('now', '+3 days'),  '17:00', '18:00', 'PENDENTE',   5,  3),
+(8,  date('now', '+3 days'),  '17:00', '18:00', 'PENDENTE',   5,  8),
 (9,  date('now', '+5 days'),  '18:00', '19:00', 'CONFIRMADA', 13, 6),
-(10, date('now', '+6 days'),  '12:00', '13:00', 'PENDENTE',   10, 8),
-(11, date('now', '+7 days'),  '10:00', '11:00', 'PENDENTE',   12, 7),
+(10, date('now', '+6 days'),  '12:00', '13:00', 'PENDENTE',   10, 7),
+(11, date('now', '+7 days'),  '10:00', '11:00', 'PENDENTE',   12, 3),
 (12, date('now', '+9 days'),  '12:00', '13:00', 'CONFIRMADA', 11, 2),
 (13, date('now', '+10 days'), '17:00', '18:00', 'PENDENTE',   19, 3),
 (14, date('now', '+12 days'), '19:00', '20:00', 'CANCELADA',  21, 6);

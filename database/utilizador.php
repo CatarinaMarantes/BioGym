@@ -34,9 +34,68 @@ function criarMembro($db, $nome, $email, $telemovel, $password, $dataNascimento)
     $stmt->execute(array($nome, $email, $telemovel, password_hash($password, PASSWORD_DEFAULT), date('Y-m-d')));
     $id = $db->lastInsertId(); // id do utilizador acabado de inserir
 
-    $stmt = $db->prepare('INSERT INTO Membro (idUtilizador, dataNascimento) VALUES (?, ?)');
-    $stmt->execute(array($id, $dataNascimento));
+    // O membro fica logo com um treinador (PT) sorteado entre os treinadores ativos (ou NULL se não houver)
+    $stmt = $db->prepare('INSERT INTO Membro (idUtilizador, dataNascimento, idTreinador) VALUES (?, ?, ?)');
+    $stmt->execute(array($id, $dataNascimento, sortearTreinador($db, $id)));
     return $id;
+}
+
+// ---------------------------------------------------------------------
+// Treinador (PT) de cada membro
+// ---------------------------------------------------------------------
+
+// Sorteia um treinador ativo para o membro e devolve o id dele, ou null se não houver nenhum.
+// ORDER BY RANDOM() baralha as linhas e LIMIT 1 fica com a primeira.
+// O próprio membro fica de fora (pode ser também treinador), tal como $excluirId:
+// o treinador que está a sair, quando os seus membros são redistribuídos.
+function sortearTreinador($db, $idMembro, $excluirId = 0) {
+    $stmt = $db->prepare('
+        SELECT Treinador.idUtilizador
+        FROM Treinador
+        JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
+        WHERE Utilizador.ativo = 1 AND Utilizador.id NOT IN (?, ?)
+        ORDER BY RANDOM()
+        LIMIT 1
+    ');
+    $stmt->execute(array($idMembro, $excluirId));
+    return primeiroValor($stmt); // null se não houver treinadores
+}
+
+// O treinador atribuído ao membro (id e nome), se ainda for um treinador ativo; senão false.
+function getTreinadorDoMembro($db, $idMembro) {
+    $stmt = $db->prepare('
+        SELECT Utilizador.id, Utilizador.nome
+        FROM Membro
+        JOIN Treinador ON Membro.idTreinador = Treinador.idUtilizador
+        JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
+        WHERE Membro.idUtilizador = ? AND Utilizador.ativo = 1
+    ');
+    $stmt->execute(array($idMembro));
+    return $stmt->fetch();
+}
+
+// Garante que o membro tem um treinador ativo e devolve-o (id e nome), ou false se não houver
+// nenhum treinador no ginásio. Serve para o caso de o membro se ter registado quando ainda não
+// havia treinadores: o sorteio repete-se quando ele abre as páginas de PT ou de avaliações.
+function garantirTreinador($db, $idMembro) {
+    $treinador = getTreinadorDoMembro($db, $idMembro);
+    if ($treinador) return $treinador;
+
+    $stmt = $db->prepare('UPDATE Membro SET idTreinador = ? WHERE idUtilizador = ?');
+    $stmt->execute(array(sortearTreinador($db, $idMembro), $idMembro));
+    return getTreinadorDoMembro($db, $idMembro);
+}
+
+// Quando um treinador deixa de o ser ou a conta é desativada, cada um dos seus membros
+// recebe outro treinador sorteado (ou NULL, se não sobrar nenhum).
+function redistribuirMembros($db, $idTreinador) {
+    $stmt = $db->prepare('SELECT idUtilizador FROM Membro WHERE idTreinador = ?');
+    $stmt->execute(array($idTreinador));
+    $update = $db->prepare('UPDATE Membro SET idTreinador = ? WHERE idUtilizador = ?');
+    foreach ($stmt->fetchAll() as $m) {
+        $novo = sortearTreinador($db, $m['idUtilizador'], $idTreinador); // cada membro tem o seu sorteio
+        $update->execute(array($novo, $m['idUtilizador']));
+    }
 }
 
 function treinadorExiste($db, $idUtilizador) {
@@ -196,6 +255,10 @@ function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
         }
     }
 
+    // Os membros que tinham este treinador recebem outro (tem de ser antes do DELETE,
+    // por causa da chave estrangeira Membro.idTreinador)
+    if ($papel === 'TREINADOR') redistribuirMembros($db, $idAlvo);
+
     $stmt = $db->prepare("DELETE FROM $tabela WHERE idUtilizador = ?");
     $stmt->execute(array($idAlvo));
     return null;
@@ -205,7 +268,8 @@ function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
 // Uma conta desativada não consegue iniciar sessão. Regras:
 // - ninguém desativa a própria conta, e tem de sobrar um administrador ativo;
 // - um treinador com aulas ou sessões futuras não pode ser desativado;
-// - ao desativar um membro, cancelam-se as suas inscrições e sessões futuras.
+// - ao desativar um membro, cancelam-se as suas inscrições e sessões futuras;
+// - ao desativar um treinador, os seus membros recebem outro treinador (redistribuirMembros).
 function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
     $alvo = getUtilizadorPorId($db, $idAlvo);
     if (!$alvo) return 'O utilizador não existe.';
@@ -273,6 +337,9 @@ function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
 
     $stmt = $db->prepare('UPDATE Utilizador SET ativo = 0 WHERE id = ?');
     $stmt->execute(array($idAlvo));
+
+    // Os membros deste treinador passam para outro treinador ativo
+    if (in_array('TREINADOR', $papeis)) redistribuirMembros($db, $idAlvo);
     return null;
 }
 
