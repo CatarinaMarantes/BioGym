@@ -74,7 +74,7 @@ try {
     $error_msg = 'Não foi possível carregar o painel.';
 }
 
-drawHeader();
+drawHeader('dashboard.css'); // o painel tem o seu próprio CSS (css/dashboard.css)
 if ($error_msg === null) {
     include __DIR__ . '/templates/dashboard_tpl.php';
 } else {

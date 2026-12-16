@@ -1,6 +1,6 @@
 <?php
 // (Re)cria a base de dados a partir de create.sql e populate.sql. Só corre na linha de comandos:
-//   docker exec -u www-data BioGym php /var/www/html/database/init.php
+//   docker exec -u www-data php php /var/www/html/database/init.php
 // PHP_SAPI vale 'cli' quando o script é corrido no terminal; pelo browser, o script pára logo,
 // para que um visitante não consiga apagar a base de dados do site.
 if (PHP_SAPI !== 'cli') die('Acesso proibido.');

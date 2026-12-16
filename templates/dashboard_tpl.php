@@ -116,7 +116,7 @@
         <a href="admin_certificacoes.php" class="painel-metrica">
             <strong>Certificações</strong>
             <span class="valor"><?= e($admin['porValidar']) ?></span>
-            <small><?= $admin['porValidar'] === 1 ? 'por validar' : 'por validar' ?></small>
+            <small>por validar</small>
         </a>
     </section>
 <?php } ?>

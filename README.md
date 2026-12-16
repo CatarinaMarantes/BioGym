@@ -160,7 +160,7 @@ Cada área (membro, treinador e administração) tem uma página por secção, c
 
 ### Organização do código
 
-- **`database/`** — todo o SQL está aqui, em funções agrupadas por entidade (ex.: `utilizador.php`). As páginas nunca escrevem SQL diretamente, exceto em consultas simples.
+- **`database/`** — todo o SQL está aqui, em funções agrupadas por entidade (ex.: `utilizador.php`). As páginas, os templates e as actions nunca escrevem SQL: só chamam estas funções.
 - **HTML e CSS separados** — o HTML descreve só a estrutura, com elementos semânticos (`header`, `nav`, `main`, `section`, `article`, `footer`, `ul`/`li`, `time`), evitando `div`. Toda a aparência está nos ficheiros da pasta `css/`, sem atributos `style`; as cores estão definidas como variáveis CSS no início de `css/style.css`.
 - **`templates/`** — HTML reutilizável. Todas as páginas usam `drawHeader()` e `drawFooter()`.
 - **`actions/`** — um ficheiro por operação. Recebem formulários `POST`, verificam o token CSRF e o papel (`iniciarAction()`), validam os dados, alteram a base de dados dentro de um `try/catch` e redirecionam (padrão *Post/Redirect/Get*). Não produzem HTML.

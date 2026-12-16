@@ -10,20 +10,23 @@ function formatarData($data) {
     return date('d/m/Y', strtotime($data));
 }
 
-function drawHeader() { ?>
+// $cssPagina: ficheiro de CSS só desta página (ex.: 'dashboard.css'); vazio se a página não tiver
+function drawHeader($cssPagina = '') { ?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
     <meta charset="utf-8"> <!-- os acentos aparecem bem -->
     <title>BioGym</title>
-    <!-- folhas de estilo de todas as páginas, divididas por assunto -->
+    <!-- folhas de estilo comuns a todas as páginas, divididas por assunto -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/forms.css">
     <link rel="stylesheet" href="css/tables.css">
     <link rel="stylesheet" href="css/cards.css">
-    <link rel="stylesheet" href="css/dashboard.css">
-    <link rel="stylesheet" href="css/inicio.css">
+    <?php // CSS próprio da página que chamou drawHeader() (só o painel e a página inicial têm um)
+    if ($cssPagina !== '') { ?>
+        <link rel="stylesheet" href="css/<?= e($cssPagina) ?>">
+    <?php } ?>
 </head>
 <body>
     <header>
