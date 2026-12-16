@@ -12,21 +12,21 @@ $error_msg = null;
 // busca as sessões deste treinador
 try {
     $db = getDatabaseConnection();
-    $sessoes = getSessoesTreinador($db, $_SESSION['id']);
 
     // Por tratar: confirmadas, e pendentes ainda a tempo de serem confirmadas. Resto: histórico.
     // Um pedido pendente cuja hora já passou vai para o histórico como «Sem resposta».
+    // Duas consultas: as por tratar da mais próxima para a mais distante (ORDER BY ... ASC)
+    // e o histórico com as mais recentes primeiro (ORDER BY ... DESC)
     $ativas = array();
-    $historico = array();
-    foreach ($sessoes as $s) {
+    foreach (getSessoesTreinador($db, $_SESSION['id']) as $s) {
         $semResposta = $s['estado'] === 'PENDENTE' && dataHoraJaComecou($s['data'], $s['horaInicio']);
-        if (in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) && !$semResposta) {
-            $ativas[] = $s;
-        } else {
-            $historico[] = $s;
-        }
+        if (in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) && !$semResposta) $ativas[] = $s;
     }
-    $historico = array_reverse($historico);
+    $historico = array();
+    foreach (getSessoesTreinador($db, $_SESSION['id'], true) as $s) {
+        $semResposta = $s['estado'] === 'PENDENTE' && dataHoraJaComecou($s['data'], $s['horaInicio']);
+        if (!in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) || $semResposta) $historico[] = $s;
+    }
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as tuas sessões.';
 }

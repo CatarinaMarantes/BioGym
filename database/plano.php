@@ -43,9 +43,9 @@ function adicionarItemPlano($db, $idTreinador, $idPlano, $exercicio, $series, $r
     if (!getPlano($db, $idPlano, $idTreinador)) return 'O plano não existe.';
 
     // O novo exercício fica a seguir ao último (MAX é NULL se o plano ainda não tem exercícios)
-    $stmt = $db->prepare('SELECT MAX(ordem) FROM ItemPlano WHERE idPlanoTreino = ?');
+    $stmt = $db->prepare('SELECT MAX(ordem) AS ultima FROM ItemPlano WHERE idPlanoTreino = ?');
     $stmt->execute(array($idPlano));
-    $ordem = (int) primeiroValor($stmt) + 1;
+    $ordem = (int) $stmt->fetch()['ultima'] + 1;
 
     $stmt = $db->prepare('INSERT INTO ItemPlano (idPlanoTreino, ordem, exercicio, series, repeticoes) VALUES (?, ?, ?, ?, ?)');
     $stmt->execute(array($idPlano, $ordem, $exercicio, $series, $repeticoes));

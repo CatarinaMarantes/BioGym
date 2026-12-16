@@ -46,9 +46,9 @@
         <p class="vazio">Não há aulas agendadas de momento.</p>
     <?php } else { ?>
         <!-- Grelha de cartões (estilos em css/cards.css) -->
-        <section class="grelha-aulas">
+        <ul class="grelha-aulas">
             <?php foreach ($proximasAulas as $aula) { // um cartão por aula ?>
-                <article class="cartao-aula">
+                <li><article class="cartao-aula">
                     <!-- Topo do cartão: modalidade e nível -->
                     <header>
                         <h3><?= e($aula['modalidade']) ?></h3>
@@ -83,8 +83,8 @@
                         <!-- Quem não tem login não se pode inscrever: o link leva ao login -->
                         <a href="login.php" class="botao-secundario">Entrar para te inscreveres</a>
                     </footer>
-                </article>
+                </article></li>
             <?php } ?>
-        </section>
+        </ul>
     <?php } ?>
 </section>

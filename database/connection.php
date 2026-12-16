@@ -17,12 +17,3 @@ function getDatabaseConnection() {
     }
     return $db;
 }
-
-// Primeiro valor da primeira linha de um resultado (por exemplo, o número dado por um COUNT(*)),
-// ou null se a consulta não devolveu linhas. PDO::FETCH_NUM devolve a linha como um array
-// indexado por números (0, 1, ...) em vez de pelos nomes das colunas.
-function primeiroValor($stmt) {
-    $linha = $stmt->fetch(PDO::FETCH_NUM);
-    if ($linha === false) return null;
-    return $linha[0];
-}

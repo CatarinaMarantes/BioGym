@@ -18,12 +18,9 @@ function emailExiste($db, $email) {
 // Devolve os papéis do utilizador, por exemplo array('MEMBRO', 'TREINADOR')
 function getPapeis($db, $idUtilizador) {
     $papeis = array();
-    $tabelas = array('Membro' => 'MEMBRO', 'Treinador' => 'TREINADOR', 'Administrador' => 'ADMIN');
-    foreach ($tabelas as $tabela => $papel) {
-        $stmt = $db->prepare("SELECT 1 FROM $tabela WHERE idUtilizador = ?");
-        $stmt->execute(array($idUtilizador));
-        if ($stmt->fetch()) $papeis[] = $papel;
-    }
+    if (membroExiste($db, $idUtilizador)) $papeis[] = 'MEMBRO';
+    if (treinadorExiste($db, $idUtilizador)) $papeis[] = 'TREINADOR';
+    if (administradorExiste($db, $idUtilizador)) $papeis[] = 'ADMIN';
     return $papeis;
 }
 
@@ -34,13 +31,79 @@ function criarMembro($db, $nome, $email, $telemovel, $password, $dataNascimento)
     $stmt->execute(array($nome, $email, $telemovel, password_hash($password, PASSWORD_DEFAULT), date('Y-m-d')));
     $id = $db->lastInsertId(); // id do utilizador acabado de inserir
 
-    $stmt = $db->prepare('INSERT INTO Membro (idUtilizador, dataNascimento) VALUES (?, ?)');
-    $stmt->execute(array($id, $dataNascimento));
+    // O membro fica logo com um treinador (PT) sorteado entre os treinadores ativos (ou NULL se não houver)
+    $stmt = $db->prepare('INSERT INTO Membro (idUtilizador, dataNascimento, idTreinador) VALUES (?, ?, ?)');
+    $stmt->execute(array($id, $dataNascimento, sortearTreinador($db, $id)));
     return $id;
+}
+
+// ---------------------------------------------------------------------
+// Treinador (PT) de cada membro
+// ---------------------------------------------------------------------
+
+// Sorteia um treinador ativo para o membro e devolve o id dele, ou null se não houver nenhum.
+// ORDER BY RANDOM() baralha as linhas e LIMIT 1 fica com a primeira.
+// O próprio membro fica de fora (pode ser também treinador), tal como $excluirId:
+// o treinador que está a sair, quando os seus membros são redistribuídos.
+function sortearTreinador($db, $idMembro, $excluirId = 0) {
+    $stmt = $db->prepare('
+        SELECT Treinador.idUtilizador
+        FROM Treinador
+        JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
+        WHERE Utilizador.ativo = 1 AND Utilizador.id NOT IN (?, ?)
+        ORDER BY RANDOM()
+        LIMIT 1
+    ');
+    $stmt->execute(array($idMembro, $excluirId));
+    $treinador = $stmt->fetch();
+    return $treinador ? $treinador['idUtilizador'] : null; // null se não houver treinadores
+}
+
+// O treinador atribuído ao membro (id e nome), se ainda for um treinador ativo; senão false.
+function getTreinadorDoMembro($db, $idMembro) {
+    $stmt = $db->prepare('
+        SELECT Utilizador.id, Utilizador.nome
+        FROM Membro
+        JOIN Treinador ON Membro.idTreinador = Treinador.idUtilizador
+        JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
+        WHERE Membro.idUtilizador = ? AND Utilizador.ativo = 1
+    ');
+    $stmt->execute(array($idMembro));
+    return $stmt->fetch();
+}
+
+// Garante que o membro tem um treinador ativo e devolve-o (id e nome), ou false se não houver
+// nenhum treinador no ginásio. Serve para o caso de o membro se ter registado quando ainda não
+// havia treinadores: o sorteio repete-se quando ele abre as páginas de PT ou de avaliações.
+function garantirTreinador($db, $idMembro) {
+    $treinador = getTreinadorDoMembro($db, $idMembro);
+    if ($treinador) return $treinador;
+
+    $stmt = $db->prepare('UPDATE Membro SET idTreinador = ? WHERE idUtilizador = ?');
+    $stmt->execute(array(sortearTreinador($db, $idMembro), $idMembro));
+    return getTreinadorDoMembro($db, $idMembro);
+}
+
+// Quando um treinador deixa de o ser ou a conta é desativada, cada um dos seus membros
+// recebe outro treinador sorteado (ou NULL, se não sobrar nenhum).
+function redistribuirMembros($db, $idTreinador) {
+    $stmt = $db->prepare('SELECT idUtilizador FROM Membro WHERE idTreinador = ?');
+    $stmt->execute(array($idTreinador));
+    $update = $db->prepare('UPDATE Membro SET idTreinador = ? WHERE idUtilizador = ?');
+    foreach ($stmt->fetchAll() as $m) {
+        $novo = sortearTreinador($db, $m['idUtilizador'], $idTreinador); // cada membro tem o seu sorteio
+        $update->execute(array($novo, $m['idUtilizador']));
+    }
 }
 
 function treinadorExiste($db, $idUtilizador) {
     $stmt = $db->prepare('SELECT 1 FROM Treinador WHERE idUtilizador = ?');
+    $stmt->execute(array($idUtilizador));
+    return $stmt->fetch() !== false;
+}
+
+function administradorExiste($db, $idUtilizador) {
+    $stmt = $db->prepare('SELECT 1 FROM Administrador WHERE idUtilizador = ?');
     $stmt->execute(array($idUtilizador));
     return $stmt->fetch() !== false;
 }
@@ -115,7 +178,6 @@ function sqlUtilizadoresComPapeis() {
             Utilizador.telemovel,
             Utilizador.dataRegisto,
             Utilizador.ativo,
-            Utilizador.fotografia IS NOT NULL AS temFoto,
             Membro.dataNascimento,
             Treinador.biografia,
             Membro.idUtilizador IS NOT NULL AS membro,
@@ -154,20 +216,19 @@ function getUtilizadorComPapeis($db, $id) {
 // Regras: todo o utilizador tem pelo menos um papel; um administrador não se retira a si próprio;
 // um treinador com aulas, sessões, certificações, avaliações ou planos não pode deixar de o ser.
 function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
-    $tabelas = array('TREINADOR' => 'Treinador', 'ADMIN' => 'Administrador');
-    if (!isset($tabelas[$papel])) return 'Papel inválido.';
-    $tabela = $tabelas[$papel];
-
-    $stmt = $db->prepare('SELECT 1 FROM Utilizador WHERE id = ?');
-    $stmt->execute(array($idAlvo));
-    if (!$stmt->fetch()) return 'O utilizador não existe.';
+    if ($papel !== 'TREINADOR' && $papel !== 'ADMIN') return 'Papel inválido.';
+    if (!getUtilizadorPorId($db, $idAlvo)) return 'O utilizador não existe.';
 
     $papeisAtuais = getPapeis($db, $idAlvo);
     $jaTem = in_array($papel, $papeisAtuais);
 
     if ($adicionar) {
         if ($jaTem) return 'O utilizador já tem esse papel.';
-        $stmt = $db->prepare("INSERT INTO $tabela (idUtilizador) VALUES (?)");
+        if ($papel === 'TREINADOR') {
+            $stmt = $db->prepare('INSERT INTO Treinador (idUtilizador) VALUES (?)');
+        } else {
+            $stmt = $db->prepare('INSERT INTO Administrador (idUtilizador) VALUES (?)');
+        }
         $stmt->execute(array($idAlvo));
         return null;
     }
@@ -175,28 +236,36 @@ function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
     if (!$jaTem) return 'O utilizador não tem esse papel.';
     if (count($papeisAtuais) < 2) return 'Cada utilizador tem de ter pelo menos um papel.';
 
-    if ($papel === 'ADMIN' && (int) $idAlvo === (int) $idAtual) {
-        return 'Não pode retirar o seu próprio papel de administrador.';
+    if ($papel === 'ADMIN') {
+        if ((int) $idAlvo === (int) $idAtual) return 'Não pode retirar o seu próprio papel de administrador.';
+        $stmt = $db->prepare('DELETE FROM Administrador WHERE idUtilizador = ?');
+        $stmt->execute(array($idAlvo));
+        return null;
     }
 
-    if ($papel === 'TREINADOR') {
-        $verificacoes = array(
-            'Aula' => 'aulas',
-            'SessaoPT' => 'sessões de personal training',
-            'Certificacao' => 'certificações',
-            'AvaliacaoFisica' => 'avaliações físicas',
-            'PlanoTreino' => 'planos de treino'
-        );
-        foreach ($verificacoes as $tabelaRef => $descricao) {
-            $stmt = $db->prepare("SELECT COUNT(*) FROM $tabelaRef WHERE idTreinador = ?");
-            $stmt->execute(array($idAlvo));
-            if (primeiroValor($stmt) > 0) {
-                return 'O treinador ainda tem ' . $descricao . ', por isso não pode deixar de o ser.';
-            }
-        }
+    // Retirar o papel de treinador: só se não tiver nada associado.
+    // UNION junta as cinco consultas: se alguma devolver uma linha, o treinador ainda tem registos.
+    $stmt = $db->prepare('
+        SELECT 1 FROM Aula WHERE idTreinador = ?
+        UNION
+        SELECT 1 FROM SessaoPT WHERE idTreinador = ?
+        UNION
+        SELECT 1 FROM Certificacao WHERE idTreinador = ?
+        UNION
+        SELECT 1 FROM AvaliacaoFisica WHERE idTreinador = ?
+        UNION
+        SELECT 1 FROM PlanoTreino WHERE idTreinador = ?
+    ');
+    $stmt->execute(array($idAlvo, $idAlvo, $idAlvo, $idAlvo, $idAlvo));
+    if ($stmt->fetch()) {
+        return 'O treinador ainda tem aulas, sessões de personal training, certificações, avaliações físicas ou planos de treino, por isso não pode deixar de o ser.';
     }
 
-    $stmt = $db->prepare("DELETE FROM $tabela WHERE idUtilizador = ?");
+    // Os membros que tinham este treinador recebem outro (tem de ser antes do DELETE,
+    // por causa da chave estrangeira Membro.idTreinador)
+    redistribuirMembros($db, $idAlvo);
+
+    $stmt = $db->prepare('DELETE FROM Treinador WHERE idUtilizador = ?');
     $stmt->execute(array($idAlvo));
     return null;
 }
@@ -205,7 +274,8 @@ function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
 // Uma conta desativada não consegue iniciar sessão. Regras:
 // - ninguém desativa a própria conta, e tem de sobrar um administrador ativo;
 // - um treinador com aulas ou sessões futuras não pode ser desativado;
-// - ao desativar um membro, cancelam-se as suas inscrições e sessões futuras.
+// - ao desativar um membro, cancelam-se as suas inscrições e sessões futuras;
+// - ao desativar um treinador, os seus membros recebem outro treinador (redistribuirMembros).
 function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
     $alvo = getUtilizadorPorId($db, $idAlvo);
     if (!$alvo) return 'O utilizador não existe.';
@@ -225,23 +295,23 @@ function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
     $agora = date('H:i');
 
     if (in_array('ADMIN', $papeis)) {
-        $stmt = $db->prepare('SELECT COUNT(*) FROM Administrador JOIN Utilizador ON Administrador.idUtilizador = Utilizador.id WHERE Utilizador.ativo = 1');
+        $stmt = $db->prepare('SELECT COUNT(*) AS total FROM Administrador JOIN Utilizador ON Administrador.idUtilizador = Utilizador.id WHERE Utilizador.ativo = 1');
         $stmt->execute();
-        if (primeiroValor($stmt) < 2) return 'Tem de existir pelo menos um administrador ativo.';
+        if ($stmt->fetch()['total'] < 2) return 'Tem de existir pelo menos um administrador ativo.';
     }
 
     if (in_array('TREINADOR', $papeis)) {
-        $stmt = $db->prepare('SELECT COUNT(*) FROM Aula WHERE idTreinador = ? AND cancelada = 0 AND (data > ? OR (data = ? AND horaInicio > ?))');
+        $stmt = $db->prepare('SELECT COUNT(*) AS total FROM Aula WHERE idTreinador = ? AND cancelada = 0 AND (data > ? OR (data = ? AND horaInicio > ?))');
         $stmt->execute(array($idAlvo, $hoje, $hoje, $agora));
-        $aulas = primeiroValor($stmt);
+        $aulas = $stmt->fetch()['total'];
 
-        $stmt = $db->prepare("SELECT COUNT(*) FROM SessaoPT WHERE idTreinador = ? AND estado IN ('PENDENTE', 'CONFIRMADA') AND (data > ? OR (data = ? AND horaInicio > ?))");
+        $stmt = $db->prepare("SELECT COUNT(*) AS total FROM SessaoPT WHERE idTreinador = ? AND estado IN ('PENDENTE', 'CONFIRMADA') AND (data > ? OR (data = ? AND horaInicio > ?))");
         $stmt->execute(array($idAlvo, $hoje, $hoje, $agora));
-        $sessoes = primeiroValor($stmt);
+        $sessoes = $stmt->fetch()['total'];
 
-        $stmt = $db->prepare("SELECT COUNT(*) FROM AvaliacaoFisica WHERE idTreinador = ? AND estado IN ('PENDENTE', 'CONFIRMADA') AND (data > ? OR (data = ? AND horaInicio > ?))");
+        $stmt = $db->prepare("SELECT COUNT(*) AS total FROM AvaliacaoFisica WHERE idTreinador = ? AND estado IN ('PENDENTE', 'CONFIRMADA') AND (data > ? OR (data = ? AND horaInicio > ?))");
         $stmt->execute(array($idAlvo, $hoje, $hoje, $agora));
-        $avaliacoes = primeiroValor($stmt);
+        $avaliacoes = $stmt->fetch()['total'];
 
         if ($aulas > 0 || $sessoes > 0 || $avaliacoes > 0) {
             return 'O treinador tem aulas, sessões de PT ou avaliações físicas futuras. Cancele-as antes de desativar a conta.';
@@ -273,6 +343,9 @@ function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
 
     $stmt = $db->prepare('UPDATE Utilizador SET ativo = 0 WHERE id = ?');
     $stmt->execute(array($idAlvo));
+
+    // Os membros deste treinador passam para outro treinador ativo
+    if (in_array('TREINADOR', $papeis)) redistribuirMembros($db, $idAlvo);
     return null;
 }
 
@@ -280,33 +353,18 @@ function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
 // Perfil e fotografia
 // ---------------------------------------------------------------------
 
-// Proteção do upload da fotografia: devolve o tipo da imagem ('image/jpeg', ...) ou null se
-// o conteúdo não for uma imagem JPEG, PNG ou WebP. Não se confia no nome do ficheiro nem no
-// tipo que o browser diz: getimagesizefromstring() lê os próprios bytes da imagem e devolve
-// um array com a largura, a altura e o tipo (posição 2). O @ esconde o aviso que o PHP dá
-// quando os bytes não são uma imagem (nesse caso a função devolve false).
-function tipoImagemFoto($dados) {
-    $info = @getimagesizefromstring($dados);
-    if (!$info) return null;
-    $tipos = array(IMAGETYPE_JPEG => 'image/jpeg', IMAGETYPE_PNG => 'image/png', IMAGETYPE_WEBP => 'image/webp');
-    return isset($tipos[$info[2]]) ? $tipos[$info[2]] : null;
-}
-
-// Atualiza os dados do perfil. $foto: null (não mexer), '' (remover) ou os bytes da imagem.
-function atualizarPerfil($db, $idUtilizador, $nome, $telemovel, $foto) {
+// Atualiza o nome e o telemóvel do perfil
+function atualizarPerfil($db, $idUtilizador, $nome, $telemovel) {
     $stmt = $db->prepare('UPDATE Utilizador SET nome = ?, telemovel = ? WHERE id = ?');
     $stmt->execute(array($nome, $telemovel, $idUtilizador));
-
-    if ($foto === null) return;
-    $stmt = $db->prepare('UPDATE Utilizador SET fotografia = ? WHERE id = ?');
-    $stmt->execute(array($foto === '' ? null : $foto, $idUtilizador)); // '' = remover a fotografia
 }
 
 // Biografia de um treinador (só os treinadores têm biografia)
 function getBiografia($db, $idTreinador) {
     $stmt = $db->prepare('SELECT biografia FROM Treinador WHERE idUtilizador = ?');
     $stmt->execute(array($idTreinador));
-    return primeiroValor($stmt);
+    $treinador = $stmt->fetch();
+    return $treinador ? $treinador['biografia'] : null;
 }
 
 function atualizarBiografia($db, $idTreinador, $biografia) {
@@ -314,19 +372,53 @@ function atualizarBiografia($db, $idTreinador, $biografia) {
     $stmt->execute(array($biografia === '' ? null : $biografia, $idTreinador));
 }
 
-// Bytes da fotografia (ou null se o utilizador não tiver fotografia)
-function getFotografia($db, $idUtilizador) {
-    $stmt = $db->prepare('SELECT fotografia FROM Utilizador WHERE id = ?');
-    $stmt->execute(array($idUtilizador));
-    $dados = primeiroValor($stmt);
-    if ($dados === '') return null;
-    return $dados;
+// ---------------------------------------------------------------------
+// Fotografia de perfil (como no exemplo das aulas: saveProfilePic em database/users.php)
+// A fotografia não fica na base de dados: é um ficheiro JPEG na pasta images/utilizadores,
+// com o id do utilizador como nome (ex.: images/utilizadores/4.jpg).
+// ---------------------------------------------------------------------
+
+// Caminho da fotografia, relativo à raiz do site (serve para o src do <img>)
+function caminhoFotografia($idUtilizador) {
+    return 'images/utilizadores/' . (int) $idUtilizador . '.jpg';
 }
 
-function temFotografia($db, $idUtilizador) {
-    $stmt = $db->prepare('SELECT fotografia IS NOT NULL FROM Utilizador WHERE id = ?');
-    $stmt->execute(array($idUtilizador));
-    return (bool) primeiroValor($stmt);
+// true se o utilizador tem fotografia (se o ficheiro existe)
+function temFotografia($idUtilizador) {
+    return file_exists(__DIR__ . '/../' . caminhoFotografia($idUtilizador));
+}
+
+// Verifica a fotografia enviada no campo 'fotografia' do formulário.
+// Devolve null se estiver tudo bem (ou se não foi enviada nenhuma) ou o texto do erro.
+// getimagesize() lê o próprio ficheiro: não se confia no nome nem no tipo que o browser diz.
+// O @ esconde o aviso do PHP quando o ficheiro não é uma imagem (nesse caso devolve false).
+function verificarFotografia() {
+    if (!isset($_FILES['fotografia']) || $_FILES['fotografia']['error'] === UPLOAD_ERR_NO_FILE) {
+        return null; // a fotografia é opcional
+    }
+    if ($_FILES['fotografia']['error'] !== UPLOAD_ERR_OK) return 'Não foi possível carregar a fotografia.';
+    if ($_FILES['fotografia']['size'] > 1000000) return 'A fotografia não pode ter mais de 1 MB.';
+
+    $info = @getimagesize($_FILES['fotografia']['tmp_name']);
+    if ($info === false || $info[2] !== IMAGETYPE_JPEG) return 'A fotografia tem de ser uma imagem JPEG (.jpg).';
+    return null;
+}
+
+// Guarda a fotografia enviada (já verificada) na pasta images/utilizadores.
+// Devolve true se foi guardada, false se não foi enviada nenhuma.
+function guardarFotografia($idUtilizador) {
+    if (!isset($_FILES['fotografia']) || $_FILES['fotografia']['error'] !== UPLOAD_ERR_OK) return false;
+
+    $pasta = __DIR__ . '/../images/utilizadores';
+    if (!is_dir($pasta)) mkdir($pasta, 0755, true);
+
+    // move_uploaded_file só aceita ficheiros enviados por um formulário (HTTP POST)
+    return move_uploaded_file($_FILES['fotografia']['tmp_name'], __DIR__ . '/../' . caminhoFotografia($idUtilizador));
+}
+
+// Apaga a fotografia do utilizador (unlink apaga um ficheiro)
+function removerFotografia($idUtilizador) {
+    if (temFotografia($idUtilizador)) unlink(__DIR__ . '/../' . caminhoFotografia($idUtilizador));
 }
 
 // Perfis dos treinadores ativos, com as modalidades validadas e a avaliação média.
@@ -337,8 +429,7 @@ function getPerfisTreinadores($db, $pesquisa = '', $idModalidade = 0, $ordem = '
     // LEFT JOIN: um treinador sem notas também aparece (com mediaNota e totalNotas a NULL).
     $sql = '
         SELECT Utilizador.id, Utilizador.nome, Treinador.biografia,
-               Utilizador.fotografia IS NOT NULL AS temFoto,
-               Notas.mediaNota, Notas.totalNotas
+                  Notas.mediaNota, Notas.totalNotas
         FROM Treinador
         JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
         LEFT JOIN (
@@ -383,7 +474,7 @@ function getPerfisTreinadores($db, $pesquisa = '', $idModalidade = 0, $ordem = '
 function getResumoMembro($db, $idMembro) {
 
     $sql = '
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS total
         FROM Inscricao
         JOIN Aula ON Inscricao.idAula = Aula.id
         WHERE Inscricao.idMembro = ?
@@ -394,10 +485,10 @@ function getResumoMembro($db, $idMembro) {
 
     $stmt = $db->prepare($sql);
     $stmt->execute(array($idMembro, date('Y-m-d'), date('Y-m-d'), date('H:i')));
-    $aulas = (int) primeiroValor($stmt);
+    $aulas = (int) $stmt->fetch()['total'];
 
     $sql = '
-        SELECT COUNT(*)
+        SELECT COUNT(*) AS total
         FROM SessaoPT
         WHERE idMembro = ?
           AND estado IN (\'PENDENTE\', \'CONFIRMADA\')
@@ -406,7 +497,7 @@ function getResumoMembro($db, $idMembro) {
 
     $stmt = $db->prepare($sql);
     $stmt->execute(array($idMembro, date('Y-m-d'), date('Y-m-d'), date('H:i')));
-    $sessoes = (int) primeiroValor($stmt);
+    $sessoes = (int) $stmt->fetch()['total'];
 
     $sql = '
         SELECT data, peso, altura, percentagemGordura

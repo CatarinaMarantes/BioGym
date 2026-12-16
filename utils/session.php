@@ -29,9 +29,10 @@ function adicionarMensagem($tipo, $texto) {
 }
 
 // Redireciona para outra página e termina o script.
-// $url é relativo à raiz do projeto (ex.: 'login.php'). Os ficheiros da pasta
-// string position. Procura um pedaço de texto dentro de outro e devolve a posição onde o encontrou, ou false se não o encontrar.
-// $_SERVER['SCRIPT_NAME'] é o caminho do ficheiro PHP que está a correr.
+// $url é relativo à raiz do projeto (ex.: 'login.php'). As actions estão na pasta actions/,
+// por isso, quando é uma action a redirecionar, acrescenta-se '../' ao início do $url.
+// $_SERVER['SCRIPT_NAME'] é o caminho do ficheiro PHP que está a correr (ex.: /actions/action_login.php)
+// e strpos() procura nele o texto '/actions/' (devolve a posição, ou false se não o encontrar).
 function redirecionar($url) {
     if (strpos($_SERVER['SCRIPT_NAME'], '/actions/') !== false) {
         $url = '../' . $url;
@@ -50,9 +51,10 @@ function redirecionar($url) {
 function atualizarSessao() {
     if (!isset($_SESSION['id'])) return;
 
-    $utilizador = getUtilizadorPorId(getDatabaseConnection(), $_SESSION['id']);
+    $db = getDatabaseConnection(); // uma só ligação à base de dados para as consultas seguintes
+    $utilizador = getUtilizadorPorId($db, $_SESSION['id']);
     if (!$utilizador || !$utilizador['ativo']) {
-        unset($_SESSION['id'], $_SESSION['nome'], $_SESSION['papeis'], $_SESSION['temFoto']);
+        unset($_SESSION['id'], $_SESSION['nome'], $_SESSION['papeis']);
         // A sessão deixa de ser de um utilizador: muda-se o identificador da sessão
         // (ver o comentário em actions/action_login.php)
         session_regenerate_id(true);
@@ -61,9 +63,7 @@ function atualizarSessao() {
     }
 
     $_SESSION['nome'] = $utilizador['nome'];
-    $_SESSION['papeis'] = getPapeis(getDatabaseConnection(), $utilizador['id']);
-    // Para o cabeçalho saber se mostra a fotografia ou as iniciais
-    $_SESSION['temFoto'] = temFotografia(getDatabaseConnection(), $utilizador['id']);
+    $_SESSION['papeis'] = getPapeis($db, $utilizador['id']);
 }
 
 try {
@@ -215,16 +215,13 @@ function guardarFormAula($campos, $idAula) {
     $_SESSION['formAula']['idAula'] = $idAula;
 }
 
-// Lê uma medição opcional enviada por POST (vazio = não medida, devolve null).
-// Se o valor for inválido (não é número, <= 0 ou > $maximo), acrescenta um erro a $erros
-// ($erros é passado por referência, com &, para a função o poder alterar).
-function lerMedicao($nome, $rotulo, $maximo, &$erros) {
+// Lê uma medição opcional enviada por POST.
+// Devolve null se o campo vier vazio (não foi medida), o número se for válido,
+// ou false se for inválido (não é número, <= 0 ou > $maximo).
+function lerMedicao($nome, $maximo) {
     $texto = post($nome);
     if ($texto === '') return null;
     $valor = lerNumero($texto);
-    if ($valor === null || $valor <= 0 || $valor > $maximo) {
-        $erros[] = $rotulo . ' inválido.';
-        return null;
-    }
+    if ($valor === null || $valor <= 0 || $valor > $maximo) return false;
     return $valor;
 }

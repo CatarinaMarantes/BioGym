@@ -3,7 +3,7 @@
 <section class="formulario largo">
     <h2>Dados pessoais</h2>
 
-    <?php drawAvatar($_SESSION['id'], $temFoto, $utilizador['nome']); ?>
+    <?php drawAvatar($_SESSION['id'], $utilizador['nome']); ?>
 
     <form action="actions/action_perfil.php" method="post" enctype="multipart/form-data">
         <?php drawCsrf(); ?>
@@ -30,8 +30,8 @@
         <?php } ?>
 
         <label for="fotografia">Fotografia</label>
-        <input type="file" id="fotografia" name="fotografia">
-        <small class="ajuda">JPEG, PNG ou WebP, até 1 MB.</small>
+        <input type="file" id="fotografia" name="fotografia" accept="image/jpeg">
+        <small class="ajuda">JPEG (.jpg), até 1 MB.</small>
 
         <?php if ($temFoto) { ?>
             <label class="opcao">
@@ -56,16 +56,16 @@
         <?php drawCsrf(); ?>
 
         <label for="passwordAtual">Palavra-passe atual</label>
-        <input type="password" id="passwordAtual" name="passwordAtual" autocomplete="current-password" required>
+        <input type="password" id="passwordAtual" name="passwordAtual" required>
 
         <fieldset class="campos">
             <p>
                 <label for="passwordNova">Nova palavra-passe</label>
-                <input type="password" id="passwordNova" name="passwordNova" autocomplete="new-password" required>
+                <input type="password" id="passwordNova" name="passwordNova" required>
             </p>
             <p>
                 <label for="confirmacao">Confirmar nova palavra-passe</label>
-                <input type="password" id="confirmacao" name="confirmacao" autocomplete="new-password" required>
+                <input type="password" id="confirmacao" name="confirmacao" required>
             </p>
         </fieldset>
         <small class="ajuda">Mínimo 8 caracteres.</small>

@@ -4,66 +4,76 @@ $descricao = 'Gere os espaços do ginásio e o estado de cada equipamento.';
 include __DIR__ . '/admin_separadores_tpl.php';
 ?>
 
-<!-- Os formulários de edição ficam no topo da página: ao carregar em «Editar», a página
-     abre de novo e o formulário é a primeira coisa que aparece. -->
+<!-- Como em admin_aulas.php: os botões «+ Nova sala» e «+ Novo equipamento» abrem o
+     formulário no topo da página. «Editar» abre o mesmo formulário já preenchido. -->
 
-<?php if ($editarSala) { ?>
+<?php if ($editarSala || $novaSala) { ?>
 <section class="formulario largo">
-    <h2>Editar sala</h2>
-    <form action="actions/action_editar_sala.php" method="post">
+    <h2><?= $editarSala ? 'Editar sala' : 'Nova sala' ?></h2>
+    <form action="actions/<?= $editarSala ? 'action_editar_sala.php' : 'action_criar_sala.php' ?>" method="post">
         <?php drawCsrf(); ?>
-        <input type="hidden" name="idSala" value="<?= e($editarSala['id']) ?>">
+        <?php if ($editarSala) { ?>
+            <input type="hidden" name="idSala" value="<?= e($editarSala['id']) ?>">
+        <?php } ?>
         <fieldset class="campos">
             <p>
-                <label for="editNomeSala">Nome</label>
-                <input type="text" id="editNomeSala" name="nome" value="<?= e($editarSala['nome']) ?>" required>
+                <label for="nomeSala">Nome</label>
+                <input type="text" id="nomeSala" name="nome" value="<?= $editarSala ? e($editarSala['nome']) : '' ?>" required>
             </p>
             <p>
-                <label for="editCapacidade">Capacidade</label>
-                <input type="number" id="editCapacidade" name="capacidade" min="1" value="<?= e($editarSala['capacidade']) ?>" required>
+                <label for="capacidade">Capacidade</label>
+                <input type="number" id="capacidade" name="capacidade" min="1" value="<?= $editarSala ? e($editarSala['capacidade']) : '' ?>" required>
             </p>
         </fieldset>
-        <button type="submit" class="botao">Guardar alterações</button>
+        <button type="submit" class="botao"><?= $editarSala ? 'Guardar alterações' : 'Criar sala' ?></button>
         <a href="admin_espacos.php" class="botao-secundario">Cancelar</a>
     </form>
 </section>
-<?php } ?>
 
-
-<!-- Formulário de edição de equipamento: só aparece quando $editarEquipamento está preenchido -->
-<?php if ($editarEquipamento) { ?>
+<?php } elseif ($editarEquipamento || $novoEquipamento) {
+    // Valores do formulário: os do equipamento a editar, ou os de um equipamento novo
+    $estadoAtual = $editarEquipamento ? $editarEquipamento['estado'] : 'DISPONIVEL';
+    $salaAtual   = $editarEquipamento ? (int) $editarEquipamento['idSala'] : 0; // 0 = nenhuma sala escolhida ?>
 <section class="formulario largo">
-    <h2>Editar equipamento</h2>
-    <form action="actions/action_editar_equipamento.php" method="post">
+    <h2><?= $editarEquipamento ? 'Editar equipamento' : 'Novo equipamento' ?></h2>
+    <form action="actions/<?= $editarEquipamento ? 'action_editar_equipamento.php' : 'action_criar_equipamento.php' ?>" method="post">
         <?php drawCsrf(); ?>
-        <input type="hidden" name="idEquipamento" value="<?= e($editarEquipamento['id']) ?>">
+        <?php if ($editarEquipamento) { ?>
+            <input type="hidden" name="idEquipamento" value="<?= e($editarEquipamento['id']) ?>">
+        <?php } ?>
         <fieldset class="campos">
             <p>
-                <label for="editNomeEquipamento">Nome</label>
-                <input type="text" id="editNomeEquipamento" name="nome" value="<?= e($editarEquipamento['nome']) ?>" required>
+                <label for="nomeEquipamento">Nome</label>
+                <input type="text" id="nomeEquipamento" name="nome" value="<?= $editarEquipamento ? e($editarEquipamento['nome']) : '' ?>" required>
             </p>
             <p>
-                <label for="editEstadoEquipamento">Estado</label>
-                <select id="editEstadoEquipamento" name="estado" required>
-                    <?php foreach ($estadosEquipamento as $valor => $texto) { ?>
-                        <option value="<?= e($valor) ?>"<?= $valor === $editarEquipamento['estado'] ? ' selected' : '' ?>><?= e($texto) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-            <p>
-                <label for="editSalaEquipamento">Sala</label>
-                <select id="editSalaEquipamento" name="idSala">
-                    <option value="0"<?= $editarEquipamento['idSala'] === null ? ' selected' : '' ?>>Armazém (sem sala)</option>
+                <label for="salaEquipamento">Sala</label>
+                <select id="salaEquipamento" name="idSala" required>
+                    <option value="">Escolhe uma sala</option>
                     <?php foreach ($salas as $sl) { ?>
-                        <option value="<?= e($sl['id']) ?>"<?= (int) $editarEquipamento['idSala'] === (int) $sl['id'] ? ' selected' : '' ?>><?= e($sl['nome']) ?></option>
+                        <option value="<?= e($sl['id']) ?>"<?= $salaAtual === (int) $sl['id'] ? ' selected' : '' ?>><?= e($sl['nome']) ?></option>
+                    <?php } ?>
+                </select>
+            </p>
+            <p>
+                <label for="estadoEquipamento">Estado</label>
+                <select id="estadoEquipamento" name="estado" required>
+                    <?php foreach ($estadosEquipamento as $valor => $texto) { ?>
+                        <option value="<?= e($valor) ?>"<?= $valor === $estadoAtual ? ' selected' : '' ?>><?= e($texto) ?></option>
                     <?php } ?>
                 </select>
             </p>
         </fieldset>
-        <button type="submit" class="botao">Guardar alterações</button>
+        <button type="submit" class="botao"><?= $editarEquipamento ? 'Guardar alterações' : 'Adicionar equipamento' ?></button>
         <a href="admin_espacos.php" class="botao-secundario">Cancelar</a>
     </form>
 </section>
+
+<?php } else { ?>
+    <p class="acoes">
+        <a href="admin_espacos.php?nova_sala=1" class="botao">+ Nova sala</a>
+        <a href="admin_espacos.php?novo_equipamento=1" class="botao">+ Novo equipamento</a>
+    </p>
 <?php } ?>
 
 
@@ -104,30 +114,14 @@ include __DIR__ . '/admin_separadores_tpl.php';
 </section>
 
 
-<!-- Formulário para criar uma nova sala -->
-<section class="formulario largo">
-    <h2>Nova sala</h2>
-    <form action="actions/action_criar_sala.php" method="post">
-        <?php drawCsrf(); ?>
-        <fieldset class="campos">
-            <p>
-                <label for="nomeSala">Nome</label>
-                <input type="text" id="nomeSala" name="nome" required>
-            </p>
-            <p>
-                <label for="capacidade">Capacidade</label>
-                <input type="number" id="capacidade" name="capacidade" min="1" required>
-            </p>
-        </fieldset>
-        <button type="submit" class="botao">Criar sala</button>
-    </form>
-</section>
+<!-- Filtros por estado e por sala: o mesmo formulário da página pública, em drawFiltroEquipamentos() (common.php) -->
+<?php drawFiltroEquipamentos('admin_espacos.php', $salas, $estadosEquipamento, $filtroEstado, $filtroSala); ?>
 
 <!-- Tabela de equipamentos existentes -->
 <section class="bloco">
     <h2>Equipamentos</h2>
     <?php if (empty($equipamentos)) { ?>
-        <p class="vazio">Ainda não existem equipamentos.</p>
+        <p class="vazio"><?= $temFiltros ? 'Nenhum equipamento corresponde à pesquisa.' : 'Ainda não existem equipamentos.' ?></p>
     <?php } else { ?>
         <div class="tabela-scroll">
             <table class="tabela">
@@ -144,7 +138,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
                         $estado = estadoEquipamento($q['estado']); ?>
                         <tr>
                             <td><?= e($q['nome']) ?></td>
-                            <td><?= $q['sala'] === null ? 'Armazém' : e($q['sala']) ?></td>
+                            <td><?= e($q['sala']) ?></td>
                             <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                             <td>
                                 <span class="acoes">
@@ -158,36 +152,4 @@ include __DIR__ . '/admin_separadores_tpl.php';
             </table>
         </div>
     <?php } ?>
-</section>
-
-<!-- Formulário para adicionar um novo equipamento -->
-<section class="formulario largo">
-    <h2>Novo equipamento</h2>
-    <form action="actions/action_criar_equipamento.php" method="post">
-        <?php drawCsrf(); ?>
-        <fieldset class="campos">
-            <p>
-                <label for="nomeEquipamento">Nome</label>
-                <input type="text" id="nomeEquipamento" name="nome" required>
-            </p>
-            <p>
-                <label for="estadoNovo">Estado</label>
-                <select id="estadoNovo" name="estado" required>
-                    <?php foreach ($estadosEquipamento as $valor => $texto) { ?>
-                        <option value="<?= e($valor) ?>"><?= e($texto) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-            <p>
-                <label for="idSalaEquip">Sala</label>
-                <select id="idSalaEquip" name="idSala">
-                    <option value="0">Armazém (sem sala)</option>
-                    <?php foreach ($salas as $s) { ?>
-                        <option value="<?= e($s['id']) ?>"><?= e($s['nome']) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-        </fieldset>
-        <button type="submit" class="botao">Adicionar equipamento</button>
-    </form>
 </section>

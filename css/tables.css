@@ -100,13 +100,6 @@
    Calendário de marcação de personal training
 ===================================== */
 
-/* Um botão por treinador */
-.escolher-treinador {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5em;
-}
-
 /* Setas para mudar de semana */
 .semanas {
     display: flex;

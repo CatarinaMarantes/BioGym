@@ -13,6 +13,52 @@ include __DIR__ . '/admin_separadores_tpl.php';
     <p><a href="admin_aulas.php?nova=1" class="botao">+ Nova aula</a></p>
 <?php } ?>
 
+<!-- Pesquisa de aulas: os filtros vão no URL (GET), como em admin_utilizadores.php -->
+<section class="formulario largo">
+    <h2>Procurar aulas</h2>
+    <form action="admin_aulas.php" method="get">
+        <fieldset class="campos">
+            <p>
+                <label for="modalidade">Modalidade</label>
+                <select id="modalidade" name="modalidade">
+                    <option value="">Todas</option>
+                    <?php foreach ($modalidades as $m) { ?>
+                        <option value="<?= e($m['id']) ?>"<?= $filtros['modalidade'] === (int) $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
+                    <?php } ?>
+                </select>
+            </p>
+            <p>
+                <label for="nivel">Nível</label>
+                <select id="nivel" name="nivel">
+                    <option value="">Todos</option>
+                    <?php foreach ($niveis as $n) { ?>
+                        <option value="<?= e($n) ?>"<?= $filtros['nivel'] === $n ? ' selected' : '' ?>><?= e(nomeNivel($n)) ?></option>
+                    <?php } ?>
+                </select>
+            </p>
+            <p>
+                <label for="data">Data</label>
+                <input type="date" id="data" name="data" value="<?= e($filtros['data']) ?>">
+            </p>
+            <p>
+                <label for="treinador">Treinador</label>
+                <select id="treinador" name="treinador">
+                    <option value="">Todos</option>
+                    <?php foreach ($treinadores as $t) { ?>
+                        <option value="<?= e($t['id']) ?>"<?= $filtros['treinador'] === (int) $t['id'] ? ' selected' : '' ?>><?= e($t['nome']) ?></option>
+                    <?php } ?>
+                </select>
+            </p>
+        </fieldset>
+        <div class="acoes">
+            <button type="submit" class="botao">Procurar</button>
+            <?php if ($temFiltros) { ?>
+                <a href="admin_aulas.php" class="botao-secundario">Limpar</a>
+            <?php } ?>
+        </div>
+    </form>
+</section>
+
 <?php
 // Duas tabelas iguais: primeiro as próximas aulas, depois as que já passaram
 $grupos = array('Próximas aulas' => $proximas, 'Aulas passadas' => $passadas);
@@ -20,7 +66,7 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
 <section class="bloco">
     <h2><?= e($tituloGrupo) ?></h2>
     <?php if (empty($aulas)) { ?>
-        <p class="vazio">Não há aulas.</p>
+        <p class="vazio"><?= $temFiltros ? 'Nenhuma aula corresponde à pesquisa.' : 'Não há aulas.' ?></p>
     <?php } else { ?>
         <div class="tabela-scroll">
             <table class="tabela">

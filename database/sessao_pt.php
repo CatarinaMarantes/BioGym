@@ -3,28 +3,42 @@
 require_once __DIR__ . '/utilizador.php';
 require_once __DIR__ . '/horario.php';
 
-function getSessoesMembro($db, $idMembro) {
-    $stmt = $db->prepare('
+function getSessoesMembro($db, $idMembro, $maisRecentesPrimeiro = false) {
+    $sql = '
         SELECT SessaoPT.id, SessaoPT.data, SessaoPT.horaInicio, SessaoPT.horaFim, SessaoPT.estado,
                SessaoPT.idTreinador, Utilizador.nome AS treinador
         FROM SessaoPT
         JOIN Utilizador ON SessaoPT.idTreinador = Utilizador.id
         WHERE SessaoPT.idMembro = ?
-        ORDER BY SessaoPT.data ASC, SessaoPT.horaInicio ASC
-    ');
+    ';
+    // Por omissão, da mais antiga para a mais recente; com $maisRecentesPrimeiro = true, ao contrário
+    // (é assim que se obtém o histórico com as mais recentes primeiro)
+    if ($maisRecentesPrimeiro) {
+        $sql .= ' ORDER BY SessaoPT.data DESC, SessaoPT.horaInicio DESC';
+    } else {
+        $sql .= ' ORDER BY SessaoPT.data ASC, SessaoPT.horaInicio ASC';
+    }
+    $stmt = $db->prepare($sql);
     $stmt->execute(array($idMembro));
     return $stmt->fetchAll();
 }
 
-function getSessoesTreinador($db, $idTreinador) {
-    $stmt = $db->prepare('
+function getSessoesTreinador($db, $idTreinador, $maisRecentesPrimeiro = false) {
+    $sql = '
         SELECT SessaoPT.id, SessaoPT.data, SessaoPT.horaInicio, SessaoPT.horaFim, SessaoPT.estado,
                 SessaoPT.idMembro, Utilizador.nome AS membro
         FROM SessaoPT
         JOIN Utilizador ON SessaoPT.idMembro = Utilizador.id
         WHERE SessaoPT.idTreinador = ?
-        ORDER BY SessaoPT.data ASC, SessaoPT.horaInicio ASC
-    ');
+    ';
+    // Por omissão, da mais antiga para a mais recente; com $maisRecentesPrimeiro = true, ao contrário
+    // (é assim que se obtém o histórico com as mais recentes primeiro)
+    if ($maisRecentesPrimeiro) {
+        $sql .= ' ORDER BY SessaoPT.data DESC, SessaoPT.horaInicio DESC';
+    } else {
+        $sql .= ' ORDER BY SessaoPT.data ASC, SessaoPT.horaInicio ASC';
+    }
+    $stmt = $db->prepare($sql);
     $stmt->execute(array($idTreinador));
     return $stmt->fetchAll();
 }
@@ -34,6 +48,9 @@ function getSessoesTreinador($db, $idTreinador) {
 function criarSessaoPT($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
     if (!treinadorExiste($db, $idTreinador)) return 'Treinador inválido.';
     if ((int) $idMembro === (int) $idTreinador) return 'Não pode marcar uma sessão consigo próprio.';
+    // Só com o treinador atribuído ao membro (Membro.idTreinador)
+    $pt = getTreinadorDoMembro($db, $idMembro);
+    if (!$pt || (int) $pt['id'] !== (int) $idTreinador) return 'Só pode marcar uma sessão com o seu treinador.';
     if (!dataHoraNoFuturo($data, $inicio)) return 'A sessão tem de ser marcada para o futuro.';
     if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
     if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra aula ou sessão nesse horário.';

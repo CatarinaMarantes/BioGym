@@ -10,7 +10,7 @@ $destino = 'admin_modalidades.php';
 $nome = post('nome');
 
 // Se o nome vier vazio, guarda logo a mensagem de erro na sessão e redireciona 
-if ($nome === '') terminar('O nome da modalidade é obrigatório.', '', $destino);
+if ($nome === '') terminar('O nome da modalidade é obrigatório.', '', 'admin_modalidades.php?nova=1');
 
 try {
     $db = getDatabaseConnection();
@@ -20,4 +20,5 @@ try {
     $erro = 'Não foi possível criar a modalidade.';
 }
 // Guarda a mensagem de sucesso ou erro na sessão e redireciona para admin_modalidades.php.
-terminar($erro, 'Modalidade criada.', $destino);
+// Se houver erro, volta a abrir o formulário de nova modalidade.
+terminar($erro, 'Modalidade criada.', $erro === null ? $destino : 'admin_modalidades.php?nova=1');

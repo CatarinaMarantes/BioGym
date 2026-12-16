@@ -1,36 +1,32 @@
 -- =====================================================================
--- Dados de Teste (Seed Data)
+-- Dados de Teste
 -- =====================================================================
 -- Palavra-passe de teste para todos os utilizadores: password123
---
--- As datas de aulas, inscrições, sessões e avaliações são relativas ao dia
--- em que a base de dados é criada (init.php): há sempre aulas já decorridas
--- (para testar avaliações) e aulas futuras até quatro semanas depois.
 
 -- Utilizadores
-INSERT INTO Utilizador (id, nome, email, telemovel, passwordHash, fotografia, dataRegisto, ativo) VALUES
-(1, 'Rui Almeida', 'admin@biogym.pt', '912345678', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-01', 1),
-(2, 'Carlos Silva', 'carlos.silva@biogym.pt', '923456789', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-05', 1),
-(3, 'Ana Rocha', 'ana.rocha@biogym.pt', '934567890', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-06', 1),
-(4, 'João Mendes', 'joao.mendes@gmail.com', '965432109', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-10', 1),
-(5, 'Maria Santos', 'maria.santos@gmail.com', '987654321', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-01-12', 1),
-(6, 'Pedro Costa', 'pedro.costa@biogym.pt', '926112233', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-02-02', 1),
-(7, 'Sofia Ferreira', 'sofia.ferreira@biogym.pt', '936223344', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-02-10', 1),
-(8, 'Tiago Lopes', 'tiago.lopes@biogym.pt', '916334455', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-03-01', 1),
-(9, 'Beatriz Nunes', 'beatriz.nunes@biogym.pt', '927445566', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-10-20', 1),
-(10, 'Rita Oliveira', 'rita.oliveira@gmail.com', '961556677', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-03-15', 1),
-(11, 'Miguel Antunes', 'miguel.antunes@gmail.com', '962667788', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-04-02', 1),
-(12, 'Catarina Sousa', 'catarina.sousa@gmail.com', '913778899', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-04-18', 1),
-(13, 'Diogo Martins', 'diogo.martins@hotmail.com', '914889900', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-05-05', 1),
-(14, 'Leonor Pereira', 'leonor.pereira@gmail.com', '935990011', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-05-20', 1),
-(15, 'Bruno Ribeiro', 'bruno.ribeiro@sapo.pt', '916001122', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-06-01', 1),
-(16, 'Joana Teixeira', 'joana.teixeira@gmail.com', '937112233', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-06-14', 1),
-(17, 'André Fernandes', 'andre.fernandes@gmail.com', '918223344', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-06-30', 0),
-(18, 'Mariana Lopes', 'mariana.lopes@gmail.com', '919334455', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-07-12', 1),
-(19, 'Ricardo Neves', 'ricardo.neves@outlook.pt', '965445566', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-08-03', 1),
-(20, 'Patrícia Gomes', 'patricia.gomes@gmail.com', '966556677', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-08-25', 1),
-(21, 'Hugo Correia', 'hugo.correia@gmail.com', '967667788', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-09-09', 1),
-(22, 'Sara Moreira', 'sara.moreira@gmail.com', '968778899', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', NULL, '2026-10-01', 1);
+INSERT INTO Utilizador (id, nome, email, telemovel, passwordHash, dataRegisto, ativo) VALUES
+(1, 'Rui Almeida', 'admin@biogym.pt', '912345678', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-01-01', 1),
+(2, 'Carlos Silva', 'carlos.silva@biogym.pt', '923456789', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-01-05', 1),
+(3, 'Ana Rocha', 'ana.rocha@biogym.pt', '934567890', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-01-06', 1),
+(4, 'João Mendes', 'joao.mendes@gmail.com', '965432109', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-01-10', 1),
+(5, 'Maria Santos', 'maria.santos@gmail.com', '987654321', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-01-12', 1),
+(6, 'Pedro Costa', 'pedro.costa@biogym.pt', '926112233', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-02-02', 1),
+(7, 'Sofia Ferreira', 'sofia.ferreira@biogym.pt', '936223344', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-02-10', 1),
+(8, 'Tiago Lopes', 'tiago.lopes@biogym.pt', '916334455', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-03-01', 1),
+(9, 'Beatriz Nunes', 'beatriz.nunes@biogym.pt', '927445566', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-10-20', 1),
+(10, 'Rita Oliveira', 'rita.oliveira@gmail.com', '961556677', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-03-15', 1),
+(11, 'Miguel Antunes', 'miguel.antunes@gmail.com', '962667788', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-04-02', 1),
+(12, 'Catarina Sousa', 'catarina.sousa@gmail.com', '913778899', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-04-18', 1),
+(13, 'Diogo Martins', 'diogo.martins@hotmail.com', '914889900', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-05-05', 1),
+(14, 'Leonor Pereira', 'leonor.pereira@gmail.com', '935990011', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-05-20', 1),
+(15, 'Bruno Ribeiro', 'bruno.ribeiro@sapo.pt', '916001122', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-06-01', 1),
+(16, 'Joana Teixeira', 'joana.teixeira@gmail.com', '937112233', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-06-14', 1),
+(17, 'André Fernandes', 'andre.fernandes@gmail.com', '918223344', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-06-30', 0),
+(18, 'Mariana Lopes', 'mariana.lopes@gmail.com', '919334455', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-07-12', 1),
+(19, 'Ricardo Neves', 'ricardo.neves@outlook.pt', '965445566', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-08-03', 1),
+(20, 'Patrícia Gomes', 'patricia.gomes@gmail.com', '966556677', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-08-25', 1),
+(21, 'Hugo Correia', 'hugo.correia@gmail.com', '967667788', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-09-09', 1),
+(22, 'Sara Moreira', 'sara.moreira@gmail.com', '968778899', '$2y$10$klWSoqUNUOk.KojlN7NXiezoIMHDHD4zV7tcK6EEnmyTy.cEXNAqG', '2026-10-01', 1);
 
 -- Atribuição de Papéis (um utilizador pode ter vários)
 INSERT INTO Administrador (idUtilizador) VALUES (1);
@@ -41,23 +37,26 @@ INSERT INTO Treinador (idUtilizador, biografia) VALUES
 (7, 'Instrutora de Pilates e Zumba. Aulas cheias de energia.'),
 (8, 'Especialista em treino cardiovascular, Spinning e HIIT.'),
 (9, 'Professora de Yoga recém-chegada ao BioGym.');
-INSERT INTO Membro (idUtilizador, dataNascimento) VALUES
-(3, '1995-03-08'),
-(4, '1998-04-15'),
-(5, '2001-09-22'),
-(10, '1993-07-30'),
-(11, '1979-12-05'),
-(12, '2000-02-14'),
-(13, '1988-10-09'),
-(14, '1997-05-27'),
-(15, '1985-01-19'),
-(16, '2002-08-11'),
-(17, '1991-11-23'),
-(18, '1994-06-02'),
-(19, '1983-09-17'),
-(20, '1976-04-04'),
-(21, '1999-03-21'),
-(22, '2004-12-12');
+-- Cada membro tem o seu treinador (PT): na aplicação é sorteado no registo; aqui fica fixo
+-- para os dados de teste serem sempre os mesmos. Todas as sessões de PT e avaliações físicas
+-- de um membro são com o treinador dele. A Ana Rocha (3) é treinadora e membro: o PT dela é outro (Carlos).
+INSERT INTO Membro (idUtilizador, dataNascimento, idTreinador) VALUES
+(3, '1995-03-08', 2),
+(4, '1998-04-15', 2),
+(5, '2001-09-22', 8),
+(10, '1993-07-30', 7),
+(11, '1979-12-05', 2),
+(12, '2000-02-14', 3),
+(13, '1988-10-09', 6),
+(14, '1997-05-27', 3),
+(15, '1985-01-19', 8),
+(16, '2002-08-11', 7),
+(17, '1991-11-23', 6),
+(18, '1994-06-02', 8),
+(19, '1983-09-17', 3),
+(20, '1976-04-04', 9),
+(21, '1999-03-21', 6),
+(22, '2004-12-12', 9);
 
 -- Modalidades (Jump ainda não tem aulas nem treinadores)
 INSERT INTO Modalidade (id, nome, descricao) VALUES
@@ -80,7 +79,7 @@ INSERT INTO Sala (id, nome, capacidade) VALUES
 (5, 'Box de Treino Funcional', 18),
 (6, 'Sala de Combate', 12);
 
--- Equipamentos (o último está em armazém, sem sala)
+-- Equipamentos (todos estão numa sala)
 INSERT INTO Equipamento (id, nome, estado, idSala) VALUES
 (1, 'Leg Press 45º', 'EM_MANUTENCAO', 1),
 (2, 'Leg Extension', 'DISPONIVEL', 1),
@@ -97,7 +96,27 @@ INSERT INTO Equipamento (id, nome, estado, idSala) VALUES
 (13, 'Sistema de Som Principal', 'DISPONIVEL', 4),
 (14, 'Trenó de Carga (Prowler)', 'DISPONIVEL', 5),
 (15, 'Rack Olímpica de Agachamento', 'DISPONIVEL', 5),
-(16, 'Saco de Boxe Pesado 180 cm', 'DISPONIVEL', NULL);
+(16, 'Saco de Boxe Pesado 180 cm', 'DISPONIVEL', 6),
+(17, 'Bicicleta de Cycling 01', 'DISPONIVEL', 3),
+(18, 'Bicicleta de Cycling 02', 'DISPONIVEL', 3),
+(19, 'Bicicleta de Cycling 03', 'DISPONIVEL', 3),
+(20, 'Bicicleta de Cycling 04', 'DISPONIVEL', 3),
+(21, 'Bicicleta de Cycling 05', 'DISPONIVEL', 3),
+(22, 'Bicicleta de Cycling 06', 'DISPONIVEL', 3),
+(23, 'Bicicleta de Cycling 07', 'EM_MANUTENCAO', 3),
+(24, 'Bicicleta de Cycling 08', 'DISPONIVEL', 3),
+(25, 'Bicicleta de Cycling 09', 'DISPONIVEL', 3),
+(26, 'Bicicleta de Cycling 10', 'DISPONIVEL', 3),
+(27, 'Bicicleta de Cycling 11', 'DISPONIVEL', 3),
+(28, 'Bicicleta de Cycling 12', 'DISPONIVEL', 3),
+(29, 'Bicicleta de Cycling 13', 'DISPONIVEL', 3),
+(30, 'Bicicleta de Cycling 14', 'DISPONIVEL', 3),
+(31, 'Bicicleta de Cycling 15', 'DISPONIVEL', 3),
+(32, 'Bicicleta de Cycling 16', 'DISPONIVEL', 3),
+(33, 'Bicicleta de Cycling 17', 'DISPONIVEL', 3),
+(34, 'Bicicleta de Cycling 18', 'DISPONIVEL', 3),
+(35, 'Bicicleta de Cycling 19', 'DISPONIVEL', 3),
+(36, 'Bicicleta de Cycling 20', 'DISPONIVEL', 3);
 
 
 -- Certificações (as que têm validada = 0 aguardam validação do administrador)
@@ -313,9 +332,9 @@ INSERT INTO AvaliacaoFisica (id, data, horaInicio, horaFim, estado, peso, altura
 (18, date('now', '-30 days'), '14:00', '15:00', 'REALIZADA', 68.7, 1.72, NULL, NULL, NULL, NULL, NULL, 18, 8, 6),
 -- Marcações ainda sem medições: a 19 já aconteceu e está por registar (testar como treinadora Ana Rocha)
 (19, date('now', '-2 days'), '15:00', '16:00', 'CONFIRMADA', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 12, 3, NULL),
-(20, date('now', '+4 days'), '09:00', '10:00', 'CONFIRMADA', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 5,  3, NULL),
+(20, date('now', '+4 days'), '09:00', '10:00', 'CONFIRMADA', NULL, NULL, NULL, NULL, NULL, NULL, NULL, 5,  8, NULL),
 (21, date('now', '+5 days'), '15:00', '16:00', 'PENDENTE',   NULL, NULL, NULL, NULL, NULL, NULL, NULL, 4,  2, NULL),
-(22, date('now', '+8 days'), '11:00', '12:00', 'PENDENTE',   NULL, NULL, NULL, NULL, NULL, NULL, NULL, 10, 3, NULL);
+(22, date('now', '+8 days'), '11:00', '12:00', 'PENDENTE',   NULL, NULL, NULL, NULL, NULL, NULL, NULL, 10, 7, NULL);
 
 -- Sessões de Personal Training (PT)
 INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, idMembro, idTreinador) VALUES
@@ -326,10 +345,10 @@ INSERT INTO SessaoPT (id, data, horaInicio, horaFim, estado, idMembro, idTreinad
 (5,  date('now', '-4 days'),  '12:00', '13:00', 'CANCELADA',  15, 8),
 (6,  date('now', '-1 days'),  '10:00', '11:00', 'CONFIRMADA', 16, 7),
 (7,  date('now', '+2 days'),  '11:00', '12:00', 'CONFIRMADA', 4,  2),
-(8,  date('now', '+3 days'),  '17:00', '18:00', 'PENDENTE',   5,  3),
+(8,  date('now', '+3 days'),  '17:00', '18:00', 'PENDENTE',   5,  8),
 (9,  date('now', '+5 days'),  '18:00', '19:00', 'CONFIRMADA', 13, 6),
-(10, date('now', '+6 days'),  '12:00', '13:00', 'PENDENTE',   10, 8),
-(11, date('now', '+7 days'),  '10:00', '11:00', 'PENDENTE',   12, 7),
+(10, date('now', '+6 days'),  '12:00', '13:00', 'PENDENTE',   10, 7),
+(11, date('now', '+7 days'),  '10:00', '11:00', 'PENDENTE',   12, 3),
 (12, date('now', '+9 days'),  '12:00', '13:00', 'CONFIRMADA', 11, 2),
 (13, date('now', '+10 days'), '17:00', '18:00', 'PENDENTE',   19, 3),
 (14, date('now', '+12 days'), '19:00', '20:00', 'CANCELADA',  21, 6);

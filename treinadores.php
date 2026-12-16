@@ -7,6 +7,7 @@ require_once __DIR__ . '/database/connection.php';
 require_once __DIR__ . '/database/utilizador.php';
 require_once __DIR__ . '/database/aula.php';
 require_once __DIR__ . '/database/modalidade.php';
+require_once __DIR__ . '/database/certificacao.php';
 require_once __DIR__ . '/templates/common.php';
 
 // Pesquisa e filtros escolhidos (no URL); os valores inválidos são ignorados
@@ -28,6 +29,8 @@ try {
     // Acrescenta a cada treinador os 2 comentários mais recentes
     foreach ($treinadores as $i => $t) {
         $treinadores[$i]['comentarios'] = getComentariosTreinador($db, $t['id'], 2);
+        // e as certificações validadas (as por validar não aparecem ao público)
+        $treinadores[$i]['certificacoes'] = getCertificacoesValidadasTreinador($db, $t['id']);
     }
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar os treinadores.';

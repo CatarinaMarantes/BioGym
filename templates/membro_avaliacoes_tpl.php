@@ -1,25 +1,18 @@
 <?php
 $titulo = 'Avaliações físicas';
-$descricao = 'Marca uma avaliação com um treinador e consulta as medições registadas ao longo do tempo.';
+$descricao = 'Marca uma avaliação com o teu treinador e consulta as medições registadas ao longo do tempo.';
 include __DIR__ . '/membro_separadores_tpl.php';
 ?>
 
 <section class="formulario largo">
     <h2>Marcar avaliação</h2>
-    <?php if (empty($treinadores)) { ?>
-        <p>Não existem treinadores disponíveis.</p>
+    <?php if (!$treinador) { ?>
+        <p>Ainda não tens um treinador atribuído, porque de momento não há treinadores disponíveis.</p>
     <?php } else { ?>
-        <!-- 1.º passo: escolher o treinador (uma ligação para cada um) -->
-        <p>Escolhe o treinador:</p>
-        <div class="escolher-treinador">
-            <?php foreach ($treinadores as $t) {
-                // O treinador escolhido fica com o botão verde
-                $classe = $t['id'] == $idTreinador ? 'botao' : 'botao-secundario'; ?>
-                <a class="<?= $classe ?>" href="membro_avaliacoes.php?treinador=<?= e($t['id']) ?>"><?= e($t['nome']) ?></a>
-            <?php } ?>
-        </div>
+        <!-- O treinador é sempre o do membro (Membro.idTreinador), sorteado quando se registou -->
+        <p>O teu treinador: <strong><?= e($treinador['nome']) ?></strong></p>
 
-        <!-- 2.º passo: escolher um bloco livre no calendário (o mesmo do personal training) -->
+        <!-- Escolher um bloco livre no calendário do teu treinador (o mesmo do personal training) -->
         <?php if ($mostrarCalendario) {
             $urlCalendario = 'membro_avaliacoes.php';
             $acaoMarcar = 'actions/action_marcar_avaliacao.php';
@@ -65,7 +58,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
 <section class="bloco">
     <h2>Medições registadas</h2>
     <?php if (empty($avaliacoes)) { ?>
-        <p class="vazio">Ainda não tens avaliações físicas registadas. Marca uma avaliação com um dos nossos treinadores.</p>
+        <p class="vazio">Ainda não tens avaliações físicas registadas. Marca uma avaliação com o teu treinador.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
             <table class="tabela">

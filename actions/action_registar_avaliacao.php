@@ -21,12 +21,18 @@ if ($idPlano === 0) $erros[] = 'Escolha um plano de treino.';
 if ($peso === null || $peso < 20 || $peso > 400) $erros[] = 'Peso inválido (em kg, entre 20 e 400).';
 if ($altura === null || $altura < 0.5 || $altura > 2.5) $erros[] = 'Altura inválida (em metros, por exemplo 1.78).';
 
-// Medições opcionais (vazio = não medida); lerMedicao acrescenta um erro a $erros se forem inválidas
-$gordura = lerMedicao('gordura', 'Percentagem de gordura', 100, $erros);
-$cintura = lerMedicao('cintura', 'Perímetro da cintura', 300, $erros);
-$peito   = lerMedicao('peito', 'Perímetro do peito', 300, $erros);
-$braco   = lerMedicao('braco', 'Perímetro do braço', 100, $erros);
-$coxa    = lerMedicao('coxa', 'Perímetro da coxa', 200, $erros);
+// Medições opcionais: null = não medida, false = valor inválido (ver lerMedicao em utils/session.php)
+$gordura = lerMedicao('gordura', 100);
+$cintura = lerMedicao('cintura', 300);
+$peito   = lerMedicao('peito', 300);
+$braco   = lerMedicao('braco', 100);
+$coxa    = lerMedicao('coxa', 200);
+if ($gordura === false) $erros[] = 'Percentagem de gordura inválida.';
+if ($cintura === false) $erros[] = 'Perímetro da cintura inválido.';
+if ($peito === false)   $erros[] = 'Perímetro do peito inválido.';
+if ($braco === false)   $erros[] = 'Perímetro do braço inválido.';
+if ($coxa === false)    $erros[] = 'Perímetro da coxa inválido.';
+
 terminarSeErros($erros, $destino);
 
 try {

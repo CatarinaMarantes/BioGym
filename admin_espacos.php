@@ -16,17 +16,23 @@ requerPapel('ADMIN');
 //  de navegação.
 $separador = 'admin_espacos.php';
 
+// Filtros da lista de equipamentos (no URL), como nas outras pesquisas do site;
+// os valores inválidos são ignorados
+$estadosEquipamento = array('DISPONIVEL' => 'Disponível', 'EM_MANUTENCAO' => 'Em manutenção');
+$filtroEstado = get('estado');
+if (!isset($estadosEquipamento[$filtroEstado])) $filtroEstado = '';
+$filtroSala = getInt('sala');
+$temFiltros = $filtroEstado !== '' || $filtroSala > 0;
+
 // Inicializa a variável de erro; se ficar a null, 
 // a página carrega o template normal.
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
     $salas = getSalas($db);
-    $equipamentos = getEquipamentos($db);
+    $equipamentos = getEquipamentos($db, $filtroEstado, $filtroSala);
 
-// Mapeia os estados internos dos equipamentos (na BD) para texto 
-// legível no formulário/listagem.
-    $estadosEquipamento = array('DISPONIVEL' => 'Disponível', 'EM_MANUTENCAO' => 'Em manutenção');
+    // $estadosEquipamento (estados da BD -> texto legível) está definido em cima, junto aos filtros
 
     // ?editar_sala=ID mostra o formulário já preenchido com essa sala
     $editarSala = null;
@@ -41,6 +47,11 @@ try {
     if (getInt('editar_equipamento') > 0) {
         $editarEquipamento = getEquipamento($db, getInt('editar_equipamento'));
     }
+
+    // ?nova_sala=1 e ?novo_equipamento=1 abrem o formulário de criação
+    // (como o botão «+ Nova aula» em admin_aulas.php)
+    $novaSala = getInt('nova_sala') === 1;
+    $novoEquipamento = getInt('novo_equipamento') === 1;
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as salas e os equipamentos.';
 }

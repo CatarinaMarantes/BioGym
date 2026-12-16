@@ -48,11 +48,11 @@
 <!-- Contador de resultados com concordância singular/plural -->
     <p class="resultados"><?= count($treinadores) ?> <?= count($treinadores) === 1 ? 'treinador' : 'treinadores' ?></p>
 <!-- Grelha de cartões de perfil dos treinadores -->
-    <section class="grelha-aulas">
+    <ul class="grelha-aulas">
         <?php foreach ($treinadores as $t) { ?>
-            <article class="cartao-aula perfil-treinador">
+            <li><article class="cartao-aula perfil-treinador">
                 <header>
-                    <?php drawAvatar($t['id'], $t['temFoto'], $t['nome']); ?>
+                    <?php drawAvatar($t['id'], $t['nome']); ?>
                     <h2><?= e($t['nome']) ?></h2>
                 </header>
 
@@ -78,6 +78,18 @@
                     </li>
                 </ul>
 
+                <!-- Certificações validadas: uma lista (ul), com o nome da certificação e, à frente, a entidade e a modalidade -->
+                <?php if (!empty($t['certificacoes'])) { ?>
+                    <section class="comentarios certificacoes">
+                        <h3>Certificações</h3>
+                        <ul>
+                            <?php foreach ($t['certificacoes'] as $c) { ?>
+                                <li><?= e($c['nome']) ?> <span>· <?= e($c['entidadeEmissora']) ?> · <?= e($c['modalidade']) ?></span></li>
+                            <?php } ?>
+                        </ul>
+                    </section>
+                <?php } ?>
+
                 <?php if (!empty($t['comentarios'])) { ?>
                     <section class="comentarios">
                         <h3>Comentários recentes</h3>
@@ -95,8 +107,8 @@
                 <footer>
                     <a href="aulas.php?treinador=<?= e($t['id']) ?>&amp;origem=treinadores" class="botao-secundario">Ver as aulas de <?= e(explode(' ', $t['nome'])[0]) ?></a>
                 </footer>
-            </article>
+            </article></li>
         <?php } ?>
-    </section>
+    </ul>
 
 <?php } ?>

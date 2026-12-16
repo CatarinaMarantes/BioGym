@@ -6,10 +6,23 @@
    treinadores.php)
 ===================================== */
 
+/* A grelha é uma lista (ul) de cartões: tira-se a marca e o recuo da lista */
 .grelha-aulas {
     display: grid;
     grid-template-columns: 1fr 1fr 1fr;
     gap: 22px;
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Cada li da grelha estica o seu cartão, para os cartões da mesma linha terem a mesma altura */
+.grelha-aulas > li {
+    display: flex;
+}
+
+.grelha-aulas > li > article {
+    flex-grow: 1;
 }
 
 .cartao-aula {
@@ -129,7 +142,7 @@
     margin: 0;
 }
 
-.cartao-aula .lista-inscritos .botao-secundario {
+.lista-inscritos .botao-secundario {
     width: auto;
     padding: 3px 10px;
     font-size: 12px;
@@ -173,5 +186,22 @@
 
 .comentarios blockquote footer {
     font-size: 12px;
+    color: var(--cor-texto-suave);
+}
+
+/* Certificações na página dos treinadores: lista compacta, uma por linha, sem bolinhas */
+.certificacoes ul {
+    margin: 0;
+    padding-left: 12px;
+    border-left: 3px solid var(--cor-destaque);
+    list-style-type: none;
+    font-size: 13px;
+}
+
+.certificacoes li {
+    margin: 0 0 4px;
+}
+
+.certificacoes li span {
     color: var(--cor-texto-suave);
 }

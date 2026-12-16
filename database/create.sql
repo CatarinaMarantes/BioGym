@@ -17,8 +17,8 @@ DROP TABLE IF EXISTS Equipamento;
 DROP TABLE IF EXISTS Sala;
 DROP TABLE IF EXISTS Modalidade;
 DROP TABLE IF EXISTS Administrador;
-DROP TABLE IF EXISTS Treinador;
 DROP TABLE IF EXISTS Membro;
+DROP TABLE IF EXISTS Treinador;
 DROP TABLE IF EXISTS Utilizador;
 
 
@@ -28,7 +28,6 @@ CREATE TABLE Utilizador (
     email TEXT NOT NULL UNIQUE,
     telemovel TEXT NOT NULL,
     passwordHash TEXT NOT NULL,
-    fotografia BLOB,
     dataRegisto TEXT NOT NULL,
     ativo INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0, 1))
 );
@@ -36,7 +35,12 @@ CREATE TABLE Utilizador (
 CREATE TABLE Membro (
     idUtilizador INTEGER PRIMARY KEY,
     dataNascimento TEXT NOT NULL,
-    FOREIGN KEY (idUtilizador) REFERENCES Utilizador(id)
+    -- Treinador (PT) do membro, sorteado entre os treinadores ativos quando o membro é criado.
+    -- As sessões de PT e as avaliações físicas do membro são sempre com este treinador.
+    -- Fica a NULL se não houver nenhum treinador disponível (é sorteado mais tarde, ver garantirTreinador()).
+    idTreinador INTEGER,
+    FOREIGN KEY (idUtilizador) REFERENCES Utilizador(id),
+    FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador)
 );
 
 CREATE TABLE Treinador (
@@ -66,8 +70,8 @@ CREATE TABLE Equipamento (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL,
     estado TEXT NOT NULL CHECK (estado IN ('DISPONIVEL', 'EM_MANUTENCAO')),
-    -- idSala a NULL significa que o equipamento está em armazém (mostrado em equipamentos.php)
-    idSala INTEGER,
+    -- Todo o equipamento está numa das salas do ginásio
+    idSala INTEGER NOT NULL,
     FOREIGN KEY (idSala) REFERENCES Sala(id)
 );
 

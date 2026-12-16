@@ -12,11 +12,11 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php if (empty($lista)) { ?>
         <p class="vazio">Não há aulas nesta secção.</p>
     <?php } else { ?>
-        <section class="grelha-aulas">
+        <ul class="grelha-aulas">
             <?php foreach ($lista as $aula) {
                 // Vai buscar a lista de inscritos desta aula ao mapa pré-carregado no controlador
                 $inscritos = $inscritosPorAula[$aula['id']]; ?>
-                <article class="cartao-aula" id="aula-<?= e($aula['id']) ?>">
+                <li><article class="cartao-aula" id="aula-<?= e($aula['id']) ?>">
                     <header>
                         <h3><?= e($aula['modalidade']) ?></h3>
                         <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
@@ -67,7 +67,16 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                 </form>
                                 <p><a href="treinador_aulas.php#aula-<?= e($aula['id']) ?>">Cancelar</a></p>
                             <?php } else { ?>
-                                <a href="treinador_aulas.php?editar=<?= e($aula['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Editar</a>
+                                <div class="acoes">
+                                    <a href="treinador_aulas.php?editar=<?= e($aula['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Editar</a>
+                                    <!-- Cancelar a aula: só com pelo menos 1 dia de antecedência (a action volta a verificar) -->
+                                    <?php if (faltaUmDiaParaAula($aula)) {
+                                        drawFormAcao('actions/action_treinador_cancelar_aula.php', array('idAula' => $aula['id']), 'Cancelar aula', 'botao-perigo');
+                                    } ?>
+                                </div>
+                                <?php if (!faltaUmDiaParaAula($aula)) { ?>
+                                    <p class="nota-tabela">Falta menos de 1 dia para esta aula: já não a podes cancelar.</p>
+                                <?php } ?>
                             <?php } ?>
                         <?php } ?>
                         <!-- 2) LISTA DE INSCRITOS E REGISTO DE PRESENÇAS -->
@@ -109,9 +118,9 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                             </ul>
                         <?php } ?>
                     </footer>
-                </article>
+                </article></li>
             <?php } ?>
-        </section>
+        </ul>
     <?php } ?>
 </section>
 <?php } ?>

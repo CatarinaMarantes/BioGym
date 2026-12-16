@@ -44,7 +44,7 @@ function drawHeader() { ?>
                 <!-- Fotografia (ou iniciais) em vez do nome; leva ao perfil -->
                 <a href="perfil.php" class="perfil-cabecalho" title="O meu perfil">
                     <?php // mostra a foto da pessoa ou as iniciais, com os dados da sessão
-                    drawAvatar($_SESSION['id'], $_SESSION['temFoto'], $_SESSION['nome']); ?>
+                    drawAvatar($_SESSION['id'], $_SESSION['nome']); ?>
                 </a>
                 <!-- Logout: formulário por POST, protegido com o token CSRF -->
                 <form action="actions/action_logout.php" method="post">
@@ -179,10 +179,50 @@ function iniciais($nome) {
     return $iniciais;
 }
 
-// Fotografia de perfil, ou as iniciais do nome se o utilizador não tiver fotografia
-function drawAvatar($idUtilizador, $temFoto, $nome) {
-    if ($temFoto) { ?>
-<img class="avatar" src="foto.php?id=<?= e($idUtilizador) ?>" alt="Fotografia de <?= e($nome) ?>" width="72" height="72">
+// Formulário de pesquisa de equipamentos por estado e por sala (no URL, GET).
+// É o mesmo na página pública (equipamentos.php) e na do admin (admin_espacos.php):
+// $pagina é a página para onde o formulário envia os filtros.
+// Leva a âncora #equipamentos para, depois de procurar, a página abrir já neste sítio.
+function drawFiltroEquipamentos($pagina, $salas, $estados, $filtroEstado, $filtroSala) {
+    $temFiltros = $filtroEstado !== '' || $filtroSala > 0; ?>
+<section class="formulario largo" id="equipamentos">
+    <h2>Procurar equipamentos</h2>
+    <form action="<?= e($pagina) ?>#equipamentos" method="get">
+        <fieldset class="campos">
+            <p>
+                <label for="filtroEstado">Estado</label>
+                <select id="filtroEstado" name="estado">
+                    <option value="">Todos</option>
+                    <?php foreach ($estados as $valor => $texto) { ?>
+                        <option value="<?= e($valor) ?>"<?= $filtroEstado === $valor ? ' selected' : '' ?>><?= e($texto) ?></option>
+                    <?php } ?>
+                </select>
+            </p>
+            <p>
+                <label for="filtroSala">Sala</label>
+                <select id="filtroSala" name="sala">
+                    <option value="">Todas</option>
+                    <?php foreach ($salas as $sl) { ?>
+                        <option value="<?= e($sl['id']) ?>"<?= $filtroSala === (int) $sl['id'] ? ' selected' : '' ?>><?= e($sl['nome']) ?></option>
+                    <?php } ?>
+                </select>
+            </p>
+        </fieldset>
+        <div class="acoes">
+            <button type="submit" class="botao">Procurar</button>
+            <!-- «Limpar» só aparece quando há algum filtro escolhido -->
+            <?php if ($temFiltros) { ?>
+                <a href="<?= e($pagina) ?>#equipamentos" class="botao-secundario">Limpar</a>
+            <?php } ?>
+        </div>
+    </form>
+</section>
+<?php }
+
+// Fotografia de perfil (images/utilizadores/ID.jpg), ou as iniciais do nome se o utilizador não tiver fotografia
+function drawAvatar($idUtilizador, $nome) {
+    if (temFotografia($idUtilizador)) { ?>
+<img class="avatar" src="<?= e(caminhoFotografia($idUtilizador)) ?>" alt="Fotografia de <?= e($nome) ?>" width="72" height="72">
 <?php } else { ?>
 <span class="avatar"><?= e(iniciais($nome)) ?></span>
 <?php }

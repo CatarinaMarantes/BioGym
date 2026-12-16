@@ -6,12 +6,11 @@ require_once __DIR__ . '/../database/avaliacao.php';
 
 iniciarAction('MEMBRO'); // só por POST, com token CSRF e papel de membro
 
-$idTreinador = postInt('idTreinador');
 $data        = post('data');
 $inicio      = post('horaInicio');
 
-// Volta ao calendário do mesmo treinador e da mesma semana
-$destino = 'membro_avaliacoes.php?treinador=' . $idTreinador . '&semana=' . postInt('semana');
+// Volta ao calendário da mesma semana
+$destino = 'membro_avaliacoes.php?semana=' . postInt('semana');
 
 // O calendário só mostra horas certas, das 8h às 20h, mas o pedido pode ser alterado
 $erros = array();
@@ -25,11 +24,12 @@ $fim = ($horaFim < 10 ? '0' : '') . $horaFim . ':00';
 
 try {
     $db = getDatabaseConnection();
-    $treinador = getUtilizadorPorId($db, $idTreinador);
-    if (!$treinador || !$treinador['ativo']) {
-        $erro = 'Esse treinador não está disponível.';
+    // A marcação é sempre com o treinador do membro (o pedido não escolhe o treinador)
+    $treinador = getTreinadorDoMembro($db, $_SESSION['id']);
+    if (!$treinador) {
+        $erro = 'Ainda não tens um treinador atribuído.';
     } else {
-        $erro = marcarAvaliacao($db, $_SESSION['id'], $idTreinador, $data, $inicio, $fim);
+        $erro = marcarAvaliacao($db, $_SESSION['id'], $treinador['id'], $data, $inicio, $fim);
     }
 } catch (PDOException $e) {
     $erro = 'Não foi possível marcar a avaliação.';

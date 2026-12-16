@@ -8,11 +8,12 @@ require_once __DIR__ . '/../database/sessao_pt.php';
 iniciarAction('MEMBRO'); // só por POST, com token CSRF e papel de membro
 //lê o que o botão enviou
 $idTreinador = postInt('idTreinador');
+
 $data        = post('data');
 $inicio      = post('horaInicio');
 
-// Volta ao calendário do mesmo treinador e da mesma semana
-$destino = 'membro_pt.php?treinador=' . $idTreinador . '&semana=' . postInt('semana');
+// Volta ao calendário da mesma semana
+$destino = 'membro_pt.php?semana=' . postInt('semana');
 
 // O calendário só mostra horas certas, das 8h às 20h, mas o pedido pode ser alterado
 // volta a validar os dados, para não gravar nada inválido na base de dados
@@ -29,11 +30,12 @@ $fim = ($horaFim < 10 ? '0' : '') . $horaFim . ':00';
 // grava na base de dados
 try {
     $db = getDatabaseConnection();
-    $treinador = getUtilizadorPorId($db, $idTreinador);
-    if (!$treinador || !$treinador['ativo']) {
-        $erro = 'Esse treinador não está disponível.';
+    // A marcação é sempre com o treinador do membro (o pedido não escolhe o treinador)
+    $treinador = getTreinadorDoMembro($db, $_SESSION['id']);
+    if (!$treinador) {
+        $erro = 'Ainda não tens um treinador atribuído.';
     } else {
-        $erro = criarSessaoPT($db, $_SESSION['id'], $idTreinador, $data, $inicio, $fim);
+        $erro = criarSessaoPT($db, $_SESSION['id'], $treinador['id'], $data, $inicio, $fim);
     }
 } catch (PDOException $e) {
     $erro = 'Não foi possível marcar a sessão.';

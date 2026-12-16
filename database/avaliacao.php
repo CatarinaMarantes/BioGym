@@ -40,15 +40,22 @@ function getAvaliacoesRegistadasPor($db, $idTreinador) {
 }
 
 // Todas as marcações de um membro (pendentes, confirmadas, canceladas e realizadas)
-function getMarcacoesMembro($db, $idMembro) {
-    $stmt = $db->prepare("
+function getMarcacoesMembro($db, $idMembro, $maisRecentesPrimeiro = false) {
+    $sql = "
         SELECT AvaliacaoFisica.id, AvaliacaoFisica.data, AvaliacaoFisica.horaInicio, AvaliacaoFisica.horaFim,
                AvaliacaoFisica.estado, AvaliacaoFisica.idTreinador, Utilizador.nome AS treinador
         FROM AvaliacaoFisica
         JOIN Utilizador ON AvaliacaoFisica.idTreinador = Utilizador.id
         WHERE AvaliacaoFisica.idMembro = ?
-        ORDER BY AvaliacaoFisica.data ASC, AvaliacaoFisica.horaInicio ASC
-    ");
+    ";
+    // Por omissão, da mais antiga para a mais recente; com $maisRecentesPrimeiro = true, ao contrário
+    // (é assim que se obtém o histórico com as mais recentes primeiro)
+    if ($maisRecentesPrimeiro) {
+        $sql .= ' ORDER BY AvaliacaoFisica.data DESC, AvaliacaoFisica.horaInicio DESC';
+    } else {
+        $sql .= ' ORDER BY AvaliacaoFisica.data ASC, AvaliacaoFisica.horaInicio ASC';
+    }
+    $stmt = $db->prepare($sql);
     $stmt->execute(array($idMembro));
     return $stmt->fetchAll();
 }
@@ -83,6 +90,9 @@ function atualizarEstadoAvaliacao($db, $idAvaliacao, $novoEstado) {
 function marcarAvaliacao($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
     if (!treinadorExiste($db, $idTreinador)) return 'Treinador inválido.';
     if ((int) $idMembro === (int) $idTreinador) return 'Não pode marcar uma avaliação consigo próprio.';
+    // Só com o treinador atribuído ao membro (Membro.idTreinador)
+    $pt = getTreinadorDoMembro($db, $idMembro);
+    if (!$pt || (int) $pt['id'] !== (int) $idTreinador) return 'Só pode marcar uma avaliação com o seu treinador.';
     if (!dataHoraNoFuturo($data, $inicio)) return 'A avaliação tem de ser marcada para o futuro.';
     if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
     if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra atividade nesse horário.';
