@@ -11,12 +11,9 @@ if ($veioDosTreinadores) {
     drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
 }
 ?>
-
 <!-- Secção do formulário de filtros -->
-
 <section class="formulario largo">
     <h2>Filtrar aulas</h2>
-
     <form action="aulas.php" method="get">
         <fieldset class="campos">
             <p>
@@ -26,7 +23,6 @@ if ($veioDosTreinadores) {
                     <?php foreach ($modalidades as $m) { ?>
 
                     <!-- Mantém selecionada a modalidade filtrada anteriormente -->
-
                         <option value="<?= e($m['id']) ?>"<?= $filtros['modalidade'] === (int) $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
                     <?php } ?>
                 </select>
@@ -63,30 +59,21 @@ if ($veioDosTreinadores) {
         </div>
     </form>
 </section>
-
 <!-- Verifica se vieram aulas para mostrar ou se a lista está vazia -->
 <?php if (empty($aulas)) { ?>
 <!-- Adapta a mensagem vazia consoante existam filtros ativos ou não haja mesmo aulas no sistema -->
-
     <p class="vazio"><?= !empty($filtrosAtivos) ? 'Nenhuma aula corresponde aos filtros escolhidos.' : 'Não existem aulas agendadas.' ?></p>
-
 <?php } else { ?>
 <!-- Resumo do total de resultados encontrados (singular/plural) e indicação da página atual se houver mais que uma -->
-
     <p class="resultados"><?= $totalAulas ?> <?= $totalAulas === 1 ? 'aula encontrada' : 'aulas encontradas' ?><?= $totalPaginas > 1 ? ' · página ' . $pagina . ' de ' . $totalPaginas : '' ?></p>
 <!-- Grelha de cartões das aulas da página atual -->
     <ul class="grelha-aulas">
-
         <?php foreach ($aulas as $aula) { ?>
-
             <li><article class="cartao-aula">
-
-
                 <header>
                     <h2><?= e($aula['modalidade']) ?></h2>
                     <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
                 </header>
-
                 <ul class="detalhes">
                     <li>
                         <strong>Data</strong>
@@ -105,7 +92,6 @@ if ($veioDosTreinadores) {
                         <span><?= e($aula['sala']) ?></span>
                     </li>
                 </ul>
-
                 <footer>
                     <?php if ($aula['vagas'] > 0) { ?>
                         <p class="vagas-disponiveis"><?= $aula['vagas'] ?> <?= $aula['vagas'] === 1 ? 'vaga disponível' : 'vagas disponíveis' ?></p>
@@ -124,13 +110,8 @@ if ($veioDosTreinadores) {
                         <a href="login.php" class="botao-secundario">Entrar para te inscreveres</a>
                     <?php } ?>
                 </footer>
-
             </article></li>
-
         <?php } ?>
-
     </ul>
-
     <?php drawPaginacao('aulas.php', $filtrosAtivos, $pagina, $totalPaginas); ?>
-
 <?php } ?>

@@ -1,7 +1,7 @@
 <?php
 // Cabeçalho, rodapé e pequenos componentes usados em todas as páginas
 
-// Escapa texto para HTML
+// Troca os caracteres perigosos por "códigos" que o browser mostra como texto em vez de os executar
 function e($texto) {
     return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
 }
@@ -17,7 +17,7 @@ function drawHeader($cssPagina = '') { ?>
 <head>
     <meta charset="utf-8"> <!-- os acentos aparecem bem -->
     <title>BioGym</title>
-    <!-- folhas de estilo comuns a todas as páginas, divididas por assunto -->
+    <!-- folhas de estilo comuns a todas as páginas -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/forms.css">

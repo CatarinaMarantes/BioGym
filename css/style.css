@@ -8,7 +8,7 @@
 
 :root {
     /* Cores da marca */
-    --cor-principal: rgb(28, 41, 66);              /* azul-escuro: títulos, rodapé */
+    --cor-principal: rgb(28, 41, 66);            /* azul-escuro: títulos, rodapé */
     --cor-principal-clara: rgb(82, 107, 24);     /* verde-escuro: ligações, etiqueta de nível */
     --cor-destaque: rgb(162, 198, 55);           /* verde BioGym: botões principais */
     --cor-destaque-escura: rgb(145, 181, 42);    /* verde do botão ao passar o rato */
