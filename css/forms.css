@@ -10,7 +10,7 @@
     max-width: 460px;
     margin: 0 auto 32px;
     padding: 40px;
-    background: var(--cor-cartao);
+    background: var(--cor-branco);
     border: 1px solid var(--cor-borda);
     border-radius: 12px;
 }
@@ -46,12 +46,12 @@
 .formulario select,
 .formulario textarea {
     padding: 0.7em;
-    border: 1px solid var(--cor-borda-campo);
+    border: 1px solid var(--cor-texto-suave);
     border-radius: 6px;
     font-family: inherit;
     font-size: 1em;
     color: var(--cor-texto);
-    background: var(--cor-cartao);
+    background: var(--cor-branco);
 }
 
 .formulario input:focus,
@@ -67,8 +67,8 @@
 
 .formulario input[disabled],
 .formulario select[disabled] {
-    background: var(--cor-neutro-fundo);
-    color: var(--cor-neutro);
+    background: var(--cor-borda);
+    color: var(--cor-texto-suave);
 }
 
 .formulario label.opcao {

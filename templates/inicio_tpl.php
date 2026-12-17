@@ -11,12 +11,12 @@
         <a href="registo.php" class="botao">Criar conta</a>
         <a href="login.php" class="botao-claro">Já tenho conta</a>
     </div>
-    <!-- Números do ginásio: strong é o rótulo, span é o número -->
+    <!-- Números do ginásio: cada item tem o número e o rótulo; o aspeto de cada um está todo em css/inicio.css -->
     <ul class="inicio-numeros">
-        <li><strong>Modalidades</strong><span><?= count($modalidades) ?></span></li> <!-- count conta quantas modalidades há -->
-        <li><strong>Treinadores</strong><span><?= $totalTreinadores ?></span></li>
-        <li><strong>Aulas agendadas</strong><span><?= $totalAulas ?></span></li>
-        <li><strong>Aberto todos os dias</strong><span>07:00–22:00</span></li> 
+        <li><span class="numero"><?= count($modalidades) ?></span><span class="rotulo">Modalidades</span></li> <!-- count conta quantas modalidades há -->
+        <li><span class="numero"><?= $totalTreinadores ?></span><span class="rotulo">Treinadores</span></li>
+        <li><span class="numero"><?= $totalAulas ?></span><span class="rotulo">Aulas agendadas</span></li>
+        <li><span class="numero">07:00–22:00</span><span class="rotulo">Aberto todos os dias</span></li>
     </ul>
 </section>
 

@@ -30,7 +30,7 @@
 }
 
 .painel-hero h1 {
-    color: var(--cor-texto-claro);
+    color: var(--cor-branco);
     font-size: 32px;
     margin: 0 0 12px;
 }
@@ -42,7 +42,7 @@
 }
 
 .painel-hero .botao:focus {
-    outline-color: var(--cor-texto-claro);
+    outline-color: var(--cor-branco);
     outline-offset: 4px;
 }
 
@@ -64,7 +64,7 @@
     display: flex;
     flex-direction: column;
     padding: 22px;
-    background: var(--cor-cartao);
+    background: var(--cor-branco);
     border: 1px solid var(--cor-borda);
     border-radius: 12px;
     color: var(--cor-principal);

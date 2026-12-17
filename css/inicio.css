@@ -6,7 +6,7 @@
     margin-bottom: 48px;
     border-radius: 16px;
     background: var(--cor-principal);
-    color: var(--cor-texto-claro);
+    color: var(--cor-branco);
     text-align: center;
 }
 /* o tamanho do logótipo grande*/
@@ -22,7 +22,7 @@
     max-width: 700px;
     margin: 0 auto 28px;
     font-size: 36px;
-    color: var(--cor-texto-claro);
+    color: var(--cor-branco);
 }
 /*põe os dois botões lado a lado*/
 .inicio-hero .acoes {
@@ -33,17 +33,17 @@
 .inicio-hero .botao-claro {
     display: inline-block;
     padding: 0.7em 1.2em;
-    border: 2px solid var(--cor-texto-claro);
+    border: 2px solid var(--cor-branco);
     border-radius: 6px;
     font-size: 15px;
     font-weight: bold;
-    color: var(--cor-texto-claro);
+    color: var(--cor-branco);
     text-decoration: none;
 }
 
 /* ao passar o rato: o botão fica branco e o texto azul */
 .inicio-hero .botao-claro:hover {
-    background: var(--cor-texto-claro);
+    background: var(--cor-branco);
     color: var(--cor-principal);
 }
 
@@ -58,25 +58,24 @@
     list-style-type: none;
 }
 
-/* O número aparece por cima do texto */
+/* cada item: o número em cima e o rótulo por baixo (pela ordem em que estão no HTML) */
 .inicio-numeros li {
     display: flex;
-    flex-direction: column-reverse;
-}
-
-/* o rótulo (ex.: "Treinadores"): letra pequena e mais clara */
-.inicio-numeros strong {
-    font-weight: normal;
-    font-size: 13px;
-    color: var(--cor-texto-claro-suave);
+    flex-direction: column;
 }
 
 /* o número: grande, a negrito e na cor de destaque (verde) */
-.inicio-numeros span {
+.inicio-numeros .numero {
     margin: 0 0 4px;
     font-size: 28px;
     font-weight: bold;
     color: var(--cor-destaque);
+}
+
+/* o rótulo (ex.: "Treinadores"): letra pequena e mais clara */
+.inicio-numeros .rotulo {
+    font-size: 13px;
+    color: var(--cor-texto-claro-suave);
 }
 
 /* Lista das modalidades: cartões em 3 colunas, sem as bolinhas da lista */
@@ -95,7 +94,7 @@
     flex-direction: column;
     gap: 4px;
     padding: 16px 18px;
-    background: var(--cor-cartao);
+    background: var(--cor-branco);
     border: 1px solid var(--cor-borda);
     border-left: 4px solid var(--cor-destaque);
     border-radius: 8px;

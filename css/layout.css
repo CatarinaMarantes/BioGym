@@ -62,7 +62,7 @@ body > footer {
     text-align: center;
     padding: 1em;
     background: var(--cor-principal);
-    color: var(--cor-texto-claro);
+    color: var(--cor-branco);
 }
 
 body > footer p {

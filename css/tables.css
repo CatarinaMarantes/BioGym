@@ -19,7 +19,7 @@
 }
 
 .vazio {
-    background: var(--cor-cartao);
+    background: var(--cor-branco);
     border: 1px dashed var(--cor-borda);
     border-radius: 12px;
     padding: 20px;
@@ -29,7 +29,7 @@
 
 .tabela-scroll {
     overflow: auto;
-    background: var(--cor-cartao);
+    background: var(--cor-branco);
     border: 1px solid var(--cor-borda);
     border-radius: 12px;
 }
@@ -60,12 +60,12 @@
 
 .tabela select {
     padding: 0.4em;
-    border: 1px solid var(--cor-borda-campo);
+    border: 1px solid var(--cor-texto-suave);
     border-radius: 6px;
     font-family: inherit;
     font-size: 14px;
     color: var(--cor-texto);
-    background: var(--cor-cartao);
+    background: var(--cor-branco);
 }
 
 .tabela form {
@@ -125,7 +125,7 @@
 
 .calendario thead th {
     background: var(--cor-principal);
-    color: var(--cor-texto-claro);
+    color: var(--cor-branco);
 }
 
 /* Coluna das horas */
@@ -144,7 +144,7 @@
 }
 
 .bloco-passado {
-    color: var(--cor-borda-campo);
+    color: var(--cor-texto-suave);
 }
 
 .calendario form {
