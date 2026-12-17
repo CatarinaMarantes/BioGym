@@ -2,23 +2,19 @@
 require_once __DIR__ . '/../database/connection.php';
 require_once __DIR__ . '/../database/utilizador.php';
 
-// Cookie de sessão HttpOnly (slides de segurança): o último argumento (true) impede
-// que o cookie seja lido por JavaScript, por isso um ataque XSS não consegue roubar a sessão
-session_set_cookie_params(0, '/', '', false, true);
-session_start();
+session_start(); // começa (ou continua) a sessão: é o que deixa usar $_SESSION
 date_default_timezone_set('Europe/Lisbon'); // para date() dar a hora de Portugal
 
-// Proteção contra CSRF (como nos slides de segurança): cada sessão recebe um token
-// aleatório, que vai escondido em todos os formulários. Um site atacante não conhece
-// o token, por isso não consegue fazer pedidos em nome do utilizador.
-if (empty($_SESSION['csrf'])) {
+// CSRF: cada sessão recebe um código aleatório (token), que vai escondido em todos
+// os formulários (drawCsrf). Outro site não conhece o token, por isso não consegue
+// enviar formulários em nome do utilizador.
+if (!isset($_SESSION['csrf'])) {
     $_SESSION['csrf'] = bin2hex(random_bytes(32));
 }
 
-// Termina o pedido se o token CSRF enviado não coincidir com o da sessão
+// Se o token enviado não for igual ao da sessão, o pedido não veio do nosso site
 function verificarCsrf() {
-    if (!isset($_POST['csrf']) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
-        http_response_code(403);
+    if (!isset($_POST['csrf']) || $_POST['csrf'] !== $_SESSION['csrf']) {
         die('Pedido inválido.');
     }
 }
@@ -55,9 +51,6 @@ function atualizarSessao() {
     $utilizador = getUtilizadorPorId($db, $_SESSION['id']);
     if (!$utilizador || !$utilizador['ativo']) {
         unset($_SESSION['id'], $_SESSION['nome'], $_SESSION['papeis']);
-        // A sessão deixa de ser de um utilizador: muda-se o identificador da sessão
-        // (ver o comentário em actions/action_login.php)
-        session_regenerate_id(true);
         adicionarMensagem('erro', 'A tua sessão terminou: a conta já não está ativa.');
         return;
     }
@@ -93,9 +86,8 @@ function requerPapel($papel) {
     }
 }
 
-// Arranque comum a todas as actions: só POST, token CSRF e papel exigido
+// Arranque comum a todas as actions: token CSRF e papel exigido
 function iniciarAction($papel) {
-    if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('index.php');
     verificarCsrf();
     requerPapel($papel);
 }

@@ -22,7 +22,7 @@ try {
     $error_msg = 'Não foi possível carregar a página inicial.'; // se a base de dados der erro, guarda uma mensagem em $error_msg, que o template mostra.
 }
 
-drawHeader('inicio.css'); // a página inicial tem o seu próprio CSS (css/inicio.css)
+drawHeader();
 if ($error_msg === null) {
     include __DIR__ . '/templates/inicio_tpl.php';
 } else {

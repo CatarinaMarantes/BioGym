@@ -3,7 +3,6 @@ require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
 require_once __DIR__ . '/../database/utilizador.php'; // consultas dos utilizadores
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('login.php');// se o pedido não for POST (alguém escreveu o endereço à mão), volta ao login
 verificarCsrf(); //se o token não bater certo, recusa
 
 //lê o email (em minúsculas) e a password que vieram do formulário
@@ -31,11 +30,6 @@ if (!$utilizador['ativo']) {
     redirecionar('login.php');
 }
 
-// Proteção contra roubo de sessão (session fixation): o PHP identifica a sessão por um
-// código guardado num cookie. Se um atacante conseguisse pôr no browser da vítima um código
-// que ele conhece, ficaria com a sessão da vítima depois de ela entrar. Por isso, ao entrar,
-// session_regenerate_id(true) cria um código novo e apaga a sessão antiga.
-session_regenerate_id(true);
 $_SESSION['id'] = $utilizador['id']; // o nome e os papéis são lidos em atualizarSessao()
 
 adicionarMensagem('sucesso', 'Bem-vindo, ' . $utilizador['nome'] . '!');

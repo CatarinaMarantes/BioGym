@@ -48,9 +48,9 @@
 <!-- Contador de resultados com concordância singular/plural -->
     <p class="resultados"><?= count($treinadores) ?> <?= count($treinadores) === 1 ? 'treinador' : 'treinadores' ?></p>
 <!-- Grelha de cartões de perfil dos treinadores -->
-    <ul class="grelha-aulas">
+    <ul class="grelha">
         <?php foreach ($treinadores as $t) { ?>
-            <li><article class="cartao-aula perfil-treinador">
+            <li class="cartao perfil-treinador">
                 <header>
                     <?php drawAvatar($t['id'], $t['nome']); ?>
                     <h2><?= e($t['nome']) ?></h2>
@@ -80,7 +80,7 @@
 
                 <!-- Certificações validadas: uma lista (ul), com o nome da certificação e, à frente, a entidade e a modalidade -->
                 <?php if (!empty($t['certificacoes'])) { ?>
-                    <section class="comentarios certificacoes">
+                    <section class="comentarios">
                         <h3>Certificações</h3>
                         <ul>
                             <?php foreach ($t['certificacoes'] as $c) { ?>
@@ -107,7 +107,7 @@
                 <footer>
                     <a href="aulas.php?treinador=<?= e($t['id']) ?>&amp;origem=treinadores" class="botao-secundario">Ver as aulas de <?= e(explode(' ', $t['nome'])[0]) ?></a>
                 </footer>
-            </article></li>
+            </li>
         <?php } ?>
     </ul>
 

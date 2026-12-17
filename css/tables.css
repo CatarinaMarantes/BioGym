@@ -1,32 +1,8 @@
-/* BioGym — tabelas e calendário */
+/* BioGym — tabelas (páginas de gestão) e calendário de personal training */
 
-/* =====================================
-   Blocos e tabelas (páginas de gestão)
-===================================== */
+/* ===== Tabelas ===== */
 
-.bloco {
-    margin-bottom: 40px;
-}
-
-.bloco > h2 {
-    font-size: 22px;
-    margin: 0 0 6px;
-}
-
-.bloco > p {
-    color: var(--cor-texto-suave);
-    margin: 0 0 16px;
-}
-
-.vazio {
-    background: var(--cor-branco);
-    border: 1px dashed var(--cor-borda);
-    border-radius: 12px;
-    padding: 20px;
-    color: var(--cor-texto-suave);
-    margin: 0;
-}
-
+/* Caixa branca à volta da tabela; se a tabela for larga, aparece uma barra de deslocamento */
 .tabela-scroll {
     overflow: auto;
     background: var(--cor-branco);
@@ -40,13 +16,13 @@
     font-size: 14px;
 }
 
-.tabela th,
-.tabela td {
+.tabela th, .tabela td {
     padding: 12px 16px;
     text-align: left;
     border-bottom: 1px solid var(--cor-borda);
 }
 
+/* Linha dos títulos das colunas */
 .tabela th {
     font-size: 12px;
     text-transform: uppercase;
@@ -54,49 +30,32 @@
     background: var(--cor-fundo);
 }
 
-.tabela tbody tr:last-child td {
-    border-bottom: none;
-}
-
 .tabela select {
     padding: 0.4em;
     border: 1px solid var(--cor-texto-suave);
     border-radius: 6px;
     font-family: inherit;
-    font-size: 14px;
-    color: var(--cor-texto);
-    background: var(--cor-branco);
-}
-
-.tabela .acoes {
-    flex-wrap: nowrap;
 }
 
 /* Botões mais pequenos dentro das tabelas */
-.tabela .botao,
-.tabela .botao-secundario,
-.tabela .botao-perigo {
+.tabela .botao, .tabela .botao-secundario, .tabela .botao-perigo {
     padding: 0.4em 0.8em;
     font-size: 14px;
 }
 
+/* Nota pequena por baixo de um valor */
 .nota-tabela {
-    color: var(--cor-texto-suave);
     font-size: 13px;
+    color: var(--cor-texto-suave);
 }
 
-
-/* =====================================
-   Calendário de marcação de personal training
-===================================== */
+/* ===== Calendário de marcação de personal training ===== */
 
 /* Setas para mudar de semana */
 .semanas {
     display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 0.5em;
     margin: 1.5em 0 1em;
 }
 
@@ -107,12 +66,12 @@
     text-align: center;
 }
 
-.calendario th,
-.calendario td {
+.calendario th, .calendario td {
     padding: 6px;
     border: 1px solid var(--cor-borda);
 }
 
+/* Dias da semana */
 .calendario thead th {
     background: var(--cor-principal);
     color: var(--cor-branco);
@@ -138,8 +97,7 @@
 }
 
 /* Botão «Marcar» mais pequeno, para caber na célula */
-.calendario form > .botao {
-    margin: 0;
+.calendario .botao {
     padding: 0.3em 0.7em;
     font-size: 13px;
 }

@@ -67,9 +67,9 @@ if ($veioDosTreinadores) {
 <!-- Resumo do total de resultados encontrados (singular/plural) e indicação da página atual se houver mais que uma -->
     <p class="resultados"><?= $totalAulas ?> <?= $totalAulas === 1 ? 'aula encontrada' : 'aulas encontradas' ?><?= $totalPaginas > 1 ? ' · página ' . $pagina . ' de ' . $totalPaginas : '' ?></p>
 <!-- Grelha de cartões das aulas da página atual -->
-    <ul class="grelha-aulas">
+    <ul class="grelha">
         <?php foreach ($aulas as $aula) { ?>
-            <li><article class="cartao-aula">
+            <li class="cartao">
                 <header>
                     <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
                     <h2><?= e($aula['modalidade']) ?></h2>
@@ -110,7 +110,7 @@ if ($veioDosTreinadores) {
                         <a href="login.php" class="botao-secundario">Entrar para te inscreveres</a>
                     <?php } ?>
                 </footer>
-            </article></li>
+            </li>
         <?php } ?>
     </ul>
     <?php drawPaginacao('aulas.php', $filtrosAtivos, $pagina, $totalPaginas); ?>

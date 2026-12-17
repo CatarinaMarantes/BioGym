@@ -10,8 +10,7 @@ function formatarData($data) {
     return date('d/m/Y', strtotime($data));
 }
 
-// $cssPagina: ficheiro de CSS só desta página (ex.: 'dashboard.css'); vazio se a página não tiver
-function drawHeader($cssPagina = '') { ?>
+function drawHeader() { ?>
 <!DOCTYPE html>
 <html lang="pt">
 <head>
@@ -22,11 +21,6 @@ function drawHeader($cssPagina = '') { ?>
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/forms.css">
     <link rel="stylesheet" href="css/tables.css">
-    <link rel="stylesheet" href="css/cards.css">
-    <?php // CSS próprio da página que chamou drawHeader() (só o painel e a página inicial têm um)
-    if ($cssPagina !== '') { ?>
-        <link rel="stylesheet" href="css/<?= e($cssPagina) ?>">
-    <?php } ?>
 </head>
 <body>
     <header>

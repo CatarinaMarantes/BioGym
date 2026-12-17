@@ -143,9 +143,6 @@ INSERT INTO Certificacao (id, idTreinador, idModalidade, nome, entidadeEmissora,
 --   Dia E (09:00 Yoga / 19:00 Spinning)
 --   Dia F (10:00 Musculação / 18:00 Pilates)
 
--- Aulas 1 a 12 já decorreram (a 12 ainda tem presenças por registar).
--- Aulas 13 a 36 são futuras (até +28 dias).
--- A aula 20 está lotada (lotacao 4), a 24 tem 1 vaga livre (lotacao 6) e a 25 foi cancelada.
 INSERT INTO Aula (id, data, horaInicio, horaFim, nivel, lotacao, idModalidade, idSala, idTreinador, cancelada) VALUES
 (1,  date('now', '-14 days'), '09:00', '10:00', 'INICIANTE',  15, 2, 2, 3, 0),
 (2,  date('now', '-14 days'), '18:30', '19:30', 'INTERMEDIO', 20, 3, 3, 2, 0),
@@ -184,9 +181,7 @@ INSERT INTO Aula (id, data, horaInicio, horaFim, nivel, lotacao, idModalidade, i
 (35, date('now', '+24 days'), '10:00', '11:00', 'AVANCADO',   30, 1, 1, 2, 0),
 (36, date('now', '+28 days'), '18:00', '19:00', 'INTERMEDIO', 15, 4, 2, 3, 0);
 
--- Inscrições em Aulas (com avaliações nas aulas já decorridas).
--- presente: 1 = esteve na aula, 0 = faltou, NULL = ainda não registado (aula 12 e aulas futuras).
--- Só quem esteve presente tem avaliação.
+
 INSERT INTO Inscricao (idMembro, idAula, dataInscricao, estado, notaAula, notaTreinador, comentario, presente) VALUES
 (4,  1,  datetime('now', '-18 days'), 'ATIVA', 5, 5, 'Excelente para quem está a começar.', 1),
 (14, 1,  datetime('now', '-17 days'), 'ATIVA', 5, 5, 'A professora corrige a postura com muita atenção.', 1),

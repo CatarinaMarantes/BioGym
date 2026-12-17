@@ -4,7 +4,6 @@ require_once __DIR__ . '/../utils/session.php';
 require_once __DIR__ . '/../database/connection.php';
 require_once __DIR__ . '/../database/utilizador.php';
 
-if ($_SERVER['REQUEST_METHOD'] !== 'POST') redirecionar('perfil.php');
 verificarCsrf();
 requerLogin();
 
@@ -24,8 +23,6 @@ try {
     $utilizador = getUtilizadorPorId($db, $_SESSION['id']);
     if (password_verify($atual, $utilizador['passwordHash'])) {
         alterarPassword($db, $_SESSION['id'], $nova);
-        // Novo código de sessão depois de mudar a palavra-passe (ver o comentário em action_login.php)
-        session_regenerate_id(true);
     } else {
         $erro = 'A palavra-passe atual está incorreta.';
     }
