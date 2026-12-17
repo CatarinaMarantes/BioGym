@@ -61,10 +61,6 @@
     outline: 2px solid var(--cor-principal-clara);
 }
 
-.formulario input[type="file"] {
-    padding: 0.4em;
-}
-
 .formulario input[disabled],
 .formulario select[disabled] {
     background: var(--cor-borda);
@@ -162,10 +158,6 @@ fieldset.campos > p {
     color: var(--cor-texto-suave);
 }
 
-.formulario-login {
-    max-width: 420px;
-}
-
 .formulario-login h2,
 .formulario-registo h2 {
     text-align: center;
@@ -203,17 +195,6 @@ fieldset.campos > p {
     margin: 0 0 8px;
 }
 
-.registo-login {
-    text-align: center;
-    margin-top: 24px;
-    font-size: 14px;
-}
-
-.formulario-registo .ajuda-campo {
-    color: var(--cor-texto-suave);
-    font-size: 12px;
-    margin-top: 6px;
-}
 
 
 /* =====================================

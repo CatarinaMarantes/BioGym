@@ -18,9 +18,9 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                 $inscritos = $inscritosPorAula[$aula['id']]; ?>
                 <li><article class="cartao-aula" id="aula-<?= e($aula['id']) ?>">
                     <header>
-                        <h3><?= e($aula['modalidade']) ?></h3>
-                        <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
                         <?php if ($aula['cancelada']) drawEstado('Cancelada', 'erro'); ?>
+                        <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
+                        <h3><?= e($aula['modalidade']) ?></h3>
                     </header>
                     <!-- Detalhes principais da aula -->
                     <ul class="detalhes">

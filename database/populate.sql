@@ -38,8 +38,6 @@ INSERT INTO Treinador (idUtilizador, biografia) VALUES
 (8, 'Especialista em treino cardiovascular, Spinning e HIIT.'),
 (9, 'Professora de Yoga recém-chegada ao BioGym.');
 -- Cada membro tem o seu treinador (PT): na aplicação é sorteado no registo; aqui fica fixo
--- para os dados de teste serem sempre os mesmos. Todas as sessões de PT e avaliações físicas
--- de um membro são com o treinador dele. A Ana Rocha (3) é treinadora e membro: o PT dela é outro (Carlos).
 INSERT INTO Membro (idUtilizador, dataNascimento, idTreinador) VALUES
 (3, '1995-03-08', 2),
 (4, '1998-04-15', 2),

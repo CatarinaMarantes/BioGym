@@ -1,5 +1,5 @@
 -- =====================================================================
--- BioGym — Script de criação da base de dados (SQLite)
+-- Script de criação da base de dados
 -- =====================================================================
 
 -- Ativar as chaves estrangeiras
@@ -37,7 +37,7 @@ CREATE TABLE Membro (
     dataNascimento TEXT NOT NULL,
     -- Treinador (PT) do membro, sorteado entre os treinadores ativos quando o membro é criado.
     -- As sessões de PT e as avaliações físicas do membro são sempre com este treinador.
-    -- Fica a NULL se não houver nenhum treinador disponível (é sorteado mais tarde, ver garantirTreinador()).
+    -- Fica a NULL se não houver nenhum treinador disponível.
     idTreinador INTEGER,
     FOREIGN KEY (idUtilizador) REFERENCES Utilizador(id),
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador)
@@ -81,8 +81,6 @@ CREATE TABLE Aula (
     horaInicio TEXT NOT NULL,
     horaFim TEXT NOT NULL,
     nivel TEXT NOT NULL CHECK (nivel IN ('INICIANTE', 'INTERMEDIO', 'AVANCADO')),    
-    -- Lotação máxima da aula (a regra lotacao <= Sala.capacidade é validada em validarAula(), database/aula.php).
-    -- As vagas disponíveis são um atributo derivado: lotacao - COUNT(inscrições ATIVAS), calculado em sqlAulas().
     lotacao INTEGER NOT NULL CHECK (lotacao > 0),
     idModalidade INTEGER NOT NULL,
     idSala INTEGER NOT NULL,
@@ -102,9 +100,7 @@ CREATE TABLE Inscricao (
     notaAula INTEGER CHECK (notaAula >= 1 AND notaAula <= 5),
     notaTreinador INTEGER CHECK (notaTreinador >= 1 AND notaTreinador <= 5),
     comentario TEXT,
-    -- Presença registada pelo treinador: NULL = por registar, 1 = presente, 0 = faltou
     presente INTEGER CHECK (presente IN (0, 1)),
-    -- Só quem esteve presente pode avaliar a aula e o treinador
     CHECK ((notaAula IS NULL AND notaTreinador IS NULL) OR presente = 1),
     PRIMARY KEY (idMembro, idAula),
     FOREIGN KEY (idMembro) REFERENCES Membro(idUtilizador),
@@ -147,8 +143,7 @@ CREATE TABLE PlanoTreino (
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador)
 );
 
--- Um plano cria-se vazio e os exercícios são adicionados a seguir, mas registarAvaliacao()
--- exige pelo menos 1 exercício antes de o atribuir a um membro (multiplicidade 1..*).
+
 CREATE TABLE ItemPlano (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     idPlanoTreino INTEGER NOT NULL,
@@ -162,8 +157,6 @@ CREATE TABLE ItemPlano (
 
 CREATE TABLE AvaliacaoFisica (
     id  INTEGER PRIMARY KEY AUTOINCREMENT,
-    -- Marcação: o membro escolhe o treinador, o dia e a hora; o treinador confirma ou recusa.
-    -- Depois de a avaliação acontecer, o treinador regista as medições e ela fica REALIZADA.
     data TEXT NOT NULL,
     horaInicio TEXT NOT NULL,
     horaFim TEXT NOT NULL,
@@ -181,7 +174,7 @@ CREATE TABLE AvaliacaoFisica (
     idPlanoTreino INTEGER,
     CHECK (horaFim > horaInicio),
     -- Uma avaliação realizada tem sempre peso, altura e o plano de treino atribuído
-    CHECK (estado <> 'REALIZADA' OR (peso IS NOT NULL AND altura IS NOT NULL AND idPlanoTreino IS NOT NULL)),
+    CHECK (estado != 'REALIZADA' OR (peso IS NOT NULL AND altura IS NOT NULL AND idPlanoTreino IS NOT NULL)),
     FOREIGN KEY (idMembro) REFERENCES Membro(idUtilizador),
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador),
     FOREIGN KEY (idPlanoTreino) REFERENCES PlanoTreino(id)

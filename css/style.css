@@ -89,17 +89,18 @@ h3 {
 .mensagem {
     padding: 0.8em 1em;
     border-radius: 6px;
-    border-left: 4px solid currentColor;
 }
 
 .mensagem.sucesso {
     background: var(--cor-destaque-fundo);
     color: var(--cor-sucesso);
+    border-left: 4px solid var(--cor-sucesso);
 }
 
 .mensagem.erro {
     background: var(--cor-erro-fundo);
     color: var(--cor-erro);
+    border-left: 4px solid var(--cor-erro);
 }
 
 
@@ -108,11 +109,13 @@ h3 {
    .botao            ação principal (verde)
    .botao-secundario ação secundária (contorno)
    .botao-perigo     cancelar, apagar, rejeitar (vermelho)
+   .botao-claro      contorno branco, sobre fundo escuro (página inicial)
 ===================================== */
 
 .botao,
 .botao-secundario,
-.botao-perigo {
+.botao-perigo,
+.botao-claro {
     display: inline-block;
     padding: 0.7em 1.2em;
     border: 2px solid var(--cor-destaque);
@@ -160,10 +163,6 @@ h3 {
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
-}
-
-.acoes form {
-    margin: 0;
 }
 
 

@@ -5,7 +5,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 ?>
 
 <?php if ($plano) { ?>
-<p><a href="treinador_planos.php" class="ligacao-voltar">&larr; Voltar aos meus planos</a></p>
+<p><a href="treinador_planos.php" class="voltar">&larr; Voltar aos meus planos</a></p>
 
 <!-- Um plano por página: dados do plano, lista de exercícios e, por baixo, o formulário de
      adicionar (ou de editar) um exercício. Os formulários de edição aparecem no sítio dos dados
@@ -46,7 +46,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <h2><?= e($plano['nome']) ?></h2>
         <a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_plano=1" class="botao-secundario">Editar plano</a>
     </div>
-    <p class="resumo-plano">
+    <p>
         <?php if ($plano['objetivo']) { ?><?= e($plano['objetivo']) ?> · <?php } ?>
         <?= e($plano['frequenciaSemanal']) ?>× por semana · <?= e($plano['duracaoSemanas']) ?> semanas
     </p>

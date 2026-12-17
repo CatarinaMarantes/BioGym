@@ -68,18 +68,8 @@
     background: var(--cor-branco);
 }
 
-.tabela form {
-    margin: 0;
-}
-
 .tabela .acoes {
     flex-wrap: nowrap;
-}
-
-.tabela .formulario-linha {
-    display: flex;
-    gap: 8px;
-    align-items: center;
 }
 
 /* Botões mais pequenos dentro das tabelas */
@@ -145,11 +135,6 @@
 
 .bloco-passado {
     color: var(--cor-texto-suave);
-}
-
-.calendario form {
-    display: block;
-    margin: 0;
 }
 
 /* Botão «Marcar» mais pequeno, para caber na célula */

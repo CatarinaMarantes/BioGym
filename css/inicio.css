@@ -29,20 +29,14 @@
     justify-content: center;
 }
 
-/* Botão branco com contorno, para o fundo azul-escuro */
-.inicio-hero .botao-claro {
-    display: inline-block;
-    padding: 0.7em 1.2em;
-    border: 2px solid var(--cor-branco);
-    border-radius: 6px;
-    font-size: 15px;
-    font-weight: bold;
+/* Botão branco com contorno, para o fundo azul-escuro (a forma vem do style.css) */
+.botao-claro {
+    border-color: var(--cor-branco);
     color: var(--cor-branco);
-    text-decoration: none;
 }
 
 /* ao passar o rato: o botão fica branco e o texto azul */
-.inicio-hero .botao-claro:hover {
+.botao-claro:hover {
     background: var(--cor-branco);
     color: var(--cor-principal);
 }

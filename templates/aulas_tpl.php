@@ -71,8 +71,8 @@ if ($veioDosTreinadores) {
         <?php foreach ($aulas as $aula) { ?>
             <li><article class="cartao-aula">
                 <header>
-                    <h2><?= e($aula['modalidade']) ?></h2>
                     <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
+                    <h2><?= e($aula['modalidade']) ?></h2>
                 </header>
                 <ul class="detalhes">
                     <li>

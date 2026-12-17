@@ -18,7 +18,6 @@
 
 .painel-hero-conteudo {
     flex-grow: 1;
-    min-width: 0;
 }
 
 .painel-hero-etiqueta {
@@ -39,11 +38,6 @@
     color: var(--cor-texto-claro-suave);
     font-size: 15px;
     margin: 0 0 24px;
-}
-
-.painel-hero .botao:focus {
-    outline-color: var(--cor-branco);
-    outline-offset: 4px;
 }
 
 /* Áreas de membro, treinador e administração: cartões com um resumo, que são também as ligações */
@@ -69,7 +63,6 @@
     border-radius: 12px;
     color: var(--cor-principal);
     text-decoration: none;
-    transition: background-color 0.2s, border-color 0.2s;
 }
 
 .painel-metrica:hover {

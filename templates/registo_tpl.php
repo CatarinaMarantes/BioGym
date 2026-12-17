@@ -77,7 +77,7 @@
                        name="password"
                        required>
 
-                <small class="ajuda-campo">
+                <small class="ajuda">
                     Mínimo de 8 caracteres.
                 </small>
             </div>
@@ -100,7 +100,7 @@
 
     </form>
 
-    <p class="registo-login">
+    <p>
         Já tens conta?
         <a href="login.php">Entrar</a>
     </p>
