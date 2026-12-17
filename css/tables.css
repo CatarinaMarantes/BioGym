@@ -61,6 +61,7 @@
 
 .calendario {
     width: 100%;
+    table-layout: fixed; /* todas as colunas com a mesma largura */
     border-collapse: collapse;
     font-size: 13px;
     text-align: center;
@@ -96,8 +97,14 @@
     color: var(--cor-texto-suave);
 }
 
+/* O formulário de cada célula: só o botão, sem espaço por cima */
+.calendario form {
+    display: block;
+}
+
 /* Botão «Marcar» mais pequeno, para caber na célula */
-.calendario .botao {
+.calendario form > .botao {
+    margin: 0;
     padding: 0.3em 0.7em;
     font-size: 13px;
 }

@@ -151,18 +151,6 @@ function getModalidadesValidadas($db, $idTreinador) {
     return implode(', ', $nomes);
 }
 
-function getMembros($db, $excluirId = 0) {
-    $stmt = $db->prepare('
-        SELECT Utilizador.id, Utilizador.nome, Utilizador.email
-        FROM Membro
-        JOIN Utilizador ON Membro.idUtilizador = Utilizador.id
-        WHERE Utilizador.id <> ? AND Utilizador.ativo = 1
-        ORDER BY Utilizador.nome
-    ');
-    $stmt->execute(array($excluirId));
-    return $stmt->fetchAll();
-}
-
 // ---------------------------------------------------------------------
 // Administração de utilizadores
 // ---------------------------------------------------------------------

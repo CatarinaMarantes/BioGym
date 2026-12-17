@@ -253,8 +253,7 @@ function drawTopoArea($ligacoes, $atual, $titulo, $descricao) { ?>
 
 // Lê o número da página pedida por GET (?pagina=), entre 1 e $totalPaginas
 function paginaAtual($totalPaginas) {
-    $pagina = isset($_GET['pagina']) && is_string($_GET['pagina']) && ctype_digit($_GET['pagina']) ? (int) $_GET['pagina'] : 1;
-    return max(1, min($pagina, max(1, $totalPaginas)));
+    return max(1, min(getInt('pagina'), $totalPaginas));
 }
 
 // Ligações de paginação. $parametros: os outros parâmetros GET a manter
@@ -262,12 +261,8 @@ function paginaAtual($totalPaginas) {
 function drawPaginacao($url, $parametros, $pagina, $totalPaginas) {
     if ($totalPaginas <= 1) return;
     // Início das ligações, com os filtros já incluídos (ex.: aulas.php?nivel=INICIANTE&pagina=).
-    // urlencode() codifica os valores escritos pelo utilizador para poderem ir no URL.
-    $ligacao = $url . '?';
-    foreach ($parametros as $nome => $valor) {
-        $ligacao .= $nome . '=' . urlencode($valor) . '&';
-    }
-    $ligacao .= 'pagina='; ?>
+    // http_build_query() junta os filtros no formato do URL (nome=valor&nome=valor)
+    $ligacao = $url . '?' . http_build_query($parametros + array('pagina' => '')); ?>
 <nav class="paginacao">
     <?php if ($pagina > 1) { ?>
         <a href="<?= e($ligacao . ($pagina - 1)) ?>">&larr; Anterior</a>

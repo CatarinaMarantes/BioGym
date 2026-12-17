@@ -3,7 +3,7 @@
 
 /* Cores: definidas uma vez aqui e usadas com var(--nome) nos outros ficheiros */
 :root {
-    --cor-principal: rgb(3, 3, 29);              /* azul-escuro: títulos, rodapé */
+    --cor-principal: rgb(11, 1, 47);             /* azul-escuro: títulos, rodapé */
     --cor-principal-clara: rgb(82, 107, 24);     /* verde-escuro: ligações */
     --cor-destaque: rgb(162, 198, 55);           /* verde BioGym: botões principais */
     --cor-destaque-escura: rgb(145, 181, 42);    /* verde do botão com o rato em cima */
@@ -28,11 +28,18 @@ body {
     font-family: Arial, Helvetica, sans-serif;
     color: var(--cor-texto);
     background: var(--cor-fundo);
+    /* coluna com cabeçalho, main e rodapé; min-height: a página tem pelo menos a altura da janela */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
 }
 
-/* Conteúdo de cada página: no máximo 1036px de largura, centrado */
+/* Conteúdo de cada página: no máximo 1036px de largura, centrado.
+   flex-grow: o main ocupa o espaço que sobra, por isso o rodapé fica sempre no fundo */
 main {
-    max-width: 1036px;
+    flex-grow: 1;
+    width: 1036px;
+    max-width: 88%;
     margin: 0 auto;
     padding: 32px;
 }

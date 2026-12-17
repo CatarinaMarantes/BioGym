@@ -221,6 +221,8 @@ body > footer {
 }
 
 .cartao {
+    display: flex;
+    flex-direction: column;
     padding: 20px;
     background: var(--cor-branco);
     border: 1px solid var(--cor-borda);
@@ -267,7 +269,7 @@ a.cartao {
 
 /* Lista de informações (Data, Horário, ...): nome à esquerda, valor à direita */
 .detalhes {
-    margin: 16px 0 0;
+    margin: 16px 0;
     padding: 0;
     list-style-type: none;
 }
@@ -294,7 +296,7 @@ a.cartao {
     flex-direction: column;
     align-items: flex-start;
     gap: 10px;
-    margin-top: 16px;
+    margin-top: auto;
     padding-top: 16px;
     border-top: 1px solid var(--cor-borda);
 }
@@ -332,16 +334,21 @@ a.cartao {
 
 /* Membros inscritos e presenças (cartões do treinador) */
 .lista-inscritos {
+    margin: 0;
     padding-left: 1.2em;
     font-size: 14px;
+    line-height: 1.7;
 }
 
 .lista-inscritos li {
     margin-bottom: 10px;
 }
 
+/* Estado e botões lado a lado; se não couberem, passam para a linha de baixo */
 .presenca {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 6px;
     margin-top: 4px;
 }
@@ -376,4 +383,94 @@ a.cartao {
 
 .comentarios footer, .comentarios span {
     color: var(--cor-texto-suave);
+}
+
+/* ===== Dashboard (dashboard.php) ===== */
+
+/* Banner de boas-vindas (só na dashboard) */
+.painel-hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+    background: var(--cor-principal);
+    border-radius: 12px;
+    padding: 40px;
+    margin-bottom: 32px;
+}
+
+.painel-hero-conteudo {
+    flex-grow: 1;
+}
+
+.painel-hero-etiqueta {
+    color: var(--cor-destaque);
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    margin: 0 0 14px;
+}
+
+.painel-hero h1 {
+    color: var(--cor-branco);
+    font-size: 32px;
+    margin: 0 0 12px;
+}
+
+.painel-hero-descricao {
+    color: var(--cor-texto-claro-suave);
+    font-size: 15px;
+    margin: 0 0 24px;
+}
+
+/* Áreas de membro, treinador e administração: cartões com um resumo, que são também as ligações */
+.painel-area {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 cartões por linha */
+    gap: 16px;
+    margin-bottom: 40px;
+}
+
+.painel-area h2 {
+    grid-column: 1 / -1;
+    font-size: 23px;
+    margin: 0 0 6px;
+}
+
+.painel-metrica {
+    display: flex;
+    flex-direction: column;
+    padding: 22px;
+    background: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+    color: var(--cor-principal);
+    text-decoration: none;
+}
+
+.painel-metrica:hover {
+    background: var(--cor-destaque-fundo);
+    border-color: var(--cor-destaque);
+}
+
+.painel-metrica .valor {
+    margin: 10px 0 4px;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.painel-metrica small {
+    font-size: 13px;
+    color: var(--cor-texto-suave);
+}
+
+/* Aviso dentro do cartão (ex.: «1 por confirmar») */
+.painel-metrica .estado {
+    align-self: flex-start;
+    margin-top: 10px;
+}
+
+/* Treinador e administração têm 5 cartões em vez de 4 */
+.painel-cinco {
+    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
 }
