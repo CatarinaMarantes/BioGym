@@ -2,14 +2,7 @@
 $titulo = 'Explora as nossas aulas';
 $descricao = 'Encontra a atividade ideal para ti e desafia os teus limites.';
 
-// Se o utilizador veio da página de treinadores (?origem=treinadores), desenha o cabeçalho com um botão de retorno;
-// caso contrário, desenha o cabeçalho padrão sem link de voltar.
-
-if ($veioDosTreinadores) {
-    drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao, 'treinadores.php', 'Voltar aos treinadores');
-} else {
-    drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
-}
+drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
 ?>
 <!-- Secção do formulário de filtros -->
 <section class="formulario largo">

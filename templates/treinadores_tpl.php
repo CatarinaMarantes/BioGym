@@ -105,7 +105,7 @@
                 <?php } ?>
 
                 <footer>
-                    <a href="aulas.php?treinador=<?= e($t['id']) ?>&amp;origem=treinadores" class="botao-secundario">Ver as aulas de <?= e(explode(' ', $t['nome'])[0]) ?></a>
+                    <a href="aulas.php?treinador=<?= e($t['id']) ?>" class="botao-secundario">Ver as aulas de <?= e(explode(' ', $t['nome'])[0]) ?></a>
                 </footer>
             </li>
         <?php } ?>
