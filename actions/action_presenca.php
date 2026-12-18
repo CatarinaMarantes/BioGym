@@ -1,7 +1,8 @@
 <?php
 // O treinador regista a presença (presente = 1) ou a falta (presente = 0) de um membro numa aula
-require_once __DIR__ . '/../utils/session.php';
-require_once __DIR__ . '/../database/connection.php';
+require_once __DIR__ . '/../includes/security.php';
+require_once __DIR__ . '/../includes/validacao.php';
+require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/aula.php';
 
 iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador

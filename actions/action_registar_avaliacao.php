@@ -1,8 +1,9 @@
 <?php
 // O treinador regista as medições de uma avaliação física marcada (e já confirmada)
 // e atribui um plano de treino ao membro; a avaliação passa a REALIZADA
-require_once __DIR__ . '/../utils/session.php';
-require_once __DIR__ . '/../database/connection.php';
+require_once __DIR__ . '/../includes/security.php';
+require_once __DIR__ . '/../includes/validacao.php';
+require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/avaliacao.php';
 
 iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador
@@ -21,7 +22,7 @@ if ($idPlano === 0) $erros[] = 'Escolha um plano de treino.';
 if ($peso === null || $peso < 20 || $peso > 400) $erros[] = 'Peso inválido (em kg, entre 20 e 400).';
 if ($altura === null || $altura < 0.5 || $altura > 2.5) $erros[] = 'Altura inválida (em metros, por exemplo 1.78).';
 
-// Medições opcionais: null = não medida, false = valor inválido (ver lerMedicao em utils/session.php)
+// Medições opcionais: null = não medida, false = valor inválido (ver lerMedicao em includes/validacao.php)
 $gordura = lerMedicao('gordura', 100);
 $cintura = lerMedicao('cintura', 300);
 $peito   = lerMedicao('peito', 300);

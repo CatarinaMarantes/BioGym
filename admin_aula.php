@@ -4,8 +4,9 @@
 // quem está inscrito e que ações podem ser feitas sobre ela.
 
 // Carrega as dependências necessárias
-require_once __DIR__ . '/utils/session.php';
-require_once __DIR__ . '/database/connection.php';
+require_once __DIR__ . '/includes/security.php';
+require_once __DIR__ . '/includes/validacao.php';
+require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/aula.php';
 require_once __DIR__ . '/templates/common.php';
 
@@ -33,7 +34,7 @@ try {
     $error_msg = 'Não foi possível carregar a aula.';
 }
 
-drawHeader();
+include __DIR__ . '/templates/header_tpl.php';
 // Se não houve erro, mostra o template com os dados da aula ($a) e inscritos ($inscritos);
 // caso contrário, mostra o template de erro com a mensagem ($error_msg).
 if ($error_msg === null) {
@@ -41,4 +42,4 @@ if ($error_msg === null) {
 } else {
     include __DIR__ . '/templates/erro_tpl.php';
 }
-drawFooter();
+include __DIR__ . '/templates/footer_tpl.php';

@@ -1,7 +1,8 @@
 <?php
 // O treinador cria um plano de treino (vazio) e passa ao plano para lhe acrescentar exercícios
-require_once __DIR__ . '/../utils/session.php';
-require_once __DIR__ . '/../database/connection.php';
+require_once __DIR__ . '/../includes/security.php';
+require_once __DIR__ . '/../includes/validacao.php';
+require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/plano.php';
 
 iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador

@@ -1,7 +1,8 @@
 <?php
 // Página principal de administração para gerir aulas: criar novas, editar existentes, cancelar ou apagar.
-require_once __DIR__ . '/utils/session.php';
-require_once __DIR__ . '/database/connection.php';
+require_once __DIR__ . '/includes/security.php';
+require_once __DIR__ . '/includes/validacao.php';
+require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/aula.php';
 require_once __DIR__ . '/database/modalidade.php';
 require_once __DIR__ . '/database/sala.php';
@@ -56,7 +57,7 @@ try {
     $error_msg = 'Não foi possível carregar as aulas.';
 }
 
-drawHeader();
+include __DIR__ . '/templates/header_tpl.php';
 
 // Se correu tudo bem, carrega o template de gestão com as variáveis preparadas;
 // se deu erro na BD, carrega o template de erro.
@@ -65,4 +66,4 @@ if ($error_msg === null) {
 } else {
     include __DIR__ . '/templates/erro_tpl.php';
 }
-drawFooter();
+include __DIR__ . '/templates/footer_tpl.php';

@@ -385,7 +385,7 @@ function verificarFotografia() {
         return null; // a fotografia é opcional
     }
     if ($_FILES['fotografia']['error'] !== UPLOAD_ERR_OK) return 'Não foi possível carregar a fotografia.';
-    if ($_FILES['fotografia']['size'] > 1000000) return 'A fotografia não pode ter mais de 1 MB.';
+    if ($_FILES['fotografia']['size'] > FOTO_MAX_BYTES) return 'A fotografia não pode ter mais de 1 MB.';
 
     $info = @getimagesize($_FILES['fotografia']['tmp_name']);
     if ($info === false || $info[2] !== IMAGETYPE_JPEG) return 'A fotografia tem de ser uma imagem JPEG (.jpg).';

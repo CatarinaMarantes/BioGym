@@ -2,8 +2,9 @@
 
 // Página de administração para gerir modalidades (listar, criar, 
 // editar e remover via template/ações).
-require_once __DIR__ . '/utils/session.php';
-require_once __DIR__ . '/database/connection.php';
+require_once __DIR__ . '/includes/security.php';
+require_once __DIR__ . '/includes/validacao.php';
+require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/modalidade.php';
 require_once __DIR__ . '/templates/common.php';
 
@@ -30,7 +31,7 @@ try {
     $error_msg = 'Não foi possível carregar as modalidades.';
 }
 
-drawHeader();
+include __DIR__ . '/templates/header_tpl.php';
 // Se não houve falhas, mostra o template das modalidades com $modalidades e $editar;
 // se houve erro de BD, mostra o template de erro com $error_msg.
 if ($error_msg === null) {
@@ -38,4 +39,4 @@ if ($error_msg === null) {
 } else {
     include __DIR__ . '/templates/erro_tpl.php';
 }
-drawFooter();
+include __DIR__ . '/templates/footer_tpl.php';

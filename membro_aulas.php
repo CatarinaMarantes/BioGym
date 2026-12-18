@@ -2,8 +2,9 @@
 
 // Página do membro com as suas inscrições: separa aulas futuras ativas do restante histórico
 // e marca quais aulas do histórico podem ser avaliadas.
-require_once __DIR__ . '/utils/session.php';
-require_once __DIR__ . '/database/connection.php';
+require_once __DIR__ . '/includes/security.php';
+require_once __DIR__ . '/includes/validacao.php';
+require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/aula.php';
 require_once __DIR__ . '/templates/common.php';
 
@@ -34,7 +35,7 @@ try {
     $error_msg = 'Não foi possível carregar as tuas aulas.';
 }
 
-drawHeader();
+include __DIR__ . '/templates/header_tpl.php';
 // Se não houve erro, entrega $proximas, $historico e $avaliar ao template;
 // se deu erro na BD, carrega o template de erro.
 if ($error_msg === null) {
@@ -42,4 +43,4 @@ if ($error_msg === null) {
 } else {
     include __DIR__ . '/templates/erro_tpl.php';
 }
-drawFooter();
+include __DIR__ . '/templates/footer_tpl.php';

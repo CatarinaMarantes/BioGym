@@ -1,0 +1,107 @@
+<?php
+// Leitura e validação dos dados que vêm dos formulários (POST) e do URL (GET)
+
+// Texto enviado por POST, sem espaços nas pontas ('' se não existir ou não for texto)
+function post($nome) {
+    $valor = isset($_POST[$nome]) ? $_POST[$nome] : '';
+    return is_string($valor) ? trim($valor) : '';
+}
+
+// Inteiro positivo enviado por POST (0 se for inválido)
+function postInt($nome) {
+    $valor = post($nome);
+    return ctype_digit($valor) ? (int) $valor : 0;
+}
+
+// Palavra-passe enviada por POST: sem trim(), porque os espaços fazem parte dela
+function postPassword($nome) {
+    return isset($_POST[$nome]) && is_string($_POST[$nome]) ? $_POST[$nome] : '';
+}
+
+// O mesmo que post() e postInt(), mas para valores que vêm no URL (GET)
+function get($nome) {
+    $valor = isset($_GET[$nome]) ? $_GET[$nome] : '';
+    return is_string($valor) ? trim($valor) : '';
+}
+
+function getInt($nome) {
+    $valor = get($nome);
+    return ctype_digit($valor) ? (int) $valor : 0;
+}
+
+// Número decimal (aceita vírgula). Devolve null se for inválido.
+function lerNumero($valor) {
+    $valor = str_replace(',', '.', trim($valor));
+    return is_numeric($valor) ? (float) $valor : null;
+}
+
+// true se $data tem o formato AAAA-MM-DD e é uma data que existe (não aceita 2026-02-30).
+// date() volta a escrever a data lida por strtotime(): se não for igual, a data não existe.
+function dataValida($data) {
+    if (!preg_match('/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/', $data)) return false;
+    return date('Y-m-d', strtotime($data)) === $data;
+}
+
+function horaValida($hora) {
+    return (bool) preg_match('/^([01][0-9]|2[0-3]):[0-5][0-9]$/', $hora);
+}
+
+// true se a data e hora (Y-m-d, H:i) ainda não aconteceram
+function dataHoraNoFuturo($data, $hora) {
+    return $data . ' ' . $hora > date('Y-m-d H:i');
+}
+
+// true se a data e hora (Y-m-d, H:i) já aconteceram ou estão a acontecer
+function dataHoraJaComecou($data, $hora) {
+    return !dataHoraNoFuturo($data, $hora);
+}
+
+// Lê e valida os campos do formulário de uma aula (usado ao criar e ao editar).
+// Devolve array(campos, erros). As regras que precisam da base de dados
+// (sala livre, certificação, lotação, ...) são verificadas em validarAula (database/aula.php).
+function lerFormularioAula() {
+    $campos = array(
+        'idModalidade' => postInt('idModalidade'),
+        'idSala'       => postInt('idSala'),
+        'idTreinador'  => postInt('idTreinador'),
+        'data'         => post('data'),
+        'inicio'       => post('horaInicio'),
+        'fim'          => post('horaFim'),
+        'nivel'        => post('nivel'),
+        'lotacao'      => postInt('lotacao')
+    );
+    $erros = array();
+    if ($campos['idModalidade'] === 0 || $campos['idSala'] === 0 || $campos['idTreinador'] === 0) {
+        $erros[] = 'Preencha a modalidade, a sala e o treinador.';
+    }
+    if (!dataValida($campos['data'])) {
+        $erros[] = 'Data inválida.';
+    } elseif ($campos['data'] > date('Y-m-d', strtotime('+1 year'))) {
+        $erros[] = 'Só se podem agendar aulas com, no máximo, 1 ano de antecedência.';
+    }
+    if (!horaValida($campos['inicio']) || !horaValida($campos['fim'])) {
+        $erros[] = 'Hora inválida.';
+    } elseif ($campos['fim'] <= $campos['inicio']) {
+        $erros[] = 'A hora de fim tem de ser depois da hora de início.';
+    }
+    if (!in_array($campos['nivel'], array('INICIANTE', 'INTERMEDIO', 'AVANCADO'))) $erros[] = 'Nível inválido.';
+    return array($campos, $erros);
+}
+
+// Guarda o que foi escrito no formulário de aula (depois de um erro) para o repor, em vez de o
+// administrador ter de preencher tudo outra vez. $idAula = 0 se for uma aula nova.
+function guardarFormAula($campos, $idAula) {
+    $_SESSION['formAula'] = $campos;
+    $_SESSION['formAula']['idAula'] = $idAula;
+}
+
+// Lê uma medição opcional enviada por POST.
+// Devolve null se o campo vier vazio (não foi medida), o número se for válido,
+// ou false se for inválido (não é número, <= 0 ou > $maximo).
+function lerMedicao($nome, $maximo) {
+    $texto = post($nome);
+    if ($texto === '') return null;
+    $valor = lerNumero($texto);
+    if ($valor === null || $valor <= 0 || $valor > $maximo) return false;
+    return $valor;
+}

@@ -1,16 +1,20 @@
 <?php
-// (Re)cria a base de dados a partir de create.sql e populate.sql. Só corre na linha de comandos:
-//   docker exec -u www-data php php /var/www/html/database/init.php
-// PHP_SAPI vale 'cli' quando o script é corrido no terminal; pelo browser, o script pára logo,
-// para que um visitante não consiga apagar a base de dados do site.
-if (PHP_SAPI !== 'cli') die('Acesso proibido.');
+// Abre e devolve a ligação à base de dados SQLite (como database/init.php do exemplo das aulas)
+require_once __DIR__ . '/../includes/config.php';
 
-$path = __DIR__ . '/biogym.db';
-if (file_exists($path)) unlink($path); // apaga a base de dados antiga
+function getDatabaseConnection() {
+    // Na primeira visita o ficheiro ainda não existe: nesse caso cria-se a base de dados
+    $criar = !file_exists(DB_PATH);
 
-require_once __DIR__ . '/connection.php';
-$db = getDatabaseConnection(); // como o ficheiro foi apagado, cria a base de dados de novo
+    $db = new PDO('sqlite:' . DB_PATH);
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);           // os erros de SQL lançam uma PDOException
+    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);      // cada linha é um array associativo
+    $db->exec('PRAGMA foreign_keys = ON');                                  // ativa as chaves estrangeiras (slides de SQL DDL)
 
-$stmt = $db->prepare('SELECT COUNT(*) AS total FROM Utilizador');
-$stmt->execute();
-echo 'Base de dados criada. Utilizadores: ' . $stmt->fetch()['total'] . "\n";
+    if ($criar) {
+        // exec() corre um ou mais comandos SQL sem parâmetros: aqui, os scripts create.sql e populate.sql
+        $db->exec(file_get_contents(SQL_CREATE));
+        $db->exec(file_get_contents(SQL_POPULATE));
+    }
+    return $db;
+}

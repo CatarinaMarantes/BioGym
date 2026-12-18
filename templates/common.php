@@ -1,65 +1,11 @@
 <?php
-// Cabeçalho, rodapé e pequenos componentes usados em todas as páginas
+// Pequenos componentes de HTML usados em várias páginas
+// (o cabeçalho e o rodapé estão em header_tpl.php e footer_tpl.php)
 
-// Troca os caracteres perigosos por "códigos" que o browser mostra como texto em vez de os executar
-function e($texto) {
-    return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
-}
 // Data em formato português
 function formatarData($data) {
     return date('d/m/Y', strtotime($data));
 }
-
-function drawHeader() { ?>
-<!DOCTYPE html>
-<html lang="pt">
-<head>
-    <meta charset="utf-8"> <!-- os acentos aparecem bem -->
-    <title>BioGym</title>
-    <!-- folhas de estilo comuns a todas as páginas -->
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/layout.css">
-    <link rel="stylesheet" href="css/forms.css">
-    <link rel="stylesheet" href="css/tables.css">
-</head>
-<body>
-    <header>
-        <a href="index.php"> <!-- Logótipo do BioGym, clicar na imagem leva à página inicial -->
-            <img src="images/logo-biogym.png"
-                alt="BioGym"
-                class="header-logo"> <!-- o nome que o CSS usa para definir o tamanho do logótipo -->
-        </a>
-        <nav>
-             <?php // $_SESSION é uma superglobal do PHP que guarda os dados da pessoa entre páginas
-                  // se existe um id na sessão, a pessoa tem login feito
-            if (isset($_SESSION['id'])) { ?>
-                <!-- Menu de quem tem login feito -->
-                <a href="dashboard.php">Início</a>
-                <a href="aulas.php">Aulas</a>
-                <a href="treinadores.php">Treinadores</a>
-                <a href="equipamentos.php">Equipamentos</a>
-                <!-- fotografia (ou iniciais) em vez do nome; leva ao perfil -->
-                <a href="perfil.php" class="perfil-cabecalho" title="O meu perfil">
-                    <?php // mostra a foto da pessoa ou as iniciais, com os dados da sessão
-                    drawAvatar($_SESSION['id'], $_SESSION['nome']); ?>
-                </a>
-                <!-- Logout: formulário por POST, protegido com o token CSRF -->
-                <form action="actions/action_logout.php" method="post">
-                    <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
-                    <button type="submit" class="botao-secundario">Sair</button>
-                </form>
-            <?php } else { // não há id na sessão: visitante sem login ?>
-                <a href="index.php">Início</a>
-                <a href="aulas.php">Aulas</a>
-                <a href="treinadores.php">Treinadores</a>
-                <a href="login.php">Entrar</a>
-                <a href="registo.php">Registar</a>
-            <?php } ?>
-        </nav>
-    </header>
-    <main>
-        <?php drawMensagens(); ?>
-<?php }
 
 function drawMensagens() {
     if (empty($_SESSION['mensagens'])) return; // se não houver mensagens guardadas na sessão, sai da função e não mostra nada
@@ -68,15 +14,6 @@ function drawMensagens() {
     <?php }
     unset($_SESSION['mensagens']); // apaga as mensagens da sessão, para não voltarem a aparecer quando mudas de página
 }
-
-function drawFooter() { ?>
-    </main>
-    <footer>
-        <p>BioGym · Projeto ESIN 2026/27</p>
-    </footer>
-</body>
-</html>
-<?php }
 
 // Cabeçalho de uma página: ligação para voltar, etiqueta pequena, título e descrição
 // Usado nas páginas Aulas, Treinadores, Equipamentos e Perfil (as áreas pessoais usam drawTopoArea)
@@ -163,19 +100,6 @@ function estadoEquipamento($estado) {
     return isset($estados[$estado]) ? $estados[$estado] : array($estado, 'neutro');
 }
 
-// Iniciais do nome (primeira letra do primeiro e do último nome), ex.: «Ana Silva» -> «AS»
-function iniciais($nome) {
-    $partes = preg_split('/\s+/', trim($nome));
-    $escolhidas = array($partes[0]);
-    if (count($partes) > 1) $escolhidas[] = end($partes);
-    $iniciais = '';
-    foreach ($escolhidas as $parte) {
-        // /u: lê letras com acento (ex.: «É») como um só carácter
-        if (preg_match('/^./u', $parte, $letra)) $iniciais .= $letra[0];
-    }
-    return $iniciais;
-}
-
 // Formulário de pesquisa de equipamentos por estado e por sala (no URL, GET).
 // É o mesmo na página pública (equipamentos.php) e na do admin (admin_espacos.php):
 // $pagina é a página para onde o formulário envia os filtros.
@@ -216,14 +140,12 @@ function drawFiltroEquipamentos($pagina, $salas, $estados, $filtroEstado, $filtr
 </section>
 <?php }
 
-// Fotografia de perfil (images/utilizadores/ID.jpg), ou as iniciais do nome se o utilizador não tiver fotografia
+// Fotografia de perfil (images/utilizadores/ID.jpg), ou a imagem por omissão (FOTO_POR_OMISSAO, um haltere)
+// se o utilizador ainda não tiver fotografia
 function drawAvatar($idUtilizador, $nome) {
-    if (temFotografia($idUtilizador)) { ?>
-<img class="avatar" src="<?= e(caminhoFotografia($idUtilizador)) ?>" alt="Fotografia de <?= e($nome) ?>" width="72" height="72">
-<?php } else { ?>
-<span class="avatar"><?= e(iniciais($nome)) ?></span>
+    $src = temFotografia($idUtilizador) ? caminhoFotografia($idUtilizador) : FOTO_POR_OMISSAO; ?>
+<img class="avatar" src="<?= e($src) ?>" alt="Fotografia de <?= e($nome) ?>" width="72" height="72">
 <?php }
-}
 
 // Notas de 1 a 5 (um grupo de botões de opção) para os formulários de avaliação
 function drawNota($nome, $rotulo) { ?>

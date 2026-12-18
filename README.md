@@ -33,11 +33,11 @@ docker run -d -p 9000:8080 -it --name=php -v <CAMINHO_DO_PROJETO>:/var/www/html 
 
 Depois, abrir **http://localhost:9000**.
 
-A base de dados (`database/biogym.db`) é criada automaticamente na primeira visita, a partir de `create.sql` e `populate.sql`. As datas dos dados de teste são relativas ao dia em que é criada, por isso há sempre aulas futuras.
+A base de dados (`sql/biogym.db`) é criada automaticamente na primeira visita, a partir de `create.sql` e `populate.sql`. As datas dos dados de teste são relativas ao dia em que é criada, por isso há sempre aulas futuras.
 
 Para repor a base de dados no estado inicial:
 ```
-docker exec -u www-data php php /var/www/html/database/init.php
+docker exec -u www-data php php /var/www/html/sql/recriar.php
 ```
 
 ---
@@ -110,11 +110,13 @@ html/
 │                      membro_*, treinador_*, admin_*, perfil, login, registo)
 ├── actions/           Um ficheiro por operação (ex.: action_inscrever.php): recebe um
 │                      formulário POST, valida, altera a base de dados e redireciona
-├── templates/         O HTML de cada página (*_tpl.php) e common.php (cabeçalho,
-│                      rodapé, mensagens e pequenos componentes)
-├── database/          Todo o SQL, numa função por consulta, um ficheiro por entidade
-│                      (aula.php, utilizador.php, ...), mais create.sql e populate.sql
-├── utils/session.php  Sessão, token CSRF, permissões e leitura/validação dos dados
+├── templates/         header_tpl.php e footer_tpl.php (cabeçalho e rodapé), o HTML de
+│                      cada página (*_tpl.php) e common.php (mensagens e pequenos componentes)
+├── database/          init.php (ligação à base de dados) e todo o SQL, numa função por
+│                      consulta, um ficheiro por entidade (aula.php, utilizador.php, ...)
+├── sql/               create.sql, populate.sql, biogym.db e recriar.php (repor a base de dados)
+├── includes/          config.php (definições), security.php (sessão, e(), token CSRF,
+│                      mensagens e permissões) e validacao.php (leitura e validação dos dados)
 ├── css/               style.css (cores e componentes), layout.css (estrutura e cartões),
 │                      forms.css (formulários), tables.css (tabelas e calendário)
 └── images/            Logótipos e fotografias de perfil (utilizadores/<id>.jpg)
@@ -123,7 +125,7 @@ html/
 Como cada pedido funciona:
 
 1. A **página** (ex.: `aulas.php`) lê os dados com as funções de `database/`, dentro de um `try/catch`.
-2. Chama `drawHeader()`, inclui o seu **template** com o HTML e chama `drawFooter()`.
+2. Inclui `templates/header_tpl.php`, o seu **template** com o HTML e `templates/footer_tpl.php`.
 3. Os formulários enviam para uma **action**, que verifica o token CSRF e o papel, valida os dados, grava e redireciona de volta com uma mensagem de sucesso ou erro (padrão *Post/Redirect/Get*).
 
 O HTML só tem estrutura (elementos semânticos, sem atributos `style`). Toda a aparência está nos 4 ficheiros CSS, e as cores estão em variáveis no início do `style.css`.
@@ -186,17 +188,17 @@ As três proteções dadas nas aulas, mais as palavras-passe:
 | Ameaça | Como está resolvido | Onde ver |
 |---|---|---|
 | **SQL injection** | Todas as consultas com dados do utilizador usam *prepared statements* (`prepare` com `?` + `execute`) | `database/*.php` |
-| **XSS** | Tudo o que se mostra passa por `e()`, que chama `htmlspecialchars()` | `templates/common.php` |
-| **CSRF** | Token aleatório por sessão, escondido em todos os formulários (`drawCsrf()`) e confirmado em todas as actions (`verificarCsrf()`) | `utils/session.php` |
+| **XSS** | Tudo o que se mostra passa por `e()`, que chama `htmlspecialchars()` | `includes/security.php` |
+| **CSRF** | Token aleatório por sessão, escondido em todos os formulários (`drawCsrf()`) e confirmado em todas as actions (`verificarCsrf()`) | `includes/security.php` |
 | **Palavras-passe** | Guardadas com `password_hash()` e confirmadas com `password_verify()` | `database/utilizador.php`, `actions/action_login.php` |
 
-Além disso, cada página e cada action verifica no servidor se há sessão e o papel certo (`requerPapel()`), e a pasta `database/` está bloqueada ao browser com um `.htaccess`.
+Além disso, cada página e cada action verifica no servidor se há sessão e o papel certo (`requerPapel()`), e as pastas `database/` e `sql/` estão bloqueadas ao browser com um `.htaccess`.
 
 ---
 
 ## 8. Notas
 
-- Não incluir o `database/biogym.db` no ZIP: é criado no primeiro acesso, com datas atuais.
+- Não incluir o `sql/biogym.db` no ZIP: é criado no primeiro acesso, com datas atuais.
 - A imagem Docker usa PHP 7.3, por isso o código não usa funcionalidades de versões posteriores nem as extensões `mbstring` e `gd`.
-- Para um utilizador de teste ter fotografia, basta pôr um JPEG em `images/utilizadores/<id>.jpg`. Sem fotografia, aparecem as iniciais do nome.
-- Se aparecer *"attempt to write a readonly database"*, a pasta `database/` tem de ter permissões de escrita dentro do container.
+- Para um utilizador de teste ter fotografia, basta pôr um JPEG em `images/utilizadores/<id>.jpg`. Sem fotografia, aparece a imagem por omissão (`images/utilizadores/semFoto.jpg`, um haltere).
+- Se aparecer *"attempt to write a readonly database"*, a pasta `sql/` tem de ter permissões de escrita dentro do container.

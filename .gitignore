@@ -1,2 +1,3 @@
-/database/biogym.db
+/sql/biogym.db
 .DS_Store
+/_backup/

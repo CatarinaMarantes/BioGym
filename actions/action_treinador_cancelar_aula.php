@@ -1,7 +1,8 @@
 <?php
 // O treinador cancela uma aula sua, só com pelo menos 1 dia de antecedência
-require_once __DIR__ . '/../utils/session.php';
-require_once __DIR__ . '/../database/connection.php';
+require_once __DIR__ . '/../includes/security.php';
+require_once __DIR__ . '/../includes/validacao.php';
+require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/aula.php';
 
 iniciarAction('TREINADOR'); // POST, token CSRF e papel de treinador

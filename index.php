@@ -1,10 +1,11 @@
 <?php
 // Página inicial pública: apresenta o ginásio a quem ainda não tem sessão iniciada.
-require_once __DIR__ . '/utils/session.php';// inicia a sessão ($_SESSION) e tem o CSRF, as mensagens e o redirecionar()
-require_once __DIR__ . '/database/connection.php'; // o getDatabaseConnection(), que abre a base de dados.
+require_once __DIR__ . '/includes/security.php'; // inicia a sessão ($_SESSION) e tem o CSRF, as mensagens e o redirecionar()
+require_once __DIR__ . '/includes/validacao.php';
+require_once __DIR__ . '/database/init.php'; // o getDatabaseConnection(), que abre a base de dados.
 require_once __DIR__ . '/database/aula.php'; // as consultas SQL das aulas
 require_once __DIR__ . '/database/modalidade.php'; // as consultas das modalidades, que a página inicial mostra
-require_once __DIR__ . '/templates/common.php'; // o drawHeader(), o drawFooter() e as outras funções que desenham HTML.
+require_once __DIR__ . '/templates/common.php'; // as funções que desenham partes do HTML (o cabeçalho e o rodapé são templates/header_tpl.php e footer_tpl.php)
 
 if (isset($_SESSION['id'])) redirecionar('dashboard.php'); // Quem já tem sessão vai diretamente para o seu painel.
 
@@ -22,10 +23,10 @@ try {
     $error_msg = 'Não foi possível carregar a página inicial.'; // se a base de dados der erro, guarda uma mensagem em $error_msg, que o template mostra.
 }
 
-drawHeader();
+include __DIR__ . '/templates/header_tpl.php';
 if ($error_msg === null) {
     include __DIR__ . '/templates/inicio_tpl.php';
 } else {
     include __DIR__ . '/templates/erro_tpl.php';
 }
-drawFooter();
+include __DIR__ . '/templates/footer_tpl.php';

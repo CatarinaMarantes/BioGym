@@ -1,7 +1,8 @@
 <?php
 // Avaliações físicas do membro: marcação num calendário semanal e medições registadas
-require_once __DIR__ . '/utils/session.php';
-require_once __DIR__ . '/database/connection.php';
+require_once __DIR__ . '/includes/security.php';
+require_once __DIR__ . '/includes/validacao.php';
+require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/utilizador.php';
 require_once __DIR__ . '/database/horario.php';
 require_once __DIR__ . '/database/avaliacao.php';
@@ -48,10 +49,10 @@ try {
     $error_msg = 'Não foi possível carregar as tuas avaliações físicas.';
 }
 
-drawHeader();
+include __DIR__ . '/templates/header_tpl.php';
 if ($error_msg === null) {
     include __DIR__ . '/templates/membro_avaliacoes_tpl.php';
 } else {
     include __DIR__ . '/templates/erro_tpl.php';
 }
-drawFooter();
+include __DIR__ . '/templates/footer_tpl.php';

@@ -1,6 +1,7 @@
 <?php
-require_once __DIR__ . '/../utils/session.php';
-require_once __DIR__ . '/../database/connection.php';
+require_once __DIR__ . '/../includes/security.php';
+require_once __DIR__ . '/../includes/validacao.php';
+require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/utilizador.php'; // consultas dos utilizadores
 
 verificarCsrf(); //se o token não bater certo, recusa
@@ -30,6 +31,9 @@ if (!$utilizador['ativo']) {
     redirecionar('login.php');
 }
 
+// Novo id de sessão depois do login (como no exemplo das aulas): um id antigo, que alguém
+// possa ter conhecido antes do login, deixa de valer
+session_regenerate_id(true);
 $_SESSION['id'] = $utilizador['id']; // o nome e os papéis são lidos em atualizarSessao()
 
 adicionarMensagem('sucesso', 'Bem-vindo, ' . $utilizador['nome'] . '!');

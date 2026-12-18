@@ -2,8 +2,9 @@
 // Página do treinador com as suas aulas (futuras e já iniciadas/realizadas),
 // lista de inscritos por aula e controlo para edição ou confirmação de presença.
 
-require_once __DIR__ . '/utils/session.php';
-require_once __DIR__ . '/database/connection.php';
+require_once __DIR__ . '/includes/security.php';
+require_once __DIR__ . '/includes/validacao.php';
+require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/aula.php';
 require_once __DIR__ . '/templates/common.php';
 
@@ -42,10 +43,10 @@ try {
     $error_msg = 'Não foi possível carregar as tuas aulas.';
 }
 
-drawHeader();
+include __DIR__ . '/templates/header_tpl.php';
 if ($error_msg === null) {
     include __DIR__ . '/templates/treinador_aulas_tpl.php';
 } else {
     include __DIR__ . '/templates/erro_tpl.php';
 }
-drawFooter();
+include __DIR__ . '/templates/footer_tpl.php';

@@ -3,8 +3,9 @@
 // Página de administração para gerir salas e equipamentos (listar, 
 // criar/editar/remover via template/ações).
 
-require_once __DIR__ . '/utils/session.php';
-require_once __DIR__ . '/database/connection.php';
+require_once __DIR__ . '/includes/security.php';
+require_once __DIR__ . '/includes/validacao.php';
+require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/sala.php';
 require_once __DIR__ . '/database/equipamento.php';
 require_once __DIR__ . '/templates/common.php';
@@ -56,7 +57,7 @@ try {
     $error_msg = 'Não foi possível carregar as salas e os equipamentos.';
 }
 
-drawHeader();
+include __DIR__ . '/templates/header_tpl.php';
 // Se não houve erro, renderiza o template de gestão de espaços com os 
 // dados carregados;
 // caso contrário, mostra o template de erro.
@@ -65,4 +66,4 @@ if ($error_msg === null) {
 } else {
     include __DIR__ . '/templates/erro_tpl.php';
 }
-drawFooter();
+include __DIR__ . '/templates/footer_tpl.php';
