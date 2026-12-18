@@ -50,6 +50,7 @@
 }
 
 /* ===== Calendário de marcação de personal training ===== */
+/* Usado em membro_pt.php e membro_avaliacoes.php (templates/calendario_pt_tpl.php) */
 
 /* Setas para mudar de semana */
 .semanas {
@@ -67,6 +68,7 @@
     text-align: center;
 }
 
+/* border-collapse: collapse (acima) junta as bordas das células numa só linha */
 .calendario th, .calendario td {
     padding: 6px;
     border: 1px solid var(--cor-borda);
@@ -84,6 +86,7 @@
     color: var(--cor-texto-suave);
 }
 
+/* As 3 cores das células: verde-claro = livre (tem o botão «Marcar»), cinzento = ocupado, sem fundo = já passou */
 .bloco-livre {
     background: var(--cor-destaque-fundo);
 }

@@ -11,7 +11,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <section class="formulario largo">
     <h2><?= $editarSala ? 'Editar sala' : 'Nova sala' ?></h2>
     <form action="actions/<?= $editarSala ? 'action_editar_sala.php' : 'action_criar_sala.php' ?>" method="post">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
         <?php if ($editarSala) { ?>
             <input type="hidden" name="idSala" value="<?= e($editarSala['id']) ?>">
         <?php } ?>
@@ -37,7 +37,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <section class="formulario largo">
     <h2><?= $editarEquipamento ? 'Editar equipamento' : 'Novo equipamento' ?></h2>
     <form action="actions/<?= $editarEquipamento ? 'action_editar_equipamento.php' : 'action_criar_equipamento.php' ?>" method="post">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
         <?php if ($editarEquipamento) { ?>
             <input type="hidden" name="idEquipamento" value="<?= e($editarEquipamento['id']) ?>">
         <?php } ?>

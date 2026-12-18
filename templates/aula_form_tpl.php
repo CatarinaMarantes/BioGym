@@ -39,7 +39,7 @@ if (isset($_SESSION['formAula'])) {
         <p>É preciso existir pelo menos uma modalidade, uma sala e um treinador.</p>
     <?php } else { ?>
         <form action="actions/<?= $edita ? 'action_editar_aula.php' : 'action_criar_aula.php' ?>" method="post">
-            <?php drawCsrf(); ?>
+            <?php echo csrf_field(); ?>
             <?php if ($edita) { ?>
                 <input type="hidden" name="idAula" value="<?= e($aula['id']) ?>">
             <?php } ?>

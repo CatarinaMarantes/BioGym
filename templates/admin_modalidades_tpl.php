@@ -10,7 +10,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
     <!-- Muda o título conforme estejamos em modo de edição ou criação -->
     <h2><?= $editar ? 'Editar modalidade' : 'Nova modalidade' ?></h2>
     <form action="actions/<?= $editar ? 'action_editar_modalidade.php' : 'action_criar_modalidade.php' ?>" method="post">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
         <!-- Em modo de edição, envia o id da modalidade num campo oculto -->
         <?php if ($editar) { ?>
             <input type="hidden" name="idModalidade" value="<?= e($editar['id']) ?>">

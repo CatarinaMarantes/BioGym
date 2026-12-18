@@ -45,7 +45,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <section class="formulario largo">
     <h2>Registar certificação</h2>
     <form action="actions/action_registar_certificacao.php" method="post">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
         <fieldset class="campos">
             <p>
                 <label for="idModalidade">Modalidade</label>

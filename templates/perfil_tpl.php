@@ -6,7 +6,7 @@
     <?php drawAvatar($_SESSION['id'], $utilizador['nome']); ?>
 
     <form action="actions/action_perfil.php" method="post" enctype="multipart/form-data">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
 
         <fieldset class="campos">
             <p>
@@ -53,7 +53,7 @@
         <p class="acoes-formulario"><a href="perfil.php?alterar_password=1#palavra-passe" class="botao-secundario">Alterar palavra-passe</a></p>
     <?php } else { ?>
     <form action="actions/action_password.php" method="post">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
 
         <label for="passwordAtual">Palavra-passe atual</label>
         <input type="password" id="passwordAtual" name="passwordAtual" required>

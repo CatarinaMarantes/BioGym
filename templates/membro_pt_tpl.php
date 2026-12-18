@@ -1,4 +1,6 @@
 <?php
+// Template de membro_pt.php. Recebe $treinador, $mostrarCalendario, $dias, $calendario, $semana,
+// $proximas (sessões futuras) e $historico (sessões passadas ou canceladas).
 $titulo = 'Personal training';
 $descricao = 'Agenda sessões individuais com o teu treinador.';
 include __DIR__ . '/membro_separadores_tpl.php';
@@ -13,6 +15,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
         <p>O teu treinador: <strong><?= e($treinador['nome']) ?></strong></p>
 
         <!-- Escolher um bloco livre no calendário do teu treinador -->
+        <!-- Sem mudar nada, o calendário usa membro_pt.php e actions/action_marcar_pt.php -->
         <?php if ($mostrarCalendario) include __DIR__ . '/calendario_pt_tpl.php'; ?>
     <?php } ?>
 </section>
@@ -34,13 +37,15 @@ include __DIR__ . '/membro_separadores_tpl.php';
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($proximas as $s) {
+                    <?php // estadoSessaoPT devolve array(texto, cor) para a etiqueta do estado (Pendente, Confirmada, ...)
+                    foreach ($proximas as $s) {
                         $estado = estadoSessaoPT($s); ?>
                         <tr>
                             <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                             <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
                             <td><?= e($s['treinador']) ?></td>
                             <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                            <!-- Botão «Cancelar»: formulário POST com o id da sessão -->
                             <td><?php drawFormAcao('actions/action_cancelar_pt.php', array('idSessao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
                         </tr>
                     <?php } ?>

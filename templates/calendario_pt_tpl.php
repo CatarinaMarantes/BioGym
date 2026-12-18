@@ -2,10 +2,12 @@
      Usado em membro_pt.php (por omissão) e em membro_avaliacoes.php, que definem antes
      $urlCalendario (a página), $acaoMarcar (a action) e $textoPendente. -->
 <?php
+// Valores por omissão: se a página não os definiu, o calendário é o do personal training
 if (!isset($urlCalendario)) $urlCalendario = 'membro_pt.php';
 if (!isset($acaoMarcar)) $acaoMarcar = 'actions/action_marcar_pt.php';
 if (!isset($textoPendente)) $textoPendente = 'A sessão fica pendente até o treinador a confirmar.';
 ?>
+<!-- Navegação entre semanas: só se pode ver desta semana (0) até daqui a 3 semanas (3) -->
 <div class="semanas">
     <?php if ($semana > 0) { ?>
         <a class="botao-secundario" href="<?= e($urlCalendario) ?>?semana=<?= $semana - 1 ?>">← Semana anterior</a>
@@ -16,6 +18,9 @@ if (!isset($textoPendente)) $textoPendente = 'A sessão fica pendente até o tre
     <?php } ?>
 </div>
 
+<!-- A tabela: uma coluna por dia e uma linha por hora (das 08:00 às 20:00).
+     $calendario vem de getCalendarioSemana (database/horario.php) e é do género
+     array('08:00' => array('2026-12-18' => 'livre', '2026-12-19' => 'ocupado', ...), ...) -->
 <div class="tabela-scroll">
     <table class="calendario">
         <thead>
@@ -30,7 +35,8 @@ if (!isset($textoPendente)) $textoPendente = 'A sessão fica pendente até o tre
             <?php foreach ($calendario as $hora => $blocos) { ?>
                 <tr>
                     <th><?= e($hora) ?></th>
-                    <?php foreach ($blocos as $data => $estado) { ?>
+                    <?php // cada bloco é uma célula: passado, ocupado (treinador), membro_ocupado ou livre
+                    foreach ($blocos as $data => $estado) { ?>
                         <?php if ($estado === 'passado') { ?>
                             <td class="bloco-passado">–</td>
                         <?php } elseif ($estado === 'ocupado') { ?>

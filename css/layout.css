@@ -161,6 +161,7 @@ body > footer {
 
 /* ===== Banner azul-escuro (página inicial) ===== */
 
+/* A caixa grande do topo de index.php (templates/inicio_tpl.php) */
 .banner {
     margin-bottom: 40px;
     padding: 40px;
@@ -171,9 +172,9 @@ body > footer {
 }
 
 .banner img {
-    width: 420px;
-    height: auto;
-    max-width: 100%;
+    width: 420px;              /* largura do logótipo */
+    height: auto;              /* a altura acompanha a largura, para a imagem não ficar deformada */
+    max-width: 100%;           /* num ecrã estreito, nunca fica mais larga do que o banner */
 }
 
 .banner h1 {
@@ -186,6 +187,7 @@ body > footer {
     color: var(--cor-destaque);
 }
 
+/* Os botões «Criar conta» e «Já tenho conta» centrados */
 .banner .acoes {
     justify-content: center;
 }
@@ -193,7 +195,7 @@ body > footer {
 /* Os 4 números do ginásio, lado a lado, com uma linha por cima */
 .numeros {
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;
+    grid-template-columns: 1fr 1fr 1fr 1fr;   /* 4 colunas iguais, uma para cada número */
     margin: 40px 0 0;
     padding: 28px 0 0;
     border-top: 1px solid var(--cor-principal-clara);
@@ -201,6 +203,7 @@ body > footer {
     font-size: 13px;
 }
 
+/* O número grande, por cima do texto (display: block = ocupa uma linha inteira) */
 .numeros strong {
     display: block;
     font-size: 28px;

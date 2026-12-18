@@ -1,4 +1,6 @@
 <?php
+// Template de membro_avaliacoes.php. Recebe $treinador, $mostrarCalendario, $dias, $calendario, $semana,
+// $proximas (marcações futuras), $historico (marcações passadas) e $avaliacoes (as medições).
 $titulo = 'Avaliações físicas';
 $descricao = 'Marca uma avaliação com o teu treinador e consulta as medições registadas ao longo do tempo.';
 include __DIR__ . '/membro_separadores_tpl.php';
@@ -13,6 +15,8 @@ include __DIR__ . '/membro_separadores_tpl.php';
         <p>O teu treinador: <strong><?= e($treinador['nome']) ?></strong></p>
 
         <!-- Escolher um bloco livre no calendário do teu treinador (o mesmo do personal training) -->
+        <!-- O calendário é o mesmo das sessões de PT (calendario_pt_tpl.php). Antes de o incluir,
+             muda-se a página, a action e o texto, para servir para as avaliações -->
         <?php if ($mostrarCalendario) {
             $urlCalendario = 'membro_avaliacoes.php';
             $acaoMarcar = 'actions/action_marcar_avaliacao.php';
@@ -39,7 +43,9 @@ include __DIR__ . '/membro_separadores_tpl.php';
                     </tr>
                 </thead>
                 <tbody>
-                    <?php foreach ($proximas as $s) {
+                    <?php // estadoSessaoPT devolve array(texto, cor), ex.: array('Pendente', 'aviso');
+                    // drawEstado desenha a etiqueta colorida com esse texto e essa cor
+                    foreach ($proximas as $s) {
                         $estado = estadoSessaoPT($s); ?>
                         <tr>
                             <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
@@ -80,8 +86,11 @@ include __DIR__ . '/membro_separadores_tpl.php';
                     <?php foreach ($avaliacoes as $a) { ?>
                         <tr>
                             <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
+                            <!-- valorOuTraco mostra o valor com a unidade (75,9 kg), ou um traço se não foi medido -->
                             <td><?= valorOuTraco($a['peso'], 'kg') ?></td>
                             <td><?= valorOuTraco($a['altura'], 'm') ?></td>
+                            <!-- O IMC não está guardado: calcula-se com o peso e a altura (peso / altura²).
+                                 number_format(..., 1, ',', '') mostra 1 casa decimal com vírgula: 24,0 -->
                             <td><?= number_format(calcularImc($a['peso'], $a['altura']), 1, ',', '') ?></td>
                             <td><?= valorOuTraco($a['percentagemGordura'], '%') ?></td>
                             <td><?= valorOuTraco($a['perimetroCintura'], 'cm') ?></td>
@@ -97,6 +106,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
     <?php } ?>
 </section>
 
+<!-- O histórico de marcações só aparece se houver alguma -->
 <?php if (!empty($historico)) { ?>
 <section class="bloco">
     <h2>Histórico de marcações</h2>

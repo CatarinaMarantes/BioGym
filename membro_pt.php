@@ -1,17 +1,26 @@
 <?php
+// =====================================================================
+// membro_pt.php: «PERSONAL TRAINING» (área de membro)
+// O membro marca sessões de 1 hora com o seu treinador num calendário semanal
+// (só aparecem como livres as horas em que nem o treinador nem o membro estão ocupados).
+// Também mostra as próximas sessões (pode cancelá-las) e o histórico.
+// Uma sessão marcada fica PENDENTE até o treinador a confirmar (em treinador_pt.php).
+// =====================================================================
+
 // Sessões de personal training do membro e calendário de marcação
 require_once __DIR__ . '/includes/security.php';
 require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';
-require_once __DIR__ . '/database/utilizador.php';
-require_once __DIR__ . '/database/horario.php';
-require_once __DIR__ . '/database/sessao_pt.php';
+require_once __DIR__ . '/database/utilizador.php'; // garantirTreinador (o treinador do membro)
+require_once __DIR__ . '/database/horario.php'; // getCalendarioSemana (horas livres e ocupadas)
+require_once __DIR__ . '/database/sessao_pt.php'; // as sessões de PT
 require_once __DIR__ . '/templates/common.php';
 
-requerPapel('MEMBRO');
-$separador = 'membro_pt.php';
+requerPapel('MEMBRO'); // só membros
+$separador = 'membro_pt.php'; // separador ativo no menu da área de membro
 
 // Semana escolhida (no URL, ex.: membro_pt.php?semana=1). O treinador é sempre o do membro.
+// 0 = esta semana, 1 = a próxima, ... 3 = daqui a 3 semanas
 $semana = getInt('semana');
 if ($semana > 3) $semana = 0; // só se pode marcar com 4 semanas de antecedência
 
@@ -40,6 +49,7 @@ try {
 
     if ($mostrarCalendario) {
         // getCalendarioSemana devolve array(dias, calendario)
+        // $dias: os 7 dias da semana escolhida; $calendario: para cada dia e hora, se está livre ou ocupado
         $semanaEscolhida = getCalendarioSemana($db, $idTreinador, $_SESSION['id'], $semana);
         $dias = $semanaEscolhida[0];
         $calendario = $semanaEscolhida[1];

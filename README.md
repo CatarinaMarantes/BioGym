@@ -189,7 +189,7 @@ As três proteções dadas nas aulas, mais as palavras-passe:
 |---|---|---|
 | **SQL injection** | Todas as consultas com dados do utilizador usam *prepared statements* (`prepare` com `?` + `execute`) | `database/*.php` |
 | **XSS** | Tudo o que se mostra passa por `e()`, que chama `htmlspecialchars()` | `includes/security.php` |
-| **CSRF** | Token aleatório por sessão, escondido em todos os formulários (`drawCsrf()`) e confirmado em todas as actions (`verificarCsrf()`) | `includes/security.php` |
+| **CSRF** | Token aleatório por sessão, escondido em todos os formulários (`csrf_field()`) e confirmado em todas as actions (`verify_csrf()`), como no exemplo das aulas | `includes/security.php` |
 | **Palavras-passe** | Guardadas com `password_hash()` e confirmadas com `password_verify()` | `database/utilizador.php`, `actions/action_login.php` |
 
 Além disso, cada página e cada action verifica no servidor se há sessão e o papel certo (`requerPapel()`), e as pastas `database/` e `sql/` estão bloqueadas ao browser com um `.htaccess`.

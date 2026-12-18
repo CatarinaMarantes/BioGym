@@ -1,8 +1,9 @@
 <?php
-// Sessão e segurança (como includes/security.php do exemplo das aulas):
-// sessão segura, e() contra XSS, token CSRF, mensagens, redirecionamentos e permissões.
+// Sessão e segurança, como includes/security.php do exemplo das aulas.
+// As funções start_secure_session, e, csrf_token, csrf_field, verify_csrf e pop_flash_msg são as do stor;
+// a partir de adicionarMensagem estão as do BioGym (mensagens com tipo, redirecionar e permissões).
 require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/../database/init.php';
+require_once __DIR__ . '/../database/init.php';      // para atualizarSessao() (mais abaixo)
 require_once __DIR__ . '/../database/utilizador.php';
 
 // Começa (ou continua) a sessão: é o que deixa usar $_SESSION.
@@ -20,27 +21,45 @@ function start_secure_session() {
     }
 }
 
-start_secure_session();
-date_default_timezone_set(FUSO_HORARIO); // para date() dar a hora de Portugal
-
 // Troca os caracteres perigosos por "códigos" que o browser mostra como texto em vez de os executar (XSS)
-function e($texto) {
-    return htmlspecialchars((string) $texto, ENT_QUOTES, 'UTF-8');
+function e($value) {
+    return htmlspecialchars((string)$value, ENT_QUOTES, 'UTF-8');
 }
 
-// CSRF: cada sessão recebe um código aleatório (token), que vai escondido em todos
-// os formulários (drawCsrf). Outro site não conhece o token, por isso não consegue
-// enviar formulários em nome do utilizador.
-if (!isset($_SESSION['csrf'])) {
-    $_SESSION['csrf'] = bin2hex(random_bytes(32));
+// CSRF: cada sessão recebe um código aleatório (token), que vai escondido em todos os
+// formulários (csrf_field). Outro site não conhece o token, por isso não consegue enviar
+// formulários em nome do utilizador.
+function csrf_token() {
+    if (empty($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
 }
 
-// Se o token enviado não for igual ao da sessão, o pedido não veio do nosso site.
-// hash_equals compara os dois textos sempre no mesmo tempo (como no exemplo das aulas)
-function verificarCsrf() {
-    if (!isset($_POST['csrf']) || !is_string($_POST['csrf']) || !hash_equals($_SESSION['csrf'], $_POST['csrf'])) {
+// Campo escondido com o token, para pôr dentro de cada formulário POST (echo csrf_field();)
+function csrf_field() {
+    return '<input type="hidden" name="csrf_token" value="' . e(csrf_token()) . '">';
+}
+
+// Se o token enviado não for igual ao da sessão, o pedido não veio do nosso site:
+// responde 403 (proibido) e pára. hash_equals compara os dois textos sempre no mesmo tempo.
+function verify_csrf() {
+    $token = isset($_POST['csrf_token']) ? $_POST['csrf_token'] : '';
+    if (!hash_equals(csrf_token(), $token)) {
+        http_response_code(403);
         die('Pedido inválido.');
     }
+}
+
+// Devolve as mensagens guardadas na sessão e apaga-as, para não voltarem a aparecer
+// (o stor guarda só uma mensagem; aqui é uma lista, cada uma com o tipo 'sucesso' ou 'erro')
+function pop_flash_msg() {
+    if (isset($_SESSION['mensagens'])) {
+        $mensagens = $_SESSION['mensagens'];
+        unset($_SESSION['mensagens']);
+        return $mensagens;
+    }
+    return array();
 }
 
 // Guarda uma mensagem para mostrar na próxima página ('sucesso' ou 'erro')
@@ -60,6 +79,11 @@ function redirecionar($url) {
     header('Location: ' . $url);
     die();
 }
+
+// O BioGym começa a sessão aqui, e não em cada página como o stor, porque
+// atualizarSessao() (logo a seguir) já precisa dela
+start_secure_session();
+date_default_timezone_set(FUSO_HORARIO); // para date() dar a hora de Portugal
 
 // ---------------------------------------------------------------------
 // Permissões
@@ -112,7 +136,7 @@ function requerPapel($papel) {
 
 // Arranque comum a todas as actions: token CSRF e papel exigido
 function iniciarAction($papel) {
-    verificarCsrf();
+    verify_csrf();
     requerPapel($papel);
 }
 

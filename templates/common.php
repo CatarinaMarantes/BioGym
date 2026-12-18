@@ -7,12 +7,11 @@ function formatarData($data) {
     return date('d/m/Y', strtotime($data));
 }
 
+// Mostra as mensagens guardadas na sessão (pop_flash_msg devolve-as e apaga-as)
 function drawMensagens() {
-    if (empty($_SESSION['mensagens'])) return; // se não houver mensagens guardadas na sessão, sai da função e não mostra nada
-    foreach ($_SESSION['mensagens'] as $mensagem) { ?> <!-- percorre a lista de mensagens, uma de cada vez -->
+    foreach (pop_flash_msg() as $mensagem) { ?> <!-- percorre a lista de mensagens, uma de cada vez -->
         <p class="mensagem <?= e($mensagem['tipo']) ?>"><?= e($mensagem['texto']) ?></p>  <!-- cada mensagem tem um tipo, ex: sucesso, erro -->
     <?php }
-    unset($_SESSION['mensagens']); // apaga as mensagens da sessão, para não voltarem a aparecer quando mudas de página
 }
 
 // Cabeçalho de uma página: ligação para voltar, etiqueta pequena, título e descrição
@@ -37,16 +36,11 @@ function drawCabecalhoPagina($etiqueta, $titulo, $descricao = '', $urlVoltar = '
 </header>
 <?php } 
 
-// Campo escondido com o token CSRF (para usar dentro de formulários POST)
-function drawCsrf() { ?>
-<input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
-<?php }
-
 // Pequeno formulário de um só botão (inscrever, cancelar, confirmar, ...)
 // $campos: array(nome => valor) enviados como campos escondidos
 function drawFormAcao($action, $campos, $texto, $classe = 'botao') { ?>
 <form action="<?= e($action) ?>" method="post">
-    <?php drawCsrf(); ?>
+    <?php echo csrf_field(); ?>
     <?php foreach ($campos as $nome => $valor) { ?>
         <input type="hidden" name="<?= e($nome) ?>" value="<?= e($valor) ?>">
     <?php } ?>
@@ -147,16 +141,6 @@ function drawAvatar($idUtilizador, $nome) {
 <img class="avatar" src="<?= e($src) ?>" alt="Fotografia de <?= e($nome) ?>" width="72" height="72">
 <?php }
 
-// Notas de 1 a 5 (um grupo de botões de opção) para os formulários de avaliação
-function drawNota($nome, $rotulo) { ?>
-<fieldset class="nota">
-    <legend><?= e($rotulo) ?></legend>
-    <?php for ($i = 1; $i <= 5; $i++) { ?>
-        <label><input type="radio" name="<?= e($nome) ?>" value="<?= $i ?>" required> <?= $i ?></label>
-    <?php } ?>
-</fieldset>
-<?php }
-
 // Topo das áreas de membro e de treinador: linha de navegação, título e descrição.
 // $ligacoes: array(url => texto). $atual: o url da página onde estamos
 function drawTopoArea($ligacoes, $atual, $titulo, $descricao) { ?>
@@ -171,33 +155,4 @@ function drawTopoArea($ligacoes, $atual, $titulo, $descricao) { ?>
     <h1><?= e($titulo) ?></h1>
     <p><?= e($descricao) ?></p>
 </header>
-<?php }
-
-// Lê o número da página pedida por GET (?pagina=), entre 1 e $totalPaginas
-function paginaAtual($totalPaginas) {
-    return max(1, min(getInt('pagina'), $totalPaginas));
-}
-
-// Ligações de paginação. $parametros: os outros parâmetros GET a manter
-// (por exemplo, os filtros), para não se perderem ao mudar de página.
-function drawPaginacao($url, $parametros, $pagina, $totalPaginas) {
-    if ($totalPaginas <= 1) return;
-    // Início das ligações, com os filtros já incluídos (ex.: aulas.php?nivel=INICIANTE&pagina=).
-    // http_build_query() junta os filtros no formato do URL (nome=valor&nome=valor)
-    $ligacao = $url . '?' . http_build_query($parametros + array('pagina' => '')); ?>
-<nav class="paginacao">
-    <?php if ($pagina > 1) { ?>
-        <a href="<?= e($ligacao . ($pagina - 1)) ?>">&larr; Anterior</a>
-    <?php } ?>
-    <?php for ($p = 1; $p <= $totalPaginas; $p++) { ?>
-        <?php if ($p === $pagina) { ?>
-            <span class="atual"><?= $p ?></span>
-        <?php } else { ?>
-            <a href="<?= e($ligacao . $p) ?>"><?= $p ?></a>
-        <?php } ?>
-    <?php } ?>
-    <?php if ($pagina < $totalPaginas) { ?>
-        <a href="<?= e($ligacao . ($pagina + 1)) ?>">Seguinte &rarr;</a>
-    <?php } ?>
-</nav>
 <?php }

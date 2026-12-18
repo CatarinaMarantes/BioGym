@@ -66,7 +66,7 @@ if ($marcacaoEscolhida !== null) { ?>
             marcada para <?= formatarData($marcacaoEscolhida['data']) ?>, <?= e($marcacaoEscolhida['horaInicio']) ?>–<?= e($marcacaoEscolhida['horaFim']) ?>.
         </p>
         <form action="actions/action_registar_avaliacao.php" method="post">
-            <?php drawCsrf(); ?>
+            <?php echo csrf_field(); ?>
             <input type="hidden" name="idAvaliacao" value="<?= e($marcacaoEscolhida['id']) ?>">
 
             <fieldset class="campos">

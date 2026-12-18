@@ -5,7 +5,7 @@ require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/utilizador.php';
 
-verificarCsrf();
+verify_csrf();
 requerLogin();
 
 $nome = post('nome');

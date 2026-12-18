@@ -14,7 +14,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <section class="formulario largo">
     <h2>Editar plano</h2>
     <form action="actions/action_editar_plano.php" method="post">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
         <input type="hidden" name="idPlano" value="<?= e($plano['id']) ?>">
         <fieldset class="campos">
             <p>
@@ -94,7 +94,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <section class="formulario largo" id="exercicio">
     <h2>Editar exercício</h2>
     <form action="actions/action_editar_exercicio.php" method="post">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
         <input type="hidden" name="idPlano" value="<?= e($plano['id']) ?>">
         <input type="hidden" name="idItem" value="<?= e($editarItem['id']) ?>">
         <fieldset class="campos">
@@ -119,7 +119,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <section class="formulario largo" id="exercicio">
     <h2>Adicionar exercício</h2>
     <form action="actions/action_adicionar_exercicio.php" method="post">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
         <input type="hidden" name="idPlano" value="<?= e($plano['id']) ?>">
         <fieldset class="campos">
             <p>
@@ -178,7 +178,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <section class="formulario largo">
     <h2>Novo plano</h2>
     <form action="actions/action_criar_plano.php" method="post">
-        <?php drawCsrf(); ?>
+        <?php echo csrf_field(); ?>
         <fieldset class="campos">
             <p>
                 <label for="nome">Nome</label>

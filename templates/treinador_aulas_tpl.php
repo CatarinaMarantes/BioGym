@@ -52,7 +52,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                             <?php if ($aula['id'] == $editar) { ?>
                                 <!-- Editar a aula: só o nível e a lotação (a sala e o horário são do administrador) -->
                                 <form action="actions/action_treinador_editar_aula.php" method="post">
-                                    <?php drawCsrf(); ?>
+                                    <?php echo csrf_field(); ?>
                                     <input type="hidden" name="idAula" value="<?= e($aula['id']) ?>">
                                     <label for="nivel">Nível</label>
                                     <select id="nivel" name="nivel" required>

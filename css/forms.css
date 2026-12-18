@@ -1,4 +1,10 @@
 /* BioGym — formulários, login e registo */
+/* Lembretes de CSS usados neste ficheiro:
+   - padding = espaço por dentro da caixa; margin = espaço por fora;
+   - "margin: 0 auto" centra uma caixa que tem largura máxima;
+   - var(--cor-...) são as cores definidas uma só vez no início de css/style.css;
+   - display: flex põe os filhos em linha (ou em coluna, com flex-direction: column);
+   - display: grid divide a caixa em colunas (grid-template-columns). */
 
 /* =====================================
    Formulários
@@ -7,8 +13,8 @@
 ===================================== */
 
 .formulario {
-    max-width: 460px;
-    margin: 0 auto 32px;
+    max-width: 460px;          /* nunca mais larga do que 460px (num ecrã pequeno encolhe) */
+    margin: 0 auto 32px;       /* cima 0, lados auto (centra a caixa), baixo 32px */
     padding: 40px;
     background: var(--cor-branco);
     border: 1px solid var(--cor-borda);
@@ -16,7 +22,7 @@
 }
 
 .formulario.largo {
-    max-width: none;
+    max-width: none;           /* tira o limite: ocupa a largura toda da página */
     padding: 24px;
 }
 
@@ -31,7 +37,7 @@
 
 .formulario form {
     display: flex;
-    flex-direction: column;
+    flex-direction: column;    /* cada label e cada campo numa linha, um por baixo do outro */
 }
 
 .formulario label {
@@ -54,6 +60,7 @@
     background: var(--cor-branco);
 }
 
+/* :focus = o campo onde se está a escrever fica com uma borda azul mais grossa */
 .formulario input:focus,
 .formulario select:focus,
 .formulario textarea:focus {
@@ -61,6 +68,7 @@
     outline: 2px solid var(--cor-principal-clara);
 }
 
+/* Campos desativados (que não se podem alterar) ficam cinzentos */
 .formulario input[disabled],
 .formulario select[disabled] {
     background: var(--cor-borda);
@@ -144,6 +152,7 @@ fieldset.campos > p {
    Página de login e de registo
 ===================================== */
 
+/* Título e frase por cima da caixa de login e de registo */
 .login-introducao {
     text-align: center;
     margin: 60px auto 35px;
@@ -165,7 +174,7 @@ fieldset.campos > p {
 }
 
 .formulario-registo {
-    max-width: 620px;
+    max-width: 620px;          /* mais larga do que a do login (460px), para caberem 2 colunas */
 }
 
 .registo-descricao {
@@ -178,8 +187,8 @@ fieldset.campos > p {
 /* Registo em duas colunas */
 .registo-campos {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    grid-template-columns: 1fr 1fr;   /* 2 colunas com a mesma largura (1fr = uma fração do espaço) */
+    gap: 20px;                        /* espaço entre os campos */
 }
 
 .registo-campo {
@@ -187,6 +196,7 @@ fieldset.campos > p {
     flex-direction: column;
 }
 
+/* Nome e email ocupam as 2 colunas: da primeira linha da grelha (1) até à última (-1) */
 .registo-campo.campo-completo {
     grid-column: 1 / -1;
 }
@@ -208,6 +218,7 @@ form.avaliar {
     min-width: 240px;
 }
 
+/* Os botões de 1 a 5 lado a lado; flex-wrap: se não couberem, passam para a linha de baixo */
 fieldset.nota {
     display: flex;
     flex-wrap: wrap;

@@ -1,3 +1,4 @@
+<!-- Template da página de login (login.php). Só tem o HTML do formulário. -->
 <!-- Introdução por cima do formulário-->
 <section class="login-introducao">
     <h1>Bem-vindo ao BioGym</h1>
@@ -5,15 +6,18 @@
 </section>
 
 <!-- Caixa do formulário de login (css/forms.css) -->
+<!-- Tem duas classes: formulario (o aspeto comum a todos os formulários) e formulario-login (a largura desta caixa) -->
 <section class="formulario formulario-login">
     <h2>Entrar</h2>
     <!-- Envia os dados por POST para a action que verifica o login -->
+    <!-- POST: os dados vão no corpo do pedido e não aparecem no URL (importante para a palavra-passe) -->
     <form action="actions/action_login.php" method="post">
-        <?php drawCsrf(); // campo escondido com o token CSRF ?>
+        <?php echo csrf_field(); // campo escondido com o token CSRF ?>
 
         <!-- o "for" do label liga-o ao campo com o mesmo id -->
         <label for="email">Email</label>
         <!-- type="email": o browser confirma o formato; required: obrigatório -->
+        <!-- o name="email" é o nome com que o valor chega à action: post('email') -->
         <input type="email" id="email" name="email" required>
 
         <label for="password">Palavra-passe</label>

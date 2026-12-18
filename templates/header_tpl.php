@@ -33,7 +33,7 @@
                 </a>
                 <!-- Logout: formulário por POST, protegido com o token CSRF -->
                 <form action="actions/action_logout.php" method="post">
-                    <input type="hidden" name="csrf" value="<?= e($_SESSION['csrf']) ?>">
+                    <?php echo csrf_field(); ?>
                     <button type="submit" class="botao-secundario">Sair</button>
                 </form>
             <?php } else { // não há id na sessão: visitante sem login ?>
