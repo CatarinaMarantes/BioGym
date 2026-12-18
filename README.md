@@ -192,7 +192,7 @@ As três proteções dadas nas aulas, mais as palavras-passe:
 | **CSRF** | Token aleatório por sessão, escondido em todos os formulários (`csrf_field()`) e confirmado em todas as actions (`verify_csrf()`), como no exemplo das aulas | `includes/security.php` |
 | **Palavras-passe** | Guardadas com `password_hash()` e confirmadas com `password_verify()` | `database/utilizador.php`, `actions/action_login.php` |
 
-Além disso, cada página e cada action verifica no servidor se há sessão e o papel certo (`requerPapel()`), e as pastas `database/` e `sql/` estão bloqueadas ao browser com um `.htaccess`.
+Além disso, cada página e cada action verifica no servidor se há sessão e o papel certo (`requerPapel()`).
 
 ---
 
