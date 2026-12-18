@@ -3,7 +3,6 @@
 // aulas.php: LISTA DE AULAS DISPONÍVEIS (pública: qualquer pessoa pode ver)
 // Tem filtros (modalidade, treinador, nível, data), que vão no URL (GET),
 // e paginação (9 aulas por página).
-// Exemplo de URL: aulas.php?modalidade=2&nivel=INICIANTE&pagina=2
 //
 // O que cada pessoa vê no rodapé de cada aula depende da sessão e do papel
 // (isso é decidido em templates/aulas_tpl.php, com as variáveis preparadas aqui):

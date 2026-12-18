@@ -1,5 +1,5 @@
 <!-- Página inicial para quem ainda não entrou -->
-<!-- Os dados ($modalidades, $totalTreinadores, $totalAulas, $proximasAulas) vêm do index.php -->
+<!-- Os dados ($modalidades, $totalTreinadores, $totalAulas) vêm do index.php -->
 <!-- Um template (_tpl) só tem HTML e pequenos pedaços de PHP para mostrar dados: não faz consultas à BD.
      A etiqueta curta "abre PHP com =" é o mesmo que um echo: escreve o valor no HTML. -->
 

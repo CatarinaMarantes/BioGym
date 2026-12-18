@@ -1,13 +1,6 @@
 <?php
 // =====================================================================
-// index.php: PÁGINA INICIAL PÚBLICA
-// É a primeira página que um visitante vê (http://localhost:9000/).
-// Apresenta o ginásio: as modalidades, quantos treinadores e aulas há, e as 3 próximas aulas.
-//
-// Como todas as páginas do projeto, segue sempre os mesmos 3 passos:
-//   1. require_once dos ficheiros de que precisa (sessão, base de dados, funções de HTML);
-//   2. vai buscar os dados à base de dados (dentro de um try/catch);
-//   3. desenha a página: header_tpl.php + o seu template (inicio_tpl.php) + footer_tpl.php.
+// PÁGINA INICIAL PÚBLICA
 // =====================================================================
 
 // require_once inclui o ficheiro só uma vez (se já foi incluído, não o volta a incluir)
@@ -17,7 +10,7 @@ require_once __DIR__ . '/includes/validacao.php'; // funções para ler e valida
 require_once __DIR__ . '/database/init.php'; // o getDatabaseConnection(), que abre a base de dados.
 require_once __DIR__ . '/database/aula.php'; // as consultas SQL das aulas
 require_once __DIR__ . '/database/modalidade.php'; // as consultas das modalidades, que a página inicial mostra
-require_once __DIR__ . '/templates/common.php'; // as funções que desenham partes do HTML (o cabeçalho e o rodapé são templates/header_tpl.php e footer_tpl.php)
+require_once __DIR__ . '/templates/common.php'; // as funções que desenham partes do HTML
 
 // $_SESSION['id'] só existe depois do login (é guardado em action_login.php).
 // Quem já tem sessão não precisa da apresentação do ginásio: vai diretamente para o seu painel.
@@ -31,11 +24,6 @@ try {
     $modalidades = getModalidadesComTotais($db); // as modalidades, com a descrição e quantas aulas tem cada uma
     $totalTreinadores = count(getTreinadores($db));// getTreinadores devolve a lista de treinadores; count() diz quantos são
     $totalAulas = contarAulasDisponiveis($db); //quantas aulas há disponíveis (futuras e não canceladas)
-    $proximasAulas = getAulasDisponiveis($db, array(), 1, 3); // sem filtros (array() vazio), página 1, 3 por página: ou seja, as 3 próximas
-    foreach ($proximasAulas as $i => $aula) { // para cada uma dessas 3 aulas, calcula as vagas
-        // vagas = lotação (máximo de pessoas) - inscrições ativas. Não se guarda na BD: calcula-se sempre que é preciso
-        $proximasAulas[$i]['vagas'] = max(0, $aula['lotacao'] - $aula['totalInscritos']); // O max(0, ...) garante que nunca dá negativo.
-    } // O $i é a posição da aula na lista e serve para guardar as vagas na aula certa.
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar a página inicial.'; // se a base de dados der erro, guarda uma mensagem em $error_msg, que o template mostra.
 }

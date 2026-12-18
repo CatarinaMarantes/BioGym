@@ -1,5 +1,4 @@
 <?php
-// Template da página de aulas (aulas.php).
 // Usa as variáveis preparadas em aulas.php: $aulas, $filtros, $filtrosAtivos, $niveis,
 // $modalidades, $treinadores, $ehMembro, $totalAulas, $pagina e $totalPaginas.
 $titulo = 'Explora as nossas aulas';
