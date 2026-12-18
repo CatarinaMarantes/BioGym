@@ -16,9 +16,6 @@
     </div>
     <!-- Números do ginásio: cada item tem o número e o rótulo; o aspeto está em css/layout.css (.numeros) -->
     <ul class="numeros">
-        <li><strong><?= count($modalidades) ?></strong> Modalidades</li> <!-- count conta quantas modalidades há -->
-        <li><strong><?= $totalTreinadores ?></strong> Treinadores</li>
-        <li><strong><?= $totalAulas ?></strong> Aulas agendadas</li>
         <!-- o horário não vem da base de dados: está escrito aqui diretamente -->
         <li><strong>07:00–22:00</strong> Aberto todos os dias</li>
     </ul>
