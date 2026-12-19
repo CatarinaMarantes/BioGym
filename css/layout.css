@@ -192,24 +192,6 @@ body > footer {
     justify-content: center;
 }
 
-/* Os 4 números do ginásio, lado a lado, com uma linha por cima */
-.numeros {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr;   /* 4 colunas iguais, uma para cada número */
-    margin: 40px 0 0;
-    padding: 28px 0 0;
-    border-top: 1px solid var(--cor-principal-clara);
-    list-style-type: none;
-    font-size: 13px;
-}
-
-/* O número grande, por cima do texto (display: block = ocupa uma linha inteira) */
-.numeros strong {
-    display: block;
-    font-size: 28px;
-    color: var(--cor-destaque);
-}
-
 /* ===== Cartões =====
    .grelha  é a lista (ul ou div) que põe os cartões em 3 colunas
    .cartao  é cada caixa branca (aulas, treinadores, modalidades, dashboard) */

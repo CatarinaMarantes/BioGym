@@ -14,11 +14,8 @@
         <a href="registo.php" class="botao">Criar conta</a>
         <a href="login.php" class="botao-claro">Já tenho conta</a>
     </div>
-    <!-- Números do ginásio: cada item tem o número e o rótulo; o aspeto está em css/layout.css (.numeros) -->
-    <ul class="numeros">
         <!-- o horário não vem da base de dados: está escrito aqui diretamente -->
-        <li><strong>07:00–22:00</strong> Aberto todos os dias</li>
-    </ul>
+        <p><strong>07:00–22:00</strong> Aberto todos os dias</p>
 </section>
 
 <!-- 2. Lista das modalidades, em cartões -->
