@@ -3,7 +3,7 @@
 // As funções start_secure_session, e, csrf_token, csrf_field, verify_csrf e pop_flash_msg são as do stor;
 // a partir de adicionarMensagem estão as do BioGym (mensagens com tipo, redirecionar e permissões).
 require_once __DIR__ . '/config.php';
-require_once __DIR__ . '/../database/init.php';      // para atualizarSessao() (mais abaixo)
+require_once __DIR__ . '/../database/init.php'; // para atualizarSessao()
 require_once __DIR__ . '/../database/utilizador.php';
 
 // Começa (ou continua) a sessão: é o que deixa usar $_SESSION.

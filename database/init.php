@@ -7,9 +7,9 @@ function getDatabaseConnection() {
     $criar = !file_exists(DB_PATH);
 
     $db = new PDO('sqlite:' . DB_PATH);
-    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);           // os erros de SQL lançam uma PDOException
-    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC);      // cada linha é um array associativo
-    $db->exec('PRAGMA foreign_keys = ON');                                  // ativa as chaves estrangeiras (slides de SQL DDL)
+    $db->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION); // os erros de SQL lançam uma PDOException
+    $db->setAttribute(PDO::ATTR_DEFAULT_FETCH_MODE, PDO::FETCH_ASSOC); // cada linha é um array associativo
+    $db->exec('PRAGMA foreign_keys = ON'); // ativa as chaves estrangeiras (slides de SQL DDL)
 
     if ($criar) {
         // exec() corre um ou mais comandos SQL sem parâmetros: aqui, os scripts create.sql e populate.sql
