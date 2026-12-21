@@ -57,7 +57,7 @@ try {
     $treinadores = getTreinadores($db);
 
     // Conta o total de aulas que correspondem aos filtros ativos e calcula o número de páginas
-    // ceil() arredonda para cima: 10 aulas / 9 por página = 1,1 -> 2 páginas
+    // ceil() arredonda para cima
     $totalAulas = contarAulasDisponiveis($db, $filtros);
     $totalPaginas = (int) ceil($totalAulas / $porPagina);
     // A página pedida no URL (?pagina=2). min() não deixa passar da última página e max() não deixa

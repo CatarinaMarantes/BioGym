@@ -7,7 +7,6 @@
 // Uma sessão marcada fica PENDENTE até o treinador a confirmar (em treinador_pt.php).
 // =====================================================================
 
-// Sessões de personal training do membro e calendário de marcação
 require_once __DIR__ . '/includes/security.php';
 require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';

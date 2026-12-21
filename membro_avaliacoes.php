@@ -8,7 +8,6 @@
 // Funciona como membro_pt.php: o calendário é o mesmo (templates/calendario_pt_tpl.php).
 // =====================================================================
 
-// Avaliações físicas do membro: marcação num calendário semanal e medições registadas
 require_once __DIR__ . '/includes/security.php';
 require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';

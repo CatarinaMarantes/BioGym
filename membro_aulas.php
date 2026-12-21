@@ -7,8 +7,6 @@
 // No histórico, as aulas a que o membro esteve presente podem ser avaliadas (notas de 1 a 5).
 // =====================================================================
 
-// Página do membro com as suas inscrições: separa aulas futuras ativas do restante histórico
-// e marca quais aulas do histórico podem ser avaliadas.
 require_once __DIR__ . '/includes/security.php';
 require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';
