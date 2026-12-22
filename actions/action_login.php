@@ -15,8 +15,7 @@ verify_csrf(); //se o token não bater certo, recusa (o pedido não veio do noss
 $email = strtolower(post('email')); // maiúsculas e minúsculas contam como o mesmo email
 $password = postPassword('password'); 
 
-// procura o utilizador
-// (SQL injection) Se a base de dados falhar, volta ao login com um erro.
+// Procura o utilizador. Se a base de dados falhar, volta ao login com um erro.
 try {
     $db = getDatabaseConnection();
     $utilizador = getUtilizadorPorEmail($db, $email); // a linha da tabela Utilizador, ou false se não existir

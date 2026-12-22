@@ -13,15 +13,14 @@ require_once __DIR__ . '/../database/utilizador.php';
 verify_csrf(); // recusa o pedido se o token não for o da sessão
 
 // Lê os campos do formulário (post() tira os espaços das pontas)
-$nome           = post('nome');
-$email          = strtolower(post('email')); // maiúsculas e minúsculas contam como o mesmo email
-$telemovel      = post('telemovel');
+$nome = post('nome');
+$email = strtolower(post('email')); // maiúsculas e minúsculas contam como o mesmo email
+$telemovel = post('telemovel');
 $dataNascimento = post('dataNascimento');
-$password       = postPassword('password');
-$confirmacao    = postPassword('confirmacao');
+$password = postPassword('password');
+$confirmacao = postPassword('confirmacao');
 
-// Validação no servidor: a validação do HTML pode ser contornada
-// (o required e o type="email" do formulário ajudam, mas qualquer pessoa pode enviar o pedido sem eles)
+
 // Junta todos os erros numa lista, para os mostrar de uma vez
 $erros = array();
 if ($nome === '') $erros[] = 'O nome é obrigatório.';
@@ -68,4 +67,4 @@ if (!empty($erros)) {
 }
 
 // Correu bem: mensagem de sucesso e vai para o login (a conta não fica logo com sessão iniciada)
-terminar(null, 'Conta criada com sucesso. Já podes entrar.', 'login.php');
+terminar(null, 'Conta criada com sucesso.', 'login.php');
