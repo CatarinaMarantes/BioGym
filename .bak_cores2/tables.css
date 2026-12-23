@@ -1,0 +1,113 @@
+/* BioGym — tabelas (páginas de gestão) e calendário de personal training */
+
+/* ===== Tabelas ===== */
+
+/* Caixa branca à volta da tabela; se a tabela for larga, aparece uma barra de deslocamento */
+.tabela-scroll {
+    overflow: auto;
+    background: var(--cor-branco);
+    border: 1px solid var(--cor-borda);
+    border-radius: 12px;
+}
+
+.tabela {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+.tabela th, .tabela td {
+    padding: 12px 16px;
+    text-align: left;
+    border-bottom: 1px solid var(--cor-borda);
+}
+
+/* Linha dos títulos das colunas */
+.tabela th {
+    font-size: 12px;
+    text-transform: uppercase;
+    color: var(--cor-texto-suave);
+    background: var(--cor-fundo);
+}
+
+.tabela select {
+    padding: 0.4em;
+    border: 1px solid var(--cor-texto-suave);
+    border-radius: 6px;
+    font-family: inherit;
+}
+
+/* Botões mais pequenos dentro das tabelas */
+.tabela .botao, .tabela .botao-secundario, .tabela .botao-perigo {
+    padding: 0.4em 0.8em;
+    font-size: 14px;
+}
+
+/* Nota pequena por baixo de um valor */
+.nota-tabela {
+    font-size: 13px;
+    color: var(--cor-texto-suave);
+}
+
+/* ===== Calendário de marcação de personal training ===== */
+/* Usado em membro_pt.php e membro_avaliacoes.php (templates/calendario_pt_tpl.php) */
+
+/* Setas para mudar de semana */
+.semanas {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 1.5em 0 1em;
+}
+
+.calendario {
+    width: 100%;
+    table-layout: fixed; /* todas as colunas com a mesma largura */
+    border-collapse: collapse;
+    font-size: 13px;
+    text-align: center;
+}
+
+/* border-collapse: collapse (acima) junta as bordas das células numa só linha */
+.calendario th, .calendario td {
+    padding: 6px;
+    border: 1px solid var(--cor-borda);
+}
+
+/* Dias da semana */
+.calendario thead th {
+    background: var(--cor-principal);
+    color: var(--cor-branco);
+}
+
+/* Coluna das horas */
+.calendario tbody th {
+    background: var(--cor-fundo);
+    color: var(--cor-texto-suave);
+}
+
+/* As 3 cores das células: verde-claro = livre (tem o botão «Marcar»), cinzento = ocupado, sem fundo = já passou */
+.bloco-livre {
+    background: var(--cor-destaque-fundo);
+}
+
+.bloco-ocupado {
+    background: var(--cor-borda);
+    color: var(--cor-texto-suave);
+}
+
+.bloco-passado {
+    color: var(--cor-texto-suave);
+}
+
+/* O formulário de cada célula: só o botão, sem espaço por cima */
+.calendario form {
+    display: block;
+}
+
+/* Botão «Marcar» mais pequeno, para caber na célula */
+.calendario form > .botao {
+    margin: 0;
+    padding: 0.3em 0.7em;
+    font-size: 13px;
+}

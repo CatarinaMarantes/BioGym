@@ -2,8 +2,7 @@
 // =====================================================================
 // actions/action_avaliar_aula.php: O MEMBRO AVALIA UMA AULA
 // Recebe o formulário de avaliação de membro_aulas.php: uma nota de 1 a 5 para a aula,
-// outra para o treinador e um comentário opcional. As notas e os comentários aparecem
-// depois na página pública dos treinadores (treinadores.php).
+// outra para o treinador e um comentário opcional.
 // =====================================================================
 
 require_once __DIR__ . '/../includes/security.php';

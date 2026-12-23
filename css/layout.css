@@ -167,7 +167,7 @@ body > footer {
     padding: 40px;
     border-radius: 12px;
     background: var(--cor-principal);
-    color: var(--cor-texto-claro-suave);
+    color: var(--cor-branco);
     text-align: center;
 }
 
@@ -301,7 +301,7 @@ a.cartao {
 .vagas-disponiveis {
     font-size: 13px;
     font-weight: bold;
-    color: var(--cor-sucesso);
+    color: var(--cor-principal-clara);
 }
 
 .sem-vagas {
@@ -403,7 +403,7 @@ a.cartao {
 }
 
 .painel-hero-descricao {
-    color: var(--cor-texto-claro-suave);
+    color: var(--cor-branco);
     font-size: 15px;
     margin: 0 0 24px;
 }
@@ -434,7 +434,7 @@ a.cartao {
 }
 
 .painel-metrica:hover {
-    background: var(--cor-destaque-fundo);
+    background: var(--cor-borda);
     border-color: var(--cor-destaque);
 }
 

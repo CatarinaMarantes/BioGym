@@ -27,7 +27,7 @@
     font-size: 12px;
     text-transform: uppercase;
     color: var(--cor-texto-suave);
-    background: var(--cor-fundo);
+    background: var(--cor-branco);
 }
 
 .tabela select {
@@ -82,13 +82,13 @@
 
 /* Coluna das horas */
 .calendario tbody th {
-    background: var(--cor-fundo);
+    background: var(--cor-branco);
     color: var(--cor-texto-suave);
 }
 
-/* As 3 cores das células: verde-claro = livre (tem o botão «Marcar»), cinzento = ocupado, sem fundo = já passou */
+/* As células: branco com botão «Marcar» = livre, cinzento = ocupado, texto cinzento sem botão = já passou */
 .bloco-livre {
-    background: var(--cor-destaque-fundo);
+    background: var(--cor-branco);
 }
 
 .bloco-ocupado {

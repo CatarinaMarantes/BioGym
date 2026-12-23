@@ -1,0 +1,234 @@
+/* BioGym — cores, texto base e peças pequenas usadas em todo o site:
+   botões, etiquetas, mensagens, paginação e avatar */
+
+/* Cores: definidas uma vez aqui e usadas com var(--nome) nos outros ficheiros */
+:root {
+    --cor-principal: rgb(11, 1, 47);             /* azul-escuro: títulos, rodapé */
+    --cor-principal-clara: rgb(82, 107, 24);     /* verde-escuro: ligações */
+    --cor-destaque: rgb(162, 198, 55);           /* verde BioGym: botões principais */
+    --cor-destaque-escura: rgb(145, 181, 42);    /* verde do botão com o rato em cima */
+    --cor-destaque-fundo: rgb(237, 244, 216);    /* verde muito claro: fundos */
+    --cor-fundo: rgb(250, 250, 250);             /* fundo da página */
+    --cor-branco: rgb(255, 255, 255);            /* cartões e texto sobre fundo escuro */
+    --cor-borda: rgb(224, 228, 220);             /* bordas e fundos cinzentos */
+    --cor-texto: rgb(31, 41, 51);
+    --cor-texto-suave: rgb(74, 90, 107);         /* texto secundário */
+    --cor-texto-claro-suave: rgb(212, 220, 232); /* texto secundário sobre azul-escuro */
+    --cor-sucesso: rgb(26, 102, 64);
+    --cor-erro: rgb(155, 28, 28);
+    --cor-erro-fundo: rgb(251, 231, 231);
+    --cor-aviso: rgb(122, 74, 0);
+    --cor-aviso-fundo: rgb(255, 241, 207);
+}
+
+/* ===== Base ===== */
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    color: var(--cor-texto);
+    background: var(--cor-fundo);
+    /* coluna com cabeçalho, main e rodapé; min-height: a página tem pelo menos a altura da janela */
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Conteúdo de cada página: no máximo 1036px de largura, centrado.
+   flex-grow: o main ocupa o espaço que sobra, por isso o rodapé fica sempre no fundo */
+main {
+    flex-grow: 1;
+    width: 1036px;
+    max-width: 88%;
+    margin: 0 auto;
+    padding: 32px;
+}
+
+a {
+    color: var(--cor-principal-clara);
+}
+
+h1, h2, h3 {
+    color: var(--cor-principal);
+}
+
+/* Etiqueta pequena em maiúsculas por cima de um título */
+.etiqueta {
+    margin: 0 0 12px;
+    font-size: 12px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: var(--cor-principal-clara);
+}
+
+/* ===== Mensagens de sucesso e erro (drawMensagens) ===== */
+
+.mensagem {
+    padding: 0.8em 1em;
+    border-radius: 6px;
+}
+
+.mensagem.sucesso {
+    background: var(--cor-destaque-fundo);
+    color: var(--cor-sucesso);
+    border-left: 4px solid var(--cor-sucesso);
+}
+
+.mensagem.erro {
+    background: var(--cor-erro-fundo);
+    color: var(--cor-erro);
+    border-left: 4px solid var(--cor-erro);
+}
+
+/* ===== Botões (servem para <a> e <button>) =====
+   .botao            principal (verde)
+   .botao-secundario secundário (contorno azul)
+   .botao-perigo     cancelar, apagar (vermelho)
+   .botao-claro      contorno branco, sobre fundo escuro */
+
+/* A forma é igual em todos; cada um só muda as cores */
+.botao, .botao-secundario, .botao-perigo, .botao-claro {
+    display: inline-block;
+    padding: 0.7em 1.2em;
+    border: 2px solid var(--cor-destaque);
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.botao {
+    background: var(--cor-destaque);
+    color: var(--cor-principal);
+}
+
+.botao:hover {
+    background: var(--cor-destaque-escura);
+}
+
+.botao-secundario {
+    background: var(--cor-branco);
+    border-color: var(--cor-principal);
+    color: var(--cor-principal);
+}
+
+.botao-secundario:hover {
+    background: var(--cor-borda);
+}
+
+.botao-perigo {
+    background: var(--cor-branco);
+    border-color: var(--cor-erro);
+    color: var(--cor-erro);
+}
+
+.botao-perigo:hover {
+    background: var(--cor-erro-fundo);
+}
+
+.botao-claro {
+    border-color: var(--cor-branco);
+    color: var(--cor-branco);
+}
+
+.botao-claro:hover {
+    background: var(--cor-branco);
+    color: var(--cor-principal);
+}
+
+/* Botões lado a lado (ex.: Filtrar / Limpar) */
+.acoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+}
+
+/* ===== Etiquetas redondas: estado (drawEstado) e nível da aula ===== */
+
+.estado, .etiqueta-nivel {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.estado-sucesso {
+    background: var(--cor-destaque-fundo);
+    color: var(--cor-sucesso);
+}
+
+.estado-aviso {
+    background: var(--cor-aviso-fundo);
+    color: var(--cor-aviso);
+}
+
+.estado-erro {
+    background: var(--cor-erro-fundo);
+    color: var(--cor-erro);
+}
+
+.estado-neutro {
+    background: var(--cor-borda);
+    color: var(--cor-texto-suave);
+}
+
+/* Nível da aula (Iniciante, Intermédio, Avançado) */
+.etiqueta-nivel {
+    margin-bottom: 10px;
+    background: var(--cor-destaque-fundo);
+    color: var(--cor-principal-clara);
+}
+
+/* ===== Número de resultados e paginação ===== */
+
+.resultados {
+    margin: 0 0 16px;
+    font-size: 14px;
+    color: var(--cor-texto-suave);
+}
+
+.paginacao {
+    display: flex;
+    justify-content: center;
+    gap: 6px;
+    margin: 32px 0 8px;
+}
+
+.paginacao a, .paginacao span {
+    padding: 0.5em 0.8em;
+    border: 1px solid var(--cor-borda);
+    border-radius: 6px;
+    background: var(--cor-branco);
+    color: var(--cor-principal);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.paginacao a:hover {
+    background: var(--cor-borda);
+}
+
+/* A página onde estamos */
+.paginacao span.atual {
+    background: var(--cor-principal);
+    color: var(--cor-branco);
+}
+
+/* ===== Fotografia de perfil (drawAvatar) ===== */
+
+.avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    background: var(--cor-principal);
+    color: var(--cor-branco);
+    font-size: 24px;
+    font-weight: bold;
+}

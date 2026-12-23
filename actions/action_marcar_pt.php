@@ -5,7 +5,7 @@
 // O botão envia a data, a hora de início e a semana do calendário (campos escondidos).
 // A sessão fica PENDENTE até o treinador a confirmar.
 // =====================================================================
-// O membro marca uma sessão de personal training de 1 hora
+
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';
@@ -15,7 +15,6 @@ require_once __DIR__ . '/../database/sessao_pt.php';
 iniciarAction('MEMBRO'); // só por POST, com token CSRF e papel de membro
 //lê o que o botão enviou
 $idTreinador = postInt('idTreinador');
-
 $data        = post('data');
 $inicio      = post('horaInicio');
 
@@ -31,10 +30,7 @@ if (!preg_match('/^(08|09|1[0-9]|20):00$/', $inicio)) $erros[] = 'Hora inválida
 terminarSeErros($erros, $destino); // se houver erros, pára aqui e volta ao calendário
 
 // A sessão dura 1 hora: se começa às 09:00, acaba às 10:00
-// calcula a hora de fim
-// substr($inicio, 0, 2) tira os 2 primeiros caracteres ('09'), (int) passa a número (9), +1 = 10
-$horaFim = (int) substr($inicio, 0, 2) + 1;
-$fim = ($horaFim < 10 ? '0' : '') . $horaFim . ':00'; // põe o zero à esquerda se for preciso: 9 -> '09:00'
+$fim = date('H:i', strtotime($inicio . ' +1 hour'));
 
 // grava na base de dados
 try {
