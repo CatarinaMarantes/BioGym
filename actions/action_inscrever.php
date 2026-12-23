@@ -5,7 +5,7 @@
 // O botão envia só o id da aula (campo escondido idAula); o id do membro vem da sessão,
 // por isso ninguém consegue inscrever outra pessoa.
 // =====================================================================
-// O membro inscreve-se numa aula
+
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';

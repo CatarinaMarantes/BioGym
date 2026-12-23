@@ -5,7 +5,7 @@
 // outra para o treinador e um comentário opcional. As notas e os comentários aparecem
 // depois na página pública dos treinadores (treinadores.php).
 // =====================================================================
-// O membro avalia uma aula a que esteve presente e o seu treinador
+
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';

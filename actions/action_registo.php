@@ -66,5 +66,6 @@ if (!empty($erros)) {
     terminarSeErros($erros, 'registo.php'); // guarda as mensagens de erro e volta ao registo
 }
 
+
 // Correu bem: mensagem de sucesso e vai para o login (a conta não fica logo com sessão iniciada)
 terminar(null, 'Conta criada com sucesso.', 'login.php');
