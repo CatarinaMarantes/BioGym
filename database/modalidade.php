@@ -2,7 +2,7 @@
 // Funções de base de dados das modalidades (tabela Modalidade).
 
 function getModalidades($db) {
-    $stmt = $db->prepare('SELECT id, nome FROM Modalidade ORDER BY nome');
+    $stmt = $db->prepare('SELECT id, nome, ativa FROM Modalidade ORDER BY nome');
     $stmt->execute();
     return $stmt->fetchAll();
 }
@@ -12,7 +12,7 @@ function getModalidades($db) {
 function getModalidadesComTotais($db) {
     // Cada subconsulta conta, por modalidade, as aulas e os treinadores com certificação validada
     $stmt = $db->prepare('
-        SELECT Modalidade.id, Modalidade.nome, Modalidade.descricao,
+        SELECT Modalidade.id, Modalidade.nome, Modalidade.descricao, Modalidade.ativa,
                Aulas.totalAulas, Treinadores.totalTreinadores
         FROM Modalidade
         LEFT JOIN (
@@ -80,5 +80,39 @@ function editarModalidade($db, $id, $nome, $descricao) {
 
     $stmt = $db->prepare('UPDATE Modalidade SET nome = ?, descricao = ? WHERE id = ?');
     $stmt->execute(array($nome, $descricao === '' ? null : $descricao, $id));
+    return null;
+}
+
+// Só as modalidades ativas, ou seja, as que o ginásio oferece neste momento
+function getModalidadesAtivas($db) {
+    $stmt = $db->prepare('SELECT id, nome, descricao FROM Modalidade WHERE ativa = 1 ORDER BY nome');
+    $stmt->execute();
+    return $stmt->fetchAll();
+}
+
+// Desativa uma modalidade que o ginásio deixou de oferecer. As aulas passadas e as certificações ficam.
+// Não é possível se houver aulas futuras por cancelar. Devolve null se correu bem ou o texto do erro.
+function desativarModalidade($db, $id) {
+    if (!getModalidade($db, $id)) return 'A modalidade não existe.';
+
+    $hoje = date('Y-m-d');
+    $stmt = $db->prepare('
+        SELECT 1 FROM Aula
+        WHERE idModalidade = ? AND cancelada = 0 AND (data > ? OR (data = ? AND horaInicio > ?))
+    ');
+    $stmt->execute(array($id, $hoje, $hoje, date('H:i')));
+    if ($stmt->fetch()) return 'Esta modalidade tem aulas futuras: cancela-as antes de a desativar.';
+
+    $stmt = $db->prepare('UPDATE Modalidade SET ativa = 0 WHERE id = ?');
+    $stmt->execute(array($id));
+    return null;
+}
+
+// Volta a oferecer uma modalidade desativada. Devolve null se correu bem ou o texto do erro.
+function ativarModalidade($db, $id) {
+    if (!getModalidade($db, $id)) return 'A modalidade não existe.';
+
+    $stmt = $db->prepare('UPDATE Modalidade SET ativa = 1 WHERE id = ?');
+    $stmt->execute(array($id));
     return null;
 }

@@ -163,9 +163,9 @@ body > footer {
 
 /* A caixa grande do topo de index.php (templates/inicio_tpl.php) */
 .banner {
-    margin-bottom: 40px;
-    padding: 40px;
-    border-radius: 12px;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 10px;
     background: var(--cor-principal);
     color: var(--cor-branco);
     text-align: center;

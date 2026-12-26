@@ -57,7 +57,8 @@ CREATE TABLE Administrador (
 CREATE TABLE Modalidade (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     nome TEXT NOT NULL UNIQUE,
-    descricao TEXT
+    descricao TEXT,
+    ativa INTEGER NOT NULL DEFAULT 1 CHECK (ativa IN (0, 1))
 );
 
 CREATE TABLE Sala (

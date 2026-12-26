@@ -1,6 +1,6 @@
 <!-- Página inicial para quem ainda não entrou -->
 
-<!-- 1. Banner do topo: logótipo, frase, botões e números do ginásio (estilos em css/layout.css, .banner) -->
+<!-- 1. Banner do topo: logótipo, frase, botões e números do ginásio (estilos em css/layout.css) -->
 <section class="banner">
     <!-- width e height dizem ao browser a proporção da imagem antes de ela carregar; o CSS define o tamanho real -->
     <img src="images/logo-biogym-inicio.png" alt="BioGym" width="2172" height="724">
@@ -11,7 +11,6 @@
         <a href="registo.php" class="botao">Criar conta</a>
         <a href="login.php" class="botao-claro">Já tenho conta</a>
     </div>
-        <!-- o horário não vem da base de dados: está escrito aqui diretamente -->
         <p><strong>07:00–22:00</strong> Aberto todos os dias</p>
 </section>
 
@@ -25,7 +24,9 @@
                 <!-- e() protege contra XSS: se o nome tiver HTML, aparece como texto e não é executado -->
                 <strong><?= e($m['nome']) ?></strong>
                 <?php // a descrição só aparece se a modalidade tiver uma
-                if ($m['descricao']) { ?><p><?= e($m['descricao']) ?></p><?php } ?>
+                if ($m['descricao']) { ?>
+                <p><?= e($m['descricao']) ?></p>
+                <?php } ?>
             </li>
         <?php } ?>
     </ul>

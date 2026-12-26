@@ -1,6 +1,6 @@
 <?php
 $titulo = 'Modalidades';
-$descricao = 'Cria e edita as modalidades do ginásio. As aulas e as certificações dos treinadores usam esta lista.';
+$descricao = 'Cria, edita e desativa as modalidades do ginásio. As aulas e as certificações dos treinadores usam esta lista.';
 include __DIR__ . '/admin_separadores_tpl.php';
 ?>
 <!-- O mesmo formulário serve para criar e para editar; só aparece depois de carregar em
@@ -18,7 +18,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
         <fieldset class="campos">
             <p>
                 <label for="nomeModalidade">Nome</label>
-        <!-- Se estiver a editar, preenche o input com o nome atual; se for nova, fica vazio -->
+                <!-- Se estiver a editar, preenche o input com o nome atual; se for nova, fica vazio -->
                 <input type="text" id="nomeModalidade" name="nome" value="<?= $editar ? e($editar['nome']) : '' ?>" required<?= $nomeBloqueado ? ' readonly' : '' ?>>
                 <?php if ($nomeBloqueado) { ?>
                     <!-- O nome não pode mudar: as aulas e as certificações desta modalidade continuam a usá-lo -->
@@ -33,6 +33,15 @@ include __DIR__ . '/admin_separadores_tpl.php';
         <button type="submit" class="botao"><?= $editar ? 'Guardar alterações' : 'Criar modalidade' ?></button>
         <a href="admin_modalidades.php" class="botao-secundario">Cancelar</a>
     </form>
+    <!-- Desativar ou ativar: só ao editar, e fora do formulário de cima porque o botão tem o seu próprio form -->
+    <?php if ($editar) { ?>
+        <?php if ($editar['ativa']) { ?>
+            <p class="ajuda">Ao desativar uma modalidade, as aulas futuras sem inscritos são canceladas.</p>
+            <?php drawFormAcao('actions/action_desativar_modalidade.php', array('idModalidade' => $editar['id']), 'Desativar modalidade', 'botao-perigo'); ?>
+        <?php } else { ?>
+            <?php drawFormAcao('actions/action_ativar_modalidade.php', array('idModalidade' => $editar['id']), 'Ativar modalidade', 'botao-secundario'); ?>
+        <?php } ?>
+    <?php } ?>
 </section>
 <?php } else { ?>
     <p><a href="admin_modalidades.php?nova=1" class="botao">+ Nova modalidade</a></p>
@@ -41,8 +50,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <!-- Bloco principal com a listagem das modalidades e métricas associadas -->
 <section class="bloco">
     <h2>Modalidades</h2>
-    <!-- Não há opção de apagar para preservar o histórico de aulas e certificações -->
-    <p class="ajuda">Uma modalidade não pode ser apagada e, se já tiver aulas ou certificações, o nome também não pode mudar (só a descrição).</p>
+    <!-- Não há opção de apagar, só de desativar (em «Editar»), para preservar o histórico de aulas e certificações -->
     <div class="tabela-scroll">
         <table class="tabela">
             <thead>
@@ -51,6 +59,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
                     <th>Descrição</th>
                     <th>Aulas</th>
                     <th>Treinadores certificados</th>
+                    <th>Estado</th>
                     <th>Ações</th>
                 </tr>
             </thead>
@@ -62,6 +71,8 @@ include __DIR__ . '/admin_separadores_tpl.php';
                         <td><?= $m['descricao'] ? e($m['descricao']) : '—' ?></td>
                         <td><?= e($m['totalAulas']) ?></td>
                         <td><?= e($m['totalTreinadores']) ?></td>
+                        <!-- Etiqueta com o estado -->
+                        <td><?php if ($m['ativa']) drawEstado('Ativa', 'sucesso'); else drawEstado('Desativada', 'erro'); ?></td>
                         <td><a href="admin_modalidades.php?editar=<?= e($m['id']) ?>" class="botao-secundario">Editar</a></td>
                     </tr>
                 <?php } ?>
