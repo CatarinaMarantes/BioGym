@@ -11,7 +11,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
      adicionar (ou de editar) um exercício. Os formulários de edição aparecem no sítio dos dados
      que estão a ser editados, por isso a página não «salta» para o topo. -->
 <?php if ($editarPlano) { ?>
-<section class="formulario largo">
+<section class="bloco">
     <h2>Editar plano</h2>
     <form action="actions/action_editar_plano.php" method="post">
         <?php echo csrf_field(); ?>
@@ -34,8 +34,10 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                 <input type="number" id="editDuracao" name="duracaoSemanas" min="1" value="<?= e($plano['duracaoSemanas']) ?>" required>
             </p>
         </fieldset>
-        <button type="submit" class="botao">Guardar alterações</button>
-        <a href="treinador_planos.php?id=<?= e($plano['id']) ?>" class="botao-secundario">Cancelar</a>
+        <p class="acoes">
+            <button type="submit" class="botao">Guardar alterações</button>
+            <a href="treinador_planos.php?id=<?= e($plano['id']) ?>" class="botao-secundario">Cancelar</a>
+        </p>
     </form>
 </section>
 <?php } ?>
@@ -65,7 +67,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                         <th>Exercício</th>
                         <th>Séries</th>
                         <th>Repetições</th>
-                        <th>Ações</th>
+                        <th>Ação</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -76,12 +78,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                             <td><?= e($item['exercicio']) ?></td>
                             <td><?= e($item['series']) ?></td>
                             <td><?= e($item['repeticoes']) ?></td>
-                            <td>
-                                <span class="acoes">
-                                    <a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_item=<?= e($item['id']) ?>#exercicio" class="botao-secundario">Editar</a>
-                                    <?php drawFormAcao('actions/action_remover_exercicio.php', array('idPlano' => $plano['id'], 'idItem' => $item['id']), 'Remover', 'botao-perigo'); ?>
-                                </span>
-                            </td>
+                            <td><a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_item=<?= e($item['id']) ?>#exercicio" class="botao-secundario">Editar</a></td>
                         </tr>
                     <?php } ?>
                 </tbody>
@@ -91,7 +88,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 </section>
 
 <?php if ($editarItem) { ?>
-<section class="formulario largo" id="exercicio">
+<section class="bloco" id="exercicio">
     <h2>Editar exercício</h2>
     <form action="actions/action_editar_exercicio.php" method="post">
         <?php echo csrf_field(); ?>
@@ -111,12 +108,16 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                 <input type="number" id="editRepeticoes" name="repeticoes" min="1" value="<?= e($editarItem['repeticoes']) ?>" required>
             </p>
         </fieldset>
-        <button type="submit" class="botao">Guardar alterações</button>
-        <a href="treinador_planos.php?id=<?= e($plano['id']) ?>" class="botao-secundario">Cancelar</a>
+        <p class="acoes">
+            <button type="submit" class="botao">Guardar alterações</button>
+            <a href="treinador_planos.php?id=<?= e($plano['id']) ?>" class="botao-secundario">Cancelar</a>
+        </p>
     </form>
+    <!-- Fora do formulário de cima porque o botão tem o seu próprio form -->
+    <?php drawFormAcao('actions/action_remover_exercicio.php', array('idPlano' => $plano['id'], 'idItem' => $editarItem['id']), 'Remover exercício', 'botao-perigo'); ?>
 </section>
 <?php } else { ?>
-<section class="formulario largo" id="exercicio">
+<section class="bloco" id="exercicio">
     <h2>Adicionar exercício</h2>
     <form action="actions/action_adicionar_exercicio.php" method="post">
         <?php echo csrf_field(); ?>
@@ -175,7 +176,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php } ?>
 </section>
 
-<section class="formulario largo">
+<section class="bloco">
     <h2>Novo plano</h2>
     <form action="actions/action_criar_plano.php" method="post">
         <?php echo csrf_field(); ?>

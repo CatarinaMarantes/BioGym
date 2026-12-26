@@ -90,21 +90,22 @@ function getModalidadesAtivas($db) {
     return $stmt->fetchAll();
 }
 
-// Desativa uma modalidade que o ginásio deixou de oferecer. As aulas passadas e as certificações ficam.
-// Não é possível se houver aulas futuras por cancelar. Devolve null se correu bem ou o texto do erro.
+// Desativa uma modalidade que o ginásio deixou de oferecer. As aulas futuras sem inscritos são canceladas;
+// as que têm inscritos mantêm-se, tal como as aulas passadas e as certificações.
+// Devolve null se correu bem ou o texto do erro.
 function desativarModalidade($db, $id) {
     if (!getModalidade($db, $id)) return 'A modalidade não existe.';
 
-    $hoje = date('Y-m-d');
-    $stmt = $db->prepare('
-        SELECT 1 FROM Aula
-        WHERE idModalidade = ? AND cancelada = 0 AND (data > ? OR (data = ? AND horaInicio > ?))
-    ');
-    $stmt->execute(array($id, $hoje, $hoje, date('H:i')));
-    if ($stmt->fetch()) return 'Esta modalidade tem aulas futuras: cancela-as antes de a desativar.';
-
     $stmt = $db->prepare('UPDATE Modalidade SET ativa = 0 WHERE id = ?');
     $stmt->execute(array($id));
+
+    $hoje = date('Y-m-d');
+    $stmt = $db->prepare("
+        UPDATE Aula SET cancelada = 1
+        WHERE idModalidade = ? AND (data > ? OR (data = ? AND horaInicio > ?))
+          AND id NOT IN (SELECT idAula FROM Inscricao WHERE estado = 'ATIVA')
+    ");
+    $stmt->execute(array($id, $hoje, $hoje, date('H:i')));
     return null;
 }
 

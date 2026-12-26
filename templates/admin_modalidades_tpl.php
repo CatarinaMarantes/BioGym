@@ -6,7 +6,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <!-- O mesmo formulário serve para criar e para editar; só aparece depois de carregar em
      «+ Nova modalidade» ou «Editar». Senão, aparece só o botão (como em admin_aulas.php). -->
 <?php if ($editar || $nova) { ?>
-<section class="formulario largo">
+<section class="bloco">
     <!-- Muda o título conforme estejamos em modo de edição ou criação -->
     <h2><?= $editar ? 'Editar modalidade' : 'Nova modalidade' ?></h2>
     <form action="actions/<?= $editar ? 'action_editar_modalidade.php' : 'action_criar_modalidade.php' ?>" method="post">
@@ -30,8 +30,10 @@ include __DIR__ . '/admin_separadores_tpl.php';
                 <textarea id="descricaoModalidade" name="descricao" rows="3"><?= $editar ? e($editar['descricao']) : '' ?></textarea>
             </p>
         </fieldset>
-        <button type="submit" class="botao"><?= $editar ? 'Guardar alterações' : 'Criar modalidade' ?></button>
-        <a href="admin_modalidades.php" class="botao-secundario">Cancelar</a>
+        <p class="acoes">
+            <button type="submit" class="botao"><?= $editar ? 'Guardar alterações' : 'Criar modalidade' ?></button>
+            <a href="admin_modalidades.php" class="botao-secundario">Cancelar</a>
+        </p>
     </form>
     <!-- Desativar ou ativar: só ao editar, e fora do formulário de cima porque o botão tem o seu próprio form -->
     <?php if ($editar) { ?>

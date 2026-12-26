@@ -115,16 +115,15 @@ function membroExiste($db, $idUtilizador) {
 }
 
 // Treinadores, com as modalidades em que têm certificação validada.
-// $excluirId permite deixar de fora o próprio utilizador (que pode ser treinador e membro).
-function getTreinadores($db, $excluirId = 0) {
+function getTreinadores($db) {
     $stmt = $db->prepare('
         SELECT Utilizador.id, Utilizador.nome
         FROM Treinador
         JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
-        WHERE Utilizador.id <> ? AND Utilizador.ativo = 1
+        WHERE Utilizador.ativo = 1
         ORDER BY Utilizador.nome
     ');
-    $stmt->execute(array($excluirId));
+    $stmt->execute();
     $treinadores = $stmt->fetchAll();
 
     foreach ($treinadores as $i => $t) {

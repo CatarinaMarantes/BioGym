@@ -355,8 +355,12 @@ function avaliarAula($db, $idMembro, $idAula, $notaAula, $notaTreinador, $coment
 // fim, nivel, lotacao. $ignorarAula: id da aula que está a ser editada (0 ao criar).
 // Devolve null se estiver tudo bem ou o texto do erro.
 function validarAula($db, $c, $ignorarAula) {
-    $stmt = $db->prepare('SELECT 1 FROM Modalidade WHERE id = ?');
-    $stmt->execute(array($c['modalidade']));
+    // A modalidade tem de estar ativa, exceto se já for a da aula que se está a editar
+    $stmt = $db->prepare('
+        SELECT 1 FROM Modalidade
+        WHERE id = ? AND (ativa = 1 OR id = (SELECT idModalidade FROM Aula WHERE id = ?))
+    ');
+    $stmt->execute(array($c['modalidade'], $ignorarAula));
     if (!$stmt->fetch()) return 'Modalidade inválida.';
 
     $stmt = $db->prepare('SELECT capacidade FROM Sala WHERE id = ?');

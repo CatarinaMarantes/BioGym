@@ -8,11 +8,11 @@ require_once __DIR__ . '/../database/aula.php';
 iniciarAction('ADMIN'); // só por POST, com token CSRF e papel de administrador
 
 $idAula     = postInt('idAula');
-$destino    = 'admin_aulas.php';
+$destino    = 'admin_aula.php?id=' . $idAula;       // depois de guardar, volta à página da aula
 $formulario = 'admin_aulas.php?editar=' . $idAula; // volta ao formulário se houver um erro
 
 // Se o ID for inválido/ausente (0), interrompe e volta para a listagem de aulas.
-if ($idAula === 0) terminar('Aula inválida.', '', $destino);
+if ($idAula === 0) terminar('Aula inválida.', '', 'admin_aulas.php');
 $campos = lerFormularioAula(); // array(campos, erros)
 $c = $campos[0];
 
@@ -31,6 +31,6 @@ try {
 }
 
 // Se editarAula() ou a BD devolver erro, guarda os campos na sessão e volta ao formulário de edição;
-// caso contrário ($erro === null), mostra 'Aula atualizada.' e regressa a admin_aulas.php.
+// caso contrário ($erro === null), mostra 'Aula atualizada.' e regressa à página da aula.
 if ($erro !== null) guardarFormAula($c, $idAula);
 terminar($erro, 'Aula atualizada.', $erro === null ? $destino : $formulario);

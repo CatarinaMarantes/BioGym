@@ -14,7 +14,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <?php } ?>
 
 <!-- Pesquisa de aulas: os filtros vão no URL (GET), como em admin_utilizadores.php -->
-<section class="formulario largo">
+<section class="bloco">
     <h2>Procurar aulas</h2>
     <form action="admin_aulas.php" method="get">
         <fieldset class="campos">
@@ -50,12 +50,12 @@ include __DIR__ . '/admin_separadores_tpl.php';
                 </select>
             </p>
         </fieldset>
-        <div class="acoes">
+        <p class="acoes">
             <button type="submit" class="botao">Procurar</button>
             <?php if ($temFiltros) { ?>
                 <a href="admin_aulas.php" class="botao-secundario">Limpar</a>
             <?php } ?>
-        </div>
+        </p>
     </form>
 </section>
 

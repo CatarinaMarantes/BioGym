@@ -2,7 +2,7 @@
 
 <!-- Formulário de pesquisa, filtragem por modalidade e ordenação -->
 
-<section class="formulario largo">
+<section class="bloco">
     <h2>Procurar treinadores</h2>
     <form action="treinadores.php" method="get">
         <fieldset class="campos">
@@ -27,13 +27,13 @@
                 </select>
             </p>
         </fieldset>
-        <div class="acoes">
+        <p class="acoes">
             <button type="submit" class="botao">Procurar</button>
             <!-- O botão "Limpar" só aparece quando há pesquisa, filtro ou ordenação diferente do padrão -->
             <?php if ($temFiltros) { ?>
                 <a href="treinadores.php" class="botao-secundario">Limpar</a>
             <?php } ?>
-        </div>
+        </p>
     </form>
 </section>
 

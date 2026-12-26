@@ -10,7 +10,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
 // $nome é o name dos botões (o que chega à action) e $rotulo o texto que aparece por cima.
 // required: é obrigatório escolher uma nota; os radio com o mesmo name só deixam escolher um.
 function drawNota($nome, $rotulo) { ?>
-<fieldset class="nota">
+<fieldset>
     <legend><?= e($rotulo) ?></legend>
     <?php for ($i = 1; $i <= 5; $i++) { ?>
         <label><input type="radio" name="<?= e($nome) ?>" value="<?= $i ?>" required> <?= $i ?></label>
@@ -112,14 +112,16 @@ function drawNota($nome, $rotulo) { ?>
                                         <br><span class="nota-tabela">«<?= e($i['comentario']) ?>»</span>
                                     <?php } ?>
                                <?php } elseif ($i['idAula'] == $avaliar) { ?>
-                                    <form action="actions/action_avaliar_aula.php" method="post" class="avaliar">
+                                    <form action="actions/action_avaliar_aula.php" method="post">
                                         <?php echo csrf_field(); ?>
                                         <input type="hidden" name="idAula" value="<?= e($i['idAula']) ?>">
                                         <?php // drawNota desenha 5 botões de opção (radio) de 1 a 5 (definida no início deste ficheiro)
                                         drawNota('notaAula', 'Aula (1 a 5)'); ?>
                                         <?php drawNota('notaTreinador', 'Treinador (1 a 5)'); ?>
-                                        <label for="comentario">Comentário (opcional, anónimo)</label>
-                                        <textarea id="comentario" name="comentario" rows="3"></textarea>
+                                        <p>
+                                            <label for="comentario">Comentário (opcional, anónimo)</label>
+                                            <textarea id="comentario" name="comentario" rows="3"></textarea>
+                                        </p>
                                         <button type="submit" class="botao">Enviar avaliação</button>
                                         <a href="membro_aulas.php#aula-<?= e($i['idAula']) ?>">Cancelar</a>
                                     </form>

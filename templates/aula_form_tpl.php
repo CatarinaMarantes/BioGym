@@ -31,7 +31,7 @@ if (isset($_SESSION['formAula'])) {
     }
 }
 ?>
-<section class="formulario largo">
+<section class="bloco">
     <!-- Título muda conforme seja edição ou criação -->
     <h2><?= $edita ? 'Editar aula' : 'Nova aula' ?></h2>
     <!-- Só mostra o formulário se existirem dados base mínimos para escolher (modalidade, sala e treinador) -->
@@ -44,14 +44,13 @@ if (isset($_SESSION['formAula'])) {
                 <input type="hidden" name="idAula" value="<?= e($aula['id']) ?>">
             <?php } ?>
 
-    <!-- Grupo 1: modalidade, treinador e nível -->
-
             <fieldset class="campos">
                 <p>
                     <label for="idModalidade">Modalidade</label>
                     <select id="idModalidade" name="idModalidade" required<?= $bloqueado ? ' disabled' : '' ?>>
                         <option value="">Escolher…</option>
                         <?php foreach ($modalidades as $m) { ?>
+                            <?php if (!$m['ativa'] && (int) $v['idModalidade'] !== (int) $m['id']) continue; // desativada: só aparece se for a da aula a editar ?>
                             <option value="<?= e($m['id']) ?>"<?= (int) $v['idModalidade'] === (int) $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
                         <?php } ?>
                     </select>
@@ -78,10 +77,6 @@ if (isset($_SESSION['formAula'])) {
                         <?php } ?>
                     </select>
                 </p>
-            </fieldset>
-
-<!-- Grupo 2: sala e lotação -->
-            <fieldset class="campos">
                 <p>
                     <label for="idSala">Sala</label>
                     <select id="idSala" name="idSala" required>
@@ -92,16 +87,11 @@ if (isset($_SESSION['formAula'])) {
                     </select>
                 </p>
                 <p>
-                    <label for="lotacao">Lotação (n.º máximo de participantes)</label>
+                    <label for="lotacao">Lotação máxima</label>
        <!-- Na edição, o mínimo não pode ser inferior ao número de inscritos já existentes (e nunca < 1) -->             
                     <input type="number" id="lotacao" name="lotacao" min="<?= $edita ? max(1, (int) $aula['totalInscritos']) : 1 ?>" value="<?= e($v['lotacao']) ?>" required>
                     <small class="ajuda">Máximo: a capacidade da sala.<?= $edita ? ' Mínimo: o número de inscritos (' . e($aula['totalInscritos']) . ').' : '' ?></small>
                 </p>
-            </fieldset>
-
-    <!-- Grupo 3: data e horário -->
-
-            <fieldset class="campos">
                 <p>
                     <label for="data">Data</label>
     <!-- Em aula nova, impede datas anteriores a hoje (min); em edição, não força min="hoje" caso a data original seja passada/especial,
@@ -118,15 +108,16 @@ if (isset($_SESSION['formAula'])) {
                 </p>
             </fieldset>
 <!-- Aviso geral de disponibilidade e aviso específico quando há inscritos -->
-            <small class="ajuda">
+            <p class="ajuda">
                 A sala e o treinador têm de estar livres nesse horário.
                 <?= $bloqueado ? 'Esta aula tem inscritos, por isso a modalidade, a data e o horário não podem ser alterados: cancele a aula e crie outra.' : '' ?>
-            </small>
+            </p>
 <!-- Botões de submissão e cancelamento -->
-            <span class="acoes">
+            <p class="acoes">
                 <button type="submit" class="botao"><?= $edita ? 'Guardar alterações' : 'Criar aula' ?></button>
-                <a href="admin_aulas.php" class="botao-secundario">Cancelar</a>
-            </span>
+                <!-- A editar, volta à página da aula; a criar, volta à lista -->
+                <a href="<?= $edita ? 'admin_aula.php?id=' . e($aula['id']) : 'admin_aulas.php' ?>" class="botao-secundario">Cancelar</a>
+            </p>
         </form>
     <?php } ?>
 </section>

@@ -183,10 +183,6 @@ body > footer {
     color: var(--cor-branco);
 }
 
-.banner .etiqueta {
-    color: var(--cor-destaque);
-}
-
 /* Os botões «Criar conta» e «Já tenho conta» centrados */
 .banner .acoes {
     justify-content: center;
@@ -194,7 +190,7 @@ body > footer {
 
 /* ===== Cartões =====
    .grelha  é a lista (ul ou div) que põe os cartões em 3 colunas
-   .cartao  é cada caixa branca (aulas, treinadores, modalidades, dashboard) */
+   .cartao  é cada caixa branca (aulas, treinadores, modalidades) */
 
 .grelha {
     display: grid;
@@ -219,12 +215,6 @@ body > footer {
     border-color: var(--cor-destaque);
 }
 
-/* Quando o cartão é uma ligação (dashboard): sem sublinhado */
-a.cartao {
-    color: var(--cor-principal);
-    text-decoration: none;
-}
-
 .cartao h2, .cartao h3 {
     margin: 0;
     font-size: 22px;
@@ -234,21 +224,6 @@ a.cartao {
 .cartao > p {
     margin: 6px 0 0;
     font-size: 14px;
-    color: var(--cor-texto-suave);
-}
-
-/* Número grande nos cartões da dashboard */
-.cartao .valor {
-    display: block;
-    margin: 10px 0 4px;
-    font-size: 32px;
-    font-weight: bold;
-}
-
-.cartao small {
-    display: block;
-    margin-bottom: 8px;
-    font-size: 13px;
     color: var(--cor-texto-suave);
 }
 

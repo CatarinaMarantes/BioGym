@@ -53,7 +53,7 @@ try {
 
     // Carrega modalidades e treinadores para preencher os
     //  dropdowns/filtros no template.
-    $modalidades = getModalidades($db);
+    $modalidades = getModalidadesAtivas($db);
     $treinadores = getTreinadores($db);
 
     // Conta o total de aulas que correspondem aos filtros ativos e calcula o número de páginas

@@ -4,7 +4,7 @@ $descricao = 'Procura um utilizador e abre-o para ver os dados e gerir os papéi
 include __DIR__ . '/admin_separadores_tpl.php';
 ?>
 
-<section class="formulario largo">
+<section class="bloco">
     <h2>Procurar utilizadores</h2>
     <form action="admin_utilizadores.php" method="get">
         <fieldset class="campos">
@@ -21,12 +21,12 @@ include __DIR__ . '/admin_separadores_tpl.php';
                 </select>
             </p>
         </fieldset>
-        <div class="acoes">
+        <p class="acoes">
             <button type="submit" class="botao">Procurar</button>
             <?php if ($temFiltros) { ?>
                 <a href="admin_utilizadores.php" class="botao-secundario">Limpar</a>
             <?php } ?>
-        </div>
+        </p>
     </form>
 </section>
 

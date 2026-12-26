@@ -30,13 +30,6 @@
     background: var(--cor-branco);
 }
 
-.tabela select {
-    padding: 0.4em;
-    border: 1px solid var(--cor-texto-suave);
-    border-radius: 6px;
-    font-family: inherit;
-}
-
 /* Botões mais pequenos dentro das tabelas */
 .tabela .botao, .tabela .botao-secundario, .tabela .botao-perigo {
     padding: 0.4em 0.8em;
@@ -100,14 +93,8 @@
     color: var(--cor-texto-suave);
 }
 
-/* O formulário de cada célula: só o botão, sem espaço por cima */
-.calendario form {
-    display: block;
-}
-
 /* Botão «Marcar» mais pequeno, para caber na célula */
-.calendario form > .botao {
-    margin: 0;
+.calendario .botao {
     padding: 0.3em 0.7em;
     font-size: 13px;
 }

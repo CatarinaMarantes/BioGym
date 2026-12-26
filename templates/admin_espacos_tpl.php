@@ -8,7 +8,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
      formulário no topo da página. «Editar» abre o mesmo formulário já preenchido. -->
 
 <?php if ($editarSala || $novaSala) { ?>
-<section class="formulario largo">
+<section class="bloco">
     <h2><?= $editarSala ? 'Editar sala' : 'Nova sala' ?></h2>
     <form action="actions/<?= $editarSala ? 'action_editar_sala.php' : 'action_criar_sala.php' ?>" method="post">
         <?php echo csrf_field(); ?>
@@ -25,16 +25,20 @@ include __DIR__ . '/admin_separadores_tpl.php';
                 <input type="number" id="capacidade" name="capacidade" min="1" value="<?= $editarSala ? e($editarSala['capacidade']) : '' ?>" required>
             </p>
         </fieldset>
-        <button type="submit" class="botao"><?= $editarSala ? 'Guardar alterações' : 'Criar sala' ?></button>
-        <a href="admin_espacos.php" class="botao-secundario">Cancelar</a>
+        <p class="acoes">
+            <button type="submit" class="botao"><?= $editarSala ? 'Guardar alterações' : 'Criar sala' ?></button>
+            <a href="admin_espacos.php" class="botao-secundario">Cancelar</a>
+        </p>
     </form>
+    <!-- Apagar: só ao editar, e fora do formulário de cima porque o botão tem o seu próprio form -->
+    <?php if ($editarSala) drawFormAcao('actions/action_apagar_sala.php', array('idSala' => $editarSala['id']), 'Apagar sala', 'botao-perigo'); ?>
 </section>
 
 <?php } elseif ($editarEquipamento || $novoEquipamento) {
     // Valores do formulário: os do equipamento a editar, ou os de um equipamento novo
     $estadoAtual = $editarEquipamento ? $editarEquipamento['estado'] : 'DISPONIVEL';
     $salaAtual   = $editarEquipamento ? (int) $editarEquipamento['idSala'] : 0; // 0 = nenhuma sala escolhida ?>
-<section class="formulario largo">
+<section class="bloco">
     <h2><?= $editarEquipamento ? 'Editar equipamento' : 'Novo equipamento' ?></h2>
     <form action="actions/<?= $editarEquipamento ? 'action_editar_equipamento.php' : 'action_criar_equipamento.php' ?>" method="post">
         <?php echo csrf_field(); ?>
@@ -64,9 +68,12 @@ include __DIR__ . '/admin_separadores_tpl.php';
                 </select>
             </p>
         </fieldset>
-        <button type="submit" class="botao"><?= $editarEquipamento ? 'Guardar alterações' : 'Adicionar equipamento' ?></button>
-        <a href="admin_espacos.php" class="botao-secundario">Cancelar</a>
+        <p class="acoes">
+            <button type="submit" class="botao"><?= $editarEquipamento ? 'Guardar alterações' : 'Adicionar equipamento' ?></button>
+            <a href="admin_espacos.php" class="botao-secundario">Cancelar</a>
+        </p>
     </form>
+    <?php if ($editarEquipamento) drawFormAcao('actions/action_apagar_equipamento.php', array('idEquipamento' => $editarEquipamento['id']), 'Apagar equipamento', 'botao-perigo'); ?>
 </section>
 
 <?php } else { ?>
@@ -90,7 +97,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
                         <th>Nome</th>
                         <th>Capacidade</th>
                         <th>Equipamentos</th>
-                        <th>Ações</th>
+                        <th>Ação</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -99,12 +106,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
                             <td><?= e($s['nome']) ?></td>
                             <td><?= e($s['capacidade']) ?> lugares</td>
                             <td><?= e($s['totalEquipamentos']) ?></td>
-                            <td>
-                                <span class="acoes">
-                                    <a href="admin_espacos.php?editar_sala=<?= e($s['id']) ?>" class="botao-secundario">Editar</a>
-                                    <?php drawFormAcao('actions/action_apagar_sala.php', array('idSala' => $s['id']), 'Apagar', 'botao-perigo'); ?>
-                                </span>
-                            </td>
+                            <td><a href="admin_espacos.php?editar_sala=<?= e($s['id']) ?>" class="botao-secundario">Editar</a></td>
                         </tr>
                     <?php } ?>
                 </tbody>
@@ -130,7 +132,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
                         <th>Nome</th>
                         <th>Sala</th>
                         <th>Estado</th>
-                        <th>Ações</th>
+                        <th>Ação</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -140,12 +142,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
                             <td><?= e($q['nome']) ?></td>
                             <td><?= e($q['sala']) ?></td>
                             <td><?php drawEstado($estado[0], $estado[1]); ?></td>
-                            <td>
-                                <span class="acoes">
-                                    <a href="admin_espacos.php?editar_equipamento=<?= e($q['id']) ?>" class="botao-secundario">Editar</a>
-                                    <?php drawFormAcao('actions/action_apagar_equipamento.php', array('idEquipamento' => $q['id']), 'Apagar', 'botao-perigo'); ?>
-                                </span>
-                            </td>
+                            <td><a href="admin_espacos.php?editar_equipamento=<?= e($q['id']) ?>" class="botao-secundario">Editar</a></td>
                         </tr>
                     <?php } ?>
                 </tbody>

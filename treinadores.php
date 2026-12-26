@@ -25,7 +25,7 @@ try {
     // Vai buscar os perfis dos treinadores já filtrados e ordenados segundo os critérios escolhidos.
     $treinadores = getPerfisTreinadores($db, $pesquisa, $idModalidade, $ordem);
     // Carrega todas as modalidades para preencher o filtro/select no template.
-    $modalidades = getModalidades($db);
+    $modalidades = getModalidadesAtivas($db);
 
     // Acrescenta a cada treinador os 2 comentários mais recentes
     foreach ($treinadores as $i => $t) {

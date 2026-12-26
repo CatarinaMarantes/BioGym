@@ -54,7 +54,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 // O formulário só aparece depois de carregar em «Registar» numa avaliação confirmada que já
 // começou (?avaliacao=ID). Sem nenhuma escolhida, a caixa não é mostrada.
 if ($marcacaoEscolhida !== null) { ?>
-<section class="formulario largo" id="registar">
+<section class="bloco" id="registar">
     <h2>Registar avaliação</h2>
 
     <?php if (empty($planos)) { ?>
@@ -79,9 +79,6 @@ if ($marcacaoEscolhida !== null) { ?>
                         <?php } ?>
                     </select>
                 </p>
-            </fieldset>
-
-            <fieldset class="campos">
                 <p>
                     <label for="peso">Peso (kg)</label>
                     <input type="text" id="peso" name="peso" placeholder="75.5" required>
@@ -94,9 +91,6 @@ if ($marcacaoEscolhida !== null) { ?>
                     <label for="gordura">Gordura (%)</label>
                     <input type="text" id="gordura" name="gordura" placeholder="opcional">
                 </p>
-            </fieldset>
-
-            <fieldset class="campos">
                 <p>
                     <label for="cintura">Cintura (cm)</label>
                     <input type="text" id="cintura" name="cintura" placeholder="opcional">
@@ -115,8 +109,10 @@ if ($marcacaoEscolhida !== null) { ?>
                 </p>
             </fieldset>
 
-            <button type="submit" class="botao">Registar avaliação</button>
-            <a href="treinador_avaliacoes.php" class="botao-secundario">Cancelar</a>
+            <p class="acoes">
+                <button type="submit" class="botao">Registar avaliação</button>
+                <a href="treinador_avaliacoes.php" class="botao-secundario">Cancelar</a>
+            </p>
         </form>
     <?php } ?>
 </section>

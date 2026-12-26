@@ -1,7 +1,6 @@
 <?php
 // Certificações do treinador
 require_once __DIR__ . '/includes/security.php';
-require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/modalidade.php';
 require_once __DIR__ . '/database/certificacao.php';
@@ -14,7 +13,7 @@ $error_msg = null;
 try {
     $db = getDatabaseConnection();
     $certificacoes = getCertificacoesTreinador($db, $_SESSION['id']);
-    $modalidades = getModalidades($db);
+    $modalidades = getModalidadesAtivas($db);
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as certificações.';
 }

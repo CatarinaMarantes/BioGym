@@ -8,9 +8,8 @@ $descricao = 'Encontra a atividade ideal para ti e desafia os teus limites.';
 drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
 ?>
 <!-- Secção do formulário de filtros -->
-<!-- method="get": os filtros vão no URL (aulas.php?modalidade=2&nivel=INICIANTE),
-     por isso a pesquisa pode ser guardada nos favoritos ou partilhada -->
-<section class="formulario largo">
+<!-- method="get": os filtros vão no URL (aulas.php?modalidade=2&nivel=INICIANTE) -->
+<section class="bloco">
     <h2>Filtrar aulas</h2>
     <form action="aulas.php" method="get">
         <!-- .campos põe os 4 filtros lado a lado (css/forms.css) -->
@@ -51,14 +50,14 @@ drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
                 </select>
             </p>
         </fieldset>
-        <div class="acoes">
+        <p class="acoes">
             <button type="submit" class="botao">Filtrar</button>
             <!-- O botão "Limpar filtros" só aparece quando há pelo menos um filtro ativo -->
             <!-- É só um link para aulas.php sem nada no URL, ou seja, sem filtros -->
             <?php if (!empty($filtrosAtivos)) { ?>
                 <a href="aulas.php" class="botao-secundario">Limpar filtros</a>
             <?php } ?>
-        </div>
+        </p>
     </form>
 </section>
 <!-- Verifica se vieram aulas para mostrar ou se a lista está vazia -->

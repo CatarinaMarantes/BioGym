@@ -6,7 +6,7 @@ $descricao = 'Marca uma avaliação com o teu treinador e consulta as medições
 include __DIR__ . '/membro_separadores_tpl.php';
 ?>
 
-<section class="formulario largo">
+<section class="bloco">
     <h2>Marcar avaliação</h2>
     <?php if (!$treinador) { ?>
         <p>Ainda não tens um treinador atribuído, porque de momento não há treinadores disponíveis.</p>

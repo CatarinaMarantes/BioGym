@@ -5,7 +5,6 @@
 // Quem se regista fica sempre com o papel MEMBRO (treinadores e admins são definidos pelo admin).
 // =====================================================================
 require_once __DIR__ . '/includes/security.php';
-require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/templates/common.php';
 
 // Quem já tem sessão iniciada não precisa de criar conta

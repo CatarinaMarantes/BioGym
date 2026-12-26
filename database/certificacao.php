@@ -29,7 +29,7 @@ function getCertificacoesValidadasTreinador($db, $idTreinador) {
 
 // Regista uma certificação nova. Fica por validar até a administração a aprovar.
 function criarCertificacao($db, $idTreinador, $idModalidade, $nome, $entidade, $dataObtencao) {
-    $stmt = $db->prepare('SELECT 1 FROM Modalidade WHERE id = ?');
+    $stmt = $db->prepare('SELECT 1 FROM Modalidade WHERE id = ? AND ativa = 1');
     $stmt->execute(array($idModalidade));
     if (!$stmt->fetch()) return 'Modalidade inválida.';
 

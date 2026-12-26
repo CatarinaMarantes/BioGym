@@ -8,7 +8,6 @@
 
 // Plano de treino atual do membro
 require_once __DIR__ . '/includes/security.php';
-require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/plano.php'; // getPlano, getItensPlano
 require_once __DIR__ . '/database/avaliacao.php'; // getAvaliacoesMembro

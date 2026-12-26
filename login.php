@@ -5,7 +5,6 @@
 // actions/action_login.php, para onde o formulário é enviado (padrão página + action).
 // =====================================================================
 require_once __DIR__ . '/includes/security.php'; // sessão, CSRF (o formulário leva o token), mensagens
-require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/templates/common.php'; // funções de HTML (ex.: drawMensagens, que o header usa)
 
 // Quem já tem sessão iniciada não precisa de fazer login outra vez

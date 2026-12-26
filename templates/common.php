@@ -16,14 +16,14 @@ function drawMensagens() {
 
 // Cabeçalho de uma página: ligação para voltar, etiqueta pequena, título e descrição
 // Usado nas páginas Aulas, Treinadores, Equipamentos e Perfil (as áreas pessoais usam drawTopoArea)
-// Os parâmetros com "= ..." são opcionais: se a página não os passar, usam esse valor por defeito
-function drawCabecalhoPagina($etiqueta, $titulo, $descricao = '', $urlVoltar = 'dashboard.php', $textoVoltar = 'Voltar ao início') { ?>
+// $descricao é opcional: se a página não a passar, fica vazia
+function drawCabecalhoPagina($etiqueta, $titulo, $descricao = '') { ?>
 <!-- Caixa do topo da página; a classe serve para o CSS a estilizar -->
 <header class="cabecalho-pagina">
     <?php // o link de voltar só aparece a quem tem login feito (o dashboard é só para membros)
     if (isset($_SESSION['id'])) { ?>
-        <!-- &larr; é a seta ←; o destino e o texto vêm dos parâmetros -->
-        <a href="<?= e($urlVoltar) ?>" class="voltar">&larr; <?= e($textoVoltar) ?></a>
+        <!-- &larr; é a seta ← -->
+        <a href="dashboard.php" class="voltar">&larr; Voltar ao início</a>
     <?php } ?>
     <!-- Texto pequeno por cima do título (ex.: "BioGym · Equipa") -->
     <p class="etiqueta"><?= e($etiqueta) ?></p>
@@ -64,16 +64,11 @@ function nomeNivel($nivel) {
 }
 
 // Estado de uma sessão de PT: devolve array(texto, tipo).
-// Aceita o estado ('PENDENTE', ...) ou a linha inteira da sessão; com a linha inteira,
-// um pedido que ninguém confirmou antes da hora aparece como «Sem resposta».
+// Um pedido que ninguém confirmou antes da hora aparece como «Sem resposta».
 function estadoSessaoPT($sessao) {
-    if (is_array($sessao)) {
-        if ($sessao['estado'] === 'PENDENTE' && dataHoraJaComecou($sessao['data'], $sessao['horaInicio'])) {
-            return array('Sem resposta', 'neutro');
-        }
-        $estado = $sessao['estado'];
-    } else {
-        $estado = $sessao;
+    $estado = $sessao['estado'];
+    if ($estado === 'PENDENTE' && dataHoraJaComecou($sessao['data'], $sessao['horaInicio'])) {
+        return array('Sem resposta', 'neutro');
     }
     $estados = array(
         'PENDENTE'   => array('Pendente', 'aviso'),
@@ -100,7 +95,7 @@ function estadoEquipamento($estado) {
 // Leva a âncora #equipamentos para, depois de procurar, a página abrir já neste sítio.
 function drawFiltroEquipamentos($pagina, $salas, $estados, $filtroEstado, $filtroSala) {
     $temFiltros = $filtroEstado !== '' || $filtroSala > 0; ?>
-<section class="formulario largo" id="equipamentos">
+<section class="bloco" id="equipamentos">
     <h2>Procurar equipamentos</h2>
     <form action="<?= e($pagina) ?>#equipamentos" method="get">
         <fieldset class="campos">
@@ -123,13 +118,13 @@ function drawFiltroEquipamentos($pagina, $salas, $estados, $filtroEstado, $filtr
                 </select>
             </p>
         </fieldset>
-        <div class="acoes">
+        <p class="acoes">
             <button type="submit" class="botao">Procurar</button>
             <!-- «Limpar» só aparece quando há algum filtro escolhido -->
             <?php if ($temFiltros) { ?>
                 <a href="<?= e($pagina) ?>#equipamentos" class="botao-secundario">Limpar</a>
             <?php } ?>
-        </div>
+        </p>
     </form>
 </section>
 <?php }

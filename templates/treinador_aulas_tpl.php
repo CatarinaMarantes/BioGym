@@ -65,18 +65,16 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                         min="<?= max(1, count($inscritos)) ?>" max="<?= e($aula['capacidadeSala']) ?>" required>
                                     <button type="submit" class="botao">Guardar alterações</button>
                                 </form>
-                                <p><a href="treinador_aulas.php#aula-<?= e($aula['id']) ?>">Cancelar</a></p>
-                            <?php } else { ?>
-                                <div class="acoes">
-                                    <a href="treinador_aulas.php?editar=<?= e($aula['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Editar</a>
-                                    <!-- Cancelar a aula: só com pelo menos 1 dia de antecedência (a action volta a verificar) -->
-                                    <?php if (faltaUmDiaParaAula($aula)) {
-                                        drawFormAcao('actions/action_treinador_cancelar_aula.php', array('idAula' => $aula['id']), 'Cancelar aula', 'botao-perigo');
-                                    } ?>
-                                </div>
-                                <?php if (!faltaUmDiaParaAula($aula)) { ?>
+                                <p><a href="treinador_aulas.php#aula-<?= e($aula['id']) ?>">Voltar</a></p>
+                                <!-- Cancelar a aula: só com pelo menos 1 dia de antecedência (a action volta a verificar).
+                                     Fica fora do formulário de cima porque o botão tem o seu próprio form -->
+                                <?php if (faltaUmDiaParaAula($aula)) {
+                                    drawFormAcao('actions/action_treinador_cancelar_aula.php', array('idAula' => $aula['id']), 'Cancelar aula', 'botao-perigo');
+                                } else { ?>
                                     <p class="nota-tabela">Falta menos de 1 dia para esta aula: já não a podes cancelar.</p>
                                 <?php } ?>
+                            <?php } else { ?>
+                                <a href="treinador_aulas.php?editar=<?= e($aula['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Editar</a>
                             <?php } ?>
                         <?php } ?>
                         <!-- 2) LISTA DE INSCRITOS E REGISTO DE PRESENÇAS -->
