@@ -1,22 +1,22 @@
 <!-- Página inicial para quem ainda não entrou -->
 
-<!-- 1. Banner do topo: logótipo, frase, botões e números do ginásio (estilos em css/layout.css) -->
+<!-- 1. Banner do topo: logótipo, frase, botões e números do ginásio -->
 <section id="banner">
     <!-- width e height dizem ao browser a proporção da imagem antes de ela carregar; o CSS define o tamanho real -->
     <img src="images/logo-biogym-inicio.png" alt="BioGym" width="2172" height="724">
     <h1>Treina ao teu ritmo, com quem percebe do assunto.</h1>
     <!-- Os dois botões lado a lado: criar conta e entrar -->
-    <!-- São links (<a>) com aspeto de botão: as classes botao e botao-claro estão em css/style.css -->
-    <div class="acoes">
+    <!-- São links (<a>) com aspeto de botão: as classes botao e botao-secundario estão em css/style.css -->
+    <p>
         <a href="registo.php" class="botao">Criar conta</a>
-        <a href="login.php" class="botao-claro">Já tenho conta</a>
-    </div>
-        <p><strong>07:00–22:00</strong> Aberto todos os dias</p>
+        <a href="login.php" class="botao-secundario">Já tenho conta</a>
+    </p>
+    <p><strong>07:00–22:00</strong> Aberto todos os dias</p>
 </section>
 
 <!-- 2. Lista das modalidades, em cartões -->
-<!-- .grelha põe os cartões em 3 colunas e .cartao é cada caixa branca (css/layout.css) -->
-<section class="bloco">
+<!-- .grelha põe os cartões em 3 colunas e .cartao é cada caixa -->
+<section>
     <h2>Modalidades</h2>
     <ul class="grelha">
         <?php foreach ($modalidades as $m) { // um cartão por modalidade ?>

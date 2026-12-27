@@ -6,7 +6,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <!-- O mesmo formulário serve para criar e para editar; só aparece depois de carregar em
      «+ Nova modalidade» ou «Editar». Senão, aparece só o botão (como em admin_aulas.php). -->
 <?php if ($editar || $nova) { ?>
-<section class="bloco">
+<section>
     <!-- Muda o título conforme estejamos em modo de edição ou criação -->
     <h2><?= $editar ? 'Editar modalidade' : 'Nova modalidade' ?></h2>
     <form action="actions/<?= $editar ? 'action_editar_modalidade.php' : 'action_criar_modalidade.php' ?>" method="post">
@@ -22,7 +22,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
                 <input type="text" id="nomeModalidade" name="nome" value="<?= $editar ? e($editar['nome']) : '' ?>" required<?= $nomeBloqueado ? ' readonly' : '' ?>>
                 <?php if ($nomeBloqueado) { ?>
                     <!-- O nome não pode mudar: as aulas e as certificações desta modalidade continuam a usá-lo -->
-                    <small class="ajuda">Esta modalidade já tem aulas ou certificações, por isso o nome não pode mudar.</small>
+                    <small>Esta modalidade já tem aulas ou certificações, por isso o nome não pode mudar.</small>
                 <?php } ?>
             </p>
             <p>
@@ -38,7 +38,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
     <!-- Desativar ou ativar: só ao editar, e fora do formulário de cima porque o botão tem o seu próprio form -->
     <?php if ($editar) { ?>
         <?php if ($editar['ativa']) { ?>
-            <p class="ajuda">Ao desativar uma modalidade, as aulas futuras sem inscritos são canceladas.</p>
+            <p>Ao desativar uma modalidade, as aulas futuras sem inscritos são canceladas.</p>
             <?php drawFormAcao('actions/action_desativar_modalidade.php', array('idModalidade' => $editar['id']), 'Desativar modalidade', 'botao-perigo'); ?>
         <?php } else { ?>
             <?php drawFormAcao('actions/action_ativar_modalidade.php', array('idModalidade' => $editar['id']), 'Ativar modalidade', 'botao-secundario'); ?>
@@ -50,11 +50,11 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <?php } ?>
 
 <!-- Bloco principal com a listagem das modalidades e métricas associadas -->
-<section class="bloco">
+<section>
     <h2>Modalidades</h2>
     <!-- Não há opção de apagar, só de desativar (em «Editar»), para preservar o histórico de aulas e certificações -->
     <div class="tabela-scroll">
-        <table class="tabela">
+        <table>
             <thead>
                 <tr>
                     <th>Nome</th>

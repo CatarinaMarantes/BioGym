@@ -5,21 +5,21 @@ $descricao = 'Os exercícios, séries e repetições do teu plano atual.';
 include __DIR__ . '/membro_separadores_tpl.php';
 ?>
 
-<section class="bloco">
+<section>
     <?php if (!$plano) { ?>
-        <p class="vazio">Ainda não tens um plano de treino atribuído.</p>
+        <p>Ainda não tens um plano de treino atribuído.</p>
     <?php } else { ?>
         <!-- Nome, objetivo, quantas vezes por semana e durante quantas semanas -->
         <h2><?= e($plano['nome']) ?></h2>
         <p>
-            <?= e($plano['objetivo']) ?>
-            · <?= e($plano['frequenciaSemanal']) ?>× por semana · <?= e($plano['duracaoSemanas']) ?> semanas
+            <?= e($plano['objetivo']) ?>,
+            <?= e($plano['frequenciaSemanal']) ?>× por semana, <?= e($plano['duracaoSemanas']) ?> semanas
         </p>
         <?php if (empty($exercicios)) { ?>
-            <p class="vazio">Este plano ainda não tem exercícios.</p>
+            <p>Este plano ainda não tem exercícios.</p>
         <?php } else { ?>
             <div class="tabela-scroll">
-                <table class="tabela">
+                <table>
                     <thead>
                         <tr>
                             <th>#</th>

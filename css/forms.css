@@ -1,72 +1,46 @@
-/* BioGym — formulários
-   Todos têm a mesma estrutura: cada campo é um <p> com o <label> e o campo lá dentro */
+/**
+ * Formulários
+ **/
 
-/* Espaço por baixo de cada campo e dos botões */
 form p {
-    margin: 0 0 16px;
+  margin: 0 0 1em;
 }
 
-/* width: 100% = o campo ocupa a linha toda, por isso o label fica por cima dele */
-input, select, textarea {
-    width: 100%;
-    box-sizing: border-box;    /* a largura já inclui o padding e a borda */
-    margin-top: 4px;
-    padding: 6px;
-    font-family: inherit;
-    font-size: 1em;
-}
-
-/* As bolinhas das notas e o quadradinho da fotografia ficam ao lado do texto */
-input[type="radio"], input[type="checkbox"] {
-    width: auto;
-}
-
-/* Tira a borda que o browser põe à volta dos grupos de campos */
 fieldset {
-    margin: 0 0 8px;
-    padding: 0;
-    border: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }
 
-/* Campos lado a lado: cada um tem pelo menos 200px e cresce para ocupar o espaço livre;
-   se não couberem todos, passam para a linha seguinte */
+input, select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0.3em 0;
+  padding: 0.4em;
+  border: 1px solid gray;
+  border-radius: 5px;
+  background-color: white;
+  font: inherit;
+}
+
+input[type=radio], input[type=checkbox] {
+  width: auto;
+}
+
+/* Campos lado a lado: se não couberem, passam para a linha seguinte */
 .campos {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 20px;
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 1em;
 }
 
 .campos p {
-    width: 200px;
-    flex-grow: 1;
+  width: 12em;
+  flex-grow: 1;
 }
 
-/* Texto pequeno de ajuda por baixo de um campo */
-.ajuda {
-    font-size: 13px;
-    color: var(--cor-texto-suave);
-}
-
-/* Login e registo: coluna estreita e centrada */
+/* Login e registo */
 #login {
-    width: 460px;
-    max-width: 100%;
-    margin: 0 auto;
-}
-
-/* Tabela do registo: 2 colunas iguais */
-#login table {
-    width: 100%;
-    border-collapse: collapse;
-}
-
-#login td {
-    width: 50%;
-    padding: 0 0 16px;
-    vertical-align: top;
-}
-
-/* Espaço entre as 2 colunas: só na segunda célula de cada linha */
-#login td + td {
-    padding-left: 20px;
+  max-width: 30em;
+  margin: 0 auto;
 }

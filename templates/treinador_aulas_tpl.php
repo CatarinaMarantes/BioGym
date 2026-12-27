@@ -7,46 +7,28 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <!-- Percorre os dois grupos preparados no controlador: 'Próximas aulas' e 'Aulas já concluídas' -->
 
 <?php foreach ($grupos as $tituloGrupo => $lista) { ?>
-<section class="bloco">
+<section>
     <h2><?= e($tituloGrupo) ?></h2>
     <?php if (empty($lista)) { ?>
-        <p class="vazio">Não há aulas nesta secção.</p>
+        <p>Não há aulas nesta secção.</p>
     <?php } else { ?>
         <ul class="grelha">
             <?php foreach ($lista as $aula) {
                 // Vai buscar a lista de inscritos desta aula ao mapa pré-carregado no controlador
                 $inscritos = $inscritosPorAula[$aula['id']]; ?>
                 <li class="cartao" id="aula-<?= e($aula['id']) ?>">
-                    <header>
-                        <?php if ($aula['cancelada']) drawEstado('Cancelada', 'erro'); ?>
-                        <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
-                        <h3><?= e($aula['modalidade']) ?></h3>
-                    </header>
-                    <!-- Detalhes principais da aula -->
-                    <ul class="detalhes">
-                        <li>
-                            <strong>Data</strong>
-                            <span><time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></span>
-                        </li>
-                        <li>
-                            <strong>Horário</strong>
-                            <span><?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></span>
-                        </li>
-                        <li>
-                            <strong>Sala</strong>
-                            <span><?= e($aula['sala']) ?></span>
-                        </li>
-                        <li>
-                            <strong>Inscritos</strong>
-                            <span><?= count($inscritos) ?> / <?= e($aula['lotacao']) ?></span>
-                        </li>
-                        <?php if ($aula['totalNotas'] > 0) { ?>
-                            <li>
-                                <strong>Avaliação média</strong>
-                                <span><?= e(number_format($aula['mediaAula'], 1, ',', '')) ?> / 5 (<?= e($aula['totalNotas']) ?>)</span>
-                            </li>
-                        <?php } ?>
-                    </ul>
+                    <h3><?= e($aula['modalidade']) ?></h3>
+                    <?php if ($aula['cancelada']) { ?>
+                        <p class="erro">Cancelada</p>
+                    <?php } ?>
+                    <p><strong>Nível:</strong> <?= e(nomeNivel($aula['nivel'])) ?></p>
+                    <p><strong>Data:</strong> <time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></p>
+                    <p><strong>Horário:</strong> <?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></p>
+                    <p><strong>Sala:</strong> <?= e($aula['sala']) ?></p>
+                    <p><strong>Inscritos:</strong> <?= count($inscritos) ?> / <?= e($aula['lotacao']) ?></p>
+                    <?php if ($aula['totalNotas'] > 0) { ?>
+                        <p><strong>Avaliação média:</strong> <?= e(number_format($aula['mediaAula'], 1, ',', '')) ?> / 5 (<?= e($aula['totalNotas']) ?>)</p>
+                    <?php } ?>
                     <footer>
                         <?php if (!aulaJaComecou($aula) && !$aula['cancelada']) { ?>
                             <?php if ($aula['id'] == $editar) { ?>
@@ -71,7 +53,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                 <?php if (faltaUmDiaParaAula($aula)) {
                                     drawFormAcao('actions/action_treinador_cancelar_aula.php', array('idAula' => $aula['id']), 'Cancelar aula', 'botao-perigo');
                                 } else { ?>
-                                    <p class="nota-tabela">Falta menos de 1 dia para esta aula: já não a podes cancelar.</p>
+                                    <p>Falta menos de 1 dia para esta aula: já não a podes cancelar.</p>
                                 <?php } ?>
                             <?php } else { ?>
                                 <a href="treinador_aulas.php?editar=<?= e($aula['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Editar</a>
@@ -79,18 +61,18 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                         <?php } ?>
                         <!-- 2) LISTA DE INSCRITOS E REGISTO DE PRESENÇAS -->
                         <?php if (empty($inscritos)) { ?>
-                            <p class="nota-tabela">Sem membros inscritos.</p>
+                            <p>Sem membros inscritos.</p>
                         <?php } else { ?>
                             <?php $registaPresencas = aulaJaComecou($aula) && !$aula['cancelada']; ?>
                             <?php if ($registaPresencas) { ?>
-                                <p class="nota-tabela">Registo de presenças.</p>
+                                <p>Registo de presenças.</p>
                             <?php } ?>
-                            <ul class="lista-inscritos">
+                            <ul>
                                 <?php foreach ($inscritos as $m) { ?>
                                     <li>
                                         <?= e($m['nome']) ?>
                                         <?php if ($registaPresencas) { ?>
-                                            <span class="presenca">
+                                            <div class="acoes">
                                                 <?php if ($m['presente'] === null) {
                                                     drawEstado('Por registar', 'aviso');
                                                 } elseif ((int) $m['presente'] === 1) {
@@ -109,7 +91,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                                         drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
                                                     } ?>
                                                 <?php } ?>
-                                            </span>
+                                            </div>
                                         <?php } ?>
                                     </li>
                                 <?php } ?>

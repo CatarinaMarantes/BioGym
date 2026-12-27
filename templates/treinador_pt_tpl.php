@@ -4,13 +4,13 @@ $descricao = 'Confirma pedidos, cancela sessões e conclui as que já acontecera
 include __DIR__ . '/treinador_separadores_tpl.php';
 ?>
 
-<section class="bloco">
+<section>
     <h2>Por tratar</h2>
     <?php if (empty($ativas)) { ?>
-        <p class="vazio">Não tens sessões pendentes ou confirmadas.</p>
+        <p>Não tens sessões pendentes ou confirmadas.</p>
     <?php } else { ?>
         <div class="tabela-scroll"> 
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Data</th>
@@ -50,13 +50,13 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php } ?>
 </section>
 
-<section class="bloco">
+<section>
     <h2>Histórico</h2>
     <?php if (empty($historico)) { ?>
-        <p class="vazio">Ainda não tens sessões no histórico.</p>
+        <p>Ainda não tens sessões no histórico.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Data</th>

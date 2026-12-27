@@ -1,5 +1,5 @@
 <!-- Template da página de login (login.php). Só tem o HTML do formulário. -->
-<!-- #login: coluna estreita e centrada, igual à do registo (css/forms.css) -->
+<!-- #login: coluna estreita e centrada, igual à do registo -->
 <section id="login">
     <h1>Bem-vindo ao BioGym</h1>
     <p>O teu treino começa aqui.</p>

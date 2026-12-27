@@ -8,7 +8,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
      formulário no topo da página. «Editar» abre o mesmo formulário já preenchido. -->
 
 <?php if ($editarSala || $novaSala) { ?>
-<section class="bloco">
+<section>
     <h2><?= $editarSala ? 'Editar sala' : 'Nova sala' ?></h2>
     <form action="actions/<?= $editarSala ? 'action_editar_sala.php' : 'action_criar_sala.php' ?>" method="post">
         <?php echo csrf_field(); ?>
@@ -38,7 +38,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
     // Valores do formulário: os do equipamento a editar, ou os de um equipamento novo
     $estadoAtual = $editarEquipamento ? $editarEquipamento['estado'] : 'DISPONIVEL';
     $salaAtual   = $editarEquipamento ? (int) $editarEquipamento['idSala'] : 0; // 0 = nenhuma sala escolhida ?>
-<section class="bloco">
+<section>
     <h2><?= $editarEquipamento ? 'Editar equipamento' : 'Novo equipamento' ?></h2>
     <form action="actions/<?= $editarEquipamento ? 'action_editar_equipamento.php' : 'action_criar_equipamento.php' ?>" method="post">
         <?php echo csrf_field(); ?>
@@ -85,13 +85,13 @@ include __DIR__ . '/admin_separadores_tpl.php';
 
 
 <!-- Tabela de salas existentes -->
-<section class="bloco">
+<section>
     <h2>Salas</h2>
     <?php if (empty($salas)) { ?>
-        <p class="vazio">Ainda não existem salas.</p>
+        <p>Ainda não existem salas.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Nome</th>
@@ -120,13 +120,13 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <?php drawFiltroEquipamentos('admin_espacos.php', $salas, $estadosEquipamento, $filtroEstado, $filtroSala); ?>
 
 <!-- Tabela de equipamentos existentes -->
-<section class="bloco">
+<section>
     <h2>Equipamentos</h2>
     <?php if (empty($equipamentos)) { ?>
-        <p class="vazio"><?= $temFiltros ? 'Nenhum equipamento corresponde à pesquisa.' : 'Ainda não existem equipamentos.' ?></p>
+        <p><?= $temFiltros ? 'Nenhum equipamento corresponde à pesquisa.' : 'Ainda não existem equipamentos.' ?></p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Nome</th>

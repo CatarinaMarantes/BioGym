@@ -4,7 +4,6 @@
 <head>
     <meta charset="utf-8"> <!-- os acentos aparecem bem -->
     <title><?= e(SITE_TITLE) ?></title>
-    <!-- folhas de estilo comuns a todas as páginas -->
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/layout.css">
     <link rel="stylesheet" href="css/forms.css">

@@ -4,13 +4,13 @@ $descricao = 'Só podes dar aulas das modalidades em que tens uma certificação
 include __DIR__ . '/treinador_separadores_tpl.php';
 ?>
 
-<section class="bloco">
+<section>
     <h2>As minhas certificações</h2>
     <?php if (empty($certificacoes)) { ?>
-        <p class="vazio">Ainda não registaste certificações.</p>
+        <p>Ainda não registaste certificações.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Modalidade</th>
@@ -42,7 +42,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php } ?>
 </section>
 
-<section class="bloco">
+<section>
     <h2>Registar certificação</h2>
     <form action="actions/action_registar_certificacao.php" method="post">
         <?php echo csrf_field(); ?>

@@ -1,7 +1,7 @@
 <!-- Template da página de registo (registo.php) -->
 <!-- $valores vem do registo.php: está vazio na primeira vez, ou tem o que a pessoa escreveu
      se o registo deu erro (para não ter de escrever tudo outra vez) -->
-<!-- #login: coluna estreita e centrada, igual à do login (css/forms.css) -->
+<!-- #login: coluna estreita e centrada, igual à do login -->
 <section id="login">
     <h1>Faz parte do BioGym</h1>
     <p>O primeiro passo para uma vida mais ativa.</p>
@@ -44,7 +44,7 @@
                 <td>
                     <label for="password">Palavra-passe</label>
                     <input type="password" id="password" name="password" required>
-                    <small class="ajuda">Mínimo de 8 caracteres.</small>
+                    <small>Mínimo de 8 caracteres.</small>
                 </td>
                 <td>
                     <!-- A action confirma que as duas palavras-passe são iguais -->

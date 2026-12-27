@@ -6,7 +6,7 @@ $descricao = 'Agenda sessões individuais com o teu treinador.';
 include __DIR__ . '/membro_separadores_tpl.php';
 ?>
 
-<section class="bloco">
+<section>
     <h2>Marcar sessão</h2>
     <?php if (!$treinador) { ?>
         <p>Ainda não tens um treinador atribuído, porque de momento não há treinadores disponíveis.</p>
@@ -20,13 +20,13 @@ include __DIR__ . '/membro_separadores_tpl.php';
     <?php } ?>
 </section>
 
-<section class="bloco">
+<section>
     <h2>Próximas sessões</h2>
     <?php if (empty($proximas)) { ?>
-        <p class="vazio">Não tens sessões agendadas.</p>
+        <p>Não tens sessões agendadas.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Data</th>
@@ -37,7 +37,7 @@ include __DIR__ . '/membro_separadores_tpl.php';
                     </tr>
                 </thead>
                 <tbody>
-                    <?php // estadoSessaoPT devolve array(texto, cor) para a etiqueta do estado (Pendente, Confirmada, ...)
+                    <?php // estadoSessaoPT devolve array(texto, tipo) para mostrar o estado (Pendente, Confirmada, ...)
                     foreach ($proximas as $s) {
                         $estado = estadoSessaoPT($s); ?>
                         <tr>
@@ -55,13 +55,13 @@ include __DIR__ . '/membro_separadores_tpl.php';
     <?php } ?>
 </section>
 
-<section class="bloco">
+<section>
     <h2>Histórico</h2>
     <?php if (empty($historico)) { ?>
-        <p class="vazio">Ainda não tens sessões no histórico.</p>
+        <p>Ainda não tens sessões no histórico.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Data</th>

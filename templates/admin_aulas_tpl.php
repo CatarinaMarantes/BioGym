@@ -14,7 +14,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <?php } ?>
 
 <!-- Pesquisa de aulas: os filtros vão no URL (GET), como em admin_utilizadores.php -->
-<section class="bloco">
+<section>
     <h2>Procurar aulas</h2>
     <form action="admin_aulas.php" method="get">
         <fieldset class="campos">
@@ -63,13 +63,13 @@ include __DIR__ . '/admin_separadores_tpl.php';
 // Duas tabelas iguais: primeiro as próximas aulas, depois as que já passaram
 $grupos = array('Próximas aulas' => $proximas, 'Aulas passadas' => $passadas);
 foreach ($grupos as $tituloGrupo => $aulas) { ?>
-<section class="bloco">
+<section>
     <h2><?= e($tituloGrupo) ?></h2>
     <?php if (empty($aulas)) { ?>
-        <p class="vazio"><?= $temFiltros ? 'Nenhuma aula corresponde à pesquisa.' : 'Não há aulas.' ?></p>
+        <p><?= $temFiltros ? 'Nenhuma aula corresponde à pesquisa.' : 'Não há aulas.' ?></p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Modalidade</th>
@@ -83,7 +83,7 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
                 <tbody>
                     <?php foreach ($aulas as $a) { ?>
                         <tr>
-                            <td><?= e($a['modalidade']) ?> <span class="nota-tabela">(<?= e(nomeNivel($a['nivel'])) ?>)</span></td>
+                            <td><?= e($a['modalidade']) ?> <small>(<?= e(nomeNivel($a['nivel'])) ?>)</small></td>
                             <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
                             <td><?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></td>
                             <td><?= e($a['treinador']) ?></td>

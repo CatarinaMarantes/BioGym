@@ -20,15 +20,15 @@ function drawNota($nome, $rotulo) { ?>
 ?>
 
 <!-- SECÇÃO 1: Aulas futuras com inscrição ativa -->
-<section class="bloco">
+<section>
     <h2>Próximas aulas</h2>
     <?php if (empty($proximas)) { ?>
     <!-- Se não houver aulas futuras, dá logo um atalho para a página de aulas disponíveis -->
-        <p class="vazio">Não tens inscrições em aulas futuras. <a href="aulas.php">Ver aulas disponíveis</a>.</p>
+        <p>Não tens inscrições em aulas futuras. <a href="aulas.php">Ver aulas disponíveis</a>.</p>
     <?php } else { ?>
-        <!-- .tabela-scroll: num ecrã estreito, a tabela desliza para o lado em vez de sair da página (css/tables.css) -->
+        <!-- .tabela-scroll: num ecrã estreito, a tabela desliza para o lado em vez de sair da página -->
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <!-- thead: a linha dos títulos das colunas; tbody: uma linha (tr) por inscrição -->
                 <thead>
                     <tr>
@@ -59,13 +59,13 @@ function drawNota($nome, $rotulo) { ?>
 </section>
 
 <!-- SECÇÃO 2: Histórico de aulas (já realizadas, canceladas ou com falta) -->
-<section class="bloco">
+<section>
     <h2>Histórico</h2>
     <?php if (empty($historico)) { ?>
-        <p class="vazio">Ainda não tens aulas no histórico.</p>
+        <p>Ainda não tens aulas no histórico.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Modalidade</th>
@@ -105,11 +105,11 @@ function drawNota($nome, $rotulo) { ?>
                                      3. é a aula escolhida (?avaliar=ID) -> mostra o formulário
                                      4. pode avaliar -> botão «Avaliar», que recarrega a página com ?avaliar=ID -->
                                 <?php if (!$i['podeAvaliar']) { ?>
-                                    <span class="nota-tabela">—</span>
+                                    <small>—</small>
                                 <?php } elseif ($i['notaAula'] !== null) { ?>
-                                    Aula <?= e($i['notaAula']) ?>/5 · Treinador <?= e($i['notaTreinador']) ?>/5
+                                    Aula <?= e($i['notaAula']) ?>/5, Treinador <?= e($i['notaTreinador']) ?>/5
                                     <?php if ($i['comentario']) { ?>
-                                        <br><span class="nota-tabela">«<?= e($i['comentario']) ?>»</span>
+                                        <br><small>«<?= e($i['comentario']) ?>»</small>
                                     <?php } ?>
                                <?php } elseif ($i['idAula'] == $avaliar) { ?>
                                     <form action="actions/action_avaliar_aula.php" method="post">

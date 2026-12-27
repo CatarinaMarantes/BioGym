@@ -4,15 +4,15 @@
 $titulo = 'Explora as nossas aulas';
 $descricao = 'Encontra a atividade ideal para ti e desafia os teus limites.';
 
-// Caixa do topo da página: etiqueta pequena, título e descrição (função em templates/common.php)
-drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
+// Topo da página: título e descrição (função em templates/common.php)
+drawCabecalhoPagina($titulo, $descricao);
 ?>
 <!-- Secção do formulário de filtros -->
 <!-- method="get": os filtros vão no URL (aulas.php?modalidade=2&nivel=INICIANTE) -->
-<section class="bloco">
+<section>
     <h2>Filtrar aulas</h2>
     <form action="aulas.php" method="get">
-        <!-- .campos põe os 4 filtros lado a lado (css/forms.css) -->
+        <!-- .campos põe os 4 filtros lado a lado -->
         <fieldset class="campos">
             <p>
                 <label for="modalidade">Modalidade</label>
@@ -63,47 +63,29 @@ drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
 <!-- Verifica se vieram aulas para mostrar ou se a lista está vazia -->
 <?php if (empty($aulas)) { ?>
 <!-- Adapta a mensagem vazia consoante existam filtros ativos ou não haja mesmo aulas no sistema -->
-    <p class="vazio"><?= !empty($filtrosAtivos) ? 'Nenhuma aula corresponde aos filtros escolhidos.' : 'Não existem aulas agendadas.' ?></p>
+    <p><?= !empty($filtrosAtivos) ? 'Nenhuma aula corresponde aos filtros escolhidos.' : 'Não existem aulas agendadas.' ?></p>
 <?php } else { ?>
 <!-- Resumo do total de resultados encontrados (singular/plural) e indicação da página atual se houver mais que uma -->
-    <p class="resultados"><?= $totalAulas ?> <?= $totalAulas === 1 ? 'aula encontrada' : 'aulas encontradas' ?><?= $totalPaginas > 1 ? ' · página ' . $pagina . ' de ' . $totalPaginas : '' ?></p>
+    <p><?= $totalAulas ?> <?= $totalAulas === 1 ? 'aula encontrada' : 'aulas encontradas' ?><?= $totalPaginas > 1 ? ' (página ' . $pagina . ' de ' . $totalPaginas . ')' : '' ?></p>
 <!-- Grelha de cartões das aulas da página atual -->
-<!-- .grelha = 3 colunas; .cartao = caixa branca em coluna, com o footer sempre em baixo (css/layout.css) -->
+<!-- .grelha = 3 colunas; .cartao = cada caixa, com o footer sempre em baixo -->
     <ul class="grelha">
         <?php foreach ($aulas as $aula) { ?>
             <li class="cartao">
-                <!-- Topo do cartão: etiqueta do nível e nome da modalidade -->
-                <header>
-                    <span class="etiqueta-nivel"><?= e(nomeNivel($aula['nivel'])) ?></span>
-                    <h2><?= e($aula['modalidade']) ?></h2>
-                </header>
-                <!-- .detalhes: cada linha tem o nome à esquerda e o valor à direita -->
-                <ul class="detalhes">
-                    <li>
-                        <strong>Data</strong>
-                        <!-- <time datetime="..."> guarda a data no formato do computador; formatarData mostra-a como 18/12/2026 -->
-                        <span><time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></span>
-                    </li>
-                    <li>
-                        <strong>Horário</strong>
-                        <span><?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></span>
-                    </li>
-                    <li>
-                        <strong>Treinador</strong>
-                        <span><?= e($aula['treinador']) ?></span>
-                    </li>
-                    <li>
-                        <strong>Sala</strong>
-                        <span><?= e($aula['sala']) ?></span>
-                    </li>
-                </ul>
+                <h2><?= e($aula['modalidade']) ?></h2>
+                <p><strong>Nível:</strong> <?= e(nomeNivel($aula['nivel'])) ?></p>
+                <!-- <time datetime="..."> guarda a data no formato do computador; formatarData mostra-a como 18/12/2026 -->
+                <p><strong>Data:</strong> <time datetime="<?= e($aula['data']) ?>"><?= formatarData($aula['data']) ?></time></p>
+                <p><strong>Horário:</strong> <?= e($aula['horaInicio']) ?>–<?= e($aula['horaFim']) ?></p>
+                <p><strong>Treinador:</strong> <?= e($aula['treinador']) ?></p>
+                <p><strong>Sala:</strong> <?= e($aula['sala']) ?></p>
                 <!-- Rodapé do cartão: vagas e o botão certo para quem está a ver -->
                 <footer>
                     <!-- Vagas: verde se ainda há lugar, vermelho se a aula está lotada -->
                     <?php if ($aula['vagas'] > 0) { ?>
-                        <p class="vagas-disponiveis"><?= $aula['vagas'] ?> <?= $aula['vagas'] === 1 ? 'vaga disponível' : 'vagas disponíveis' ?></p>
+                        <p class="sucesso"><?= $aula['vagas'] ?> <?= $aula['vagas'] === 1 ? 'vaga disponível' : 'vagas disponíveis' ?></p>
                     <?php } else { ?>
-                        <p class="sem-vagas">Aula lotada</p>
+                        <p class="erro">Aula lotada</p>
                     <?php } ?>
 
                     <!-- O que aparece aqui depende de quem está a ver (a ordem dos if conta):

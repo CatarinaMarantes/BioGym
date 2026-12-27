@@ -4,13 +4,13 @@ $descricao = 'Confirma as avaliações marcadas pelos membros, regista as mediç
 include __DIR__ . '/treinador_separadores_tpl.php';
 ?>
 
-<section class="bloco">
+<section>
     <h2>Avaliações marcadas</h2>
     <?php if (empty($marcacoes)) { ?>
-        <p class="vazio">Não tens avaliações marcadas por tratar.</p>
+        <p>Não tens avaliações marcadas por tratar.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Data</th>
@@ -54,7 +54,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 // O formulário só aparece depois de carregar em «Registar» numa avaliação confirmada que já
 // começou (?avaliacao=ID). Sem nenhuma escolhida, a caixa não é mostrada.
 if ($marcacaoEscolhida !== null) { ?>
-<section class="bloco" id="registar">
+<section id="registar">
     <h2>Registar avaliação</h2>
 
     <?php if (empty($planos)) { ?>
@@ -118,13 +118,13 @@ if ($marcacaoEscolhida !== null) { ?>
 </section>
 <?php } ?>
 
-<section class="bloco">
+<section>
     <h2>Avaliações registadas por mim</h2>
     <?php if (empty($avaliacoes)) { ?>
-        <p class="vazio">Ainda não registaste avaliações.</p>
+        <p>Ainda não registaste avaliações.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Data</th>

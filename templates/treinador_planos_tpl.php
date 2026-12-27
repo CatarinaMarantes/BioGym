@@ -5,13 +5,13 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 ?>
 
 <?php if ($plano) { ?>
-<p><a href="treinador_planos.php" class="voltar">&larr; Voltar aos meus planos</a></p>
+<p><a href="treinador_planos.php">&larr; Voltar aos meus planos</a></p>
 
 <!-- Um plano por página: dados do plano, lista de exercícios e, por baixo, o formulário de
      adicionar (ou de editar) um exercício. Os formulários de edição aparecem no sítio dos dados
      que estão a ser editados, por isso a página não «salta» para o topo. -->
 <?php if ($editarPlano) { ?>
-<section class="bloco">
+<section>
     <h2>Editar plano</h2>
     <form action="actions/action_editar_plano.php" method="post">
         <?php echo csrf_field(); ?>
@@ -42,25 +42,23 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 </section>
 <?php } ?>
 
-<section class="bloco">
+<section>
     <?php if (!$editarPlano) { ?>
-    <div class="bloco-topo">
-        <h2><?= e($plano['nome']) ?></h2>
-        <a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_plano=1" class="botao-secundario">Editar plano</a>
-    </div>
+    <h2><?= e($plano['nome']) ?></h2>
     <p>
-        <?php if ($plano['objetivo']) { ?><?= e($plano['objetivo']) ?> · <?php } ?>
-        <?= e($plano['frequenciaSemanal']) ?>× por semana · <?= e($plano['duracaoSemanas']) ?> semanas
+        <?php if ($plano['objetivo']) { ?><?= e($plano['objetivo']) ?>, <?php } ?>
+        <?= e($plano['frequenciaSemanal']) ?>× por semana, <?= e($plano['duracaoSemanas']) ?> semanas
     </p>
+    <p><a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_plano=1" class="botao-secundario">Editar plano</a></p>
     <?php } else { ?>
     <h2>Exercícios</h2>
     <?php } ?>
 
     <?php if (empty($itens)) { ?>
-        <p class="vazio">Este plano ainda não tem exercícios. Adiciona o primeiro no formulário abaixo.</p>
+        <p>Este plano ainda não tem exercícios. Adiciona o primeiro no formulário abaixo.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>#</th>
@@ -88,7 +86,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 </section>
 
 <?php if ($editarItem) { ?>
-<section class="bloco" id="exercicio">
+<section id="exercicio">
     <h2>Editar exercício</h2>
     <form action="actions/action_editar_exercicio.php" method="post">
         <?php echo csrf_field(); ?>
@@ -117,7 +115,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php drawFormAcao('actions/action_remover_exercicio.php', array('idPlano' => $plano['id'], 'idItem' => $editarItem['id']), 'Remover exercício', 'botao-perigo'); ?>
 </section>
 <?php } else { ?>
-<section class="bloco" id="exercicio">
+<section id="exercicio">
     <h2>Adicionar exercício</h2>
     <form action="actions/action_adicionar_exercicio.php" method="post">
         <?php echo csrf_field(); ?>
@@ -142,13 +140,13 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <?php } ?>
 <?php } else { ?>
 <!-- Sem ?id= mostra a lista dos planos e o formulário para criar um novo -->
-<section class="bloco">
+<section>
     <h2>Os meus planos</h2>
     <?php if (empty($planos)) { ?>
-        <p class="vazio">Ainda não existem planos.</p>
+        <p>Ainda não existem planos.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Nome</th>
@@ -176,7 +174,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php } ?>
 </section>
 
-<section class="bloco">
+<section>
     <h2>Novo plano</h2>
     <form action="actions/action_criar_plano.php" method="post">
         <?php echo csrf_field(); ?>

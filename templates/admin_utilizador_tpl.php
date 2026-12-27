@@ -36,10 +36,10 @@ if ($u['admin']) $papeis[] = 'Admin';
 <?php if ($u['treinador']) { ?>
     <h3>Certificações validadas</h3>
     <?php if (empty($certificacoes)) { ?>
-        <p class="vazio">Ainda não tem certificações validadas.</p>
+        <p>Ainda não tem certificações validadas.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Modalidade</th>

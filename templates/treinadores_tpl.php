@@ -1,8 +1,8 @@
-<?php drawCabecalhoPagina('BioGym · Equipa', 'Os nossos treinadores', 'Conhece quem te acompanha e as modalidades em que têm certificação validada.'); ?>
+<?php drawCabecalhoPagina('Os nossos treinadores', 'Conhece quem te acompanha e as modalidades em que têm certificação validada.'); ?>
 
 <!-- Formulário de pesquisa, filtragem por modalidade e ordenação -->
 
-<section class="bloco">
+<section>
     <h2>Procurar treinadores</h2>
     <form action="treinadores.php" method="get">
         <fieldset class="campos">
@@ -42,15 +42,15 @@
 <?php if (empty($treinadores)) { ?>
 
 <!-- Distingue se não houve resultados por causa dos filtros ou por não existirem treinadores na BD -->
-    <p class="vazio"><?= $temFiltros ? 'Nenhum treinador corresponde à pesquisa.' : 'Ainda não há treinadores registados.' ?></p>
+    <p><?= $temFiltros ? 'Nenhum treinador corresponde à pesquisa.' : 'Ainda não há treinadores registados.' ?></p>
 
 <?php } else { ?>
 <!-- Contador de resultados com concordância singular/plural -->
-    <p class="resultados"><?= count($treinadores) ?> <?= count($treinadores) === 1 ? 'treinador' : 'treinadores' ?></p>
+    <p><?= count($treinadores) ?> <?= count($treinadores) === 1 ? 'treinador' : 'treinadores' ?></p>
 <!-- Grelha de cartões de perfil dos treinadores -->
     <ul class="grelha">
         <?php foreach ($treinadores as $t) { ?>
-            <li class="cartao perfil-treinador">
+            <li class="cartao">
                 <header>
                     <?php drawAvatar($t['id'], $t['nome']); ?>
                     <h2><?= e($t['nome']) ?></h2>
@@ -60,48 +60,32 @@
                     <p><?= e($t['biografia']) ?></p>
                 <?php } ?>
 
-                <ul class="detalhes">
-                    <li>
-                        <strong>Modalidades</strong>
-                        <span><?= $t['modalidades'] ? e($t['modalidades']) : '—' ?></span>
-                    </li>
-                    <li>
-                        <strong>Avaliação</strong>
-                        <span>
-                            <?php if ($t['totalNotas'] > 0) { ?>
-                                <?= e(number_format($t['mediaNota'], 1, ',', '')) ?> / 5
-                                (<?= e($t['totalNotas']) ?> <?= (int) $t['totalNotas'] === 1 ? 'avaliação' : 'avaliações' ?>)
-                            <?php } else { ?>
-                                Ainda sem avaliações
-                            <?php } ?>
-                        </span>
-                    </li>
-                </ul>
+                <p><strong>Modalidades:</strong> <?= $t['modalidades'] ? e($t['modalidades']) : '—' ?></p>
+                <p>
+                    <strong>Avaliação:</strong>
+                    <?php if ($t['totalNotas'] > 0) { ?>
+                        <?= e(number_format($t['mediaNota'], 1, ',', '')) ?> / 5
+                        (<?= e($t['totalNotas']) ?> <?= (int) $t['totalNotas'] === 1 ? 'avaliação' : 'avaliações' ?>)
+                    <?php } else { ?>
+                        Ainda sem avaliações
+                    <?php } ?>
+                </p>
 
-                <!-- Certificações validadas: uma lista (ul), com o nome da certificação e, à frente, a entidade e a modalidade -->
+                <!-- Certificações validadas: uma lista (ul), com o nome da certificação e, entre parênteses, a entidade e a modalidade -->
                 <?php if (!empty($t['certificacoes'])) { ?>
-                    <section class="comentarios">
-                        <h3>Certificações</h3>
-                        <ul>
-                            <?php foreach ($t['certificacoes'] as $c) { ?>
-                                <li><?= e($c['nome']) ?> <span>· <?= e($c['entidadeEmissora']) ?> · <?= e($c['modalidade']) ?></span></li>
-                            <?php } ?>
-                        </ul>
-                    </section>
+                    <p><strong>Certificações:</strong></p>
+                    <ul>
+                        <?php foreach ($t['certificacoes'] as $c) { ?>
+                            <li><?= e($c['nome']) ?> (<?= e($c['entidadeEmissora']) ?>, <?= e($c['modalidade']) ?>)</li>
+                        <?php } ?>
+                    </ul>
                 <?php } ?>
 
                 <?php if (!empty($t['comentarios'])) { ?>
-                    <section class="comentarios">
-                        <h3>Comentários recentes</h3>
-                        <?php foreach ($t['comentarios'] as $c) { ?>
-                            <blockquote>
-                                <p>«<?= e($c['comentario']) ?>»</p>
-                                <footer>
-                                    <?= e($c['modalidade']) ?> · <?= e($c['notaTreinador']) ?>/5
-                                </footer>
-                            </blockquote>
-                        <?php } ?>
-                    </section>
+                    <p><strong>Comentários recentes:</strong></p>
+                    <?php foreach ($t['comentarios'] as $c) { ?>
+                        <p>«<?= e($c['comentario']) ?>» (<?= e($c['modalidade']) ?>, <?= e($c['notaTreinador']) ?>/5)</p>
+                    <?php } ?>
                 <?php } ?>
 
                 <footer>

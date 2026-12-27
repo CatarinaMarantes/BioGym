@@ -4,7 +4,7 @@ $descricao = 'Procura um utilizador e abre-o para ver os dados e gerir os papéi
 include __DIR__ . '/admin_separadores_tpl.php';
 ?>
 
-<section class="bloco">
+<section>
     <h2>Procurar utilizadores</h2>
     <form action="admin_utilizadores.php" method="get">
         <fieldset class="campos">
@@ -30,13 +30,13 @@ include __DIR__ . '/admin_separadores_tpl.php';
     </form>
 </section>
 
-<section class="bloco">
+<section>
     <?php if (empty($utilizadores)) { ?>
-        <p class="vazio">Nenhum utilizador corresponde à pesquisa.</p>
+        <p>Nenhum utilizador corresponde à pesquisa.</p>
     <?php } else { ?>
-        <p class="resultados"><?= count($utilizadores) ?> <?= count($utilizadores) === 1 ? 'utilizador' : 'utilizadores' ?></p>
+        <p><?= count($utilizadores) ?> <?= count($utilizadores) === 1 ? 'utilizador' : 'utilizadores' ?></p>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Nome</th>
@@ -52,9 +52,9 @@ include __DIR__ . '/admin_separadores_tpl.php';
                             <td><?= e($u['nome']) ?></td>
                             <td><?= e($u['email']) ?></td>
                             <td>
-                                <?php if ($u['membro']) drawEstado('Membro', 'neutro'); ?>
-                                <?php if ($u['treinador']) drawEstado('Treinador', 'sucesso'); ?>
-                                <?php if ($u['admin']) drawEstado('Admin', 'aviso'); ?>
+                                <?php if ($u['membro']) echo 'Membro '; ?>
+                                <?php if ($u['treinador']) echo 'Treinador '; ?>
+                                <?php if ($u['admin']) echo 'Admin'; ?>
                             </td>
                             <td><?php if ($u['ativo']) drawEstado('Ativa', 'sucesso'); else drawEstado('Desativada', 'erro'); ?></td>
                             <td><a href="admin_utilizador.php?id=<?= e($u['id']) ?>" class="botao-secundario">Ver</a></td>

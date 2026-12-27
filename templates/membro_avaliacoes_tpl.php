@@ -6,7 +6,7 @@ $descricao = 'Marca uma avaliação com o teu treinador e consulta as medições
 include __DIR__ . '/membro_separadores_tpl.php';
 ?>
 
-<section class="bloco">
+<section>
     <h2>Marcar avaliação</h2>
     <?php if (!$treinador) { ?>
         <p>Ainda não tens um treinador atribuído, porque de momento não há treinadores disponíveis.</p>
@@ -26,13 +26,13 @@ include __DIR__ . '/membro_separadores_tpl.php';
     <?php } ?>
 </section>
 
-<section class="bloco">
+<section>
     <h2>Próximas avaliações</h2>
     <?php if (empty($proximas)) { ?>
-        <p class="vazio">Não tens avaliações marcadas.</p>
+        <p>Não tens avaliações marcadas.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Data</th>
@@ -43,8 +43,8 @@ include __DIR__ . '/membro_separadores_tpl.php';
                     </tr>
                 </thead>
                 <tbody>
-                    <?php // estadoSessaoPT devolve array(texto, cor), ex.: array('Pendente', 'aviso');
-                    // drawEstado desenha a etiqueta colorida com esse texto e essa cor
+                    <?php // estadoSessaoPT devolve array(texto, tipo), ex.: array('Pendente', 'aviso');
+                    // drawEstado mostra esse texto com a cor desse tipo
                     foreach ($proximas as $s) {
                         $estado = estadoSessaoPT($s); ?>
                         <tr>
@@ -61,13 +61,13 @@ include __DIR__ . '/membro_separadores_tpl.php';
     <?php } ?>
 </section>
 
-<section class="bloco">
+<section>
     <h2>Medições registadas</h2>
     <?php if (empty($avaliacoes)) { ?>
-        <p class="vazio">Ainda não tens avaliações físicas registadas. Marca uma avaliação com o teu treinador.</p>
+        <p>Ainda não tens avaliações físicas registadas. Marca uma avaliação com o teu treinador.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Data</th>
@@ -108,10 +108,10 @@ include __DIR__ . '/membro_separadores_tpl.php';
 
 <!-- O histórico de marcações só aparece se houver alguma -->
 <?php if (!empty($historico)) { ?>
-<section class="bloco">
+<section>
     <h2>Histórico de marcações</h2>
     <div class="tabela-scroll">
-        <table class="tabela">
+        <table>
             <thead>
                 <tr>
                     <th>Data</th>

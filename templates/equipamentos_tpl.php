@@ -1,4 +1,4 @@
-<?php drawCabecalhoPagina('BioGym · Espaços', 'Estado dos equipamentos', 'Vê o que está disponível ou em manutenção antes de vires treinar.'); ?>
+<?php drawCabecalhoPagina('Estado dos equipamentos', 'Vê o que está disponível ou em manutenção antes de vires treinar.'); ?>
 
 <!-- Filtros por estado e por sala: o formulário está em drawFiltroEquipamentos() (common.php) -->
 <?php drawFiltroEquipamentos('equipamentos.php', $salas, $estadosEquipamento, $filtroEstado, $filtroSala); ?>
@@ -6,12 +6,12 @@
 <!-- Se não houver equipamentos (ou nenhum corresponder aos filtros), mostra uma mensagem vazia -->
 <?php if (empty($equipamentos)) { ?>
 
-    <p class="vazio"><?= $temFiltros ? 'Nenhum equipamento corresponde à pesquisa.' : 'Ainda não há equipamentos registados.' ?></p>
+    <p><?= $temFiltros ? 'Nenhum equipamento corresponde à pesquisa.' : 'Ainda não há equipamentos registados.' ?></p>
 
 <?php } else { ?>
 <!-- Contentor com scroll horizontal para não quebrar a tabela em ecrãs mais estreitos -->
     <section class="tabela-scroll">
-        <table class="tabela">
+        <table>
             <thead>
                 <tr>
                     <th>Equipamento</th>

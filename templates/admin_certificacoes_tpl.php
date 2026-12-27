@@ -4,13 +4,13 @@ $descricao = 'Um treinador só pode dar aulas de uma modalidade depois de a cert
 include __DIR__ . '/admin_separadores_tpl.php';
 ?>
 
-<section class="bloco">
+<section>
     <h2>Por validar</h2>
     <?php if (empty($pendentes)) { ?>
-        <p class="vazio">Não existem certificações por validar.</p>
+        <p>Não existem certificações por validar.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Treinador</th>
@@ -47,7 +47,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 
 <!-- Certificações já validadas: o administrador vê quem está certificado em cada modalidade.
      O filtro vai no URL (GET), como em admin_aulas.php -->
-<section class="bloco">
+<section>
     <h2>Validadas</h2>
     <form action="admin_certificacoes.php" method="get">
         <p>
@@ -62,10 +62,10 @@ include __DIR__ . '/admin_separadores_tpl.php';
         <p><button type="submit" class="botao">Filtrar</button></p>
     </form>
     <?php if (empty($validadas)) { ?>
-        <p class="vazio">Não há certificações validadas<?= $filtroModalidade > 0 ? ' nesta modalidade' : '' ?>.</p>
+        <p>Não há certificações validadas<?= $filtroModalidade > 0 ? ' nesta modalidade' : '' ?>.</p>
     <?php } else { ?>
         <div class="tabela-scroll">
-            <table class="tabela">
+            <table>
                 <thead>
                     <tr>
                         <th>Treinador</th>

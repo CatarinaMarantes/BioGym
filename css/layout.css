@@ -1,436 +1,161 @@
-/* BioGym — estrutura das páginas: cabeçalho, rodapé, menus, títulos,
-   blocos, banners e cartões */
-
-/* ===== Cabeçalho e rodapé do site (drawHeader e drawFooter) =====
-   "body >" para não apanhar os header/footer que estão dentro dos cartões */
+/**
+ * Cabeçalho e rodapé
+ **/
 
 body > header {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-between;
-    align-items: center;
-    gap: 0.5em 1.5em;
-    padding: 0.3em 2em;
-}
+  padding: 0.5em 2em;
 
-body > header a {
-    color: var(--cor-principal);
-    text-decoration: none;
-}
-
-body > header nav a:hover {
-    text-decoration: underline;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
 }
 
 #header-logo {
-    display: block;
-    width: 220px;
-    height: auto;
+  width: 220px;
 }
 
 nav {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.5em 1.5em;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5em 1.5em;
 }
 
-/* Botão «Sair» mais pequeno */
-nav .botao-secundario {
-    padding: 0.3em 0.8em;
-    font-weight: normal;
+nav a {
+  color: var(--cor-principal);
+  text-decoration: none;
 }
 
-/* Fotografia de perfil no cabeçalho, mais pequena */
+nav a:hover {
+  text-decoration: underline;
+}
+
+.avatar {
+  border-radius: 50%;
+}
+
 #perfil-cabecalho .avatar {
-    width: 40px;
-    height: 40px;
-    font-size: 15px;
+  display: block;
+  width: 40px;
+  height: 40px;
 }
 
 body > footer {
-    padding: 1em;
-    text-align: center;
-    background: var(--cor-principal);
-    color: var(--cor-branco);
+  padding: 1em;
+  background-color: var(--cor-principal);
+  color: white;
+  text-align: center;
 }
 
-/* ===== Título de cada página (drawCabecalhoPagina) ===== */
+/**
+ * Topo das páginas
+ **/
 
 #cabecalho-pagina {
-    margin-bottom: 32px;
+  margin-bottom: 2em;
 }
 
-#cabecalho-pagina h1 {
-    margin: 0 0 10px;
-    font-size: 32px;
-}
-
-#cabecalho-pagina p {
-    margin: 0;
-    color: var(--cor-texto-suave);
-}
-
-/* A etiqueta também é um p: volta a pôr a cor verde e a margem */
-#cabecalho-pagina .etiqueta {
-    margin-bottom: 12px;
-    color: var(--cor-principal-clara);
-}
-
-/* Ligação «← Voltar» */
-.voltar {
-    display: inline-block;
-    color: var(--cor-principal);
-    font-size: 14px;
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.voltar:hover {
-    text-decoration: underline;
-}
-
-#cabecalho-pagina .voltar {
-    margin-bottom: 20px;
-}
-
-/* ===== Menu das áreas de membro, treinador e administração (drawTopoArea) ===== */
-
+/* Menu das áreas de membro, treinador e administração */
 #navegacao-area {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px 24px;
-    margin-bottom: 28px;
-    padding-bottom: 12px;
-    border-bottom: 1px solid var(--cor-borda);
-    font-size: 14px;
+  padding-bottom: 1em;
+  border-bottom: 2px solid var(--cor-destaque);
 }
 
-#navegacao-area a {
-    color: var(--cor-texto-suave);
-    text-decoration: none;
+#navegacao-area .atual {
+  font-weight: bold;
 }
 
-#navegacao-area a:hover {
-    text-decoration: underline;
+/* Banner da página inicial e da dashboard */
+#banner, #painel-hero {
+  padding: 2em;
+  background-color: var(--cor-principal);
+  color: white;
+  border-radius: 5px;
+  text-align: center;
 }
 
-/* A página onde estamos */
-#navegacao-area a.atual {
-    color: var(--cor-principal);
-    font-weight: bold;
-}
-
-/* ===== Blocos: cada secção de uma página ===== */
-
-.bloco {
-    margin-bottom: 40px;
-}
-
-.bloco h2 {
-    margin: 0 0 16px;
-    font-size: 22px;
-}
-
-.bloco > p {
-    margin: 0 0 16px;
-    color: var(--cor-texto-suave);
-}
-
-/* Título com um botão à direita (ex.: nome do plano e «Editar plano») */
-.bloco-topo {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 16px;
-}
-
-.bloco-topo h2 {
-    margin: 0;
-}
-
-/* Caixa com tracejado quando não há nada para mostrar */
-.vazio {
-    margin: 0;
-    padding: 20px;
-    background: var(--cor-branco);
-    border: 1px dashed var(--cor-borda);
-    border-radius: 12px;
-    color: var(--cor-texto-suave);
-}
-
-/* ===== Banner azul-escuro (página inicial) ===== */
-
-/* A caixa grande do topo de index.php (templates/inicio_tpl.php) */
-#banner {
-    margin-bottom: 20px;
-    padding: 20px;
-    border-radius: 10px;
-    background: var(--cor-principal);
-    color: var(--cor-branco);
-    text-align: center;
+#banner h1, #painel-hero h1 {
+  color: white;
 }
 
 #banner img {
-    width: 420px;              /* largura do logótipo */
-    height: auto;              /* a altura acompanha a largura, para a imagem não ficar deformada */
-    max-width: 100%;           /* num ecrã estreito, nunca fica mais larga do que o banner */
+  width: 420px;
+  max-width: 100%;
+  height: auto;
 }
 
-#banner h1 {
-    margin: 0 0 24px;
-    font-size: 36px;
-    color: var(--cor-branco);
-}
-
-/* Os botões «Criar conta» e «Já tenho conta» centrados */
-#banner .acoes {
-    justify-content: center;
-}
-
-/* ===== Cartões =====
-   .grelha  é a lista (ul ou div) que põe os cartões em 3 colunas
-   .cartao  é cada caixa branca (aulas, treinadores, modalidades) */
+/**
+ * Cartões (modalidades, aulas, treinadores e dashboard)
+ **/
 
 .grelha {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    gap: 20px;
-    margin: 0;
-    padding: 0;
-    list-style-type: none;
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
+
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 1em;
 }
 
 .cartao {
-    display: flex;
-    flex-direction: column;
-    padding: 20px;
-    background: var(--cor-branco);
-    border: 1px solid var(--cor-borda);
-    border-radius: 12px;
-}
+  padding: 1em;
+  background-color: var(--cor-cinzento);
+  border-radius: 5px;
 
-/* Com o rato em cima, a borda fica verde */
-.cartao:hover {
-    border-color: var(--cor-destaque);
+  display: flex;
+  flex-direction: column;
 }
 
 .cartao h2, .cartao h3 {
-    margin: 0;
-    font-size: 22px;
+  margin: 0 0 0.5em;
 }
 
-/* Texto solto dentro do cartão (descrição da modalidade, biografia) */
-.cartao > p {
-    margin: 6px 0 0;
-    font-size: 14px;
-    color: var(--cor-texto-suave);
+.cartao p {
+  margin: 0.3em 0;
 }
 
-/* Lista de informações (Data, Horário, ...): nome à esquerda, valor à direita */
-.detalhes {
-    margin: 16px 0;
-    padding: 0;
-    list-style-type: none;
+/* Certificações e membros inscritos */
+.cartao ul {
+  margin: 0;
+  padding: 0;
+  list-style-type: none;
 }
 
-.detalhes li {
-    display: flex;
-    justify-content: space-between;
-    gap: 12px;
-    margin-bottom: 10px;
-    font-size: 13px;
+.cartao li, .cartao form {
+  margin: 0.5em 0;
 }
 
-.detalhes strong {
-    color: var(--cor-texto-suave);
+/* Fica sempre no fundo do cartão */
+.cartao footer {
+  margin-top: auto;
+  padding-top: 1em;
 }
 
-.detalhes span {
-    text-align: right;
+/* Fotografia do treinador ao lado do nome */
+.cartao header {
+  display: flex;
+  align-items: center;
+  gap: 1em;
 }
 
-/* Rodapé do cartão: vagas e botões, um por baixo do outro, separados por uma linha */
-.cartao > footer {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 10px;
-    margin-top: auto;
-    padding-top: 16px;
-    border-top: 1px solid var(--cor-borda);
+/* Resumos da dashboard: todos na mesma linha */
+.resumos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1em;
 }
 
-.cartao > footer p {
-    margin: 0;
+.resumos .cartao {
+  width: 8em;
+  flex-grow: 1;
+  color: var(--cor-principal);
+  text-decoration: none;
 }
 
-/* Formulários dentro do cartão: um campo por linha */
-.cartao form {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 6px;
-}
-
-.vagas-disponiveis {
-    font-size: 13px;
-    font-weight: bold;
-    color: var(--cor-principal-clara);
-}
-
-.sem-vagas {
-    font-size: 13px;
-    font-weight: bold;
-    color: var(--cor-erro);
-}
-
-/* Cartão de treinador: fotografia ao lado do nome */
-.perfil-treinador > header {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-}
-
-/* Membros inscritos e presenças (cartões do treinador) */
-.lista-inscritos {
-    margin: 0;
-    padding-left: 1.2em;
-    font-size: 14px;
-    line-height: 1.7;
-}
-
-.lista-inscritos li {
-    margin-bottom: 10px;
-}
-
-/* Estado e botões lado a lado; se não couberem, passam para a linha de baixo */
-.presenca {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 6px;
-    margin-top: 4px;
-}
-
-.lista-inscritos .botao-secundario {
-    padding: 3px 10px;
-    font-size: 12px;
-}
-
-/* Certificações e comentários (cartões dos treinadores) */
-.comentarios {
-    margin-top: 16px;
-    font-size: 13px;
-}
-
-.comentarios h3 {
-    margin: 0 0 10px;
-    font-size: 13px;
-    color: var(--cor-texto-suave);
-}
-
-.comentarios blockquote, .comentarios ul {
-    margin: 0 0 12px;
-    padding-left: 12px;
-    border-left: 3px solid var(--cor-destaque);
-    list-style-type: none;
-}
-
-.comentarios p {
-    margin: 0 0 4px;
-}
-
-.comentarios footer, .comentarios span {
-    color: var(--cor-texto-suave);
-}
-
-/* ===== Dashboard (dashboard.php) ===== */
-
-/* Banner de boas-vindas (só na dashboard) */
-#painel-hero {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 30px;
-    background: var(--cor-principal);
-    border-radius: 12px;
-    padding: 40px;
-    margin-bottom: 32px;
-}
-
-.painel-hero-conteudo {
-    flex-grow: 1;
-}
-
-.painel-hero-etiqueta {
-    color: var(--cor-destaque);
-    font-size: 11px;
-    font-weight: bold;
-    text-transform: uppercase;
-    margin: 0 0 14px;
-}
-
-#painel-hero h1 {
-    color: var(--cor-branco);
-    font-size: 32px;
-    margin: 0 0 12px;
-}
-
-.painel-hero-descricao {
-    color: var(--cor-branco);
-    font-size: 15px;
-    margin: 0 0 24px;
-}
-
-/* Áreas de membro, treinador e administração: cartões com um resumo, que são também as ligações */
-.painel-area {
-    display: grid;
-    grid-template-columns: 1fr 1fr 1fr 1fr; /* 4 cartões por linha */
-    gap: 16px;
-    margin-bottom: 40px;
-}
-
-.painel-area h2 {
-    grid-column: 1 / -1;
-    font-size: 23px;
-    margin: 0 0 6px;
-}
-
-.painel-metrica {
-    display: flex;
-    flex-direction: column;
-    padding: 22px;
-    background: var(--cor-branco);
-    border: 1px solid var(--cor-borda);
-    border-radius: 12px;
-    color: var(--cor-principal);
-    text-decoration: none;
-}
-
-.painel-metrica:hover {
-    background: var(--cor-borda);
-    border-color: var(--cor-destaque);
-}
-
-.painel-metrica .valor {
-    margin: 10px 0 4px;
-    font-size: 32px;
-    font-weight: bold;
-}
-
-.painel-metrica small {
-    font-size: 13px;
-    color: var(--cor-texto-suave);
-}
-
-/* Aviso dentro do cartão (ex.: «1 por confirmar») */
-.painel-metrica .estado {
-    align-self: flex-start;
-    margin-top: 10px;
-}
-
-/* Treinador e administração têm 5 cartões em vez de 4 */
-.painel-cinco {
-    grid-template-columns: 1fr 1fr 1fr 1fr 1fr;
+.valor {
+  margin: 0.3em 0;
+  font-size: 2em;
+  font-weight: bold;
 }

@@ -1,6 +1,6 @@
-<?php drawCabecalhoPagina('Conta', 'O meu perfil', 'Os teus dados, a tua fotografia e a tua palavra-passe. O email não pode ser alterado.'); ?>
+<?php drawCabecalhoPagina('O meu perfil', 'Os teus dados, a tua fotografia e a tua palavra-passe. O email não pode ser alterado.'); ?>
 
-<section class="bloco">
+<section>
     <h2>Dados pessoais</h2>
 
     <p><?php drawAvatar($_SESSION['id'], $utilizador['nome']); ?></p>
@@ -27,14 +27,14 @@
             <p>
                 <label for="biografia">Biografia</label>
                 <textarea id="biografia" name="biografia" rows="4"><?= e($biografia) ?></textarea>
-                <small class="ajuda">Máximo 500 caracteres. Os membros veem esta biografia na página de treinadores.</small>
+                <small>Máximo 500 caracteres. Os membros veem esta biografia na página de treinadores.</small>
             </p>
         <?php } ?>
 
         <p>
             <label for="fotografia">Fotografia</label>
             <input type="file" id="fotografia" name="fotografia" accept="image/jpeg">
-            <small class="ajuda">JPEG (.jpg), até 1 MB.</small>
+            <small>JPEG (.jpg), até 1 MB.</small>
         </p>
 
         <?php if ($temFoto) { ?>
@@ -45,7 +45,7 @@
     </form>
 </section>
 
-<section class="bloco" id="palavra-passe">
+<section id="palavra-passe">
     <h2>Palavra-passe</h2>
 
     <?php if (!$mostrarPassword) { ?>
@@ -64,7 +64,7 @@
             <p>
                 <label for="passwordNova">Nova palavra-passe</label>
                 <input type="password" id="passwordNova" name="passwordNova" required>
-                <small class="ajuda">Mínimo 8 caracteres.</small>
+                <small>Mínimo 8 caracteres.</small>
             </p>
             <p>
                 <label for="confirmacao">Confirmar nova palavra-passe</label>

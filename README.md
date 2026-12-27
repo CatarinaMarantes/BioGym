@@ -117,8 +117,9 @@ html/
 ├── sql/               create.sql, populate.sql, biogym.db e recriar.php (repor a base de dados)
 ├── includes/          config.php (definições), security.php (sessão, e(), token CSRF,
 │                      mensagens e permissões) e validacao.php (leitura e validação dos dados)
-├── css/               style.css (cores e componentes), layout.css (estrutura e cartões),
-│                      forms.css (formulários), tables.css (tabelas e calendário)
+├── css/               style.css (cores, texto, botões e paginação), layout.css (cabeçalho,
+│                      rodapé, banner e cartões), forms.css (formulários) e tables.css (tabelas
+│                      e calendário)
 └── images/            Logótipos e fotografias de perfil (utilizadores/<id>.jpg)
 ```
 
@@ -128,7 +129,7 @@ Como cada pedido funciona:
 2. Inclui `templates/header_tpl.php`, o seu **template** com o HTML e `templates/footer_tpl.php`.
 3. Os formulários enviam para uma **action**, que verifica o token CSRF e o papel, valida os dados, grava e redireciona de volta com uma mensagem de sucesso ou erro (padrão *Post/Redirect/Get*).
 
-O HTML só tem estrutura (elementos semânticos, sem atributos `style`). Toda a aparência está nos 4 ficheiros CSS, e as cores estão em variáveis no início do `style.css`.
+O HTML só tem estrutura (elementos semânticos, sem atributos `style`). Toda a aparência está nos 4 ficheiros da pasta `css/`, com as cores em variáveis no início do `style.css`.
 
 ---
 

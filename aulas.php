@@ -60,9 +60,16 @@ try {
     // ceil() arredonda para cima
     $totalAulas = contarAulasDisponiveis($db, $filtros);
     $totalPaginas = (int) ceil($totalAulas / $porPagina);
-    // A página pedida no URL (?pagina=2). min() não deixa passar da última página e max() não deixa
-    // ficar abaixo de 1 (se ?pagina= não vier ou for inválido, getInt dá 0 e fica a página 1)
-    $pagina = max(1, min(getInt('pagina'), $totalPaginas));
+    // A página pedida no URL (?pagina=2). Se for maior do que a última, fica a última;
+    // se não vier, for 0 ou for inválida (getInt dá 0), fica a página 1
+    $pagina = getInt('pagina');
+    if ($pagina > 0) {
+        if ($pagina > $totalPaginas) {
+            $pagina = $totalPaginas;
+        }
+    } else {
+        $pagina = 1;
+    }
     $aulas = getAulasDisponiveis($db, $filtros, $pagina, $porPagina); // só as 9 aulas desta página (LIMIT/OFFSET no SQL)
 
     // Acrescenta a cada aula o que o template precisa de saber

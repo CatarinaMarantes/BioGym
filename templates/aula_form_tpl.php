@@ -31,7 +31,7 @@ if (isset($_SESSION['formAula'])) {
     }
 }
 ?>
-<section class="bloco">
+<section>
     <!-- Título muda conforme seja edição ou criação -->
     <h2><?= $edita ? 'Editar aula' : 'Nova aula' ?></h2>
     <!-- Só mostra o formulário se existirem dados base mínimos para escolher (modalidade, sala e treinador) -->
@@ -90,7 +90,7 @@ if (isset($_SESSION['formAula'])) {
                     <label for="lotacao">Lotação máxima</label>
        <!-- Na edição, o mínimo não pode ser inferior ao número de inscritos já existentes (e nunca < 1) -->             
                     <input type="number" id="lotacao" name="lotacao" min="<?= $edita ? max(1, (int) $aula['totalInscritos']) : 1 ?>" value="<?= e($v['lotacao']) ?>" required>
-                    <small class="ajuda">Máximo: a capacidade da sala.<?= $edita ? ' Mínimo: o número de inscritos (' . e($aula['totalInscritos']) . ').' : '' ?></small>
+                    <small>Máximo: a capacidade da sala.<?= $edita ? ' Mínimo: o número de inscritos (' . e($aula['totalInscritos']) . ').' : '' ?></small>
                 </p>
                 <p>
                     <label for="data">Data</label>
@@ -108,7 +108,7 @@ if (isset($_SESSION['formAula'])) {
                 </p>
             </fieldset>
 <!-- Aviso geral de disponibilidade e aviso específico quando há inscritos -->
-            <p class="ajuda">
+            <p>
                 A sala e o treinador têm de estar livres nesse horário.
                 <?= $bloqueado ? 'Esta aula tem inscritos, por isso a modalidade, a data e o horário não podem ser alterados: cancele a aula e crie outra.' : '' ?>
             </p>

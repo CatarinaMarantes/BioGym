@@ -14,19 +14,16 @@ function drawMensagens() {
     <?php }
 }
 
-// Cabeçalho de uma página: ligação para voltar, etiqueta pequena, título e descrição
+// Cabeçalho de uma página: ligação para voltar, título e descrição
 // Usado nas páginas Aulas, Treinadores, Equipamentos e Perfil (as áreas pessoais usam drawTopoArea)
 // $descricao é opcional: se a página não a passar, fica vazia
-function drawCabecalhoPagina($etiqueta, $titulo, $descricao = '') { ?>
-<!-- Caixa do topo da página; o id serve para o CSS a estilizar -->
+function drawCabecalhoPagina($titulo, $descricao = '') { ?>
 <header id="cabecalho-pagina">
     <?php // o link de voltar só aparece a quem tem login feito (o dashboard é só para membros)
     if (isset($_SESSION['id'])) { ?>
         <!-- &larr; é a seta ← -->
-        <a href="dashboard.php" class="voltar">&larr; Voltar ao início</a>
+        <a href="dashboard.php">&larr; Voltar ao início</a>
     <?php } ?>
-    <!-- Texto pequeno por cima do título (ex.: "BioGym · Equipa") -->
-    <p class="etiqueta"><?= e($etiqueta) ?></p>
     <!-- Título principal da página -->
     <h1><?= e($titulo) ?></h1>
     <?php // a descrição só aparece se a página a tiver passado
@@ -48,9 +45,9 @@ function drawFormAcao($action, $campos, $texto, $classe = 'botao') { ?>
 </form>
 <?php }
 
-// Etiqueta colorida de estado. $tipo: sucesso, aviso, erro ou neutro
+// Texto de um estado. $tipo é a classe do CSS: sucesso (verde), erro (vermelho), aviso (negrito) ou neutro
 function drawEstado($texto, $tipo) { ?>
-<span class="estado estado-<?= e($tipo) ?>"><?= e($texto) ?></span>
+<span class="<?= e($tipo) ?>"><?= e($texto) ?></span>
 <?php }
 
 // Valor com a unidade, ou um traço se não existir (ex.: medição que não foi feita)
@@ -94,7 +91,7 @@ function estadoEquipamento($estado) {
 // Leva a âncora #equipamentos para, depois de procurar, a página abrir já neste sítio.
 function drawFiltroEquipamentos($pagina, $salas, $estados, $filtroEstado, $filtroSala) {
     $temFiltros = $filtroEstado !== '' || $filtroSala > 0; ?>
-<section class="bloco" id="equipamentos">
+<section id="equipamentos">
     <h2>Procurar equipamentos</h2>
     <form action="<?= e($pagina) ?>#equipamentos" method="get">
         <fieldset class="campos">
@@ -139,7 +136,7 @@ function drawAvatar($idUtilizador, $nome) {
 // $ligacoes: array(url => texto). $atual: o url da página onde estamos
 function drawTopoArea($ligacoes, $atual, $titulo, $descricao) { ?>
 <nav id="navegacao-area">
-    <a href="dashboard.php" class="voltar">&larr; Início</a>
+    <a href="dashboard.php">&larr; Início</a>
     <?php foreach ($ligacoes as $url => $texto) { ?>
         <a href="<?= e($url) ?>"<?= $url === $atual ? ' class="atual"' : '' ?>><?= e($texto) ?></a>
     <?php } ?>
