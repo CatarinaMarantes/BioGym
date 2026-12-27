@@ -185,31 +185,13 @@ h1, h2, h3 {
     color: var(--cor-texto-suave);
 }
 
-.paginacao {
+#paginacao {
     display: flex;
     justify-content: center;
-    gap: 6px;
-    margin: 32px 0 8px;
-}
-
-.paginacao a, .paginacao span {
-    padding: 0.5em 0.8em;
-    border: 1px solid var(--cor-borda);
-    border-radius: 6px;
-    background: var(--cor-branco);
-    color: var(--cor-principal);
-    font-weight: bold;
-    text-decoration: none;
-}
-
-.paginacao a:hover {
-    background: var(--cor-borda);
-}
-
-/* A página onde estamos */
-.paginacao span.atual {
-    background: var(--cor-principal);
-    color: var(--cor-branco);
+    column-gap: 1em;
+    font-size: 1.2em;
+    border-top: 2px solid var(--cor-destaque);
+    padding: 1em;
 }
 
 /* ===== Fotografia de perfil (drawAvatar) ===== */

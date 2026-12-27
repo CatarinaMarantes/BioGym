@@ -48,25 +48,25 @@ fieldset {
 }
 
 /* Login e registo: coluna estreita e centrada */
-.login {
+#login {
     width: 460px;
     max-width: 100%;
     margin: 0 auto;
 }
 
 /* Tabela do registo: 2 colunas iguais */
-.login table {
+#login table {
     width: 100%;
     border-collapse: collapse;
 }
 
-.login td {
+#login td {
     width: 50%;
     padding: 0 0 16px;
     vertical-align: top;
 }
 
 /* Espaço entre as 2 colunas: só na segunda célula de cada linha */
-.login td + td {
+#login td + td {
     padding-left: 20px;
 }

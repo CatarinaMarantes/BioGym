@@ -18,8 +18,8 @@ function drawMensagens() {
 // Usado nas páginas Aulas, Treinadores, Equipamentos e Perfil (as áreas pessoais usam drawTopoArea)
 // $descricao é opcional: se a página não a passar, fica vazia
 function drawCabecalhoPagina($etiqueta, $titulo, $descricao = '') { ?>
-<!-- Caixa do topo da página; a classe serve para o CSS a estilizar -->
-<header class="cabecalho-pagina">
+<!-- Caixa do topo da página; o id serve para o CSS a estilizar -->
+<header id="cabecalho-pagina">
     <?php // o link de voltar só aparece a quem tem login feito (o dashboard é só para membros)
     if (isset($_SESSION['id'])) { ?>
         <!-- &larr; é a seta ← -->
@@ -138,14 +138,14 @@ function drawAvatar($idUtilizador, $nome) {
 // Topo das áreas de membro e de treinador: linha de navegação, título e descrição.
 // $ligacoes: array(url => texto). $atual: o url da página onde estamos
 function drawTopoArea($ligacoes, $atual, $titulo, $descricao) { ?>
-<nav class="navegacao-area">
+<nav id="navegacao-area">
     <a href="dashboard.php" class="voltar">&larr; Início</a>
     <?php foreach ($ligacoes as $url => $texto) { ?>
         <a href="<?= e($url) ?>"<?= $url === $atual ? ' class="atual"' : '' ?>><?= e($texto) ?></a>
     <?php } ?>
 </nav>
 
-<header class="cabecalho-pagina">
+<header id="cabecalho-pagina">
     <h1><?= e($titulo) ?></h1>
     <p><?= e($descricao) ?></p>
 </header>

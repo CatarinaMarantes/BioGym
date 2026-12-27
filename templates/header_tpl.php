@@ -15,7 +15,7 @@
         <a href="index.php"> <!-- Logótipo do BioGym, clicar na imagem leva à página inicial -->
             <img src="images/logo-biogym.png"
                 alt="BioGym"
-                class="header-logo"> <!-- o nome que o CSS usa para definir o tamanho do logótipo -->
+                id="header-logo"> <!-- o nome que o CSS usa para definir o tamanho do logótipo -->
         </a>
         <nav>
              <?php // $_SESSION é uma superglobal do PHP que guarda os dados da pessoa entre páginas
@@ -27,7 +27,7 @@
                 <a href="treinadores.php">Treinadores</a>
                 <a href="equipamentos.php">Equipamentos</a>
                 <!-- fotografia (ou a imagem por omissão) em vez do nome; leva ao perfil -->
-                <a href="perfil.php" class="perfil-cabecalho" title="O meu perfil">
+                <a href="perfil.php" id="perfil-cabecalho" title="O meu perfil">
                     <?php // mostra a foto da pessoa ou a imagem por omissão, com os dados da sessão
                     drawAvatar($_SESSION['id'], $_SESSION['nome']); ?>
                 </a>

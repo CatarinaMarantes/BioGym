@@ -22,7 +22,7 @@ body > header nav a:hover {
     text-decoration: underline;
 }
 
-.header-logo {
+#header-logo {
     display: block;
     width: 220px;
     height: auto;
@@ -42,7 +42,7 @@ nav .botao-secundario {
 }
 
 /* Fotografia de perfil no cabeçalho, mais pequena */
-.perfil-cabecalho .avatar {
+#perfil-cabecalho .avatar {
     width: 40px;
     height: 40px;
     font-size: 15px;
@@ -57,22 +57,22 @@ body > footer {
 
 /* ===== Título de cada página (drawCabecalhoPagina) ===== */
 
-.cabecalho-pagina {
+#cabecalho-pagina {
     margin-bottom: 32px;
 }
 
-.cabecalho-pagina h1 {
+#cabecalho-pagina h1 {
     margin: 0 0 10px;
     font-size: 32px;
 }
 
-.cabecalho-pagina p {
+#cabecalho-pagina p {
     margin: 0;
     color: var(--cor-texto-suave);
 }
 
 /* A etiqueta também é um p: volta a pôr a cor verde e a margem */
-.cabecalho-pagina .etiqueta {
+#cabecalho-pagina .etiqueta {
     margin-bottom: 12px;
     color: var(--cor-principal-clara);
 }
@@ -90,13 +90,13 @@ body > footer {
     text-decoration: underline;
 }
 
-.cabecalho-pagina .voltar {
+#cabecalho-pagina .voltar {
     margin-bottom: 20px;
 }
 
 /* ===== Menu das áreas de membro, treinador e administração (drawTopoArea) ===== */
 
-.navegacao-area {
+#navegacao-area {
     display: flex;
     flex-wrap: wrap;
     gap: 8px 24px;
@@ -106,17 +106,17 @@ body > footer {
     font-size: 14px;
 }
 
-.navegacao-area a {
+#navegacao-area a {
     color: var(--cor-texto-suave);
     text-decoration: none;
 }
 
-.navegacao-area a:hover {
+#navegacao-area a:hover {
     text-decoration: underline;
 }
 
 /* A página onde estamos */
-.navegacao-area a.atual {
+#navegacao-area a.atual {
     color: var(--cor-principal);
     font-weight: bold;
 }
@@ -162,7 +162,7 @@ body > footer {
 /* ===== Banner azul-escuro (página inicial) ===== */
 
 /* A caixa grande do topo de index.php (templates/inicio_tpl.php) */
-.banner {
+#banner {
     margin-bottom: 20px;
     padding: 20px;
     border-radius: 10px;
@@ -171,20 +171,20 @@ body > footer {
     text-align: center;
 }
 
-.banner img {
+#banner img {
     width: 420px;              /* largura do logótipo */
     height: auto;              /* a altura acompanha a largura, para a imagem não ficar deformada */
     max-width: 100%;           /* num ecrã estreito, nunca fica mais larga do que o banner */
 }
 
-.banner h1 {
+#banner h1 {
     margin: 0 0 24px;
     font-size: 36px;
     color: var(--cor-branco);
 }
 
 /* Os botões «Criar conta» e «Já tenho conta» centrados */
-.banner .acoes {
+#banner .acoes {
     justify-content: center;
 }
 
@@ -348,7 +348,7 @@ body > footer {
 /* ===== Dashboard (dashboard.php) ===== */
 
 /* Banner de boas-vindas (só na dashboard) */
-.painel-hero {
+#painel-hero {
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -371,7 +371,7 @@ body > footer {
     margin: 0 0 14px;
 }
 
-.painel-hero h1 {
+#painel-hero h1 {
     color: var(--cor-branco);
     font-size: 32px;
     margin: 0 0 12px;

@@ -128,29 +128,10 @@ drawCabecalhoPagina('BioGym · Atividades', $titulo, $descricao);
         <?php } ?>
     </ul>
 
-    <!-- Paginação: ligações «Anterior 1 2 3 Seguinte» (só aparece se houver mais do que uma página) -->
-    <?php if ($totalPaginas > 1) {
-        // Início das ligações, com os filtros já incluídos (ex.: aulas.php?nivel=INICIANTE&pagina=),
-        // para não se perderem ao mudar de página. Só falta juntar o número da página no fim.
-        // http_build_query() junta os filtros no formato do URL (nome=valor&nome=valor)
-        $ligacao = 'aulas.php?' . http_build_query($filtrosAtivos + array('pagina' => '')); ?>
-        <nav class="paginacao">
-            <!-- «Anterior» só a partir da página 2 -->
-            <?php if ($pagina > 1) { ?>
-                <a href="<?= e($ligacao . ($pagina - 1)) ?>">&larr; Anterior</a>
-            <?php } ?>
-            <!-- Um número por página; a página atual não é ligação (span com a classe atual) -->
-            <?php for ($p = 1; $p <= $totalPaginas; $p++) { ?>
-                <?php if ($p === $pagina) { ?>
-                    <span class="atual"><?= $p ?></span>
-                <?php } else { ?>
-                    <a href="<?= e($ligacao . $p) ?>"><?= $p ?></a>
-                <?php } ?>
-            <?php } ?>
-            <!-- «Seguinte» só se não estivermos na última página -->
-            <?php if ($pagina < $totalPaginas) { ?>
-                <a href="<?= e($ligacao . ($pagina + 1)) ?>">Seguinte &rarr;</a>
-            <?php } ?>
-        </nav>
-    <?php } ?>
+    <!-- Paginação: < página atual >, mantendo os filtros no URL -->
+    <div id="paginacao">
+      <a href="aulas.php?<?php echo http_build_query($filtrosAtivos) ?>&pagina=<?php echo $pagina-1 ?>">&lt;</a>
+        <?php echo $pagina ?>
+      <a href="aulas.php?<?php echo http_build_query($filtrosAtivos) ?>&pagina=<?php echo $pagina+1 ?>">&gt;</a>
+    </div>
 <?php } ?>

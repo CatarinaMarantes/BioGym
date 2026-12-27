@@ -1,4 +1,4 @@
-<section class="painel-hero">
+<section id="painel-hero">
     <div class="painel-hero-conteudo">
         <p class="painel-hero-etiqueta">O teu espaço de treino</p>
         <h1>Olá, <?= e($_SESSION['nome']) ?>!</h1>

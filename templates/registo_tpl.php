@@ -1,8 +1,8 @@
 <!-- Template da página de registo (registo.php) -->
 <!-- $valores vem do registo.php: está vazio na primeira vez, ou tem o que a pessoa escreveu
      se o registo deu erro (para não ter de escrever tudo outra vez) -->
-<!-- .login: coluna estreita e centrada, igual à do login (css/forms.css) -->
-<section class="login">
+<!-- #login: coluna estreita e centrada, igual à do login (css/forms.css) -->
+<section id="login">
     <h1>Faz parte do BioGym</h1>
     <p>O primeiro passo para uma vida mais ativa.</p>
 
