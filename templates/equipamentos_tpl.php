@@ -11,23 +11,19 @@
 <?php } else { ?>
     <section>
         <table>
-            <thead>
+            <tr>
+                <th>Equipamento</th>
+                <th>Sala</th>
+                <th>Estado</th>
+            </tr>
+            <?php foreach ($equipamentos as $q) {
+                $estado = estadoEquipamento($q['estado']); ?>
                 <tr>
-                    <th>Equipamento</th>
-                    <th>Sala</th>
-                    <th>Estado</th>
+                    <td><?= e($q['nome']) ?></td>
+                    <td><?= e($q['sala']) ?></td>
+                    <td><?php drawEstado($estado[0], $estado[1]); ?></td>
                 </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($equipamentos as $q) {
-                    $estado = estadoEquipamento($q['estado']); ?>
-                    <tr>
-                        <td><?= e($q['nome']) ?></td>
-                        <td><?= e($q['sala']) ?></td>
-                        <td><?php drawEstado($estado[0], $estado[1]); ?></td>
-                    </tr>
-                <?php } ?>
-            </tbody>
+            <?php } ?>
         </table>
     </section>
 

@@ -10,32 +10,28 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <p>Ainda não registaste certificações.</p>
     <?php } else { ?>
         <table>
-            <thead>
+            <tr>
+                <th>Modalidade</th>
+                <th>Certificação</th>
+                <th>Entidade</th>
+                <th>Obtida em</th>
+                <th>Estado</th>
+            </tr>
+            <?php foreach ($certificacoes as $c) { ?>
                 <tr>
-                    <th>Modalidade</th>
-                    <th>Certificação</th>
-                    <th>Entidade</th>
-                    <th>Obtida em</th>
-                    <th>Estado</th>
+                    <td><?= e($c['modalidade']) ?></td>
+                    <td><?= e($c['nome']) ?></td>
+                    <td><?= e($c['entidadeEmissora']) ?></td>
+                    <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
+                    <td>
+                        <?php if ($c['validada']) {
+                            drawEstado('Validada', 'sucesso');
+                        } else {
+                            drawEstado('Por validar', 'aviso');
+                        } ?>
+                    </td>
                 </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($certificacoes as $c) { ?>
-                    <tr>
-                        <td><?= e($c['modalidade']) ?></td>
-                        <td><?= e($c['nome']) ?></td>
-                        <td><?= e($c['entidadeEmissora']) ?></td>
-                        <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
-                        <td>
-                            <?php if ($c['validada']) {
-                                drawEstado('Validada', 'sucesso');
-                            } else {
-                                drawEstado('Por validar', 'aviso');
-                            } ?>
-                        </td>
-                    </tr>
-                <?php } ?>
-            </tbody>
+            <?php } ?>
         </table>
     <?php } ?>
 </section>

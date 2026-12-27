@@ -51,31 +51,27 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
         <p><?= $temFiltros ? 'Nenhuma aula corresponde à pesquisa.' : 'Não há aulas.' ?></p>
     <?php } else { ?>
         <table>
-            <thead>
+            <tr>
+                <th>Modalidade</th>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Treinador</th>
+                <th>Estado</th>
+                <th>Ação</th>
+            </tr>
+            <?php foreach ($aulas as $a) { ?>
                 <tr>
-                    <th>Modalidade</th>
-                    <th>Data</th>
-                    <th>Horário</th>
-                    <th>Treinador</th>
-                    <th>Estado</th>
-                    <th>Ação</th>
+                    <td><?= e($a['modalidade']) ?> <small>(<?= e(nomeNivel($a['nivel'])) ?>)</small></td>
+                    <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
+                    <td><?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></td>
+                    <td><?= e($a['treinador']) ?></td>
+                    <td>
+                        <?php $estado = estadoAula($a); // array(texto, tipo)
+                        drawEstado($estado[0], $estado[1]); ?>
+                    </td>
+                    <td><a href="admin_aula.php?id=<?= e($a['id']) ?>" class="botao-secundario">Ver</a></td>
                 </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($aulas as $a) { ?>
-                    <tr>
-                        <td><?= e($a['modalidade']) ?> <small>(<?= e(nomeNivel($a['nivel'])) ?>)</small></td>
-                        <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
-                        <td><?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></td>
-                        <td><?= e($a['treinador']) ?></td>
-                        <td>
-                            <?php $estado = estadoAula($a); // array(texto, tipo)
-                            drawEstado($estado[0], $estado[1]); ?>
-                        </td>
-                        <td><a href="admin_aula.php?id=<?= e($a['id']) ?>" class="botao-secundario">Ver</a></td>
-                    </tr>
-                <?php } ?>
-            </tbody>
+            <?php } ?>
         </table>
     <?php } ?>
 </section>

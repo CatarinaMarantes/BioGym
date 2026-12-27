@@ -32,29 +32,25 @@ include __DIR__ . '/membro_separadores_tpl.php';
         <p>Não tens avaliações marcadas.</p>
     <?php } else { ?>
         <table>
-            <thead>
+            <tr>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Treinador</th>
+                <th>Estado</th>
+                <th>Ação</th>
+            </tr>
+            <?php // estadoSessaoPT devolve array(texto, tipo), ex.: array('Pendente', 'aviso');
+            // drawEstado mostra esse texto com a cor desse tipo
+            foreach ($proximas as $s) {
+                $estado = estadoSessaoPT($s); ?>
                 <tr>
-                    <th>Data</th>
-                    <th>Horário</th>
-                    <th>Treinador</th>
-                    <th>Estado</th>
-                    <th>Ação</th>
+                    <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
+                    <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
+                    <td><?= e($s['treinador']) ?></td>
+                    <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                    <td><?php drawFormAcao('actions/action_cancelar_avaliacao.php', array('idAvaliacao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
                 </tr>
-            </thead>
-            <tbody>
-                <?php // estadoSessaoPT devolve array(texto, tipo), ex.: array('Pendente', 'aviso');
-                // drawEstado mostra esse texto com a cor desse tipo
-                foreach ($proximas as $s) {
-                    $estado = estadoSessaoPT($s); ?>
-                    <tr>
-                        <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
-                        <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                        <td><?= e($s['treinador']) ?></td>
-                        <td><?php drawEstado($estado[0], $estado[1]); ?></td>
-                        <td><?php drawFormAcao('actions/action_cancelar_avaliacao.php', array('idAvaliacao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
-                    </tr>
-                <?php } ?>
-            </tbody>
+            <?php } ?>
         </table>
     <?php } ?>
 </section>
@@ -65,39 +61,35 @@ include __DIR__ . '/membro_separadores_tpl.php';
         <p>Ainda não tens avaliações físicas registadas. Marca uma avaliação com o teu treinador.</p>
     <?php } else { ?>
         <table>
-            <thead>
+            <tr>
+                <th>Data</th>
+                <th>Peso</th>
+                <th>Altura</th>
+                <th>IMC</th>
+                <th>Gordura</th>
+                <th>Cintura</th>
+                <th>Peito</th>
+                <th>Braço</th>
+                <th>Coxa</th>
+                <th>Treinador</th>
+            </tr>
+            <?php foreach ($avaliacoes as $a) { ?>
                 <tr>
-                    <th>Data</th>
-                    <th>Peso</th>
-                    <th>Altura</th>
-                    <th>IMC</th>
-                    <th>Gordura</th>
-                    <th>Cintura</th>
-                    <th>Peito</th>
-                    <th>Braço</th>
-                    <th>Coxa</th>
-                    <th>Treinador</th>
+                    <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
+                    <!-- valorOuTraco mostra o valor com a unidade (75,9 kg), ou um traço se não foi medido -->
+                    <td><?= valorOuTraco($a['peso'], 'kg') ?></td>
+                    <td><?= valorOuTraco($a['altura'], 'm') ?></td>
+                    <!-- O IMC não está guardado: calcula-se com o peso e a altura (peso / altura²).
+                         number_format(..., 1, ',', '') mostra 1 casa decimal com vírgula: 24,0 -->
+                    <td><?= number_format(calcularImc($a['peso'], $a['altura']), 1, ',', '') ?></td>
+                    <td><?= valorOuTraco($a['percentagemGordura'], '%') ?></td>
+                    <td><?= valorOuTraco($a['perimetroCintura'], 'cm') ?></td>
+                    <td><?= valorOuTraco($a['perimetroPeito'], 'cm') ?></td>
+                    <td><?= valorOuTraco($a['perimetroBraco'], 'cm') ?></td>
+                    <td><?= valorOuTraco($a['perimetroCoxa'], 'cm') ?></td>
+                    <td><?= e($a['treinador']) ?></td> 
                 </tr>
-            </thead>
-            <tbody>
-                <?php foreach ($avaliacoes as $a) { ?>
-                    <tr>
-                        <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
-                        <!-- valorOuTraco mostra o valor com a unidade (75,9 kg), ou um traço se não foi medido -->
-                        <td><?= valorOuTraco($a['peso'], 'kg') ?></td>
-                        <td><?= valorOuTraco($a['altura'], 'm') ?></td>
-                        <!-- O IMC não está guardado: calcula-se com o peso e a altura (peso / altura²).
-                             number_format(..., 1, ',', '') mostra 1 casa decimal com vírgula: 24,0 -->
-                        <td><?= number_format(calcularImc($a['peso'], $a['altura']), 1, ',', '') ?></td>
-                        <td><?= valorOuTraco($a['percentagemGordura'], '%') ?></td>
-                        <td><?= valorOuTraco($a['perimetroCintura'], 'cm') ?></td>
-                        <td><?= valorOuTraco($a['perimetroPeito'], 'cm') ?></td>
-                        <td><?= valorOuTraco($a['perimetroBraco'], 'cm') ?></td>
-                        <td><?= valorOuTraco($a['perimetroCoxa'], 'cm') ?></td>
-                        <td><?= e($a['treinador']) ?></td> 
-                    </tr>
-                <?php } ?>
-            </tbody>
+            <?php } ?>
         </table>
     <?php } ?>
 </section>
@@ -107,25 +99,21 @@ include __DIR__ . '/membro_separadores_tpl.php';
 <section>
     <h2>Histórico de marcações</h2>
     <table>
-        <thead>
+        <tr>
+            <th>Data</th>
+            <th>Horário</th>
+            <th>Treinador</th>
+            <th>Estado</th>
+        </tr>
+        <?php foreach ($historico as $s) {
+            $estado = estadoSessaoPT($s); ?>
             <tr>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Treinador</th>
-                <th>Estado</th>
+                <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
+                <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
+                <td><?= e($s['treinador']) ?></td>
+                <td><?php drawEstado($estado[0], $estado[1]); ?></td>
             </tr>
-        </thead>
-        <tbody>
-            <?php foreach ($historico as $s) {
-                $estado = estadoSessaoPT($s); ?>
-                <tr>
-                    <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
-                    <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                    <td><?= e($s['treinador']) ?></td>
-                    <td><?php drawEstado($estado[0], $estado[1]); ?></td>
-                </tr>
-            <?php } ?>
-        </tbody>
+        <?php } ?>
     </table>
 </section>
 <?php } ?>
