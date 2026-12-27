@@ -1,35 +1,7 @@
 <?php
 // Formulário de criar uma aula ou de editar uma aula futura (incluído em admin_aulas_tpl.php).
-// A página define $modalidades, $salas, $treinadores e $aula (a aula a editar, ou null).
-
-$edita = $aula !== null;
-// Se estivermos a editar uma aula que já tem inscritos, certos campos críticos ficam bloqueados
-// para não mudar de repente o horário/data/modalidade a quem já se inscreveu.
-$bloqueado = $edita && $aula['totalInscritos'] > 0;
-// Valores dos campos: os da aula a editar, ou vazios numa aula nova
-$v = array();
-foreach (array('idModalidade', 'idTreinador', 'nivel', 'idSala', 'lotacao', 'data', 'horaInicio', 'horaFim') as $campo) {
-    $v[$campo] = $edita ? $aula[$campo] : '';
-}
-
-// Numa aula nova, define 'INICIANTE' como nível por defeito
-if (!$edita) $v['nivel'] = 'INICIANTE';
-
-// Depois de um erro ao guardar, repõe o que o administrador tinha escrito (ver guardarFormAula)
-if (isset($_SESSION['formAula'])) {
-    $g = $_SESSION['formAula'];
-    unset($_SESSION['formAula']);
-    if ((int) $g['idAula'] === ($edita ? (int) $aula['id'] : 0)) {
-        $v['idModalidade'] = $g['idModalidade'];
-        $v['idTreinador']  = $g['idTreinador'];
-        $v['nivel']        = $g['nivel'];
-        $v['idSala']       = $g['idSala'];
-        $v['lotacao']      = $g['lotacao'];
-        $v['data']         = $g['data'];
-        $v['horaInicio']   = $g['inicio'];
-        $v['horaFim']      = $g['fim'];
-    }
-}
+// Só mostra os dados: quem os prepara é o admin_aulas.php ($modalidades, $salas, $treinadores,
+// $aula (a aula a editar, ou null), $edita, $bloqueado e $v, os valores dos campos).
 ?>
 <section>
     <!-- Título muda conforme seja edição ou criação -->

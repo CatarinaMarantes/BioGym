@@ -70,13 +70,8 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
                             <td><?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></td>
                             <td><?= e($a['treinador']) ?></td>
                             <td>
-                                <?php if ($a['cancelada']) {
-                                    drawEstado('Cancelada', 'erro');
-                                } elseif (aulaJaComecou($a)) {
-                                    drawEstado('Concluída', 'neutro');
-                                } else {
-                                    drawEstado('Agendada', 'sucesso');
-                                } ?>
+                                <?php $estado = estadoAula($a); // array(texto, tipo)
+                                drawEstado($estado[0], $estado[1]); ?>
                             </td>
                             <td><a href="admin_aula.php?id=<?= e($a['id']) ?>" class="botao-secundario">Ver</a></td>
                         </tr>

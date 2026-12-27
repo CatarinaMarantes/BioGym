@@ -67,6 +67,13 @@ function estadoSessaoPT($sessao) {
     return isset($estados[$estado]) ? $estados[$estado] : array($estado, 'neutro');
 }
 
+// Estado de uma aula: devolve array(texto, tipo)
+function estadoAula($aula) {
+    if ($aula['cancelada']) return array('Cancelada', 'erro');
+    if (aulaJaComecou($aula)) return array('Concluída', 'neutro');
+    return array('Agendada', 'sucesso');
+}
+
 // Estado de um equipamento: devolve array(texto, tipo)
 function estadoEquipamento($estado) {
     $estados = array(

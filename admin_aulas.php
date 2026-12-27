@@ -53,6 +53,29 @@ try {
     // Decide se o formulário fica visível: aparece se estivermos a editar uma aula válida
     // ou se o utilizador tiver clicado em «Nova aula» (?nova=1).
     $mostrarFormulario = $aula !== null || getInt('nova') === 1;
+
+    // Prepara os dados do formulário (o HTML está em templates/aula_form_tpl.php)
+    if ($mostrarFormulario) {
+        $edita = $aula !== null;
+        // Se a aula já tem inscritos, a modalidade, a data e o horário ficam bloqueados
+        $bloqueado = $edita && $aula['totalInscritos'] > 0;
+        // $v: valores dos campos. São os da aula a editar, ou vazios numa aula nova
+        $v = $edita ? $aula : array(
+            'idModalidade' => '', 'idTreinador' => '', 'nivel' => 'INICIANTE', 'idSala' => '',
+            'lotacao' => '', 'data' => '', 'horaInicio' => '', 'horaFim' => ''
+        );
+        // Depois de um erro ao guardar, repõe o que o administrador tinha escrito (ver guardarFormAula)
+        if (isset($_SESSION['formAula'])) {
+            $guardado = $_SESSION['formAula'];
+            unset($_SESSION['formAula']);
+            // Só repõe se for a mesma aula (idAula = 0 numa aula nova)
+            if ((int) $guardado['idAula'] === ($edita ? (int) $aula['id'] : 0)) {
+                $v = $guardado;
+                $v['horaInicio'] = $guardado['inicio'];
+                $v['horaFim'] = $guardado['fim'];
+            }
+        }
+    }
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as aulas.';
 }
