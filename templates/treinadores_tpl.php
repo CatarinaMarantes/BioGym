@@ -29,8 +29,8 @@
     <p><?= $temFiltros ? 'Nenhum treinador corresponde à pesquisa.' : 'Ainda não há treinadores registados.' ?></p>
 
 <?php } else { ?>
-<!-- Contador de resultados com concordância singular/plural -->
-    <p><?= count($treinadores) ?> <?= count($treinadores) === 1 ? 'treinador' : 'treinadores' ?></p>
+<!-- Contador de resultados -->
+    <p>Treinadores encontrados: <?= count($treinadores) ?></p>
 <!-- Grelha de cartões de perfil dos treinadores -->
     <ul class="grelha">
         <?php foreach ($treinadores as $t) { ?>
@@ -49,7 +49,7 @@
                     <strong>Avaliação:</strong>
                     <?php if ($t['totalNotas'] > 0) { ?>
                         <?= e(number_format($t['mediaNota'], 1, ',', '')) ?> / 5
-                        (<?= e($t['totalNotas']) ?> <?= (int) $t['totalNotas'] === 1 ? 'avaliação' : 'avaliações' ?>)
+                        (avaliações: <?= e($t['totalNotas']) ?>)
                     <?php } else { ?>
                         Ainda sem avaliações
                     <?php } ?>

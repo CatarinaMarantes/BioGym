@@ -13,7 +13,8 @@ drawCabecalhoPagina('Explora as nossas aulas', 'Encontra a atividade ideal para 
         <select name="modalidade">
             <option value="">Todas as modalidades</option>
             <?php foreach ($modalidades as $m) { ?>
-                <option value="<?= e($m['id']) ?>"<?= $filtros['modalidade'] == $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
+            <!-- <option value="[ID]"[SELECTED?]>[NOME]</option> -->
+                <option value="<?= e($m['id']) ?>"<?= $filtros['modalidade'] == $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option> 
             <?php } ?>
         </select>
         <select name="nivel">
@@ -35,11 +36,8 @@ drawCabecalhoPagina('Explora as nossas aulas', 'Encontra a atividade ideal para 
 </section>
 <!-- Verifica se vieram aulas para mostrar ou se a lista está vazia -->
 <?php if (empty($aulas)) { ?>
-<!-- Adapta a mensagem vazia consoante existam filtros ativos ou não haja mesmo aulas no sistema -->
-    <p><?= !empty($filtrosAtivos) ? 'Nenhuma aula corresponde aos filtros escolhidos.' : 'Não existem aulas agendadas.' ?></p>
-<?php } else { ?>
-<!-- Resumo do total de resultados encontrados (singular/plural) e indicação da página atual se houver mais que uma -->
-    <p><?= $totalAulas ?> <?= $totalAulas === 1 ? 'aula encontrada' : 'aulas encontradas' ?><?= $totalPaginas > 1 ? ' (página ' . $pagina . ' de ' . $totalPaginas . ')' : '' ?></p>
+    <p>Nenhuma aula encontrada.</p>
+<?php } else { ?><p>Aulas encontradas: <?= $totalAulas ?> (página <?= $pagina ?> de <?= $totalPaginas ?>)</p>
 <!-- Grelha de cartões das aulas da página atual -->
 <!-- .grelha = 3 colunas; .cartao = cada caixa, com o footer sempre em baixo -->
     <ul class="grelha">
@@ -56,7 +54,7 @@ drawCabecalhoPagina('Explora as nossas aulas', 'Encontra a atividade ideal para 
                 <footer>
                     <!-- Vagas: verde se ainda há lugar, vermelho se a aula está lotada -->
                     <?php if ($aula['vagas'] > 0) { ?>
-                        <p class="sucesso"><?= $aula['vagas'] ?> <?= $aula['vagas'] === 1 ? 'vaga disponível' : 'vagas disponíveis' ?></p>
+                        <p class="sucesso">Vagas disponíveis: <?= $aula['vagas'] ?></p>
                     <?php } else { ?>
                         <p class="erro">Aula lotada</p>
                     <?php } ?>
