@@ -13,6 +13,11 @@ include __DIR__ . '/admin_separadores_tpl.php';
                 <option value="<?= e($valor) ?>"<?= $papel == $valor ? ' selected' : '' ?>><?= e($texto) ?></option>
             <?php } ?>
         </select>
+        <select name="conta">
+            <?php foreach ($contas as $valor => $texto) { ?>
+                <option value="<?= e($valor) ?>"<?= $conta == $valor ? ' selected' : '' ?>><?= e($texto) ?></option>
+            <?php } ?>
+        </select>
         <button class="botao">Procurar</button>
         <a href="admin_utilizadores.php">Limpar</a>
     </form>

@@ -57,7 +57,7 @@
                 <strong>Sessões de PT</strong>
                 <span class="valor"><?= e($treinador['sessoes']) ?></span>
                 <small>sessões confirmadas</small>
-                <?php if ($treinador['porConfirmar'] > 0) drawEstado($treinador['porConfirmar'] . ' por confirmar', 'aviso'); ?>
+                <?php if ($treinador['porConfirmar'] > 0) drawEstado($treinador['porConfirmar'] . ' por confirmar', 'erro'); ?>
             </a>
 
             <a href="treinador_avaliacoes.php" class="cartao">
@@ -76,7 +76,7 @@
                 <strong>Certificações</strong>
                 <span class="valor"><?= e($treinador['certificacoes']) ?></span>
                 <small>certificações validadas</small>
-                <?php if ($treinador['porValidar'] > 0) drawEstado($treinador['porValidar'] . ' por validar', 'aviso'); ?>
+                <?php if ($treinador['porValidar'] > 0) drawEstado($treinador['porValidar'] . ' por validar', 'erro'); ?>
             </a>
         </div>
     </section>
@@ -90,7 +90,6 @@
                 <strong>Utilizadores</strong>
                 <span class="valor"><?= e($admin['ativos']) ?></span>
                 <small>contas ativas</small>
-                <?php if ($admin['desativados'] > 0) drawEstado('Desativadas: ' . $admin['desativados'], 'neutro'); ?>
             </a>
 
             <a href="admin_aulas.php" class="cartao">
@@ -109,13 +108,14 @@
                 <strong>Salas e equipamentos</strong>
                 <span class="valor"><?= e($admin['equipamentos']) ?></span>
                 <small>equipamentos</small>
-                <?php if ($admin['manutencao'] > 0) drawEstado($admin['manutencao'] . ' em manutenção', 'aviso'); ?>
+                <?php if ($admin['manutencao'] > 0) drawEstado($admin['manutencao'] . ' em manutenção', 'erro'); ?>
             </a>
 
             <a href="admin_certificacoes.php" class="cartao">
                 <strong>Certificações</strong>
-                <span class="valor"><?= e($admin['porValidar']) ?></span>
-                <small>por validar</small>
+                <span class="valor"><?= e($admin['certificacoes']) ?></span>
+                <small>certificações validadas</small>
+                <?php if ($admin['porValidar'] > 0) drawEstado($admin['porValidar'] . ' por validar', 'erro'); ?>
             </a>
         </div>
     </section>

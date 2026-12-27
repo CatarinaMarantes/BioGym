@@ -178,14 +178,17 @@ function sqlUtilizadoresComPapeis() {
 }
 
 // Lista da administração. $pesquisa: parte do email ou do telemóvel (LIKE; vazia = todos,
-// porque '%%' corresponde a qualquer texto); $papel: MEMBRO, TREINADOR, ADMIN ou '' (todos).
-function getUtilizadoresComPapeis($db, $pesquisa = '', $papel = '') {
+// porque '%%' corresponde a qualquer texto); $papel: MEMBRO, TREINADOR, ADMIN ou '' (todos);
+// $conta: ATIVA, DESATIVADA ou '' (todas).
+function getUtilizadoresComPapeis($db, $pesquisa = '', $papel = '', $conta = '') {
     $sql = sqlUtilizadoresComPapeis() . ' WHERE (Utilizador.email LIKE ? OR Utilizador.telemovel LIKE ?)';
     $params = array('%' . $pesquisa . '%', '%' . $pesquisa . '%');
 
     if ($papel === 'MEMBRO') $sql .= ' AND Membro.idUtilizador IS NOT NULL';
     if ($papel === 'TREINADOR') $sql .= ' AND Treinador.idUtilizador IS NOT NULL';
     if ($papel === 'ADMIN') $sql .= ' AND Administrador.idUtilizador IS NOT NULL';
+    if ($conta === 'ATIVA') $sql .= ' AND Utilizador.ativo = 1';
+    if ($conta === 'DESATIVADA') $sql .= ' AND Utilizador.ativo = 0';
 
     $stmt = $db->prepare($sql . ' ORDER BY Utilizador.nome');
     $stmt->execute($params);

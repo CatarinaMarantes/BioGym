@@ -95,7 +95,7 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 - Registo de certificações (ficam por validar)
 
 **Administrador**
-- Utilizadores: pesquisa e filtro por papel, ficha de cada utilizador, ativar/desativar conta, dar e tirar papéis
+- Utilizadores: pesquisa e filtros por papel e por conta (ativa ou desativada), ficha de cada utilizador, ativar/desativar conta, dar e tirar papéis
 - Aulas: criar, editar e cancelar, com sala e treinador
 - Modalidades, salas e equipamentos (criar, editar, apagar, estado e sala de cada equipamento)
 - Validar ou rejeitar certificações e consultar as validadas

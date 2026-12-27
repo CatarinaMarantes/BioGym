@@ -54,14 +54,8 @@ try {
 
     // Resumo da administração
     if (temPapel('ADMIN')) {
-        $admin = array('ativos' => 0, 'desativados' => 0, 'manutencao' => 0);
-        foreach (getUtilizadoresComPapeis($db) as $u) {
-            if ($u['ativo']) {
-                $admin['ativos']++;
-            } else {
-                $admin['desativados']++;
-            }
-        }
+        $admin = array('manutencao' => 0);
+        $admin['ativos'] = count(getUtilizadoresComPapeis($db, '', '', 'ATIVA'));
         $admin['aulas'] = contarAulasDisponiveis($db);
         $admin['modalidades'] = count(getModalidades($db));
         $equipamentos = getEquipamentos($db);
@@ -69,6 +63,7 @@ try {
         foreach ($equipamentos as $q) {
             if ($q['estado'] === 'EM_MANUTENCAO') $admin['manutencao']++;
         }
+        $admin['certificacoes'] = count(getCertificacoesValidadas($db, 0)); // 0 = todas as modalidades
         $admin['porValidar'] = count(getCertificacoesPendentes($db));
     }
 } catch (PDOException $e) {

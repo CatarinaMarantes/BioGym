@@ -54,7 +54,7 @@ drawCabecalhoPagina('Explora as nossas aulas', 'Encontra a atividade ideal para 
                 <footer>
                     <!-- Vagas: verde se ainda há lugar, vermelho se a aula está lotada -->
                     <?php if ($aula['vagas'] > 0) { ?>
-                        <p class="sucesso">Vagas disponíveis: <?= $aula['vagas'] ?></p>
+                        <p> <strong>Vagas disponíveis:</strong> <?= $aula['vagas'] ?></p>
                     <?php } else { ?>
                         <p class="erro">Aula lotada</p>
                     <?php } ?>
@@ -64,9 +64,9 @@ drawCabecalhoPagina('Explora as nossas aulas', 'Encontra a atividade ideal para 
                          2. membro já inscrito -> «Estás inscrito» + botão para cancelar
                          3. membro, com vagas -> botão «Inscrever-me»
                          4. visitante sem sessão -> link para o login
-                         (admin, ou membro numa aula lotada: não aparece botão) -->
+                         (admin, treinador que não leciona a aula ou membro numa aula lotada: não aparece botão) -->
                     <?php if ($aula['leciona']) { ?>
-                        <?php drawEstado('Lecionas esta aula', 'neutro'); ?>
+                        <?php drawEstado('Lecionas esta aula', 'erro'); ?>
                     <?php } elseif ($ehMembro && $aula['inscrito']) { ?>
                         <?php drawEstado('Estás inscrito', 'sucesso'); ?>
                         <?php // drawFormAcao desenha um formulário POST de um só botão, com o token CSRF e os campos escondidos

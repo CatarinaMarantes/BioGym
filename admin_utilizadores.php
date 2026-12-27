@@ -9,17 +9,19 @@ require_once __DIR__ . '/templates/common.php';
 requerPapel('ADMIN');
 $separador = 'admin_utilizadores.php';
 
-// Pesquisa (email ou telemóvel) e filtro por papel, vindos do URL; um papel inválido é ignorado
+// Pesquisa (email ou telemóvel) e filtros por papel e por conta, vindos do URL; os valores inválidos são ignorados
 $pesquisa = substr(get('q'), 0, 100);
 $papel = get('papel');
 if (!in_array($papel, array('MEMBRO', 'TREINADOR', 'ADMIN'))) $papel = '';
-$temFiltros = $pesquisa !== '' || $papel !== '';
+$conta = get('conta');
+if (!in_array($conta, array('ATIVA', 'DESATIVADA'))) $conta = '';
 $papeis = array('' => 'Todos os papéis', 'MEMBRO' => 'Membros', 'TREINADOR' => 'Treinadores', 'ADMIN' => 'Administradores');
+$contas = array('' => 'Todas as contas', 'ATIVA' => 'Ativas', 'DESATIVADA' => 'Desativadas');
 
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
-    $utilizadores = getUtilizadoresComPapeis($db, $pesquisa, $papel);
+    $utilizadores = getUtilizadoresComPapeis($db, $pesquisa, $papel, $conta);
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar os utilizadores.';
 }
