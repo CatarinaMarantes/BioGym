@@ -2,7 +2,7 @@
 // Funções de base de dados das avaliações físicas (tabela AvaliacaoFisica).
 // Uma avaliação física é um processo próprio, independente do personal training:
 // o membro marca-a (PENDENTE), o treinador confirma-a ou recusa-a (CONFIRMADA / CANCELADA) e,
-// depois de ela acontecer, regista as medições e atribui um plano de treino (REALIZADA).
+// depois de ela acontecer, regista as medições e atribui um plano de treino (CONCLUIDA).
 require_once __DIR__ . '/utilizador.php';
 require_once __DIR__ . '/plano.php';
 require_once __DIR__ . '/horario.php';
@@ -16,7 +16,7 @@ function getAvaliacoesMembro($db, $idMembro) {
         FROM AvaliacaoFisica
         JOIN Utilizador ON AvaliacaoFisica.idTreinador = Utilizador.id
         JOIN PlanoTreino ON AvaliacaoFisica.idPlanoTreino = PlanoTreino.id
-        WHERE AvaliacaoFisica.idMembro = ? AND AvaliacaoFisica.estado = 'REALIZADA'
+        WHERE AvaliacaoFisica.idMembro = ? AND AvaliacaoFisica.estado = 'CONCLUIDA'
         ORDER BY AvaliacaoFisica.data DESC, AvaliacaoFisica.id DESC
     ");
     $stmt->execute(array($idMembro));
@@ -32,7 +32,7 @@ function getAvaliacoesRegistadasPor($db, $idTreinador) {
         FROM AvaliacaoFisica
         JOIN Utilizador ON AvaliacaoFisica.idMembro = Utilizador.id
         JOIN PlanoTreino ON AvaliacaoFisica.idPlanoTreino = PlanoTreino.id
-        WHERE AvaliacaoFisica.idTreinador = ? AND AvaliacaoFisica.estado = 'REALIZADA'
+        WHERE AvaliacaoFisica.idTreinador = ? AND AvaliacaoFisica.estado = 'CONCLUIDA'
         ORDER BY AvaliacaoFisica.data DESC, AvaliacaoFisica.id DESC
     ");
     $stmt->execute(array($idTreinador));
@@ -137,7 +137,7 @@ function atualizarAvaliacaoTreinador($db, $idAvaliacao, $idTreinador, $acao) {
 
 // O treinador regista as medições de uma avaliação confirmada que já começou e atribui um plano.
 // $d: array com peso, altura, gordura, cintura, peito, braco, coxa (os últimos 5 podem ser null).
-// A avaliação passa a REALIZADA. Devolve null se correu bem ou o texto do erro.
+// A avaliação passa a CONCLUIDA. Devolve null se correu bem ou o texto do erro.
 function registarAvaliacao($db, $idAvaliacao, $idTreinador, $idPlano, $d) {
     $avaliacao = getAvaliacao($db, $idAvaliacao);
     if (!$avaliacao || (int) $avaliacao['idTreinador'] !== (int) $idTreinador) return 'Avaliação não encontrada.';
@@ -150,7 +150,7 @@ function registarAvaliacao($db, $idAvaliacao, $idTreinador, $idPlano, $d) {
     $stmt = $db->prepare("
         UPDATE AvaliacaoFisica
         SET peso = ?, altura = ?, percentagemGordura = ?, perimetroCintura = ?, perimetroPeito = ?,
-            perimetroBraco = ?, perimetroCoxa = ?, idPlanoTreino = ?, estado = 'REALIZADA'
+            perimetroBraco = ?, perimetroCoxa = ?, idPlanoTreino = ?, estado = 'CONCLUIDA'
         WHERE id = ?
     ");
     $stmt->execute(array(

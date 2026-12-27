@@ -63,7 +63,7 @@ function nomeNivel($nivel) {
     return isset($niveis[$nivel]) ? $niveis[$nivel] : $nivel;
 }
 
-// Estado de uma sessão de PT: devolve array(texto, tipo).
+// Estado de uma sessão de PT ou de uma avaliação física: devolve array(texto, tipo).
 // Um pedido que ninguém confirmou antes da hora aparece como «Sem resposta».
 function estadoSessaoPT($sessao) {
     $estado = $sessao['estado'];
@@ -74,8 +74,7 @@ function estadoSessaoPT($sessao) {
         'PENDENTE'   => array('Pendente', 'aviso'),
         'CONFIRMADA' => array('Confirmada', 'sucesso'),
         'CANCELADA'  => array('Cancelada', 'erro'),
-        'CONCLUIDA'  => array('Concluída', 'neutro'),
-        'REALIZADA'  => array('Realizada', 'neutro')
+        'CONCLUIDA'  => array('Concluída', 'neutro')
     );
     return isset($estados[$estado]) ? $estados[$estado] : array($estado, 'neutro');
 }

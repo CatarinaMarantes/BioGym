@@ -66,7 +66,7 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 - **22 utilizadores**: 1 administrador, 6 treinadores e 16 membros (uma treinadora também é membro; um membro tem a conta desativada).
 - **9 modalidades** (Jump ainda não tem aulas nem treinadores), **6 salas** e **36 equipamentos** (disponíveis ou em manutenção; a Sala de Cycling tem uma bicicleta por lugar). Todos os equipamentos estão numa sala.
 - **36 aulas**: 12 já decorridas, com presenças e avaliações (a mais recente ainda tem presenças por registar, para testar como treinadora Ana Rocha), e 24 futuras, até quatro semanas depois da criação da base de dados. Uma está lotada, uma tem só uma vaga livre e uma foi cancelada.
-- **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **7 planos de treino** com 33 exercícios e **22 avaliações físicas** (18 realizadas, com medições, e 4 marcações pendentes ou confirmadas).
+- **74 inscrições** (ativas e canceladas), **14 sessões de PT** em todos os estados, **7 planos de treino** com 33 exercícios e **22 avaliações físicas** (18 concluídas, com medições, e 4 marcações pendentes ou confirmadas).
 - Os dados respeitam as regras da aplicação: lotação dentro da capacidade da sala, só membros presentes têm avaliações, sem salas, treinadores ou membros com horários sobrepostos, treinadores só dão aulas de modalidades em que têm certificação validada e cada avaliação física usa um plano do treinador que a fez. Cada membro tem um treinador (PT) fixo, e todas as suas sessões de PT e avaliações físicas são com esse treinador.
 
 ---
@@ -147,7 +147,7 @@ O HTML só tem estrutura (elementos semânticos, sem atributos `style`). Toda a 
 - Os papéis são uma generalização: `Membro`, `Treinador` e `Administrador` usam o `id` do `Utilizador` como chave primária e estrangeira.
 - Cada membro tem um treinador (PT), `Membro.idTreinador`, sorteado no registo entre os treinadores ativos.
 - As **vagas** de uma aula não são guardadas: são calculadas em cada consulta como `lotacao − inscrições ativas`.
-- A `AvaliacaoFisica` guarda a marcação e o estado (`PENDENTE` → `CONFIRMADA` → `REALIZADA`, ou `CANCELADA`). As medições e o plano só são obrigatórios quando está realizada (`CHECK`).
+- A `AvaliacaoFisica` guarda a marcação e o estado (`PENDENTE` → `CONFIRMADA` → `CONCLUIDA`, ou `CANCELADA`). As medições e o plano só são obrigatórios quando está concluída (`CHECK`).
 
 ### Alterações desde a 1.ª entrega (resposta ao feedback)
 
@@ -158,7 +158,7 @@ O HTML só tem estrutura (elementos semânticos, sem atributos `style`). Toda a 
 | O treinador de uma aula tem de estar certificado na modalidade; só certificações validadas? | Sim, só certificações com `validada = 1`. Verificado em PHP ao criar e editar aulas (`validarAula`); os perfis e a pesquisa de treinadores também só mostram modalidades validadas. |
 | A `Certificacao` deveria ter identificador próprio, porque um treinador pode ter várias certificações da mesma modalidade | **Corrigido:** a `Certificacao` passou a ter `id` próprio (chave primária). Um treinador pode registar várias certificações da mesma modalidade e o administrador valida ou rejeita cada uma pelo seu `id`. |
 | `PlanoTreino.objetivo` sem `NOT NULL` | Passou a `NOT NULL` e o campo é obrigatório no formulário. |
-| `NOT NULL` em `AvaliacaoFisica.idPlanoTreino` e `ItemPlano.idPlanoTreino`; `UNIQUE(idPlanoTreino, ordem)` | `ItemPlano.idPlanoTreino NOT NULL` e o `UNIQUE` já estavam no `create.sql`. Como a `AvaliacaoFisica` passou a guardar também a marcação (que existe antes de haver medições), `idPlanoTreino` só pode ser `NULL` enquanto a avaliação não está realizada: uma avaliação `REALIZADA` tem sempre plano, peso e altura (`CHECK` na tabela e `registarAvaliacao` em PHP). |
+| `NOT NULL` em `AvaliacaoFisica.idPlanoTreino` e `ItemPlano.idPlanoTreino`; `UNIQUE(idPlanoTreino, ordem)` | `ItemPlano.idPlanoTreino NOT NULL` e o `UNIQUE` já estavam no `create.sql`. Como a `AvaliacaoFisica` passou a guardar também a marcação (que existe antes de haver medições), `idPlanoTreino` só pode ser `NULL` enquanto a avaliação não está concluída: uma avaliação `CONCLUIDA` tem sempre plano, peso e altura (`CHECK` na tabela e `registarAvaliacao` em PHP). |
 | Um plano deve ter pelo menos um exercício (`1..*`) | O plano é criado primeiro e os exercícios acrescentados a seguir, por isso pode estar vazio enquanto é preparado. Só planos com pelo menos um exercício podem ser atribuídos numa avaliação física (`registarAvaliacao` e lista do formulário). |
 | `frequenciaSemanal <= 7` não estava justificado | Regra do ginásio: um plano prevê no máximo um treino por dia, logo até 7 por semana. |
 | Não é claro o que significa um equipamento sem sala | `Equipamento.idSala` passou a `NOT NULL`: todo o equipamento está numa das salas do ginásio. O administrador pode mudar um equipamento de sala. |

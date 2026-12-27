@@ -489,7 +489,7 @@ function getResumoMembro($db, $idMembro) {
     $sql = '
         SELECT data, peso, altura, percentagemGordura
         FROM AvaliacaoFisica
-        WHERE idMembro = ? AND estado = \'REALIZADA\'
+        WHERE idMembro = ? AND estado = \'CONCLUIDA\'
         ORDER BY data DESC, id DESC
         LIMIT 1
     ';

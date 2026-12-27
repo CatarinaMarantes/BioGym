@@ -10,7 +10,7 @@ $futura = !$a['cancelada'] && !aulaJaComecou($a);
 if ($a['cancelada']) {
     $estado = 'Cancelada';
 } elseif (aulaJaComecou($a)) {
-    $estado = 'Realizada';
+    $estado = 'Concluída';
 } else {
     $estado = 'Agendada';
 }

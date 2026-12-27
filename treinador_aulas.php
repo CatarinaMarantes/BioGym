@@ -30,7 +30,7 @@ try {
     foreach (getAulasTreinador($db, $_SESSION['id'], true) as $aula) {
         if (aulaJaComecou($aula)) $passadas[] = $aula;
     }
-    $grupos = array('Próximas aulas' => $proximas, 'Aulas já realizadas' => $passadas);
+    $grupos = array('Próximas aulas' => $proximas, 'Aulas já concluídas' => $passadas);
 
     // Os membros inscritos em cada aula (o template não vai à base de dados)
     $inscritosPorAula = array();

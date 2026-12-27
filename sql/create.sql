@@ -161,7 +161,7 @@ CREATE TABLE AvaliacaoFisica (
     data TEXT NOT NULL,
     horaInicio TEXT NOT NULL,
     horaFim TEXT NOT NULL,
-    estado TEXT NOT NULL CHECK (estado IN ('PENDENTE', 'CONFIRMADA', 'CANCELADA', 'REALIZADA')),
+    estado TEXT NOT NULL CHECK (estado IN ('PENDENTE', 'CONFIRMADA', 'CANCELADA', 'CONCLUIDA')),
     -- Medições: só existem depois de a avaliação ser realizada (até lá ficam a NULL)
     peso REAL CHECK (peso > 0),
     altura REAL CHECK (altura > 0),
@@ -175,7 +175,7 @@ CREATE TABLE AvaliacaoFisica (
     idPlanoTreino INTEGER,
     CHECK (horaFim > horaInicio),
     -- Uma avaliação realizada tem sempre peso, altura e o plano de treino atribuído
-    CHECK (estado != 'REALIZADA' OR (peso IS NOT NULL AND altura IS NOT NULL AND idPlanoTreino IS NOT NULL)),
+    CHECK (estado != 'CONCLUIDA' OR (peso IS NOT NULL AND altura IS NOT NULL AND idPlanoTreino IS NOT NULL)),
     FOREIGN KEY (idMembro) REFERENCES Membro(idUtilizador),
     FOREIGN KEY (idTreinador) REFERENCES Treinador(idUtilizador),
     FOREIGN KEY (idPlanoTreino) REFERENCES PlanoTreino(id)

@@ -91,7 +91,7 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
                                 <?php if ($a['cancelada']) {
                                     drawEstado('Cancelada', 'erro');
                                 } elseif (aulaJaComecou($a)) {
-                                    drawEstado('Realizada', 'neutro');
+                                    drawEstado('Concluída', 'neutro');
                                 } else {
                                     drawEstado('Agendada', 'sucesso');
                                 } ?>

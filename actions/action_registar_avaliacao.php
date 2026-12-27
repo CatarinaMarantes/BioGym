@@ -1,6 +1,6 @@
 <?php
 // O treinador regista as medições de uma avaliação física marcada (e já confirmada)
-// e atribui um plano de treino ao membro; a avaliação passa a REALIZADA
+// e atribui um plano de treino ao membro; a avaliação passa a CONCLUIDA
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';

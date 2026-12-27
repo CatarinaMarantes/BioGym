@@ -4,7 +4,7 @@ $descricao = 'As aulas que lecionas e os membros inscritos em cada uma.';
 include __DIR__ . '/treinador_separadores_tpl.php';
 ?>
 
-<!-- Percorre os dois grupos preparados no controlador: 'Próximas aulas' e 'Aulas já realizadas' -->
+<!-- Percorre os dois grupos preparados no controlador: 'Próximas aulas' e 'Aulas já concluídas' -->
 
 <?php foreach ($grupos as $tituloGrupo => $lista) { ?>
 <section class="bloco">
