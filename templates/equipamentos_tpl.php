@@ -9,8 +9,7 @@
     <p><?= $temFiltros ? 'Nenhum equipamento corresponde à pesquisa.' : 'Ainda não há equipamentos registados.' ?></p>
 
 <?php } else { ?>
-<!-- Contentor com scroll horizontal para não quebrar a tabela em ecrãs mais estreitos -->
-    <section class="tabela-scroll">
+    <section>
         <table>
             <thead>
                 <tr>

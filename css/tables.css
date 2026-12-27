@@ -19,11 +19,6 @@ th, td {
   vertical-align: top;
 }
 
-/* Num ecrã estreito, a tabela desliza para o lado */
-.tabela-scroll {
-  overflow: auto;
-}
-
 /* Calendário de personal training e avaliações */
 .calendario {
   margin-top: 1em;

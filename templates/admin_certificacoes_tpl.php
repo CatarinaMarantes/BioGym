@@ -9,39 +9,37 @@ include __DIR__ . '/admin_separadores_tpl.php';
     <?php if (empty($pendentes)) { ?>
         <p>Não existem certificações por validar.</p>
     <?php } else { ?>
-        <div class="tabela-scroll">
-            <table>
-                <thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Treinador</th>
+                    <th>Modalidade</th>
+                    <th>Certificação</th>
+                    <th>Entidade</th>
+                    <th>Obtida em</th>
+                    <th>Ações</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($pendentes as $c) {
+                    $campos = array('idCertificacao' => $c['id']);
+                    ?>
                     <tr>
-                        <th>Treinador</th>
-                        <th>Modalidade</th>
-                        <th>Certificação</th>
-                        <th>Entidade</th>
-                        <th>Obtida em</th>
-                        <th>Ações</th>
+                        <td><?= e($c['treinador']) ?></td>
+                        <td><?= e($c['modalidade']) ?></td>
+                        <td><?= e($c['nome']) ?></td>
+                        <td><?= e($c['entidadeEmissora']) ?></td>
+                        <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
+                        <td>
+                            <div class="acoes">
+                                <?php drawFormAcao('actions/action_validar_certificacao.php', $campos, 'Validar');
+                                drawFormAcao('actions/action_rejeitar_certificacao.php', $campos, 'Rejeitar', 'botao-perigo'); ?>
+                            </div>
+                        </td>
                     </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($pendentes as $c) {
-                        $campos = array('idCertificacao' => $c['id']);
-                        ?>
-                        <tr>
-                            <td><?= e($c['treinador']) ?></td>
-                            <td><?= e($c['modalidade']) ?></td>
-                            <td><?= e($c['nome']) ?></td>
-                            <td><?= e($c['entidadeEmissora']) ?></td>
-                            <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
-                            <td>
-                                <div class="acoes">
-                                    <?php drawFormAcao('actions/action_validar_certificacao.php', $campos, 'Validar');
-                                    drawFormAcao('actions/action_rejeitar_certificacao.php', $campos, 'Rejeitar', 'botao-perigo'); ?>
-                                </div>
-                            </td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
+                <?php } ?>
+            </tbody>
+        </table>
     <?php } ?>
 </section>
 
@@ -62,29 +60,27 @@ include __DIR__ . '/admin_separadores_tpl.php';
     <?php if (empty($validadas)) { ?>
         <p>Não há certificações validadas<?= $filtroModalidade > 0 ? ' nesta modalidade' : '' ?>.</p>
     <?php } else { ?>
-        <div class="tabela-scroll">
-            <table>
-                <thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Treinador</th>
+                    <th>Modalidade</th>
+                    <th>Certificação</th>
+                    <th>Entidade</th>
+                    <th>Validada em</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($validadas as $c) { ?>
                     <tr>
-                        <th>Treinador</th>
-                        <th>Modalidade</th>
-                        <th>Certificação</th>
-                        <th>Entidade</th>
-                        <th>Validada em</th>
+                        <td><a href="admin_utilizador.php?id=<?= e($c['idTreinador']) ?>"><?= e($c['treinador']) ?></a></td>
+                        <td><?= e($c['modalidade']) ?></td>
+                        <td><?= e($c['nome']) ?></td>
+                        <td><?= e($c['entidadeEmissora']) ?></td>
+                        <td><?php if ($c['dataValidacao']) { ?><time datetime="<?= e($c['dataValidacao']) ?>"><?= formatarData($c['dataValidacao']) ?></time><?php } else { ?>—<?php } ?></td>
                     </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($validadas as $c) { ?>
-                        <tr>
-                            <td><a href="admin_utilizador.php?id=<?= e($c['idTreinador']) ?>"><?= e($c['treinador']) ?></a></td>
-                            <td><?= e($c['modalidade']) ?></td>
-                            <td><?= e($c['nome']) ?></td>
-                            <td><?= e($c['entidadeEmissora']) ?></td>
-                            <td><?php if ($c['dataValidacao']) { ?><time datetime="<?= e($c['dataValidacao']) ?>"><?= formatarData($c['dataValidacao']) ?></time><?php } else { ?>—<?php } ?></td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
+                <?php } ?>
+            </tbody>
+        </table>
     <?php } ?>
 </section>

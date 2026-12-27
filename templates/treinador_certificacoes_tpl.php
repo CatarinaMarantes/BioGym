@@ -9,36 +9,34 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php if (empty($certificacoes)) { ?>
         <p>Ainda não registaste certificações.</p>
     <?php } else { ?>
-        <div class="tabela-scroll">
-            <table>
-                <thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Modalidade</th>
+                    <th>Certificação</th>
+                    <th>Entidade</th>
+                    <th>Obtida em</th>
+                    <th>Estado</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($certificacoes as $c) { ?>
                     <tr>
-                        <th>Modalidade</th>
-                        <th>Certificação</th>
-                        <th>Entidade</th>
-                        <th>Obtida em</th>
-                        <th>Estado</th>
+                        <td><?= e($c['modalidade']) ?></td>
+                        <td><?= e($c['nome']) ?></td>
+                        <td><?= e($c['entidadeEmissora']) ?></td>
+                        <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
+                        <td>
+                            <?php if ($c['validada']) {
+                                drawEstado('Validada', 'sucesso');
+                            } else {
+                                drawEstado('Por validar', 'aviso');
+                            } ?>
+                        </td>
                     </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($certificacoes as $c) { ?>
-                        <tr>
-                            <td><?= e($c['modalidade']) ?></td>
-                            <td><?= e($c['nome']) ?></td>
-                            <td><?= e($c['entidadeEmissora']) ?></td>
-                            <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
-                            <td>
-                                <?php if ($c['validada']) {
-                                    drawEstado('Validada', 'sucesso');
-                                } else {
-                                    drawEstado('Por validar', 'aviso');
-                                } ?>
-                            </td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
+                <?php } ?>
+            </tbody>
+        </table>
     <?php } ?>
 </section>
 

@@ -28,33 +28,31 @@ include __DIR__ . '/admin_separadores_tpl.php';
         <p>Nenhum utilizador corresponde à pesquisa.</p>
     <?php } else { ?>
         <p>Utilizadores encontrados: <?= count($utilizadores) ?></p>
-        <div class="tabela-scroll">
-            <table>
-                <thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Papéis</th>
+                    <th>Conta</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($utilizadores as $u) { ?>
                     <tr>
-                        <th>Nome</th>
-                        <th>Email</th>
-                        <th>Papéis</th>
-                        <th>Conta</th>
-                        <th>Ação</th>
+                        <td><?= e($u['nome']) ?></td>
+                        <td><?= e($u['email']) ?></td>
+                        <td>
+                            <?php if ($u['membro']) echo 'Membro '; ?>
+                            <?php if ($u['treinador']) echo 'Treinador '; ?>
+                            <?php if ($u['admin']) echo 'Admin'; ?>
+                        </td>
+                        <td><?php if ($u['ativo']) drawEstado('Ativa', 'sucesso'); else drawEstado('Desativada', 'erro'); ?></td>
+                        <td><a href="admin_utilizador.php?id=<?= e($u['id']) ?>" class="botao-secundario">Ver</a></td>
                     </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($utilizadores as $u) { ?>
-                        <tr>
-                            <td><?= e($u['nome']) ?></td>
-                            <td><?= e($u['email']) ?></td>
-                            <td>
-                                <?php if ($u['membro']) echo 'Membro '; ?>
-                                <?php if ($u['treinador']) echo 'Treinador '; ?>
-                                <?php if ($u['admin']) echo 'Admin'; ?>
-                            </td>
-                            <td><?php if ($u['ativo']) drawEstado('Ativa', 'sucesso'); else drawEstado('Desativada', 'erro'); ?></td>
-                            <td><a href="admin_utilizador.php?id=<?= e($u['id']) ?>" class="botao-secundario">Ver</a></td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
+                <?php } ?>
+            </tbody>
+        </table>
     <?php } ?>
 </section>

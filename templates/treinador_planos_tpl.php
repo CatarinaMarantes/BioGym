@@ -57,31 +57,29 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php if (empty($itens)) { ?>
         <p>Este plano ainda não tem exercícios. Adiciona o primeiro no formulário abaixo.</p>
     <?php } else { ?>
-        <div class="tabela-scroll">
-            <table>
-                <thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Exercício</th>
+                    <th>Séries</th>
+                    <th>Repetições</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php $numero = 1; // número de cada exercício na lista (1, 2, 3, ...)
+                foreach ($itens as $item) { ?>
                     <tr>
-                        <th>#</th>
-                        <th>Exercício</th>
-                        <th>Séries</th>
-                        <th>Repetições</th>
-                        <th>Ação</th>
+                        <td><?= $numero++ ?></td>
+                        <td><?= e($item['exercicio']) ?></td>
+                        <td><?= e($item['series']) ?></td>
+                        <td><?= e($item['repeticoes']) ?></td>
+                        <td><a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_item=<?= e($item['id']) ?>#exercicio" class="botao-secundario">Editar</a></td>
                     </tr>
-                </thead>
-                <tbody>
-                    <?php $numero = 1; // número de cada exercício na lista (1, 2, 3, ...)
-                    foreach ($itens as $item) { ?>
-                        <tr>
-                            <td><?= $numero++ ?></td>
-                            <td><?= e($item['exercicio']) ?></td>
-                            <td><?= e($item['series']) ?></td>
-                            <td><?= e($item['repeticoes']) ?></td>
-                            <td><a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_item=<?= e($item['id']) ?>#exercicio" class="botao-secundario">Editar</a></td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
+                <?php } ?>
+            </tbody>
+        </table>
     <?php } ?>
 </section>
 
@@ -145,32 +143,30 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php if (empty($planos)) { ?>
         <p>Ainda não existem planos.</p>
     <?php } else { ?>
-        <div class="tabela-scroll">
-            <table>
-                <thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nome</th>
+                    <th>Objetivo</th>
+                    <th>Frequência</th>
+                    <th>Duração</th>
+                    <th>Exercícios</th>
+                    <th>Ação</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($planos as $p) { ?>
                     <tr>
-                        <th>Nome</th>
-                        <th>Objetivo</th>
-                        <th>Frequência</th>
-                        <th>Duração</th>
-                        <th>Exercícios</th>
-                        <th>Ação</th>
+                        <td><?= e($p['nome']) ?></td>
+                        <td><?= e($p['objetivo']) ?></td>
+                        <td><?= e($p['frequenciaSemanal']) ?>× / semana</td>
+                        <td><?= e($p['duracaoSemanas']) ?> semanas</td>
+                        <td><?= e($p['totalExercicios']) ?></td>
+                        <td><a href="treinador_planos.php?id=<?= e($p['id']) ?>" class="botao-secundario">Ver / editar</a></td>
                     </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($planos as $p) { ?>
-                        <tr>
-                            <td><?= e($p['nome']) ?></td>
-                            <td><?= e($p['objetivo']) ?></td>
-                            <td><?= e($p['frequenciaSemanal']) ?>× / semana</td>
-                            <td><?= e($p['duracaoSemanas']) ?> semanas</td>
-                            <td><?= e($p['totalExercicios']) ?></td>
-                            <td><a href="treinador_planos.php?id=<?= e($p['id']) ?>" class="botao-secundario">Ver / editar</a></td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
+                <?php } ?>
+            </tbody>
+        </table>
     <?php } ?>
 </section>
 

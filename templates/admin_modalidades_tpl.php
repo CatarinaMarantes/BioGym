@@ -53,32 +53,30 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <section>
     <h2>Modalidades</h2>
     <!-- Não há opção de apagar, só de desativar (em «Editar»), para preservar o histórico de aulas e certificações -->
-    <div class="tabela-scroll">
-        <table>
-            <thead>
+    <table>
+        <thead>
+            <tr>
+                <th>Nome</th>
+                <th>Descrição</th>
+                <th>Aulas</th>
+                <th>Treinadores certificados</th>
+                <th>Estado</th>
+                <th>Ações</th>
+            </tr>
+        </thead>
+        <tbody>
+            <!-- Percorre todas as modalidades carregadas pelo controlador ($modalidades) -->
+            <?php foreach ($modalidades as $m) { ?>
                 <tr>
-                    <th>Nome</th>
-                    <th>Descrição</th>
-                    <th>Aulas</th>
-                    <th>Treinadores certificados</th>
-                    <th>Estado</th>
-                    <th>Ações</th>
+                    <td><?= e($m['nome']) ?></td>
+                    <td><?= $m['descricao'] ? e($m['descricao']) : '—' ?></td>
+                    <td><?= e($m['totalAulas']) ?></td>
+                    <td><?= e($m['totalTreinadores']) ?></td>
+                    <!-- Etiqueta com o estado -->
+                    <td><?php if ($m['ativa']) drawEstado('Ativa', 'sucesso'); else drawEstado('Desativada', 'erro'); ?></td>
+                    <td><a href="admin_modalidades.php?editar=<?= e($m['id']) ?>" class="botao-secundario">Editar</a></td>
                 </tr>
-            </thead>
-            <tbody>
-                <!-- Percorre todas as modalidades carregadas pelo controlador ($modalidades) -->
-                <?php foreach ($modalidades as $m) { ?>
-                    <tr>
-                        <td><?= e($m['nome']) ?></td>
-                        <td><?= $m['descricao'] ? e($m['descricao']) : '—' ?></td>
-                        <td><?= e($m['totalAulas']) ?></td>
-                        <td><?= e($m['totalTreinadores']) ?></td>
-                        <!-- Etiqueta com o estado -->
-                        <td><?php if ($m['ativa']) drawEstado('Ativa', 'sucesso'); else drawEstado('Desativada', 'erro'); ?></td>
-                        <td><a href="admin_modalidades.php?editar=<?= e($m['id']) ?>" class="botao-secundario">Editar</a></td>
-                    </tr>
-                <?php } ?>
-            </tbody>
-        </table>
-    </div>
+            <?php } ?>
+        </tbody>
+    </table>
 </section>

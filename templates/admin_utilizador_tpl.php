@@ -38,28 +38,26 @@ if ($u['admin']) $papeis[] = 'Admin';
     <?php if (empty($certificacoes)) { ?>
         <p>Ainda não tem certificações validadas.</p>
     <?php } else { ?>
-        <div class="tabela-scroll">
-            <table>
-                <thead>
+        <table>
+            <thead>
+                <tr>
+                    <th>Modalidade</th>
+                    <th>Certificação</th>
+                    <th>Entidade</th>
+                    <th>Obtida em</th>
+                </tr>
+            </thead>
+            <tbody>
+                <?php foreach ($certificacoes as $c) { ?>
                     <tr>
-                        <th>Modalidade</th>
-                        <th>Certificação</th>
-                        <th>Entidade</th>
-                        <th>Obtida em</th>
+                        <td><?= e($c['modalidade']) ?></td>
+                        <td><?= e($c['nome']) ?></td>
+                        <td><?= e($c['entidadeEmissora']) ?></td>
+                        <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
                     </tr>
-                </thead>
-                <tbody>
-                    <?php foreach ($certificacoes as $c) { ?>
-                        <tr>
-                            <td><?= e($c['modalidade']) ?></td>
-                            <td><?= e($c['nome']) ?></td>
-                            <td><?= e($c['entidadeEmissora']) ?></td>
-                            <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
-                        </tr>
-                    <?php } ?>
-                </tbody>
-            </table>
-        </div>
+                <?php } ?>
+            </tbody>
+        </table>
     <?php } ?>
 <?php } ?>
 
