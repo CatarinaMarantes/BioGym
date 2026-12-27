@@ -6,27 +6,15 @@ include __DIR__ . '/admin_separadores_tpl.php';
 
 <section>
     <h2>Procurar utilizadores</h2>
-    <form action="admin_utilizadores.php" method="get">
-        <fieldset class="campos">
-            <p>
-                <label for="q">Email ou telemóvel</label>
-                <input type="search" id="q" name="q" value="<?= e($pesquisa) ?>" placeholder="Ex.: ana@ ou 912">
-            </p>
-            <p>
-                <label for="papel">Papel</label>
-                <select id="papel" name="papel">
-                    <?php foreach ($papeis as $valor => $texto) { ?>
-                        <option value="<?= e($valor) ?>"<?= $valor === $papel ? ' selected' : '' ?>><?= e($texto) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-        </fieldset>
-        <p class="acoes">
-            <button type="submit" class="botao">Procurar</button>
-            <?php if ($temFiltros) { ?>
-                <a href="admin_utilizadores.php" class="botao-secundario">Limpar</a>
+    <form id="filtros" action="admin_utilizadores.php" method="get">
+        <input type="search" name="q" placeholder="Email ou telemóvel" value="<?= e($pesquisa) ?>">
+        <select name="papel">
+            <?php foreach ($papeis as $valor => $texto) { ?>
+                <option value="<?= e($valor) ?>"<?= $papel == $valor ? ' selected' : '' ?>><?= e($texto) ?></option>
             <?php } ?>
-        </p>
+        </select>
+        <button class="botao">Procurar</button>
+        <a href="admin_utilizadores.php">Limpar</a>
     </form>
 </section>
 

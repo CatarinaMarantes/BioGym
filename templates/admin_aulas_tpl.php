@@ -16,46 +16,28 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <!-- Pesquisa de aulas: os filtros vão no URL (GET), como em admin_utilizadores.php -->
 <section>
     <h2>Procurar aulas</h2>
-    <form action="admin_aulas.php" method="get">
-        <fieldset class="campos">
-            <p>
-                <label for="modalidade">Modalidade</label>
-                <select id="modalidade" name="modalidade">
-                    <option value="">Todas</option>
-                    <?php foreach ($modalidades as $m) { ?>
-                        <option value="<?= e($m['id']) ?>"<?= $filtros['modalidade'] === (int) $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-            <p>
-                <label for="nivel">Nível</label>
-                <select id="nivel" name="nivel">
-                    <option value="">Todos</option>
-                    <?php foreach ($niveis as $n) { ?>
-                        <option value="<?= e($n) ?>"<?= $filtros['nivel'] === $n ? ' selected' : '' ?>><?= e(nomeNivel($n)) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-            <p>
-                <label for="data">Data</label>
-                <input type="date" id="data" name="data" value="<?= e($filtros['data']) ?>">
-            </p>
-            <p>
-                <label for="treinador">Treinador</label>
-                <select id="treinador" name="treinador">
-                    <option value="">Todos</option>
-                    <?php foreach ($treinadores as $t) { ?>
-                        <option value="<?= e($t['id']) ?>"<?= $filtros['treinador'] === (int) $t['id'] ? ' selected' : '' ?>><?= e($t['nome']) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-        </fieldset>
-        <p class="acoes">
-            <button type="submit" class="botao">Procurar</button>
-            <?php if ($temFiltros) { ?>
-                <a href="admin_aulas.php" class="botao-secundario">Limpar</a>
+    <form id="filtros" action="admin_aulas.php" method="get">
+        <select name="modalidade">
+            <option value="">Todas as modalidades</option>
+            <?php foreach ($modalidades as $m) { ?>
+                <option value="<?= e($m['id']) ?>"<?= $filtros['modalidade'] == $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
             <?php } ?>
-        </p>
+        </select>
+        <select name="nivel">
+            <option value="">Todos os níveis</option>
+            <?php foreach ($niveis as $n) { ?>
+                <option value="<?= e($n) ?>"<?= $filtros['nivel'] == $n ? ' selected' : '' ?>><?= e(nomeNivel($n)) ?></option>
+            <?php } ?>
+        </select>
+        <input type="date" name="data" value="<?= e($filtros['data']) ?>">
+        <select name="treinador">
+            <option value="">Todos os treinadores</option>
+            <?php foreach ($treinadores as $t) { ?>
+                <option value="<?= e($t['id']) ?>"<?= $filtros['treinador'] == $t['id'] ? ' selected' : '' ?>><?= e($t['nome']) ?></option>
+            <?php } ?>
+        </select>
+        <button class="botao">Procurar</button>
+        <a href="admin_aulas.php">Limpar</a>
     </form>
 </section>
 

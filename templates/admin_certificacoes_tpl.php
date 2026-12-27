@@ -49,17 +49,15 @@ include __DIR__ . '/admin_separadores_tpl.php';
      O filtro vai no URL (GET), como em admin_aulas.php -->
 <section>
     <h2>Validadas</h2>
-    <form action="admin_certificacoes.php" method="get">
-        <p>
-            <label for="modalidade">Modalidade</label>
-            <select id="modalidade" name="modalidade">
-                <option value="0">Todas</option>
-                <?php foreach ($modalidades as $m) { ?>
-                    <option value="<?= e($m['id']) ?>"<?= $filtroModalidade === (int) $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
-                <?php } ?>
-            </select>
-        </p>
-        <p><button type="submit" class="botao">Filtrar</button></p>
+    <form id="filtros" action="admin_certificacoes.php" method="get">
+        <select name="modalidade">
+            <option value="">Todas as modalidades</option>
+            <?php foreach ($modalidades as $m) { ?>
+                <option value="<?= e($m['id']) ?>"<?= $filtroModalidade == $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
+            <?php } ?>
+        </select>
+        <button class="botao">Filtrar</button>
+        <a href="admin_certificacoes.php">Limpar</a>
     </form>
     <?php if (empty($validadas)) { ?>
         <p>Não há certificações validadas<?= $filtroModalidade > 0 ? ' nesta modalidade' : '' ?>.</p>

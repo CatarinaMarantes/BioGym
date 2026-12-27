@@ -1,63 +1,36 @@
+<!-- Usa as variáveis preparadas em aulas.php: $aulas, $filtros, $filtrosAtivos, $niveis, 
+$modalidades, $treinadores, $ehMembro, $totalAulas, $pagina e $totalPaginas. --> 
 <?php
-// Usa as variáveis preparadas em aulas.php: $aulas, $filtros, $filtrosAtivos, $niveis,
-// $modalidades, $treinadores, $ehMembro, $totalAulas, $pagina e $totalPaginas.
-$titulo = 'Explora as nossas aulas';
-$descricao = 'Encontra a atividade ideal para ti e desafia os teus limites.';
-
 // Topo da página: título e descrição (função em templates/common.php)
-drawCabecalhoPagina($titulo, $descricao);
+drawCabecalhoPagina('Explora as nossas aulas', 'Encontra a atividade ideal para ti e desafia os teus limites.');
 ?>
-<!-- Secção do formulário de filtros -->
-<!-- method="get": os filtros vão no URL (aulas.php?modalidade=2&nivel=INICIANTE) -->
+<!-- Secção do formulário de filtros 
+ method="get": os filtros vão no URL (aulas.php?modalidade=2&nivel=INICIANTE) -->
 <section>
     <h2>Filtrar aulas</h2>
-    <form action="aulas.php" method="get">
-        <!-- .campos põe os 4 filtros lado a lado -->
-        <fieldset class="campos">
-            <p>
-                <label for="modalidade">Modalidade</label>
-                <select id="modalidade" name="modalidade">
-                    <!-- value="" = sem filtro -->
-                    <option value="">Todas</option>
-                    <?php foreach ($modalidades as $m) { ?>
-
-                    <!-- Mantém selecionada a modalidade filtrada anteriormente -->
-                        <option value="<?= e($m['id']) ?>"<?= $filtros['modalidade'] === (int) $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-            <p>
-                <label for="nivel">Nível</label>
-                <select id="nivel" name="nivel">
-                    <option value="">Todos</option>
-                    <!-- nomeNivel() passa 'INTERMEDIO' (como está na BD) para 'Intermédio' (como aparece) -->
-                    <?php foreach ($niveis as $n) { ?>
-                        <option value="<?= e($n) ?>"<?= $filtros['nivel'] === $n ? ' selected' : '' ?>><?= e(nomeNivel($n)) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-            <p>
-                <label for="data">Data</label>
-                <input type="date" id="data" name="data" value="<?= e($filtros['data']) ?>">
-            </p>
-            <p>
-                <label for="treinador">Treinador</label>
-                <select id="treinador" name="treinador">
-                    <option value="">Todos</option>
-                    <?php foreach ($treinadores as $t) { ?>
-                        <option value="<?= e($t['id']) ?>"<?= $filtros['treinador'] === (int) $t['id'] ? ' selected' : '' ?>><?= e($t['nome']) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-        </fieldset>
-        <p class="acoes">
-            <button type="submit" class="botao">Filtrar</button>
-            <!-- O botão "Limpar filtros" só aparece quando há pelo menos um filtro ativo -->
-            <!-- É só um link para aulas.php sem nada no URL, ou seja, sem filtros -->
-            <?php if (!empty($filtrosAtivos)) { ?>
-                <a href="aulas.php" class="botao-secundario">Limpar filtros</a>
+    <form id="filtros" action="aulas.php" method="get">
+        <!-- value="" = sem filtro; selected mantém escolhida a opção filtrada antes -->
+        <select name="modalidade">
+            <option value="">Todas as modalidades</option>
+            <?php foreach ($modalidades as $m) { ?>
+                <option value="<?= e($m['id']) ?>"<?= $filtros['modalidade'] == $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
             <?php } ?>
-        </p>
+        </select>
+        <select name="nivel">
+            <option value="">Todos os níveis</option>
+            <?php foreach ($niveis as $n) { ?>
+                <option value="<?= e($n) ?>"<?= $filtros['nivel'] == $n ? ' selected' : '' ?>><?= e(nomeNivel($n)) ?></option>
+            <?php } ?>
+        </select>
+        <input type="date" name="data" value="<?= e($filtros['data']) ?>">
+        <select name="treinador">
+            <option value="">Todos os treinadores</option>
+            <?php foreach ($treinadores as $t) { ?>
+                <option value="<?= e($t['id']) ?>"<?= $filtros['treinador'] == $t['id'] ? ' selected' : '' ?>><?= e($t['nome']) ?></option>
+            <?php } ?>
+        </select>
+        <button class="botao">Filtrar</button>
+        <a href="aulas.php">Limpar</a>
     </form>
 </section>
 <!-- Verifica se vieram aulas para mostrar ou se a lista está vazia -->

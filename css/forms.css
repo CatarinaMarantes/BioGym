@@ -44,3 +44,13 @@ input[type=radio], input[type=checkbox] {
   max-width: 30em;
   margin: 0 auto;
 }
+
+/* Filtros (aulas, treinadores, equipamentos e administração) */
+#filtros {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  column-gap: 1em;
+  border-bottom: 2px solid var(--cor-destaque);
+  padding: 1em;
+}

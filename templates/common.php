@@ -16,22 +16,13 @@ function drawMensagens() {
 
 // Cabeçalho de uma página: ligação para voltar, título e descrição
 // Usado nas páginas Aulas, Treinadores, Equipamentos e Perfil (as áreas pessoais usam drawTopoArea)
-// $descricao é opcional: se a página não a passar, fica vazia
-function drawCabecalhoPagina($titulo, $descricao = '') { ?>
+function drawCabecalhoPagina($titulo, $descricao) { ?>
 <header id="cabecalho-pagina">
-    <?php // o link de voltar só aparece a quem tem login feito (o dashboard é só para membros)
-    if (isset($_SESSION['id'])) { ?>
-        <!-- &larr; é a seta ← -->
-        <a href="dashboard.php">&larr; Voltar ao início</a>
-    <?php } ?>
-    <!-- Título principal da página -->
+    <a href="index.php">&larr; Voltar ao início</a>
     <h1><?= e($titulo) ?></h1>
-    <?php // a descrição só aparece se a página a tiver passado
-    if ($descricao !== '') { ?>
-        <p><?= e($descricao) ?></p>
-    <?php } ?>
+    <p><?= e($descricao) ?></p>
 </header>
-<?php } 
+<?php }
 
 // Pequeno formulário de um só botão (inscrever, cancelar, confirmar, ...)
 // $campos: array(nome => valor) enviados como campos escondidos
@@ -89,38 +80,24 @@ function estadoEquipamento($estado) {
 // É o mesmo na página pública (equipamentos.php) e na do admin (admin_espacos.php):
 // $pagina é a página para onde o formulário envia os filtros.
 // Leva a âncora #equipamentos para, depois de procurar, a página abrir já neste sítio.
-function drawFiltroEquipamentos($pagina, $salas, $estados, $filtroEstado, $filtroSala) {
-    $temFiltros = $filtroEstado !== '' || $filtroSala > 0; ?>
+function drawFiltroEquipamentos($pagina, $salas, $estados, $filtroEstado, $filtroSala) { ?>
 <section id="equipamentos">
     <h2>Procurar equipamentos</h2>
-    <form action="<?= e($pagina) ?>#equipamentos" method="get">
-        <fieldset class="campos">
-            <p>
-                <label for="filtroEstado">Estado</label>
-                <select id="filtroEstado" name="estado">
-                    <option value="">Todos</option>
-                    <?php foreach ($estados as $valor => $texto) { ?>
-                        <option value="<?= e($valor) ?>"<?= $filtroEstado === $valor ? ' selected' : '' ?>><?= e($texto) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-            <p>
-                <label for="filtroSala">Sala</label>
-                <select id="filtroSala" name="sala">
-                    <option value="">Todas</option>
-                    <?php foreach ($salas as $sl) { ?>
-                        <option value="<?= e($sl['id']) ?>"<?= $filtroSala === (int) $sl['id'] ? ' selected' : '' ?>><?= e($sl['nome']) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-        </fieldset>
-        <p class="acoes">
-            <button type="submit" class="botao">Procurar</button>
-            <!-- «Limpar» só aparece quando há algum filtro escolhido -->
-            <?php if ($temFiltros) { ?>
-                <a href="<?= e($pagina) ?>#equipamentos" class="botao-secundario">Limpar</a>
+    <form id="filtros" action="<?= e($pagina) ?>#equipamentos" method="get">
+        <select name="estado">
+            <option value="">Todos os estados</option>
+            <?php foreach ($estados as $valor => $texto) { ?>
+                <option value="<?= e($valor) ?>"<?= $filtroEstado == $valor ? ' selected' : '' ?>><?= e($texto) ?></option>
             <?php } ?>
-        </p>
+        </select>
+        <select name="sala">
+            <option value="">Todas as salas</option>
+            <?php foreach ($salas as $sl) { ?>
+                <option value="<?= e($sl['id']) ?>"<?= $filtroSala == $sl['id'] ? ' selected' : '' ?>><?= e($sl['nome']) ?></option>
+            <?php } ?>
+        </select>
+        <button class="botao">Procurar</button>
+        <a href="<?= e($pagina) ?>#equipamentos">Limpar</a>
     </form>
 </section>
 <?php }

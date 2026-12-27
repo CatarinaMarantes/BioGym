@@ -4,36 +4,20 @@
 
 <section>
     <h2>Procurar treinadores</h2>
-    <form action="treinadores.php" method="get">
-        <fieldset class="campos">
-            <p>
-                <label for="q">Nome</label>
-                <input type="search" id="q" name="q" value="<?= e($pesquisa) ?>" placeholder="Ex.: Ana">
-            </p>
-            <p>
-                <label for="modalidade">Modalidade</label>
-                <select id="modalidade" name="modalidade">
-                    <option value="">Todas</option>
-                    <?php foreach ($modalidades as $m) { ?>
-                        <option value="<?= e($m['id']) ?>"<?= $idModalidade === (int) $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
-                    <?php } ?>
-                </select>
-            </p>
-            <p>
-                <label for="ordem">Ordenar por</label>
-                <select id="ordem" name="ordem">
-                    <option value="nome">Nome</option>
-                    <option value="avaliacao"<?= $ordem === 'avaliacao' ? ' selected' : '' ?>>Melhor avaliação</option>
-                </select>
-            </p>
-        </fieldset>
-        <p class="acoes">
-            <button type="submit" class="botao">Procurar</button>
-            <!-- O botão "Limpar" só aparece quando há pesquisa, filtro ou ordenação diferente do padrão -->
-            <?php if ($temFiltros) { ?>
-                <a href="treinadores.php" class="botao-secundario">Limpar</a>
+    <form id="filtros" action="treinadores.php" method="get">
+        <input type="search" name="q" placeholder="Nome do treinador" value="<?= e($pesquisa) ?>">
+        <select name="modalidade">
+            <option value="">Todas as modalidades</option>
+            <?php foreach ($modalidades as $m) { ?>
+                <option value="<?= e($m['id']) ?>"<?= $idModalidade == $m['id'] ? ' selected' : '' ?>><?= e($m['nome']) ?></option>
             <?php } ?>
-        </p>
+        </select>
+        <select name="ordem">
+            <option value="nome">Ordenar por nome</option>
+            <option value="avaliacao"<?= $ordem == 'avaliacao' ? ' selected' : '' ?>>Ordenar por avaliação</option>
+        </select>
+        <button class="botao">Procurar</button>
+        <a href="treinadores.php">Limpar</a>
     </form>
 </section>
 

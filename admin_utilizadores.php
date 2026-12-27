@@ -14,7 +14,7 @@ $pesquisa = substr(get('q'), 0, 100);
 $papel = get('papel');
 if (!in_array($papel, array('MEMBRO', 'TREINADOR', 'ADMIN'))) $papel = '';
 $temFiltros = $pesquisa !== '' || $papel !== '';
-$papeis = array('' => 'Todos', 'MEMBRO' => 'Membros', 'TREINADOR' => 'Treinadores', 'ADMIN' => 'Administradores');
+$papeis = array('' => 'Todos os papéis', 'MEMBRO' => 'Membros', 'TREINADOR' => 'Treinadores', 'ADMIN' => 'Administradores');
 
 $error_msg = null;
 try {
