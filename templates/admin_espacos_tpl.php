@@ -117,7 +117,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 <section>
     <h2>Equipamentos</h2>
     <?php if (empty($equipamentos)) { ?>
-        <p><?= $temFiltros ? 'Nenhum equipamento corresponde à pesquisa.' : 'Ainda não existem equipamentos.' ?></p>
+        <p>Nenhum equipamento encontrado.</p>
     <?php } else { ?>
         <table>
             <tr>
@@ -126,12 +126,11 @@ include __DIR__ . '/admin_separadores_tpl.php';
                 <th>Estado</th>
                 <th>Ação</th>
             </tr>
-            <?php foreach ($equipamentos as $q) {
-                $estado = estadoEquipamento($q['estado']); ?>
+            <?php foreach ($equipamentos as $q) { ?>
                 <tr>
                     <td><?= e($q['nome']) ?></td>
                     <td><?= e($q['sala']) ?></td>
-                    <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                    <td><?php drawEstadoEquipamento($q['estado']); ?></td>
                     <td><a href="admin_espacos.php?editar_equipamento=<?= e($q['id']) ?>" class="botao-secundario">Editar</a></td>
                 </tr>
             <?php } ?>

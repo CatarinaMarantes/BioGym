@@ -48,7 +48,7 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
 <section>
     <h2><?= e($tituloGrupo) ?></h2>
     <?php if (empty($aulas)) { ?>
-        <p><?= $temFiltros ? 'Nenhuma aula corresponde à pesquisa.' : 'Não há aulas.' ?></p>
+        <p>Nenhuma aula encontrada.</p>
     <?php } else { ?>
         <table>
             <tr>
@@ -65,10 +65,7 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
                     <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
                     <td><?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></td>
                     <td><?= e($a['treinador']) ?></td>
-                    <td>
-                        <?php $estado = estadoAula($a); // array(texto, tipo)
-                        drawEstado($estado[0], $estado[1]); ?>
-                    </td>
+                    <td><?php drawEstadoAula($a); ?></td>
                     <td><a href="admin_aula.php?id=<?= e($a['id']) ?>" class="botao-secundario">Ver</a></td>
                 </tr>
             <?php } ?>

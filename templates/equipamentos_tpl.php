@@ -3,28 +3,24 @@
 <!-- Filtros por estado e por sala: o formulário está em drawFiltroEquipamentos() (common.php) -->
 <?php drawFiltroEquipamentos('equipamentos.php', $salas, $estadosEquipamento, $filtroEstado, $filtroSala); ?>
 
-<!-- Se não houver equipamentos (ou nenhum corresponder aos filtros), mostra uma mensagem vazia -->
+<!-- Verifica se há equipamentos para mostrar ou se a lista está vazia -->
 <?php if (empty($equipamentos)) { ?>
-
-    <p><?= $temFiltros ? 'Nenhum equipamento corresponde à pesquisa.' : 'Ainda não há equipamentos registados.' ?></p>
+    <p>Nenhum equipamento encontrado.</p>
 
 <?php } else { ?>
-    <section>
-        <table>
+    <table>
+        <tr>
+            <th>Equipamento</th>
+            <th>Sala</th>
+            <th>Estado</th>
+        </tr>
+        <?php foreach ($equipamentos as $q) { ?>
             <tr>
-                <th>Equipamento</th>
-                <th>Sala</th>
-                <th>Estado</th>
+                <td><?= e($q['nome']) ?></td>
+                <td><?= e($q['sala']) ?></td>
+                <td><?php drawEstadoEquipamento($q['estado']); ?></td>
             </tr>
-            <?php foreach ($equipamentos as $q) {
-                $estado = estadoEquipamento($q['estado']); ?>
-                <tr>
-                    <td><?= e($q['nome']) ?></td>
-                    <td><?= e($q['sala']) ?></td>
-                    <td><?php drawEstado($estado[0], $estado[1]); ?></td>
-                </tr>
-            <?php } ?>
-        </table>
-    </section>
+        <?php } ?>
+    </table>
 
 <?php } ?>

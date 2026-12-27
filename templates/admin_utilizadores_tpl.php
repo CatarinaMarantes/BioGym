@@ -25,7 +25,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
 
 <section>
     <?php if (empty($utilizadores)) { ?>
-        <p>Nenhum utilizador corresponde à pesquisa.</p>
+        <p>Nenhum utilizador encontrado.</p>
     <?php } else { ?>
         <p>Utilizadores encontrados: <?= count($utilizadores) ?></p>
         <table>

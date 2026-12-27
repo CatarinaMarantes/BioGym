@@ -25,8 +25,7 @@
 
 <?php if (empty($treinadores)) { ?>
 
-<!-- Distingue se não houve resultados por causa dos filtros ou por não existirem treinadores na BD -->
-    <p><?= $temFiltros ? 'Nenhum treinador corresponde à pesquisa.' : 'Ainda não há treinadores registados.' ?></p>
+    <p>Nenhum treinador encontrado.</p>
 
 <?php } else { ?>
 <!-- Contador de resultados -->

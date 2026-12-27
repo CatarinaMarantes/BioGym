@@ -116,8 +116,8 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <input type="hidden" name="idPlano" value="<?= e($plano['id']) ?>">
         <fieldset class="campos">
             <p>
-                <label for="exercicio">Exercício</label>
-                <input type="text" id="exercicio" name="exercicio" required>
+                <label for="novoExercicio">Exercício</label>
+                <input type="text" id="novoExercicio" name="exercicio" required>
             </p>
             <p>
                 <label for="series">Séries</label>

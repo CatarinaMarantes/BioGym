@@ -18,7 +18,6 @@ $estadosEquipamento = array('DISPONIVEL' => 'Disponível', 'EM_MANUTENCAO' => 'E
 $filtroEstado = get('estado');
 if (!isset($estadosEquipamento[$filtroEstado])) $filtroEstado = '';
 $filtroSala = getInt('sala');
-$temFiltros = $filtroEstado !== '' || $filtroSala > 0;
 
 $error_msg = null;
 try {

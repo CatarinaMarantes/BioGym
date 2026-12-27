@@ -16,9 +16,6 @@ $pesquisa = substr(get('q'), 0, 100);
 $idModalidade = getInt('modalidade');
 $ordem = get('ordem') === 'avaliacao' ? 'avaliacao' : 'nome';
 
-// Indica se o utilizador aplicou alguma pesquisa, filtro ou ordenação diferente do padrão
-$temFiltros = $pesquisa !== '' || $idModalidade > 0 || $ordem !== 'nome';
-
 $error_msg = null;
 try {
     $db = getDatabaseConnection();

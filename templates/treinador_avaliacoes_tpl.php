@@ -18,13 +18,12 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                 <th>Ações</th>
             </tr>
             <?php foreach ($marcacoes as $s) {
-                $estado = estadoSessaoPT($s);
                 $comecou = dataHoraJaComecou($s['data'], $s['horaInicio']); ?>
                 <tr>
                     <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                     <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
                     <td><?= e($s['membro']) ?></td>
-                    <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                    <td><?php drawEstadoSessaoPT($s); ?></td>
                     <td>
                         <div class="acoes">
                             <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {

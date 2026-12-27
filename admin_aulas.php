@@ -25,8 +25,6 @@ $filtros = array(
 );
 if (!in_array($filtros['nivel'], $niveis)) $filtros['nivel'] = '';
 if (!dataValida($filtros['data'])) $filtros['data'] = '';
-$temFiltros = $filtros['modalidade'] > 0 || $filtros['treinador'] > 0
-    || $filtros['nivel'] !== '' || $filtros['data'] !== '';
 
 // Variável de controlo de erro; se ficar a null, a página carrega o template normal.
 $error_msg = null;

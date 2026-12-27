@@ -23,7 +23,6 @@ $estadosEquipamento = array('DISPONIVEL' => 'Disponível', 'EM_MANUTENCAO' => 'E
 $filtroEstado = get('estado');
 if (!isset($estadosEquipamento[$filtroEstado])) $filtroEstado = '';
 $filtroSala = getInt('sala');
-$temFiltros = $filtroEstado !== '' || $filtroSala > 0;
 
 // Inicializa a variável de erro; se ficar a null, 
 // a página carrega o template normal.

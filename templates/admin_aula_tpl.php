@@ -5,7 +5,6 @@ $descricao = 'Dados da aula, membros inscritos e ações.';
 include __DIR__ . '/admin_separadores_tpl.php';
 // Verifica se a aula ainda pode ser alterada: só se não estiver cancelada e ainda não tiver começado.
 $futura = !$a['cancelada'] && !aulaJaComecou($a);
-$estado = estadoAula($a); // array(texto, tipo); aqui só se usa o texto
 ?>
 
 <p><a href="admin_aulas.php">← Voltar às aulas</a></p>
@@ -14,7 +13,7 @@ $estado = estadoAula($a); // array(texto, tipo); aqui só se usa o texto
 <h2><?= e($a['modalidade']) ?></h2>
 
 <p><strong>Nível:</strong> <?= e(nomeNivel($a['nivel'])) ?></p>
-<p><strong>Estado:</strong> <?= e($estado[0]) ?></p>
+<p><strong>Estado:</strong> <?php if ($futura) echo 'Agendada'; elseif ($a['cancelada']) echo 'Cancelada'; else echo 'Concluída'; ?></p>
 <p><strong>Data:</strong> <time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></p>
 <p><strong>Horário:</strong> <?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></p>
 <p><strong>Sala:</strong> <?= e($a['sala']) ?> (<?= e($a['capacidadeSala']) ?> lugares)</p>

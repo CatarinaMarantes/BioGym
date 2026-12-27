@@ -51,36 +51,40 @@ function nomeNivel($nivel) {
     return isset($niveis[$nivel]) ? $niveis[$nivel] : $nivel;
 }
 
-// Estado de uma sessão de PT ou de uma avaliação física: devolve array(texto, tipo).
+// Mostra o estado de uma sessão de PT ou de uma avaliação física.
 // Um pedido que ninguém confirmou antes da hora aparece como «Sem resposta».
-function estadoSessaoPT($sessao) {
-    $estado = $sessao['estado'];
-    if ($estado === 'PENDENTE' && dataHoraJaComecou($sessao['data'], $sessao['horaInicio'])) {
-        return array('Sem resposta', 'neutro');
+function drawEstadoSessaoPT($sessao) {
+    if ($sessao['estado'] === 'PENDENTE' && dataHoraJaComecou($sessao['data'], $sessao['horaInicio'])) {
+        drawEstado('Sem resposta', 'neutro');
+    } elseif ($sessao['estado'] === 'PENDENTE') {
+        drawEstado('Pendente', 'aviso');
+    } elseif ($sessao['estado'] === 'CONFIRMADA') {
+        drawEstado('Confirmada', 'sucesso');
+    } elseif ($sessao['estado'] === 'CANCELADA') {
+        drawEstado('Cancelada', 'erro');
+    } else {
+        drawEstado('Concluída', 'neutro');
     }
-    $estados = array(
-        'PENDENTE'   => array('Pendente', 'aviso'),
-        'CONFIRMADA' => array('Confirmada', 'sucesso'),
-        'CANCELADA'  => array('Cancelada', 'erro'),
-        'CONCLUIDA'  => array('Concluída', 'neutro')
-    );
-    return isset($estados[$estado]) ? $estados[$estado] : array($estado, 'neutro');
 }
 
-// Estado de uma aula: devolve array(texto, tipo)
-function estadoAula($aula) {
-    if ($aula['cancelada']) return array('Cancelada', 'erro');
-    if (aulaJaComecou($aula)) return array('Concluída', 'neutro');
-    return array('Agendada', 'sucesso');
+// Mostra o estado de uma aula
+function drawEstadoAula($aula) {
+    if ($aula['cancelada']) {
+        drawEstado('Cancelada', 'erro');
+    } elseif (aulaJaComecou($aula)) {
+        drawEstado('Concluída', 'neutro');
+    } else {
+        drawEstado('Agendada', 'sucesso');
+    }
 }
 
-// Estado de um equipamento: devolve array(texto, tipo)
-function estadoEquipamento($estado) {
-    $estados = array(
-        'DISPONIVEL'    => array('Disponível', 'sucesso'),
-        'EM_MANUTENCAO' => array('Em manutenção', 'erro')
-    );
-    return isset($estados[$estado]) ? $estados[$estado] : array($estado, 'neutro');
+// Mostra o estado de um equipamento: verde se está disponível, vermelho se está em manutenção
+function drawEstadoEquipamento($estado) {
+    if ($estado === 'DISPONIVEL') {
+        drawEstado('Disponível', 'sucesso');
+    } else {
+        drawEstado('Em manutenção', 'erro');
+    }
 }
 
 // Formulário de pesquisa de equipamentos por estado e por sala (no URL, GET).

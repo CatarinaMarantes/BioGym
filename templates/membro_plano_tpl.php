@@ -5,7 +5,6 @@ $descricao = 'Os exercícios, séries e repetições do teu plano atual.';
 include __DIR__ . '/membro_separadores_tpl.php';
 ?>
 
-<section>
     <?php if (!$plano) { ?>
         <p>Ainda não tens um plano de treino atribuído.</p>
     <?php } else { ?>
@@ -38,4 +37,3 @@ include __DIR__ . '/membro_separadores_tpl.php';
             </table>
         <?php } ?>
     <?php } ?>
-</section>

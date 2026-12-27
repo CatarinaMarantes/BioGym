@@ -39,15 +39,12 @@ include __DIR__ . '/membro_separadores_tpl.php';
                 <th>Estado</th>
                 <th>Ação</th>
             </tr>
-            <?php // estadoSessaoPT devolve array(texto, tipo), ex.: array('Pendente', 'aviso');
-            // drawEstado mostra esse texto com a cor desse tipo
-            foreach ($proximas as $s) {
-                $estado = estadoSessaoPT($s); ?>
+            <?php foreach ($proximas as $s) { ?>
                 <tr>
                     <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                     <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
                     <td><?= e($s['treinador']) ?></td>
-                    <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                    <td><?php drawEstadoSessaoPT($s); ?></td>
                     <td><?php drawFormAcao('actions/action_cancelar_avaliacao.php', array('idAvaliacao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
                 </tr>
             <?php } ?>
@@ -105,13 +102,12 @@ include __DIR__ . '/membro_separadores_tpl.php';
             <th>Treinador</th>
             <th>Estado</th>
         </tr>
-        <?php foreach ($historico as $s) {
-            $estado = estadoSessaoPT($s); ?>
+        <?php foreach ($historico as $s) { ?>
             <tr>
                 <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                 <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
                 <td><?= e($s['treinador']) ?></td>
-                <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                <td><?php drawEstadoSessaoPT($s); ?></td>
             </tr>
         <?php } ?>
     </table>

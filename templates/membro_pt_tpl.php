@@ -33,14 +33,12 @@ include __DIR__ . '/membro_separadores_tpl.php';
                 <th>Estado</th>
                 <th>Ação</th>
             </tr>
-            <?php // estadoSessaoPT devolve array(texto, tipo) para mostrar o estado (Pendente, Confirmada, ...)
-            foreach ($proximas as $s) {
-                $estado = estadoSessaoPT($s); ?>
+            <?php foreach ($proximas as $s) { ?>
                 <tr>
                     <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                     <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
                     <td><?= e($s['treinador']) ?></td>
-                    <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                    <td><?php drawEstadoSessaoPT($s); ?></td>
                     <!-- Botão «Cancelar»: formulário POST com o id da sessão -->
                     <td><?php drawFormAcao('actions/action_cancelar_pt.php', array('idSessao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
                 </tr>
@@ -61,13 +59,12 @@ include __DIR__ . '/membro_separadores_tpl.php';
                 <th>Treinador</th>
                 <th>Estado</th>
             </tr>
-            <?php foreach ($historico as $s) {
-                $estado = estadoSessaoPT($s); ?>
+            <?php foreach ($historico as $s) { ?>
                 <tr>
                     <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                     <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
                     <td><?= e($s['treinador']) ?></td>
-                    <td><?php drawEstado($estado[0], $estado[1]); ?></td>
+                    <td><?php drawEstadoSessaoPT($s); ?></td>
                 </tr>
             <?php } ?>
         </table>
