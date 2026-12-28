@@ -46,7 +46,7 @@ if ($password !== $confirmacao) $erros[] = 'As palavras-passe não coincidem.';
 if (empty($erros)) {
     try {
         $db = getDatabaseConnection();
-        if (emailExiste($db, $email)) {
+        if (getUtilizadorPorEmail($db, $email)) {
             $erros[] = 'Já existe uma conta com esse email.';
         } else {
             // Cria o Utilizador (com password_hash) e o Membro, e sorteia-lhe um treinador

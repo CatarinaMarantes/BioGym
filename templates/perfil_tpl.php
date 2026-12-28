@@ -26,7 +26,7 @@
         <?php if (temPapel('TREINADOR')) { ?>
             <p>
                 <label for="biografia">Biografia</label>
-                <textarea id="biografia" name="biografia" rows="4"><?= e($biografia) ?></textarea>
+                <textarea id="biografia" name="biografia" rows="4"><?= e($utilizador['biografia']) ?></textarea>
                 <small>Máximo 500 caracteres. Os membros veem esta biografia na página de treinadores.</small>
             </p>
         <?php } ?>

@@ -36,7 +36,7 @@ try {
     $passadas = getAulasPassadas($db, $filtros);
     $modalidades = getModalidades($db);
     $salas = getSalas($db);
-    $treinadores = getTreinadores($db);
+    $treinadores = getPerfisTreinadores($db);
 
     // Começa sem nenhuma aula selecionada para edição.
 

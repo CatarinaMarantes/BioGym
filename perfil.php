@@ -14,9 +14,8 @@ $mostrarPassword = getInt('alterar_password') === 1;
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
-    $utilizador = getUtilizadorPorId($db, $_SESSION['id']);
+    $utilizador = getUtilizadorComPapeis($db, $_SESSION['id']); // traz também a biografia
     $temFoto = temFotografia($_SESSION['id']);
-    if (temPapel('TREINADOR')) $biografia = getBiografia($db, $_SESSION['id']);
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar o teu perfil.';
 }
