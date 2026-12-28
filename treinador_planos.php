@@ -16,7 +16,7 @@ try {
     $plano = null;
     $itens = array();
     if (getInt('id') > 0) {
-        $plano = getPlano($db, getInt('id'), $_SESSION['id']);
+        $plano = getPlanoDoTreinador($db, getInt('id'), $_SESSION['id']);
         if ($plano) $itens = getItensPlano($db, $plano['id']);
     }
 

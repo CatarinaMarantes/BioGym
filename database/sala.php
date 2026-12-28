@@ -38,7 +38,7 @@ function criarSala($db, $nome, $capacidade) {
 function editarSala($db, $idSala, $nome, $capacidade) {
     // Garante que a sala existe antes de validar ou atualizar
     if (!getSala($db, $idSala)) return 'A sala não existe.';
-// Impede que outra sala (id <> ?) já use o mesmo nome.
+    // Impede que outra sala (id <> ?) já use o mesmo nome.
     $stmt = $db->prepare('SELECT 1 FROM Sala WHERE nome = ? AND id <> ?');
     $stmt->execute(array($nome, $idSala));
     if ($stmt->fetch()) return 'Já existe uma sala com esse nome.';
@@ -56,9 +56,7 @@ function editarSala($db, $idSala, $nome, $capacidade) {
     return null;
 }
 
-// Apaga uma sala. Só é possível se nunca teve aulas e se já não tem equipamentos: as aulas
-// (mesmo as antigas) e os equipamentos apontam para a sala (chaves estrangeiras Aula.idSala
-// e Equipamento.idSala). Os equipamentos têm de ser mudados de sala ou apagados primeiro.
+// Apaga uma sala, só se nunca teve aulas (nem antigas, nem canceladas) e se não tem equipamentos.
 function apagarSala($db, $idSala) {
     if (!getSala($db, $idSala)) return 'A sala não existe.';
 

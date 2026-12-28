@@ -143,7 +143,7 @@ function registarAvaliacao($db, $idAvaliacao, $idTreinador, $idPlano, $d) {
     if (!$avaliacao || (int) $avaliacao['idTreinador'] !== (int) $idTreinador) return 'Avaliação não encontrada.';
     if ($avaliacao['estado'] !== 'CONFIRMADA') return 'Só se pode registar uma avaliação confirmada.';
     if (!dataHoraJaComecou($avaliacao['data'], $avaliacao['horaInicio'])) return 'A avaliação ainda não começou.';
-    if (!getPlano($db, $idPlano, $idTreinador)) return 'Plano de treino inválido.';
+    if (!getPlanoDoTreinador($db, $idPlano, $idTreinador)) return 'Plano de treino inválido.';
     // Um plano tem de ter exercícios (multiplicidade 1..*) para ser atribuído
     if (count(getItensPlano($db, $idPlano)) === 0) return 'O plano escolhido ainda não tem exercícios.';
 
