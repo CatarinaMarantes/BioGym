@@ -13,11 +13,11 @@ include __DIR__ . '/membro_separadores_tpl.php';
         <!-- O treinador é sempre o do membro (Membro.idTreinador), sorteado quando se registou -->
         <p>O teu treinador: <strong><?= e($treinador['nome']) ?></strong></p>
 
-        <!-- Escolher um bloco livre no calendário do teu treinador (o mesmo das sessões de PT) -->
+        <!-- Escolher o dia e a hora (os mesmos formulários das sessões de PT) -->
         <?php
-        $urlCalendario = 'membro_avaliacoes.php';
+        $paginaMarcar = 'membro_avaliacoes.php';
         $acaoMarcar = 'actions/action_marcar_avaliacao.php';
-        include __DIR__ . '/calendario_pt_tpl.php';
+        include __DIR__ . '/marcar_tpl.php';
         ?>
     <?php } ?>
 </section>

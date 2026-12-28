@@ -12,18 +12,18 @@ require_once __DIR__ . '/../database/avaliacao.php';
 
 iniciarAction('MEMBRO'); // só por POST, com token CSRF e papel de membro
 
-// O que o botão «Marcar» do calendário enviou (campos escondidos)
-$data        = post('data');
-$inicio      = post('horaInicio');
+// Lê o que o formulário enviou
+$data   = post('data');
+$inicio = post('horaInicio');
 
-// Volta ao calendário da mesma semana
-$destino = 'membro_avaliacoes.php?semana=' . postInt('semana');
+// Volta à página, no mesmo dia
+$destino = 'membro_avaliacoes.php?data=' . urlencode($data);
 
-// O calendário só mostra horas certas, das 8h às 20h, mas o pedido pode ser alterado
+// O formulário só mostra horas certas, das 8h às 20h, mas o pedido pode ser alterado
 $erros = array();
 if (!dataValida($data)) $erros[] = 'Data inválida.';
 if (!preg_match('/^(08|09|1[0-9]|20):00$/', $inicio)) $erros[] = 'Hora inválida.';
-terminarSeErros($erros, $destino); // se houver erros, pára aqui e volta ao calendário
+terminarSeErros($erros, $destino); // se houver erros, pára aqui e volta à página
 
 // A sessão dura 1 hora: se começa às 09:00, acaba às 10:00
 $fim = date('H:i', strtotime($inicio . ' +1 hour'));

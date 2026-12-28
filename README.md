@@ -82,7 +82,7 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 **Membro**
 - Dashboard com o resumo: próximas aulas, sessões de PT, último peso e plano de treino
 - Inscrição e cancelamento em aulas; histórico e avaliação (1 a 5 + comentário) das aulas a que esteve presente
-- Personal training e avaliações físicas com o seu treinador, marcados num calendário semanal que só mostra horas livres
+- Personal training e avaliações físicas com o seu treinador, marcados escolhendo o dia e uma das horas livres
 - Consulta das avaliações físicas (evolução das medições) e do plano de treino
 - Estado dos equipamentos
 - Perfil: dados, fotografia e palavra-passe
@@ -118,8 +118,7 @@ html/
 ├── includes/          config.php (definições), security.php (sessão, e(), token CSRF,
 │                      mensagens e permissões) e validacao.php (leitura e validação dos dados)
 ├── css/               style.css (cores, texto, botões e paginação), layout.css (cabeçalho,
-│                      rodapé, banner e cartões), forms.css (formulários) e tables.css (tabelas
-│                      e calendário)
+│                      rodapé, banner e cartões), forms.css (formulários) e tables.css (tabelas)
 └── images/            Logótipos e fotografias de perfil (utilizadores/<id>.jpg)
 ```
 

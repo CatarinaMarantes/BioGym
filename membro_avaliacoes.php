@@ -2,27 +2,29 @@
 // =====================================================================
 // membro_avaliacoes.php: «AVALIAÇÕES FÍSICAS» (área de membro)
 // Tem 3 partes:
-//  um calendário semanal com as horas livres do treinador do membro, para marcar uma avaliação;
+//  a escolha do dia e de uma hora livre do treinador do membro, para marcar uma avaliação;
 //  as próximas avaliações marcadas (pendentes ou confirmadas) e o histórico de marcações;
 //  as medições registadas pelo treinador (peso, altura, IMC, gordura, ...).
-// Funciona como membro_pt.php: o calendário é o mesmo (templates/calendario_pt_tpl.php).
+// Funciona como membro_pt.php: os formulários para marcar são os mesmos (templates/marcar_tpl.php).
 // =====================================================================
 
 require_once __DIR__ . '/includes/security.php';
 require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/utilizador.php'; // garantirTreinador (o treinador do membro)
-require_once __DIR__ . '/database/horario.php'; // getCalendarioSemana (que horas estão livres ou ocupadas)
+require_once __DIR__ . '/database/horario.php'; // getHorasLivres
 require_once __DIR__ . '/database/avaliacao.php'; // as avaliações e as marcações
 require_once __DIR__ . '/templates/common.php';
 
 requerPapel('MEMBRO'); // só membros
 $separador = 'membro_avaliacoes.php'; // separador ativo no menu da área de membro
 
-// Semana escolhida (no URL, ex.: membro_avaliacoes.php?semana=1). O treinador é sempre o do membro.
-// 0 = esta semana, 1 = a próxima, ... 3 = daqui a 3 semanas
-$semana = getInt('semana');
-if ($semana > 3) $semana = 0; // só se pode marcar com 4 semanas de antecedência
+// Dia escolhido (no URL, ex.: membro_avaliacoes.php?data=2026-12-29). Só se pode marcar de hoje
+// até daqui a 4 semanas; se não vier nenhum dia, ou for outro, $data fica '' e pede-se o dia.
+$hoje = date('Y-m-d');
+$limite = date('Y-m-d', strtotime('+4 weeks'));
+$data = get('data');
+if (!dataValida($data) || $data < $hoje || $data > $limite) $data = '';
 
 $error_msg = null;
 try {
@@ -45,16 +47,9 @@ try {
     // (não havia treinadores nessa altura), garantirTreinador() sorteia um agora.
     // $treinador fica false se o ginásio não tiver nenhum treinador ativo.
     $treinador = garantirTreinador($db, $_SESSION['id']);
-    $idTreinador = $treinador ? $treinador['id'] : 0;
 
-    // O calendário só aparece se o membro tiver treinador
-    if ($treinador) {
-        // getCalendarioSemana devolve array(dias, calendario)
-        // $dias: os 7 dias da semana escolhida; $calendario: para cada dia e hora, se está livre ou ocupado
-        $semanaEscolhida = getCalendarioSemana($db, $idTreinador, $_SESSION['id'], $semana);
-        $dias = $semanaEscolhida[0];
-        $calendario = $semanaEscolhida[1];
-    }
+    // As horas livres só aparecem se o membro tiver treinador e já tiver escolhido o dia
+    if ($treinador && $data !== '') $horasLivres = getHorasLivres($db, $treinador['id'], $_SESSION['id'], $data);
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as tuas avaliações físicas.';
 }

@@ -1,8 +1,8 @@
 <?php
 // =====================================================================
 // membro_pt.php: «PERSONAL TRAINING» (área de membro)
-// O membro marca sessões de 1 hora com o seu treinador num calendário semanal
-// (só aparecem como livres as horas em que nem o treinador nem o membro estão ocupados).
+// O membro marca sessões de 1 hora com o seu treinador: escolhe o dia e depois uma das horas livres
+// (só aparecem as horas em que nem o treinador nem o membro estão ocupados).
 // Também mostra as próximas sessões (pode cancelá-las) e o histórico.
 // Uma sessão marcada fica PENDENTE até o treinador a confirmar (em treinador_pt.php).
 // =====================================================================
@@ -11,17 +11,19 @@ require_once __DIR__ . '/includes/security.php';
 require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';
 require_once __DIR__ . '/database/utilizador.php'; // garantirTreinador (o treinador do membro)
-require_once __DIR__ . '/database/horario.php'; // getCalendarioSemana (horas livres e ocupadas)
+require_once __DIR__ . '/database/horario.php'; // getHorasLivres
 require_once __DIR__ . '/database/sessao_pt.php'; // as sessões de PT
 require_once __DIR__ . '/templates/common.php';
 
 requerPapel('MEMBRO'); // só membros
 $separador = 'membro_pt.php'; // separador ativo no menu da área de membro
 
-// Semana escolhida (no URL, ex.: membro_pt.php?semana=1). O treinador é sempre o do membro.
-// 0 = esta semana, 1 = a próxima, ... 3 = daqui a 3 semanas
-$semana = getInt('semana');
-if ($semana > 3) $semana = 0; // só se pode marcar com 4 semanas de antecedência
+// Dia escolhido (no URL, ex.: membro_pt.php?data=2026-12-29). Só se pode marcar de hoje
+// até daqui a 4 semanas; se não vier nenhum dia, ou for outro, $data fica '' e pede-se o dia.
+$hoje = date('Y-m-d');
+$limite = date('Y-m-d', strtotime('+4 weeks'));
+$data = get('data');
+if (!dataValida($data) || $data < $hoje || $data > $limite) $data = '';
 
 $error_msg = null;
 try {
@@ -41,16 +43,9 @@ try {
     // (não havia treinadores nessa altura), garantirTreinador() sorteia um agora.
     // $treinador fica false se o ginásio não tiver nenhum treinador ativo.
     $treinador = garantirTreinador($db, $_SESSION['id']);
-    $idTreinador = $treinador ? $treinador['id'] : 0;
 
-    // O calendário só aparece se o membro tiver treinador
-    if ($treinador) {
-        // getCalendarioSemana devolve array(dias, calendario)
-        // $dias: os 7 dias da semana escolhida; $calendario: para cada dia e hora, se está livre ou ocupado
-        $semanaEscolhida = getCalendarioSemana($db, $idTreinador, $_SESSION['id'], $semana);
-        $dias = $semanaEscolhida[0];
-        $calendario = $semanaEscolhida[1];
-    }
+    // As horas livres só aparecem se o membro tiver treinador e já tiver escolhido o dia
+    if ($treinador && $data !== '') $horasLivres = getHorasLivres($db, $treinador['id'], $_SESSION['id'], $data);
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as tuas sessões.';
 }
