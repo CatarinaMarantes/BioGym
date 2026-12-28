@@ -2,9 +2,9 @@
 // =====================================================================
 // membro_avaliacoes.php: «AVALIAÇÕES FÍSICAS» (área de membro)
 // Tem 3 partes:
-//   - um calendário semanal com as horas livres do treinador do membro, para marcar uma avaliação;
-//   - as próximas avaliações marcadas (pendentes ou confirmadas) e o histórico de marcações;
-//   - as medições registadas pelo treinador (peso, altura, IMC, gordura, ...).
+//  um calendário semanal com as horas livres do treinador do membro, para marcar uma avaliação;
+//  as próximas avaliações marcadas (pendentes ou confirmadas) e o histórico de marcações;
+//  as medições registadas pelo treinador (peso, altura, IMC, gordura, ...).
 // Funciona como membro_pt.php: o calendário é o mesmo (templates/calendario_pt_tpl.php).
 // =====================================================================
 

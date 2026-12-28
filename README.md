@@ -165,7 +165,7 @@ O HTML só tem estrutura (elementos semânticos, sem atributos `style`). Toda a 
 | Não é claro o que significa um equipamento sem sala | `Equipamento.idSala` passou a `NOT NULL`: todo o equipamento está numa das salas do ginásio. O administrador pode mudar um equipamento de sala. |
 | A descrição não referia as funcionalidades mínimas (registo, login, perfil, pesquisa de aulas e treinadores, equipamentos, administração) | Todas estão implementadas; ver a secção [Descrição](#descrição) e a lista de [Funcionalidades](#funcionalidades). |
 
-Além disso, `biografia` passou de `Utilizador` para `Treinador`, porque só os treinadores têm uma biografia visível no site, e foi acrescentada a associação entre `Membro` e `Treinador` (`Membro.idTreinador`, o PT de cada membro).
+Além disso, `biografia` passou de `Utilizador` para `Treinador`, porque só os treinadores têm uma biografia visível no site, e foi acrescentada a associação entre `Membro` e `Treinador` (`Membro.idTreinador`, o PT de cada membro). A tabela `Treinador` tem também `emFuncoes`: quem deixa de ser treinador fica com `emFuncoes = 0` em vez de ser apagado, para se manter o histórico de aulas, sessões, avaliações, planos e certificações.
 
 ### Regras garantidas em PHP
 

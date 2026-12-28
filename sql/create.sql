@@ -46,6 +46,7 @@ CREATE TABLE Membro (
 CREATE TABLE Treinador (
     idUtilizador INTEGER PRIMARY KEY,
     biografia TEXT,
+    emFuncoes INTEGER NOT NULL DEFAULT 1 CHECK (emFuncoes IN (0, 1)), -- 0 = deixou de ser treinador (o histórico mantém-se)
     FOREIGN KEY (idUtilizador) REFERENCES Utilizador(id)
 );
 

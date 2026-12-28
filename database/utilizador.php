@@ -43,18 +43,17 @@ function criarMembro($db, $nome, $email, $telemovel, $password, $dataNascimento)
 
 // Sorteia um treinador ativo para o membro e devolve o id dele, ou null se não houver nenhum.
 // ORDER BY RANDOM() baralha as linhas e LIMIT 1 fica com a primeira.
-// O próprio membro fica de fora (pode ser também treinador), tal como $excluirId:
-// o treinador que está a sair, quando os seus membros são redistribuídos.
-function sortearTreinador($db, $idMembro, $excluirId = 0) {
+// O próprio membro fica de fora, porque também pode ser treinador.
+function sortearTreinador($db, $idMembro) {
     $stmt = $db->prepare('
         SELECT Treinador.idUtilizador
         FROM Treinador
         JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
-        WHERE Utilizador.ativo = 1 AND Utilizador.id NOT IN (?, ?)
+        WHERE Utilizador.ativo = 1 AND Treinador.emFuncoes = 1 AND Utilizador.id <> ?
         ORDER BY RANDOM()
         LIMIT 1
     ');
-    $stmt->execute(array($idMembro, $excluirId));
+    $stmt->execute(array($idMembro));
     $treinador = $stmt->fetch();
     return $treinador ? $treinador['idUtilizador'] : null; // null se não houver treinadores
 }
@@ -66,7 +65,7 @@ function getTreinadorDoMembro($db, $idMembro) {
         FROM Membro
         JOIN Treinador ON Membro.idTreinador = Treinador.idUtilizador
         JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
-        WHERE Membro.idUtilizador = ? AND Utilizador.ativo = 1
+        WHERE Membro.idUtilizador = ? AND Utilizador.ativo = 1 AND Treinador.emFuncoes = 1
     ');
     $stmt->execute(array($idMembro));
     return $stmt->fetch();
@@ -84,21 +83,45 @@ function garantirTreinador($db, $idMembro) {
     return getTreinadorDoMembro($db, $idMembro);
 }
 
-// Quando um treinador deixa de o ser ou a conta é desativada, cada um dos seus membros
+// Quando alguém deixa de ser treinador ou a conta é desativada, cada um dos seus membros
 // recebe outro treinador sorteado (ou NULL, se não sobrar nenhum).
 function redistribuirMembros($db, $idTreinador) {
     $stmt = $db->prepare('SELECT idUtilizador FROM Membro WHERE idTreinador = ?');
     $stmt->execute(array($idTreinador));
     $update = $db->prepare('UPDATE Membro SET idTreinador = ? WHERE idUtilizador = ?');
     foreach ($stmt->fetchAll() as $m) {
-        $novo = sortearTreinador($db, $m['idUtilizador'], $idTreinador); // cada membro tem o seu sorteio
+        $novo = sortearTreinador($db, $m['idUtilizador']); // cada membro tem o seu sorteio
         $update->execute(array($novo, $m['idUtilizador']));
     }
 }
 
+// true se o utilizador é treinador (quem deixou de o ser fica na tabela com emFuncoes = 0)
 function treinadorExiste($db, $idUtilizador) {
-    $stmt = $db->prepare('SELECT 1 FROM Treinador WHERE idUtilizador = ?');
+    $stmt = $db->prepare('SELECT 1 FROM Treinador WHERE idUtilizador = ? AND emFuncoes = 1');
     $stmt->execute(array($idUtilizador));
+    return $stmt->fetch() !== false;
+}
+
+// true se o treinador ainda tem aulas, sessões de PT ou avaliações futuras (as canceladas não contam)
+function temMarcacoesFuturas($db, $idTreinador) {
+    $hoje = date('Y-m-d');
+    $agora = date('H:i');
+    // UNION junta as três consultas: se alguma devolver uma linha, há marcações futuras
+    $stmt = $db->prepare("
+        SELECT 1 FROM Aula
+        WHERE idTreinador = ? AND cancelada = 0 AND (data > ? OR (data = ? AND horaInicio > ?))
+        UNION
+        SELECT 1 FROM SessaoPT
+        WHERE idTreinador = ? AND estado IN ('PENDENTE', 'CONFIRMADA') AND (data > ? OR (data = ? AND horaInicio > ?))
+        UNION
+        SELECT 1 FROM AvaliacaoFisica
+        WHERE idTreinador = ? AND estado IN ('PENDENTE', 'CONFIRMADA') AND (data > ? OR (data = ? AND horaInicio > ?))
+    ");
+    $stmt->execute(array(
+        $idTreinador, $hoje, $hoje, $agora,
+        $idTreinador, $hoje, $hoje, $agora,
+        $idTreinador, $hoje, $hoje, $agora
+    ));
     return $stmt->fetch() !== false;
 }
 
@@ -125,7 +148,7 @@ function getModalidadesValidadas($db, $idTreinador) {
 // ---------------------------------------------------------------------
 
 // Consulta base dos utilizadores com os seus papéis (1 = tem o papel, 0 = não tem).
-// LEFT JOIN: quem não é treinador também aparece, com Treinador.idUtilizador a NULL.
+// LEFT JOIN: quem não é treinador também aparece, com Treinador.emFuncoes a NULL (IFNULL troca-o por 0).
 function sqlUtilizadoresComPapeis() {
     return '
         SELECT
@@ -138,7 +161,7 @@ function sqlUtilizadoresComPapeis() {
             Membro.dataNascimento,
             Treinador.biografia,
             Membro.idUtilizador IS NOT NULL AS membro,
-            Treinador.idUtilizador IS NOT NULL AS treinador,
+            IFNULL(Treinador.emFuncoes, 0) AS treinador,
             Administrador.idUtilizador IS NOT NULL AS admin
         FROM Utilizador
         LEFT JOIN Membro ON Membro.idUtilizador = Utilizador.id
@@ -155,7 +178,7 @@ function getUtilizadoresComPapeis($db, $pesquisa = '', $papel = '', $conta = '')
     $params = array('%' . $pesquisa . '%', '%' . $pesquisa . '%');
 
     if ($papel === 'MEMBRO') $sql .= ' AND Membro.idUtilizador IS NOT NULL';
-    if ($papel === 'TREINADOR') $sql .= ' AND Treinador.idUtilizador IS NOT NULL';
+    if ($papel === 'TREINADOR') $sql .= ' AND Treinador.emFuncoes = 1';
     if ($papel === 'ADMIN') $sql .= ' AND Administrador.idUtilizador IS NOT NULL';
     if ($conta === 'ATIVA') $sql .= ' AND Utilizador.ativo = 1';
     if ($conta === 'DESATIVADA') $sql .= ' AND Utilizador.ativo = 0';
@@ -174,7 +197,9 @@ function getUtilizadorComPapeis($db, $id) {
 
 // Dá ou retira o papel de treinador/administrador. Devolve null se correu bem ou o texto do erro.
 // Regras: todo o utilizador tem pelo menos um papel; um administrador não se retira a si próprio;
-// um treinador com aulas, sessões, certificações, avaliações ou planos não pode deixar de o ser.
+// um treinador com aulas, sessões ou avaliações futuras não pode deixar de o ser.
+// Quem deixa de ser treinador não é apagado da tabela Treinador: fica com emFuncoes = 0, porque as
+// aulas, sessões, avaliações, planos e certificações antigas continuam ligadas a ele.
 function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
     if ($papel !== 'TREINADOR' && $papel !== 'ADMIN') return 'Papel inválido.';
     if (!getUtilizadorPorId($db, $idAlvo)) return 'O utilizador não existe.';
@@ -184,17 +209,23 @@ function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
 
     if ($adicionar) {
         if ($jaTem) return 'O utilizador já tem esse papel.';
-        if ($papel === 'TREINADOR') {
-            $stmt = $db->prepare('INSERT INTO Treinador (idUtilizador) VALUES (?)');
-        } else {
+        if ($papel === 'ADMIN') {
             $stmt = $db->prepare('INSERT INTO Administrador (idUtilizador) VALUES (?)');
+            $stmt->execute(array($idAlvo));
+            return null;
         }
+        // Se já foi treinador, basta voltar a pôr emFuncoes = 1; rowCount() = 0 quer dizer que nunca foi
+        $stmt = $db->prepare('UPDATE Treinador SET emFuncoes = 1 WHERE idUtilizador = ?');
         $stmt->execute(array($idAlvo));
+        if ($stmt->rowCount() === 0) {
+            $stmt = $db->prepare('INSERT INTO Treinador (idUtilizador) VALUES (?)');
+            $stmt->execute(array($idAlvo));
+        }
         return null;
     }
 
     if (!$jaTem) return 'O utilizador não tem esse papel.';
-    if (count($papeisAtuais) < 2) return 'Cada utilizador tem de ter pelo menos um papel.';
+    if (count($papeisAtuais) < 2) return 'Cada utilizador tem de ter pelo menos um papel. Se vai sair do ginásio, desative a conta.';
 
     if ($papel === 'ADMIN') {
         if ((int) $idAlvo === (int) $idAtual) return 'Não pode retirar o seu próprio papel de administrador.';
@@ -203,30 +234,10 @@ function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
         return null;
     }
 
-    // Retirar o papel de treinador: só se não tiver nada associado.
-    // UNION junta as cinco consultas: se alguma devolver uma linha, o treinador ainda tem registos.
-    $stmt = $db->prepare('
-        SELECT 1 FROM Aula WHERE idTreinador = ?
-        UNION
-        SELECT 1 FROM SessaoPT WHERE idTreinador = ?
-        UNION
-        SELECT 1 FROM Certificacao WHERE idTreinador = ?
-        UNION
-        SELECT 1 FROM AvaliacaoFisica WHERE idTreinador = ?
-        UNION
-        SELECT 1 FROM PlanoTreino WHERE idTreinador = ?
-    ');
-    $stmt->execute(array($idAlvo, $idAlvo, $idAlvo, $idAlvo, $idAlvo));
-    if ($stmt->fetch()) {
-        return 'O treinador ainda tem aulas, sessões de personal training, certificações, avaliações físicas ou planos de treino, por isso não pode deixar de o ser.';
-    }
-
-    // Os membros que tinham este treinador recebem outro (tem de ser antes do DELETE,
-    // por causa da chave estrangeira Membro.idTreinador)
-    redistribuirMembros($db, $idAlvo);
-
-    $stmt = $db->prepare('DELETE FROM Treinador WHERE idUtilizador = ?');
+    if (temMarcacoesFuturas($db, $idAlvo)) return 'O treinador tem aulas, sessões de PT ou avaliações físicas futuras. Cancele-as primeiro.';
+    $stmt = $db->prepare('UPDATE Treinador SET emFuncoes = 0 WHERE idUtilizador = ?');
     $stmt->execute(array($idAlvo));
+    redistribuirMembros($db, $idAlvo); // depois do UPDATE, para ele não voltar a ser sorteado
     return null;
 }
 
@@ -254,26 +265,8 @@ function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
     $hoje = date('Y-m-d');
     $agora = date('H:i');
 
-    if (in_array('TREINADOR', $papeis)) {
-        // UNION junta as três consultas: se alguma devolver uma linha, o treinador ainda tem marcações futuras
-        $stmt = $db->prepare("
-            SELECT 1 FROM Aula
-            WHERE idTreinador = ? AND cancelada = 0 AND (data > ? OR (data = ? AND horaInicio > ?))
-            UNION
-            SELECT 1 FROM SessaoPT
-            WHERE idTreinador = ? AND estado IN ('PENDENTE', 'CONFIRMADA') AND (data > ? OR (data = ? AND horaInicio > ?))
-            UNION
-            SELECT 1 FROM AvaliacaoFisica
-            WHERE idTreinador = ? AND estado IN ('PENDENTE', 'CONFIRMADA') AND (data > ? OR (data = ? AND horaInicio > ?))
-        ");
-        $stmt->execute(array(
-            $idAlvo, $hoje, $hoje, $agora,
-            $idAlvo, $hoje, $hoje, $agora,
-            $idAlvo, $hoje, $hoje, $agora
-        ));
-        if ($stmt->fetch()) {
-            return 'O treinador tem aulas, sessões de PT ou avaliações físicas futuras. Cancele-as antes de desativar a conta.';
-        }
+    if (in_array('TREINADOR', $papeis) && temMarcacoesFuturas($db, $idAlvo)) {
+        return 'O treinador tem aulas, sessões de PT ou avaliações físicas futuras. Cancele-as primeiro.';
     }
 
     if (in_array('MEMBRO', $papeis)) {
@@ -303,6 +296,7 @@ function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
     $stmt->execute(array($idAlvo));
 
     // Os membros deste treinador passam para outro treinador ativo
+    // (depois do UPDATE: a conta já está desativada, por isso ele não volta a ser sorteado)
     if (in_array('TREINADOR', $papeis)) redistribuirMembros($db, $idAlvo);
     return null;
 }
@@ -388,7 +382,7 @@ function getPerfisTreinadores($db, $pesquisa = '', $idModalidade = 0, $ordem = '
             FROM Inscricao JOIN Aula ON Inscricao.idAula = Aula.id
             GROUP BY Aula.idTreinador
         ) AS Notas ON Notas.idTreinador = Utilizador.id
-        WHERE Utilizador.ativo = 1
+        WHERE Utilizador.ativo = 1 AND Treinador.emFuncoes = 1
     ';
     $params = array();
 
