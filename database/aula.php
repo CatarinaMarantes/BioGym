@@ -418,7 +418,7 @@ function editarAula($db, $idAula, $c) {
         || $aula['horaFim'] !== $c['fim'] || (int) $aula['idModalidade'] !== (int) $c['idModalidade'];
     if ($mudouHorario) {
         if ($aula['totalInscritos'] > 0) {
-            return 'Esta aula tem inscritos: só pode alterar a sala, o treinador, o nível e a lotação. '
+            return 'Esta aula tem inscritos: só podes alterar a sala, o treinador, o nível e a lotação. '
                  . 'Para mudar a modalidade, a data ou o horário, cancela a aula e cria outra.';
         }
         if (!dataHoraNoFuturo($c['data'], $c['inicio'])) return 'A aula tem de ser agendada para o futuro.';
