@@ -25,7 +25,7 @@ try {
     // Abre a ligação à base de dados e atualiza a aula (verificando regras como conflitos,
     // certificação do treinador e restrições quando já existem inscritos).
     $db = getDatabaseConnection();
-    $erro = editarAula($db, $idAula, $c['idModalidade'], $c['idSala'], $c['idTreinador'], $c['data'], $c['inicio'], $c['fim'], $c['nivel'], $c['lotacao']);
+    $erro = editarAula($db, $idAula, $c);
 } catch (PDOException $e) {
     $erro = 'Não foi possível guardar a aula.';
 }

@@ -23,8 +23,16 @@ try {
     } else {
         // Usa a mesma função do administrador, com os restantes dados da aula iguais:
         // assim aplicam-se as mesmas regras (aula futura, lotação entre os inscritos e a capacidade da sala)
-        $erro = editarAula($db, $idAula, $aula['idModalidade'], $aula['idSala'], $aula['idTreinador'],
-                           $aula['data'], $aula['horaInicio'], $aula['horaFim'], $nivel, $lotacao);
+        $erro = editarAula($db, $idAula, array(
+            'idModalidade' => $aula['idModalidade'],
+            'idSala'       => $aula['idSala'],
+            'idTreinador'  => $aula['idTreinador'],
+            'data'         => $aula['data'],
+            'inicio'       => $aula['horaInicio'],
+            'fim'          => $aula['horaFim'],
+            'nivel'        => $nivel,
+            'lotacao'      => $lotacao
+        ));
     }
 } catch (PDOException $e) {
     $erro = 'Não foi possível guardar a aula.';

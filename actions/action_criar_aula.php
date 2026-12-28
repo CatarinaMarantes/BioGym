@@ -20,7 +20,7 @@ terminarSeErros($formulario[1], 'admin_aulas.php?nova=1');
 try {
     $db = getDatabaseConnection();
     // Abre a ligação à base de dados e tenta inserir a aula (validando regras como certificação e conflitos).
-    $erro = criarAula($db, $c['idModalidade'], $c['idSala'], $c['idTreinador'], $c['data'], $c['inicio'], $c['fim'], $c['nivel'], $c['lotacao']);
+    $erro = criarAula($db, $c);
 } catch (PDOException $e) {
     $erro = 'Não foi possível criar a aula.';
 }

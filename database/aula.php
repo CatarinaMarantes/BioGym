@@ -1,6 +1,7 @@
 <?php
 require_once __DIR__ . '/horario.php';
 require_once __DIR__ . '/utilizador.php';
+require_once __DIR__ . '/sala.php';
 
 // Consulta base das aulas, com a modalidade, a sala, o treinador e as contagens de inscrições.
 // As duas subconsultas em FROM (slides de SQL: "Queries as Tables") contam, para cada aula:
@@ -31,8 +32,7 @@ function sqlAulas() {
         FROM Aula
         JOIN Modalidade ON Aula.idModalidade = Modalidade.id
         JOIN Sala ON Aula.idSala = Sala.id
-        JOIN Treinador ON Aula.idTreinador = Treinador.idUtilizador
-        JOIN Utilizador ON Treinador.idUtilizador = Utilizador.id
+        JOIN Utilizador ON Aula.idTreinador = Utilizador.id
         LEFT JOIN (
             SELECT idAula, COUNT(*) AS totalInscritos
             FROM Inscricao
@@ -112,18 +112,13 @@ function contarAulasDisponiveis($db, $filtros = array()) {
 }
 
 // Uma página de aulas disponíveis, por ordem de data e hora.
-// $porPagina = 0 devolve todas.
-function getAulasDisponiveis($db, $filtros = array(), $pagina = 1, $porPagina = 0) {
+function getAulasDisponiveis($db, $filtros, $pagina, $porPagina) {
     $condicao = condicaoAulasDisponiveis($filtros);
     $where = $condicao[0];
     $params = $condicao[1];
-    $sql = sqlAulas() . $where . ' ORDER BY Aula.data ASC, Aula.horaInicio ASC';
-    if ($porPagina > 0) {
-        $sql .= ' LIMIT ? OFFSET ?';
-        $params[] = $porPagina;
-        $params[] = ($pagina - 1) * $porPagina;
-    }
-    $stmt = $db->prepare($sql);
+    $params[] = $porPagina;                  // LIMIT: quantas aulas
+    $params[] = ($pagina - 1) * $porPagina;  // OFFSET: quantas saltar (as das páginas anteriores)
+    $stmt = $db->prepare(sqlAulas() . $where . ' ORDER BY Aula.data ASC, Aula.horaInicio ASC LIMIT ? OFFSET ?');
     $stmt->execute($params);
     return completarAulas($stmt->fetchAll());
 }
@@ -241,6 +236,13 @@ function getInscricoesMembro($db, $idMembro, $maisRecentesPrimeiro = false) {
     return $stmt->fetchAll();
 }
 
+// A inscrição de um membro numa aula, ativa ou cancelada (ou false se nunca se inscreveu)
+function getInscricao($db, $idMembro, $idAula) {
+    $stmt = $db->prepare('SELECT * FROM Inscricao WHERE idMembro = ? AND idAula = ?');
+    $stmt->execute(array($idMembro, $idAula));
+    return $stmt->fetch();
+}
+
 // Inscreve o membro na aula. Devolve null se correu bem ou o texto do erro.
 // Regras: aula existente e ainda não iniciada, membro não é o treinador da aula,
 // sem inscrição ativa, com vagas livres, e sem outra atividade no mesmo horário.
@@ -251,19 +253,15 @@ function inscreverMembro($db, $idMembro, $idAula) {
     if (aulaJaComecou($aula)) return 'A aula já começou ou já decorreu.';
     if ((int) $aula['idTreinador'] === (int) $idMembro) return 'Não pode inscrever-se numa aula que leciona.';
 
-    $stmt = $db->prepare('SELECT estado FROM Inscricao WHERE idMembro = ? AND idAula = ?');
-    $stmt->execute(array($idMembro, $idAula));
-    $inscricao = $stmt->fetch();
-    $estado = $inscricao ? $inscricao['estado'] : null; // null se nunca se inscreveu
-
-    if ($estado === 'ATIVA') return 'Já está inscrito nesta aula.';
+    $inscricao = getInscricao($db, $idMembro, $idAula);
+    if ($inscricao && $inscricao['estado'] === 'ATIVA') return 'Já está inscrito nesta aula.';
     if ($aula['totalInscritos'] >= $aula['lotacao']) return 'A aula está lotada.';
     if (pessoaOcupada($db, $idMembro, $aula['data'], $aula['horaInicio'], $aula['horaFim'])) {
         return 'Já tem outra aula ou sessão de personal training nesse horário.';
     }
 
-    if ($estado === 'CANCELADA') {
-        // A chave primária é (membro, aula): reativa-se a inscrição cancelada
+    if ($inscricao) {
+        // Já se tinha inscrito e cancelou. A chave primária é (membro, aula): reativa-se essa inscrição
         $stmt = $db->prepare("UPDATE Inscricao SET estado = 'ATIVA', dataInscricao = ? WHERE idMembro = ? AND idAula = ?");
         $stmt->execute(array(date('Y-m-d H:i'), $idMembro, $idAula));
     } else {
@@ -282,9 +280,7 @@ function registarPresenca($db, $idTreinador, $idAula, $idMembro, $presente) {
     if ($aula['cancelada']) return 'Esta aula foi cancelada.';
     if (!aulaJaComecou($aula)) return 'Só pode registar presenças depois de a aula começar.';
 
-    $stmt = $db->prepare('SELECT estado, presente FROM Inscricao WHERE idMembro = ? AND idAula = ?');
-    $stmt->execute(array($idMembro, $idAula));
-    $inscricao = $stmt->fetch();
+    $inscricao = getInscricao($db, $idMembro, $idAula);
     if (!$inscricao || $inscricao['estado'] !== 'ATIVA') return 'Este membro não está inscrito na aula.';
     if ($presente === 0 && $inscricao['presente'] == 1) return 'A presença deste membro já foi registada e não pode ser retirada.';
 
@@ -296,12 +292,8 @@ function registarPresenca($db, $idTreinador, $idAula, $idMembro, $presente) {
 // Cancela a inscrição ativa do membro. Devolve null se correu bem ou o texto do erro.
 function cancelarInscricao($db, $idMembro, $idAula) {
     $aula = getAulaPorId($db, $idAula);
-    $stmt = $db->prepare('SELECT estado FROM Inscricao WHERE idMembro = ? AND idAula = ?');
-    $stmt->execute(array($idMembro, $idAula));
-    $inscricao = $stmt->fetch();
-    $estado = $inscricao ? $inscricao['estado'] : null; // null se nunca se inscreveu
-
-    if (!$aula || $estado !== 'ATIVA') return 'Não tem uma inscrição ativa nesta aula.';
+    $inscricao = getInscricao($db, $idMembro, $idAula);
+    if (!$aula || !$inscricao || $inscricao['estado'] !== 'ATIVA') return 'Não tem uma inscrição ativa nesta aula.';
     if (aulaJaComecou($aula)) return 'A aula já começou ou já decorreu; já não é possível cancelar.';
 
     $stmt = $db->prepare("UPDATE Inscricao SET estado = 'CANCELADA' WHERE idMembro = ? AND idAula = ?");
@@ -323,9 +315,7 @@ function avaliarAula($db, $idMembro, $idAula, $notaAula, $notaTreinador, $coment
     if (strlen($comentario) > 500) return 'O comentário não pode ter mais de 500 caracteres.';
 
     $aula = getAulaPorId($db, $idAula);
-    $stmt = $db->prepare('SELECT estado, notaAula, notaTreinador, presente FROM Inscricao WHERE idMembro = ? AND idAula = ?');
-    $stmt->execute(array($idMembro, $idAula));
-    $inscricao = $stmt->fetch();
+    $inscricao = getInscricao($db, $idMembro, $idAula);
 
     if (!$aula || !$inscricao || $inscricao['estado'] !== 'ATIVA' || $aula['cancelada']) {
         return 'Só pode avaliar aulas em que esteve inscrito.';
@@ -340,12 +330,30 @@ function avaliarAula($db, $idMembro, $idAula, $notaAula, $notaTreinador, $coment
     return null;
 }
 
+// Os comentários mais recentes às aulas de um treinador (anónimos: sem o nome do membro)
+function getComentariosTreinador($db, $idTreinador, $quantos) {
+    $stmt = $db->prepare("
+        SELECT Inscricao.comentario, Inscricao.notaTreinador, Aula.data,
+               Modalidade.nome AS modalidade
+        FROM Inscricao
+        JOIN Aula ON Inscricao.idAula = Aula.id
+        JOIN Modalidade ON Aula.idModalidade = Modalidade.id
+        WHERE Aula.idTreinador = ?
+          AND Inscricao.comentario IS NOT NULL AND Inscricao.comentario <> ''
+        ORDER BY Aula.data DESC, Aula.horaInicio DESC
+        LIMIT ?
+    ");
+    $stmt->execute(array($idTreinador, $quantos));
+    return $stmt->fetchAll();
+}
+
 // ---------------------------------------------------------------------
 // Gestão de aulas (administração)
 // ---------------------------------------------------------------------
 
-// Validação comum a criar e editar uma aula. $c: modalidade, sala, treinador, data, inicio,
-// fim, nivel, lotacao. $ignorarAula: id da aula que está a ser editada (0 ao criar).
+// Validação comum a criar e editar uma aula.
+// $c: array com idModalidade, idSala, idTreinador, data, inicio, fim, nivel e lotacao, como o devolve
+// lerFormularioAula (includes/validacao.php). $ignorarAula: id da aula que está a ser editada (0 ao criar).
 // Devolve null se estiver tudo bem ou o texto do erro.
 function validarAula($db, $c, $ignorarAula) {
     // A modalidade tem de estar ativa, exceto se já for a da aula que se está a editar
@@ -353,17 +361,14 @@ function validarAula($db, $c, $ignorarAula) {
         SELECT 1 FROM Modalidade
         WHERE id = ? AND (ativa = 1 OR id = (SELECT idModalidade FROM Aula WHERE id = ?))
     ');
-    $stmt->execute(array($c['modalidade'], $ignorarAula));
+    $stmt->execute(array($c['idModalidade'], $ignorarAula));
     if (!$stmt->fetch()) return 'Modalidade inválida.';
 
-    $stmt = $db->prepare('SELECT capacidade FROM Sala WHERE id = ?');
-    $stmt->execute(array($c['sala']));
-    $sala = $stmt->fetch();
+    $sala = getSala($db, $c['idSala']);
     if (!$sala) return 'Sala inválida.';
-    $capacidade = $sala['capacidade'];
 
-    if (!treinadorExiste($db, $c['treinador'])) return 'Treinador inválido.';
-    $treinador = getUtilizadorPorId($db, $c['treinador']);
+    if (!treinadorExiste($db, $c['idTreinador'])) return 'Treinador inválido.';
+    $treinador = getUtilizadorPorId($db, $c['idTreinador']);
     if (!$treinador['ativo']) return 'O treinador escolhido tem a conta desativada.';
 
     if (!dentroDoHorario($c['inicio'], $c['fim'])) return 'A aula tem de ser dentro do horário do ginásio (07:00 às 22:00).';
@@ -371,61 +376,58 @@ function validarAula($db, $c, $ignorarAula) {
     if ($duracao < 30 || $duracao > 60) return 'A aula tem de durar entre 30 minutos e 1 hora.';
 
     if ($c['lotacao'] < 1) return 'A lotação deve ser pelo menos 1.';
-    if ($c['lotacao'] > $capacidade) return 'A lotação (' . $c['lotacao'] . ') não pode exceder a capacidade da sala (' . $capacidade . ').';
+    if ($c['lotacao'] > $sala['capacidade']) return 'A lotação (' . $c['lotacao'] . ') não pode exceder a capacidade da sala (' . $sala['capacidade'] . ').';
 
     $stmt = $db->prepare('SELECT 1 FROM Certificacao WHERE idTreinador = ? AND idModalidade = ? AND validada = 1');
-    $stmt->execute(array($c['treinador'], $c['modalidade']));
+    $stmt->execute(array($c['idTreinador'], $c['idModalidade']));
     if (!$stmt->fetch()) return 'O treinador não tem certificação validada para esta modalidade.';
 
-    if (salaOcupada($db, $c['sala'], $c['data'], $c['inicio'], $c['fim'], $ignorarAula)) return 'A sala já está ocupada nesse horário.';
-    if (pessoaOcupada($db, $c['treinador'], $c['data'], $c['inicio'], $c['fim'], $ignorarAula)) return 'O treinador já tem uma aula ou sessão nesse horário.';
+    if (salaOcupada($db, $c['idSala'], $c['data'], $c['inicio'], $c['fim'], $ignorarAula)) return 'A sala já está ocupada nesse horário.';
+    if (pessoaOcupada($db, $c['idTreinador'], $c['data'], $c['inicio'], $c['fim'], $ignorarAula)) return 'O treinador já tem uma aula ou sessão nesse horário.';
     return null;
 }
 
-// Cria uma aula. Devolve null se correu bem ou o texto do erro.
-function criarAula($db, $idModalidade, $idSala, $idTreinador, $data, $inicio, $fim, $nivel, $lotacao) {
-    if (!dataHoraNoFuturo($data, $inicio)) return 'A aula tem de ser agendada para o futuro.';
+// Cria uma aula ($c: ver validarAula). Devolve null se correu bem ou o texto do erro.
+function criarAula($db, $c) {
+    if (!dataHoraNoFuturo($c['data'], $c['inicio'])) return 'A aula tem de ser agendada para o futuro.';
 
-    $erro = validarAula($db, array(
-        'modalidade' => $idModalidade, 'sala' => $idSala, 'treinador' => $idTreinador,
-        'data' => $data, 'inicio' => $inicio, 'fim' => $fim, 'lotacao' => $lotacao
-    ), 0);
+    $erro = validarAula($db, $c, 0);
     if ($erro !== null) return $erro;
 
     $stmt = $db->prepare('
         INSERT INTO Aula (data, horaInicio, horaFim, nivel, lotacao, idModalidade, idSala, idTreinador)
         VALUES (?, ?, ?, ?, ?, ?, ?, ?)
     ');
-    $stmt->execute(array($data, $inicio, $fim, $nivel, $lotacao, $idModalidade, $idSala, $idTreinador));
+    $stmt->execute(array(
+        $c['data'], $c['inicio'], $c['fim'], $c['nivel'], $c['lotacao'],
+        $c['idModalidade'], $c['idSala'], $c['idTreinador']
+    ));
     return null;
 }
 
-// Edita uma aula futura. Se já tem inscritos, a modalidade, a data e o horário ficam
+// Edita uma aula futura ($c: ver validarAula). Se já tem inscritos, a modalidade, a data e o horário ficam
 // bloqueados (os inscritos escolheram aquele horário); a lotação não pode ficar
 // abaixo do número de inscritos. Devolve null se correu bem ou o texto do erro.
-function editarAula($db, $idAula, $idModalidade, $idSala, $idTreinador, $data, $inicio, $fim, $nivel, $lotacao) {
+function editarAula($db, $idAula, $c) {
     $aula = getAulaPorId($db, $idAula);
     if (!$aula) return 'A aula não existe.';
     if ($aula['cancelada']) return 'Esta aula foi cancelada e já não pode ser editada.';
     if (aulaJaComecou($aula)) return 'Só se podem editar aulas que ainda não começaram.';
 
-    $mudouHorario = $aula['data'] !== $data || $aula['horaInicio'] !== $inicio
-        || $aula['horaFim'] !== $fim || (int) $aula['idModalidade'] !== (int) $idModalidade;
+    $mudouHorario = $aula['data'] !== $c['data'] || $aula['horaInicio'] !== $c['inicio']
+        || $aula['horaFim'] !== $c['fim'] || (int) $aula['idModalidade'] !== (int) $c['idModalidade'];
     if ($mudouHorario) {
         if ($aula['totalInscritos'] > 0) {
             return 'Esta aula tem inscritos: só pode alterar a sala, o treinador, o nível e a lotação. '
                  . 'Para mudar a modalidade, a data ou o horário, cancele a aula e crie outra.';
         }
-        if (!dataHoraNoFuturo($data, $inicio)) return 'A aula tem de ser agendada para o futuro.';
+        if (!dataHoraNoFuturo($c['data'], $c['inicio'])) return 'A aula tem de ser agendada para o futuro.';
     }
-    if ($lotacao < $aula['totalInscritos']) {
+    if ($c['lotacao'] < $aula['totalInscritos']) {
         return 'Já existem ' . $aula['totalInscritos'] . ' inscritos: a lotação não pode ser inferior.';
     }
 
-    $erro = validarAula($db, array(
-        'modalidade' => $idModalidade, 'sala' => $idSala, 'treinador' => $idTreinador,
-        'data' => $data, 'inicio' => $inicio, 'fim' => $fim, 'lotacao' => $lotacao
-    ), $idAula);
+    $erro = validarAula($db, $c, $idAula);
     if ($erro !== null) return $erro;
 
     $stmt = $db->prepare('
@@ -433,7 +435,10 @@ function editarAula($db, $idAula, $idModalidade, $idSala, $idTreinador, $data, $
                         idModalidade = ?, idSala = ?, idTreinador = ?
         WHERE id = ?
     ');
-    $stmt->execute(array($data, $inicio, $fim, $nivel, $lotacao, $idModalidade, $idSala, $idTreinador, $idAula));
+    $stmt->execute(array(
+        $c['data'], $c['inicio'], $c['fim'], $c['nivel'], $c['lotacao'],
+        $c['idModalidade'], $c['idSala'], $c['idTreinador'], $idAula
+    ));
     return null;
 }
 
@@ -460,21 +465,4 @@ function apagarAula($db, $idAula) {
     $stmt = $db->prepare('DELETE FROM Aula WHERE id = ?');
     $stmt->execute(array($idAula));
     return null;
-}
-
-// Os comentários mais recentes às aulas de um treinador (anónimos: sem o nome do membro)
-function getComentariosTreinador($db, $idTreinador, $quantos) {
-    $stmt = $db->prepare("
-        SELECT Inscricao.comentario, Inscricao.notaTreinador, Aula.data,
-               Modalidade.nome AS modalidade
-        FROM Inscricao
-        JOIN Aula ON Inscricao.idAula = Aula.id
-        JOIN Modalidade ON Aula.idModalidade = Modalidade.id
-        WHERE Aula.idTreinador = ?
-          AND Inscricao.comentario IS NOT NULL AND Inscricao.comentario <> ''
-        ORDER BY Aula.data DESC, Aula.horaInicio DESC
-        LIMIT ?
-    ");
-    $stmt->execute(array($idTreinador, $quantos));
-    return $stmt->fetchAll();
 }
