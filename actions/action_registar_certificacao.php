@@ -14,7 +14,7 @@ $entidade     = post('entidade');
 $data         = post('dataObtencao');
 
 $erros = array();
-if ($idModalidade === 0) $erros[] = 'Escolha uma modalidade.';
+if ($idModalidade === 0) $erros[] = 'Escolhe uma modalidade.';
 if ($nome === '') $erros[] = 'O nome da certificação é obrigatório.';
 if ($entidade === '') $erros[] = 'A entidade emissora é obrigatória.';
 if (!dataValida($data) || $data > date('Y-m-d')) $erros[] = 'Data de obtenção inválida (não pode ser futura).';

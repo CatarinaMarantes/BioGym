@@ -17,8 +17,8 @@ $altura      = lerNumero(post('altura'));
 $destino = 'treinador_avaliacoes.php?avaliacao=' . $idAvaliacao . '#registar';
 
 $erros = array();
-if ($idAvaliacao === 0) $erros[] = 'Escolha uma avaliação marcada.';
-if ($idPlano === 0) $erros[] = 'Escolha um plano de treino.';
+if ($idAvaliacao === 0) $erros[] = 'Escolhe uma avaliação marcada.';
+if ($idPlano === 0) $erros[] = 'Escolhe um plano de treino.';
 if ($peso === null || $peso < 20 || $peso > 400) $erros[] = 'Peso inválido (em kg, entre 20 e 400).';
 if ($altura === null || $altura < 0.5 || $altura > 2.5) $erros[] = 'Altura inválida (em metros, por exemplo 1.78).';
 

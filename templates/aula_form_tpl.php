@@ -43,7 +43,7 @@
                 </p>
                 <p>
                     <label for="nivel">Nível</label>
-                    <select id="nivel" name="nivel" required>
+                    <select id="nivel" name="nivel">
                         <?php foreach (array('INICIANTE', 'INTERMEDIO', 'AVANCADO') as $n) { ?>
                             <option value="<?= e($n) ?>"<?= $v['nivel'] === $n ? ' selected' : '' ?>><?= e(nomeNivel($n)) ?></option>
                         <?php } ?>
@@ -82,7 +82,7 @@
 <!-- Aviso geral de disponibilidade e aviso específico quando há inscritos -->
             <p>
                 A sala e o treinador têm de estar livres nesse horário.
-                <?= $bloqueado ? 'Esta aula tem inscritos, por isso a modalidade, a data e o horário não podem ser alterados: cancele a aula e crie outra.' : '' ?>
+                <?= $bloqueado ? 'Esta aula tem inscritos, por isso a modalidade, a data e o horário não podem ser alterados: cancela a aula e cria outra.' : '' ?>
             </p>
 <!-- Botões de submissão e cancelamento -->
             <p class="acoes">

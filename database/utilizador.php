@@ -226,16 +226,16 @@ function alterarPapel($db, $idAlvo, $papel, $adicionar, $idAtual) {
     }
 
     if (!$jaTem) return 'O utilizador não tem esse papel.';
-    if (count($papeisAtuais) < 2) return 'Cada utilizador tem de ter pelo menos um papel. Se vai sair do ginásio, desative a conta.';
+    if (count($papeisAtuais) < 2) return 'Cada utilizador tem de ter pelo menos um papel. Se vai sair do ginásio, desativa a conta.';
 
     if ($papel === 'ADMIN') {
-        if ((int) $idAlvo === (int) $idAtual) return 'Não pode retirar o seu próprio papel de administrador.';
+        if ((int) $idAlvo === (int) $idAtual) return 'Não podes retirar o teu próprio papel de administrador.';
         $stmt = $db->prepare('DELETE FROM Administrador WHERE idUtilizador = ?');
         $stmt->execute(array($idAlvo));
         return null;
     }
 
-    if (temMarcacoesFuturas($db, $idAlvo)) return 'O treinador tem aulas, sessões de PT ou avaliações físicas futuras. Cancele-as primeiro.';
+    if (temMarcacoesFuturas($db, $idAlvo)) return 'O treinador tem aulas, sessões de PT ou avaliações físicas futuras. Cancela-as primeiro.';
     $stmt = $db->prepare('UPDATE Treinador SET emFuncoes = 0 WHERE idUtilizador = ?');
     $stmt->execute(array($idAlvo));
     redistribuirMembros($db, $idAlvo); // depois do UPDATE, para ele não voltar a ser sorteado
@@ -260,14 +260,14 @@ function alterarEstadoConta($db, $idAlvo, $ativar, $idAtual) {
     }
 
     if (!$alvo['ativo']) return 'A conta já está desativada.';
-    if ((int) $idAlvo === (int) $idAtual) return 'Não pode desativar a sua própria conta.';
+    if ((int) $idAlvo === (int) $idAtual) return 'Não podes desativar a tua própria conta.';
 
     $papeis = getPapeis($db, $idAlvo);
     $hoje = date('Y-m-d');
     $agora = date('H:i');
 
     if (in_array('TREINADOR', $papeis) && temMarcacoesFuturas($db, $idAlvo)) {
-        return 'O treinador tem aulas, sessões de PT ou avaliações físicas futuras. Cancele-as primeiro.';
+        return 'O treinador tem aulas, sessões de PT ou avaliações físicas futuras. Cancela-as primeiro.';
     }
 
     if (in_array('MEMBRO', $papeis)) {

@@ -26,4 +26,4 @@ try {
     terminar('Não foi possível criar o plano.', '', 'treinador_planos.php');
 }
 
-terminar(null, 'Plano criado. Acrescente agora os exercícios.', 'treinador_planos.php?id=' . $id);
+terminar(null, 'Plano criado. Acrescenta agora os exercícios.', 'treinador_planos.php?id=' . $id);

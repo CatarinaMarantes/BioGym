@@ -1,5 +1,5 @@
 <?php
-// O treinador recusa um pedido ou cancela uma sessão de personal training que ainda não começou
+// O treinador recusa um pedido ou cancela uma sessão de personal training confirmada
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';

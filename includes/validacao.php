@@ -72,7 +72,7 @@ function lerFormularioAula() {
     );
     $erros = array();
     if ($campos['idModalidade'] === 0 || $campos['idSala'] === 0 || $campos['idTreinador'] === 0) {
-        $erros[] = 'Preencha a modalidade, a sala e o treinador.';
+        $erros[] = 'Preenche a modalidade, a sala e o treinador.';
     }
     if (!dataValida($campos['data'])) {
         $erros[] = 'Data inválida.';

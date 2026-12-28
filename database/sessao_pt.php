@@ -38,10 +38,11 @@ function getSessoesTreinador($db, $idTreinador, $maisRecentesPrimeiro = false) {
 function criarSessaoPT($db, $idMembro, $data, $inicio, $fim) {
     // A marcação é sempre com o treinador atribuído ao membro (Membro.idTreinador)
     $treinador = getTreinadorDoMembro($db, $idMembro);
-    if (!$treinador) return 'Ainda não tem um treinador atribuído.';
+    if (!$treinador) return 'Ainda não tens um treinador atribuído.';
     if (!dataHoraNoFuturo($data, $inicio)) return 'A sessão tem de ser marcada para o futuro.';
+    if ($data > date('Y-m-d', strtotime('+4 weeks'))) return 'Só podes marcar sessões até daqui a 4 semanas.';
     if (pessoaOcupada($db, $treinador['id'], $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
-    if (pessoaOcupada($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra aula ou sessão nesse horário.';
+    if (pessoaOcupada($db, $idMembro, $data, $inicio, $fim)) return 'Já tens outra aula ou sessão nesse horário.';
 
     $stmt = $db->prepare("
         INSERT INTO SessaoPT (data, horaInicio, horaFim, estado, idMembro, idTreinador)
@@ -88,7 +89,8 @@ function atualizarSessaoTreinador($db, $idSessao, $idTreinador, $acao) {
         atualizarEstadoSessao($db, $idSessao, 'CONFIRMADA');
     } elseif ($acao === 'recusar') {
         if (!in_array($sessao['estado'], array('PENDENTE', 'CONFIRMADA'))) return 'Esta sessão já não pode ser cancelada.';
-        if ($comecou) return 'A hora desta sessão já passou.';
+        // Uma confirmada pode ser cancelada mesmo depois da hora (ex.: o membro faltou)
+        if ($comecou && $sessao['estado'] === 'PENDENTE') return 'A hora desta sessão já passou.';
         atualizarEstadoSessao($db, $idSessao, 'CANCELADA');
     } elseif ($acao === 'concluir') {
         if ($sessao['estado'] !== 'CONFIRMADA') return 'Só se podem concluir sessões confirmadas.';

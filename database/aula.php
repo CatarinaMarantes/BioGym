@@ -251,13 +251,13 @@ function inscreverMembro($db, $idMembro, $idAula) {
     if (!$aula) return 'A aula não existe.';
     if ($aula['cancelada']) return 'Esta aula foi cancelada.';
     if (aulaJaComecou($aula)) return 'A aula já começou ou já decorreu.';
-    if ((int) $aula['idTreinador'] === (int) $idMembro) return 'Não pode inscrever-se numa aula que leciona.';
+    if ((int) $aula['idTreinador'] === (int) $idMembro) return 'Não te podes inscrever numa aula que lecionas.';
 
     $inscricao = getInscricao($db, $idMembro, $idAula);
-    if ($inscricao && $inscricao['estado'] === 'ATIVA') return 'Já está inscrito nesta aula.';
+    if ($inscricao && $inscricao['estado'] === 'ATIVA') return 'Já estás inscrito nesta aula.';
     if ($aula['totalInscritos'] >= $aula['lotacao']) return 'A aula está lotada.';
     if (pessoaOcupada($db, $idMembro, $aula['data'], $aula['horaInicio'], $aula['horaFim'])) {
-        return 'Já tem outra aula ou sessão de personal training nesse horário.';
+        return 'Já tens outra aula ou sessão de personal training nesse horário.';
     }
 
     if ($inscricao) {
@@ -276,9 +276,9 @@ function inscreverMembro($db, $idMembro, $idAula) {
 // Uma presença é definitiva (o membro pode já ter avaliado a aula); uma falta pode ser corrigida.
 function registarPresenca($db, $idTreinador, $idAula, $idMembro, $presente) {
     $aula = getAulaPorId($db, $idAula);
-    if (!$aula || (int) $aula['idTreinador'] !== (int) $idTreinador) return 'A aula não existe ou não é sua.';
+    if (!$aula || (int) $aula['idTreinador'] !== (int) $idTreinador) return 'A aula não existe ou não é tua.';
     if ($aula['cancelada']) return 'Esta aula foi cancelada.';
-    if (!aulaJaComecou($aula)) return 'Só pode registar presenças depois de a aula começar.';
+    if (!aulaJaComecou($aula)) return 'Só podes registar presenças depois de a aula começar.';
 
     $inscricao = getInscricao($db, $idMembro, $idAula);
     if (!$inscricao || $inscricao['estado'] !== 'ATIVA') return 'Este membro não está inscrito na aula.';
@@ -293,7 +293,7 @@ function registarPresenca($db, $idTreinador, $idAula, $idMembro, $presente) {
 function cancelarInscricao($db, $idMembro, $idAula) {
     $aula = getAulaPorId($db, $idAula);
     $inscricao = getInscricao($db, $idMembro, $idAula);
-    if (!$aula || !$inscricao || $inscricao['estado'] !== 'ATIVA') return 'Não tem uma inscrição ativa nesta aula.';
+    if (!$aula || !$inscricao || $inscricao['estado'] !== 'ATIVA') return 'Não tens uma inscrição ativa nesta aula.';
     if (aulaJaComecou($aula)) return 'A aula já começou ou já decorreu; já não é possível cancelar.';
 
     $stmt = $db->prepare("UPDATE Inscricao SET estado = 'CANCELADA' WHERE idMembro = ? AND idAula = ?");
@@ -318,12 +318,12 @@ function avaliarAula($db, $idMembro, $idAula, $notaAula, $notaTreinador, $coment
     $inscricao = getInscricao($db, $idMembro, $idAula);
 
     if (!$aula || !$inscricao || $inscricao['estado'] !== 'ATIVA' || $aula['cancelada']) {
-        return 'Só pode avaliar aulas em que esteve inscrito.';
+        return 'Só podes avaliar aulas em que estiveste inscrito.';
     }
-    if (!dataHoraJaComecou($aula['data'], $aula['horaFim'])) return 'Só pode avaliar a aula depois de ela terminar.';
+    if (!dataHoraJaComecou($aula['data'], $aula['horaFim'])) return 'Só podes avaliar a aula depois de ela terminar.';
     if ($inscricao['presente'] === null) return 'O treinador ainda não registou as presenças desta aula.';
-    if ((int) $inscricao['presente'] !== 1) return 'Só pode avaliar aulas a que esteve presente.';
-    if ($inscricao['notaAula'] !== null || $inscricao['notaTreinador'] !== null) return 'Já avaliou esta aula.';
+    if ((int) $inscricao['presente'] !== 1) return 'Só podes avaliar aulas a que estiveste presente.';
+    if ($inscricao['notaAula'] !== null || $inscricao['notaTreinador'] !== null) return 'Já avaliaste esta aula.';
 
     $stmt = $db->prepare('UPDATE Inscricao SET notaAula = ?, notaTreinador = ?, comentario = ? WHERE idMembro = ? AND idAula = ?');
     $stmt->execute(array($notaAula, $notaTreinador, $comentario === '' ? null : $comentario, $idMembro, $idAula));
@@ -419,7 +419,7 @@ function editarAula($db, $idAula, $c) {
     if ($mudouHorario) {
         if ($aula['totalInscritos'] > 0) {
             return 'Esta aula tem inscritos: só pode alterar a sala, o treinador, o nível e a lotação. '
-                 . 'Para mudar a modalidade, a data ou o horário, cancele a aula e crie outra.';
+                 . 'Para mudar a modalidade, a data ou o horário, cancela a aula e cria outra.';
         }
         if (!dataHoraNoFuturo($c['data'], $c['inicio'])) return 'A aula tem de ser agendada para o futuro.';
     }

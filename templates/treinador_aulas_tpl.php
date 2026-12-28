@@ -37,7 +37,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                     <?php echo csrf_field(); ?>
                                     <input type="hidden" name="idAula" value="<?= e($aula['id']) ?>">
                                     <label for="nivel">Nível</label>
-                                    <select id="nivel" name="nivel" required>
+                                    <select id="nivel" name="nivel">
                                         <?php foreach (array('INICIANTE', 'INTERMEDIO', 'AVANCADO') as $n) { ?>
                                             <option value="<?= e($n) ?>"<?= $aula['nivel'] === $n ? ' selected' : '' ?>><?= e(nomeNivel($n)) ?></option>
                                         <?php } ?>

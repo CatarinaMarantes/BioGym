@@ -31,6 +31,12 @@ Sem sessão iniciada vê-se a página inicial, as aulas e os treinadores.
 docker run -d -p 9000:8080 -it --name=php -v <CAMINHO_DO_PROJETO>:/var/www/html gfcg/vesica-php73:dev
 ```
 
+Em Linux, dar também permissão de escrita ao servidor (para a base de dados e as fotografias):
+
+```
+docker exec php chown -R www-data:www-data /var/www/html/sql /var/www/html/images/utilizadores
+```
+
 Depois, abrir **http://localhost:9000**.
 
 A base de dados (`sql/biogym.db`) é criada automaticamente na primeira visita, a partir de `create.sql` e `populate.sql`. As datas dos dados de teste são relativas ao dia em que é criada, por isso há sempre aulas futuras.
@@ -88,16 +94,16 @@ Há ainda mais 11 membros (Rita Oliveira, Miguel Antunes, Catarina Sousa, Leonor
 - Perfil: dados, fotografia e palavra-passe
 
 **Treinador**
-- As suas aulas, com os inscritos; altera o nível e a lotação das próximas aulas
+- As suas aulas, com os inscritos; altera o nível e a lotação das próximas aulas e cancela-as com pelo menos 1 dia de antecedência
 - Registo de presenças (presente / faltou) nas aulas já realizadas
-- Confirma, recusa e conclui sessões de PT; confirma avaliações físicas e regista as medições
+- Confirma, recusa, cancela e conclui sessões de PT; confirma, recusa e cancela avaliações físicas e regista as medições
 - Planos de treino com exercícios (criar, editar, remover)
 - Registo de certificações (ficam por validar)
 
 **Administrador**
 - Utilizadores: pesquisa e filtros por papel e por conta (ativa ou desativada), ficha de cada utilizador, ativar/desativar conta, dar e tirar papéis
 - Aulas: criar, editar e cancelar, com sala e treinador
-- Modalidades, salas e equipamentos (criar, editar, apagar, estado e sala de cada equipamento)
+- Modalidades (criar, editar, ativar e desativar), salas e equipamentos (criar, editar, apagar, estado e sala de cada equipamento)
 - Validar ou rejeitar certificações e consultar as validadas
 
 ---
@@ -162,7 +168,7 @@ O HTML só tem estrutura (elementos semânticos, sem atributos `style`). Toda a 
 | Um plano deve ter pelo menos um exercício (`1..*`) | O plano é criado primeiro e os exercícios acrescentados a seguir, por isso pode estar vazio enquanto é preparado. Só planos com pelo menos um exercício podem ser atribuídos numa avaliação física (`registarAvaliacao` e lista do formulário). |
 | `frequenciaSemanal <= 7` não estava justificado | Regra do ginásio: um plano prevê no máximo um treino por dia, logo até 7 por semana. |
 | Não é claro o que significa um equipamento sem sala | `Equipamento.idSala` passou a `NOT NULL`: todo o equipamento está numa das salas do ginásio. O administrador pode mudar um equipamento de sala. |
-| A descrição não referia as funcionalidades mínimas (registo, login, perfil, pesquisa de aulas e treinadores, equipamentos, administração) | Todas estão implementadas; ver a secção [Descrição](#descrição) e a lista de [Funcionalidades](#funcionalidades). |
+| A descrição não referia as funcionalidades mínimas (registo, login, perfil, pesquisa de aulas e treinadores, equipamentos, administração) | Todas estão implementadas; ver a secção [Funcionalidades por papel](#4-funcionalidades-por-papel). |
 
 Além disso, `biografia` passou de `Utilizador` para `Treinador`, porque só os treinadores têm uma biografia visível no site, e foi acrescentada a associação entre `Membro` e `Treinador` (`Membro.idTreinador`, o PT de cada membro). A tabela `Treinador` tem também `emFuncoes`: quem deixa de ser treinador fica com `emFuncoes = 0` em vez de ser apagado, para se manter o histórico de aulas, sessões, avaliações, planos e certificações.
 
@@ -201,4 +207,4 @@ Além disso, cada página e cada action verifica no servidor se há sessão e o 
 - Não incluir o `sql/biogym.db` no ZIP: é criado no primeiro acesso, com datas atuais.
 - A imagem Docker usa PHP 7.3, por isso o código não usa funcionalidades de versões posteriores nem as extensões `mbstring` e `gd`.
 - Para um utilizador de teste ter fotografia, basta pôr um JPEG em `images/utilizadores/<id>.jpg`. Sem fotografia, aparece a imagem por omissão (`images/utilizadores/semFoto.jpg`, um haltere).
-- Se aparecer *"attempt to write a readonly database"*, a pasta `sql/` tem de ter permissões de escrita dentro do container.
+- Se aparecer *"attempt to write a readonly database"*, ou a página inicial não carregar, a pasta `sql/` tem de ter permissões de escrita dentro do container: ver o comando `chown` na secção 2.

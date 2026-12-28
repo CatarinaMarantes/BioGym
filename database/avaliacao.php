@@ -85,10 +85,11 @@ function atualizarEstadoAvaliacao($db, $idAvaliacao, $novoEstado) {
 function marcarAvaliacao($db, $idMembro, $data, $inicio, $fim) {
     // A marcação é sempre com o treinador atribuído ao membro (Membro.idTreinador)
     $treinador = getTreinadorDoMembro($db, $idMembro);
-    if (!$treinador) return 'Ainda não tem um treinador atribuído.';
+    if (!$treinador) return 'Ainda não tens um treinador atribuído.';
     if (!dataHoraNoFuturo($data, $inicio)) return 'A avaliação tem de ser marcada para o futuro.';
+    if ($data > date('Y-m-d', strtotime('+4 weeks'))) return 'Só podes marcar avaliações até daqui a 4 semanas.';
     if (pessoaOcupada($db, $treinador['id'], $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
-    if (pessoaOcupada($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra atividade nesse horário.';
+    if (pessoaOcupada($db, $idMembro, $data, $inicio, $fim)) return 'Já tens outra atividade nesse horário.';
 
     $stmt = $db->prepare("
         INSERT INTO AvaliacaoFisica (data, horaInicio, horaFim, estado, idMembro, idTreinador)
@@ -109,12 +110,13 @@ function cancelarAvaliacaoMembro($db, $idAvaliacao, $idMembro) {
     return null;
 }
 
-// O treinador confirma ou recusa (cancela) uma marcação sua que ainda não começou.
+// O treinador confirma ou recusa (cancela) uma marcação sua.
 // $acao: 'confirmar' (PENDENTE → CONFIRMADA) ou 'recusar' (PENDENTE/CONFIRMADA → CANCELADA).
 function atualizarAvaliacaoTreinador($db, $idAvaliacao, $idTreinador, $acao) {
     $avaliacao = getAvaliacao($db, $idAvaliacao);
     if (!$avaliacao || (int) $avaliacao['idTreinador'] !== (int) $idTreinador) return 'Avaliação não encontrada.';
-    if (dataHoraJaComecou($avaliacao['data'], $avaliacao['horaInicio'])) return 'A hora desta avaliação já passou.';
+    // Uma pendente cuja hora já passou não muda; uma confirmada ainda pode ser cancelada (ex.: o membro faltou)
+    if ($avaliacao['estado'] === 'PENDENTE' && dataHoraJaComecou($avaliacao['data'], $avaliacao['horaInicio'])) return 'A hora desta avaliação já passou.';
 
     if ($acao === 'confirmar') {
         if ($avaliacao['estado'] !== 'PENDENTE') return 'Só se podem confirmar avaliações pendentes.';

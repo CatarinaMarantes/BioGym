@@ -83,8 +83,12 @@ drawCabecalhoPagina('Explora as nossas aulas', 'Encontra a atividade ideal para 
 
     <!-- Paginação: < página atual >, mantendo os filtros no URL -->
     <div id="paginacao">
-      <a href="aulas.php?<?php echo http_build_query($filtrosAtivos) ?>&pagina=<?php echo $pagina-1 ?>">&lt;</a>
+      <?php if ($pagina > 1) { ?>
+        <a href="aulas.php?<?= e(http_build_query($filtrosAtivos + array('pagina' => $pagina - 1))) ?>">&lt;</a>
+      <?php } ?>
         <?php echo $pagina ?>
-      <a href="aulas.php?<?php echo http_build_query($filtrosAtivos) ?>&pagina=<?php echo $pagina+1 ?>">&gt;</a>
+      <?php if ($pagina < $totalPaginas) { ?>
+        <a href="aulas.php?<?= e(http_build_query($filtrosAtivos + array('pagina' => $pagina + 1))) ?>">&gt;</a>
+      <?php } ?>
     </div>
 <?php } ?>

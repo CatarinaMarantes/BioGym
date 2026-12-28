@@ -35,9 +35,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                 if ($s['estado'] === 'CONFIRMADA' && $comecou) { ?>
                                     <a href="treinador_avaliacoes.php?avaliacao=<?= e($s['id']) ?>#registar" class="botao">Registar</a>
                                 <?php }
-                                if (!$comecou) {
-                                    drawFormAcao('actions/action_recusar_avaliacao.php', array('idAvaliacao' => $s['id']), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo');
-                                } ?>
+                                drawFormAcao('actions/action_recusar_avaliacao.php', array('idAvaliacao' => $s['id']), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo'); ?>
                             </div>
                         </td>
                     </tr>

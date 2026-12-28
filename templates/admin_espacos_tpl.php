@@ -61,7 +61,7 @@ include __DIR__ . '/admin_separadores_tpl.php';
             </p>
             <p>
                 <label for="estadoEquipamento">Estado</label>
-                <select id="estadoEquipamento" name="estado" required>
+                <select id="estadoEquipamento" name="estado">
                     <?php foreach ($estadosEquipamento as $valor => $texto) { ?>
                         <option value="<?= e($valor) ?>"<?= $valor === $estadoAtual ? ' selected' : '' ?>><?= e($texto) ?></option>
                     <?php } ?>
