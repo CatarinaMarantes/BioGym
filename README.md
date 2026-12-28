@@ -12,9 +12,9 @@ Mestrado em Bioengenharia, Engenharia Biomédica - Turma M.BIOM.EBM_1B
 
 ## 1. Descrição
 
-O BioGym é o website de um ginásio. Os membros podem inscrever-se em aulas, marcam sessões de personal training (PT) e avaliações físicas com o seu treinador e seguem o seu plano de treino. Já os treinadores acompanham os membros e a administração gere as contas, as aulas e os espaços.
+O BioGym é um website para a gestão de um ginásio. Reúne num só lugar as aulas, o personal training (PT), as avaliações físicas, os planos de treino, os espaços e os equipamentos.
 
-Cada utilizador pode ter mais do que um papel: ser membro, treinador e administrador.
+O sistema tem três tipos de utilizador (membro, treinador e administrador) e a mesma pessoa pode ter mais do que um papel.
 
 Foi feito em HTML, CSS, PHP e SQLite, e corre em Docker.
 
