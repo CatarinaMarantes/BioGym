@@ -162,14 +162,12 @@ function getAulasPassadas($db, $filtros = array()) {
 }
 
 function getAulasTreinador($db, $idTreinador, $maisRecentesPrimeiro = false) {
-    $sql = sqlAulas() . ' WHERE Aula.idTreinador = ?';
-    // Por omissão, da mais antiga para a mais recente; com $maisRecentesPrimeiro = true, ao contrário
-    if ($maisRecentesPrimeiro) {
-        $sql .= ' ORDER BY Aula.data DESC, Aula.horaInicio DESC';
-    } else {
-        $sql .= ' ORDER BY Aula.data ASC, Aula.horaInicio ASC';
-    }
-    $stmt = $db->prepare($sql);
+    // ASC = da mais antiga para a mais recente; DESC = ao contrário (para o histórico)
+    $ordem = $maisRecentesPrimeiro ? 'DESC' : 'ASC';
+    $stmt = $db->prepare(sqlAulas() . "
+        WHERE Aula.idTreinador = ?
+        ORDER BY Aula.data $ordem, Aula.horaInicio $ordem
+    ");
     $stmt->execute(array($idTreinador));
     return completarAulas($stmt->fetchAll());
 }
@@ -214,7 +212,9 @@ function getEstadosInscricao($db, $idMembro) {
 
 // Todas as inscrições do membro, com a informação da aula
 function getInscricoesMembro($db, $idMembro, $maisRecentesPrimeiro = false) {
-    $sql = '
+    // ASC = da mais antiga para a mais recente; DESC = ao contrário (para o histórico)
+    $ordem = $maisRecentesPrimeiro ? 'DESC' : 'ASC';
+    $stmt = $db->prepare("
         SELECT
             Inscricao.idAula,
             Inscricao.estado,
@@ -235,15 +235,8 @@ function getInscricoesMembro($db, $idMembro, $maisRecentesPrimeiro = false) {
         JOIN Sala ON Aula.idSala = Sala.id
         JOIN Utilizador ON Aula.idTreinador = Utilizador.id
         WHERE Inscricao.idMembro = ?
-    ';
-    // Por omissão, da mais antiga para a mais recente; com $maisRecentesPrimeiro = true, ao contrário
-    // (é assim que se obtém o histórico com as mais recentes primeiro)
-    if ($maisRecentesPrimeiro) {
-        $sql .= ' ORDER BY Aula.data DESC, Aula.horaInicio DESC';
-    } else {
-        $sql .= ' ORDER BY Aula.data ASC, Aula.horaInicio ASC';
-    }
-    $stmt = $db->prepare($sql);
+        ORDER BY Aula.data $ordem, Aula.horaInicio $ordem
+    ");
     $stmt->execute(array($idMembro));
     return $stmt->fetchAll();
 }

@@ -18,7 +18,7 @@ try {
     foreach (getPlanos($db, $_SESSION['id']) as $p) {
         if ($p['totalExercicios'] > 0) $planos[] = $p;
     }
-    $avaliacoes = getAvaliacoesRegistadasPor($db, $_SESSION['id']);
+    $avaliacoes = getAvaliacoesTreinador($db, $_SESSION['id']);
 
     // Marcações por tratar: confirmadas, e pendentes ainda a tempo de serem confirmadas.
     // As marcações concluídas, canceladas ou sem resposta já não aparecem aqui.

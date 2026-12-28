@@ -24,7 +24,7 @@ function getAvaliacoesMembro($db, $idMembro) {
 }
 
 // Avaliações realizadas por um treinador
-function getAvaliacoesRegistadasPor($db, $idTreinador) {
+function getAvaliacoesTreinador($db, $idTreinador) {
     $stmt = $db->prepare("
         SELECT AvaliacaoFisica.*,
                Utilizador.nome AS membro,
@@ -41,21 +41,16 @@ function getAvaliacoesRegistadasPor($db, $idTreinador) {
 
 // Todas as marcações de um membro (pendentes, confirmadas, canceladas e realizadas)
 function getMarcacoesMembro($db, $idMembro, $maisRecentesPrimeiro = false) {
-    $sql = "
+    // ASC = da mais antiga para a mais recente; DESC = ao contrário (para o histórico)
+    $ordem = $maisRecentesPrimeiro ? 'DESC' : 'ASC';
+    $stmt = $db->prepare("
         SELECT AvaliacaoFisica.id, AvaliacaoFisica.data, AvaliacaoFisica.horaInicio, AvaliacaoFisica.horaFim,
                AvaliacaoFisica.estado, AvaliacaoFisica.idTreinador, Utilizador.nome AS treinador
         FROM AvaliacaoFisica
         JOIN Utilizador ON AvaliacaoFisica.idTreinador = Utilizador.id
         WHERE AvaliacaoFisica.idMembro = ?
-    ";
-    // Por omissão, da mais antiga para a mais recente; com $maisRecentesPrimeiro = true, ao contrário
-    // (é assim que se obtém o histórico com as mais recentes primeiro)
-    if ($maisRecentesPrimeiro) {
-        $sql .= ' ORDER BY AvaliacaoFisica.data DESC, AvaliacaoFisica.horaInicio DESC';
-    } else {
-        $sql .= ' ORDER BY AvaliacaoFisica.data ASC, AvaliacaoFisica.horaInicio ASC';
-    }
-    $stmt = $db->prepare($sql);
+        ORDER BY AvaliacaoFisica.data $ordem, AvaliacaoFisica.horaInicio $ordem
+    ");
     $stmt->execute(array($idMembro));
     return $stmt->fetchAll();
 }
@@ -87,21 +82,19 @@ function atualizarEstadoAvaliacao($db, $idAvaliacao, $novoEstado) {
 
 // O membro marca uma avaliação (fica PENDENTE até o treinador confirmar).
 // Devolve null se correu bem ou o texto do erro.
-function marcarAvaliacao($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
-    if (!treinadorExiste($db, $idTreinador)) return 'Treinador inválido.';
-    if ((int) $idMembro === (int) $idTreinador) return 'Não pode marcar uma avaliação consigo próprio.';
-    // Só com o treinador atribuído ao membro (Membro.idTreinador)
-    $pt = getTreinadorDoMembro($db, $idMembro);
-    if (!$pt || (int) $pt['id'] !== (int) $idTreinador) return 'Só pode marcar uma avaliação com o seu treinador.';
+function marcarAvaliacao($db, $idMembro, $data, $inicio, $fim) {
+    // A marcação é sempre com o treinador atribuído ao membro (Membro.idTreinador)
+    $treinador = getTreinadorDoMembro($db, $idMembro);
+    if (!$treinador) return 'Ainda não tem um treinador atribuído.';
     if (!dataHoraNoFuturo($data, $inicio)) return 'A avaliação tem de ser marcada para o futuro.';
-    if (pessoaOcupada($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
+    if (pessoaOcupada($db, $treinador['id'], $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
     if (pessoaOcupada($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra atividade nesse horário.';
 
     $stmt = $db->prepare("
         INSERT INTO AvaliacaoFisica (data, horaInicio, horaFim, estado, idMembro, idTreinador)
         VALUES (?, ?, ?, 'PENDENTE', ?, ?)
     ");
-    $stmt->execute(array($data, $inicio, $fim, $idMembro, $idTreinador));
+    $stmt->execute(array($data, $inicio, $fim, $idMembro, $treinador['id']));
     return null;
 }
 
@@ -136,7 +129,7 @@ function atualizarAvaliacaoTreinador($db, $idAvaliacao, $idTreinador, $acao) {
 }
 
 // O treinador regista as medições de uma avaliação confirmada que já começou e atribui um plano.
-// $d: array com peso, altura, gordura, cintura, peito, braco, coxa (os últimos 5 podem ser null).
+// $d: array com peso, altura, gordura, cintura, peito, braco, coxa (os últimos 5 podem ser null, porque são medições opcionais).
 // A avaliação passa a CONCLUIDA. Devolve null se correu bem ou o texto do erro.
 function registarAvaliacao($db, $idAvaliacao, $idTreinador, $idPlano, $d) {
     $avaliacao = getAvaliacao($db, $idAvaliacao);

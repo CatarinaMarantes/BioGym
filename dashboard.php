@@ -48,7 +48,7 @@ try {
                 $treinador['porValidar']++;
             }
         }
-        $treinador['avaliacoes'] = count(getAvaliacoesRegistadasPor($db, $_SESSION['id']));
+        $treinador['avaliacoes'] = count(getAvaliacoesTreinador($db, $_SESSION['id']));
         $treinador['planos'] = count(getPlanos($db, $_SESSION['id']));
     }
 

@@ -33,14 +33,9 @@ $fim = date('H:i', strtotime($inicio . ' +1 hour'));
 // grava na base de dados
 try {
     $db = getDatabaseConnection();
-    // A marcação é sempre com o treinador do membro (o pedido não escolhe o treinador)
-    $treinador = getTreinadorDoMembro($db, $_SESSION['id']);
-    if (!$treinador) {
-        $erro = 'Ainda não tens um treinador atribuído.';
-    } else {
-        // criarSessaoPT verifica se a hora ainda está livre e se é no futuro; devolve null ou o erro
-        $erro = criarSessaoPT($db, $_SESSION['id'], $treinador['id'], $data, $inicio, $fim);
-    }
+    // criarSessaoPT marca com o treinador do membro, se a hora for no futuro e os dois estiverem livres;
+    // devolve null ou o texto do erro
+    $erro = criarSessaoPT($db, $_SESSION['id'], $data, $inicio, $fim);
 } catch (PDOException $e) {
     $erro = 'Não foi possível marcar a sessão.';
 }
