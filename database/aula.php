@@ -265,7 +265,7 @@ function inscreverMembro($db, $idMembro, $idAula) {
 
     if ($estado === 'ATIVA') return 'Já está inscrito nesta aula.';
     if ($aula['totalInscritos'] >= $aula['lotacao']) return 'A aula está lotada.';
-    if (membroOcupado($db, $idMembro, $aula['data'], $aula['horaInicio'], $aula['horaFim'])) {
+    if (pessoaOcupada($db, $idMembro, $aula['data'], $aula['horaInicio'], $aula['horaFim'])) {
         return 'Já tem outra aula ou sessão de personal training nesse horário.';
     }
 
@@ -385,7 +385,7 @@ function validarAula($db, $c, $ignorarAula) {
     if (!$stmt->fetch()) return 'O treinador não tem certificação validada para esta modalidade.';
 
     if (salaOcupada($db, $c['sala'], $c['data'], $c['inicio'], $c['fim'], $ignorarAula)) return 'A sala já está ocupada nesse horário.';
-    if (treinadorOcupado($db, $c['treinador'], $c['data'], $c['inicio'], $c['fim'], $ignorarAula)) return 'O treinador já tem uma aula ou sessão nesse horário.';
+    if (pessoaOcupada($db, $c['treinador'], $c['data'], $c['inicio'], $c['fim'], $ignorarAula)) return 'O treinador já tem uma aula ou sessão nesse horário.';
     return null;
 }
 

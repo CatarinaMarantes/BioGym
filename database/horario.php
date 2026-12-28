@@ -11,26 +11,25 @@ function dentroDoHorario($inicio, $fim) {
 // Converte uma hora "HH:MM" em minutos desde a meia-noite (ex.: "09:30" -> 570),
 // para se poder calcular a duração de uma aula com uma subtração.
 function minutosDoDia($hora) {
-    return (int) substr($hora, 0, 2) * 60 + (int) substr($hora, 3, 2);
+    // substr(texto, início, quantos): as posições começam em 0
+    $horas = (int) substr($hora, 0, 2); // "09:30" -> "09" -> 9
+    $minutos = (int) substr($hora, 3, 2); // "09:30" -> "30" -> 30 (a posição 2 são os dois pontos)
+    return $horas * 60 + $minutos; // 9 * 60 + 30 = 570
 }
 
-// Dois intervalos do mesmo dia sobrepõem-se se cada um começa antes de o outro acabar.
-
-// A mesma pessoa pode ser treinador e membro (ex.: Ana Rocha). Por isso, quem dá uma aula ou
-// uma sessão tem de estar livre também como membro, e vice-versa: as duas funções seguintes
-// verificam sempre os dois papéis.
-// $ignorarAula: id de uma aula a não contar (ao editá-la); aulas canceladas nunca contam.
-function treinadorOcupado($db, $idTreinador, $data, $inicio, $fim, $ignorarAula = 0) {
-    if (ocupadoComoTreinador($db, $idTreinador, $data, $inicio, $fim, $ignorarAula)) return true;
-    return ocupadoComoMembro($db, $idTreinador, $data, $inicio, $fim);
+// A pessoa está ocupada a esta hora, como treinador ou como membro?
+// A mesma pessoa pode ter os dois papéis (ex.: Ana Rocha), por isso vê-se sempre os dois.
+// $ignorarAula: ao editar uma aula, é o id dela, para não chocar com ela própria (0 = não ignorar nenhuma).
+function pessoaOcupada($db, $id, $data, $inicio, $fim, $ignorarAula = 0) {
+    if (ocupadoComoTreinador($db, $id, $data, $inicio, $fim, $ignorarAula)) return true;
+    return ocupadoComoMembro($db, $id, $data, $inicio, $fim);
 }
 
-function membroOcupado($db, $idMembro, $data, $inicio, $fim) {
-    if (ocupadoComoMembro($db, $idMembro, $data, $inicio, $fim)) return true;
-    return ocupadoComoTreinador($db, $idMembro, $data, $inicio, $fim, 0);
-}
+// Nas funções seguintes, "horaInicio < ? AND ? < horaFim" vê se duas marcações chocam:
+// chocam se cada uma começa antes de a outra acabar (ex.: 10:00-11:00 e 10:30-11:30).
+// Os ? são, por ordem, o fim e o início da nova marcação.
 
-// Aulas que a pessoa dá, sessões de PT e avaliações físicas em que é o treinador
+// Procura no que a pessoa dá: aulas, sessões de PT e avaliações físicas em que é o treinador
 function ocupadoComoTreinador($db, $idTreinador, $data, $inicio, $fim, $ignorarAula) {
     $stmt = $db->prepare('
         SELECT COUNT(*) AS total FROM Aula
@@ -57,7 +56,7 @@ function ocupadoComoTreinador($db, $idTreinador, $data, $inicio, $fim, $ignorarA
     return $stmt->fetch()['total'] > 0;
 }
 
-// Aulas em que a pessoa está inscrita, sessões de PT e avaliações físicas em que é o membro
+// Procura naquilo em que a pessoa participa: aulas em que está inscrita, sessões de PT e avaliações físicas em que é o membro
 function ocupadoComoMembro($db, $idMembro, $data, $inicio, $fim) {
     $stmt = $db->prepare("
         SELECT COUNT(*) AS total
@@ -118,9 +117,9 @@ function getCalendarioSemana($db, $idTreinador, $idMembro, $semana) {
             $data = $dia['data'];
             if (!dataHoraNoFuturo($data, $inicio)) {
                 $estado = 'passado';
-            } elseif (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) {
+            } elseif (pessoaOcupada($db, $idTreinador, $data, $inicio, $fim)) {
                 $estado = 'ocupado';
-            } elseif (membroOcupado($db, $idMembro, $data, $inicio, $fim)) {
+            } elseif (pessoaOcupada($db, $idMembro, $data, $inicio, $fim)) {
                 $estado = 'membro_ocupado';
             } else {
                 $estado = 'livre';

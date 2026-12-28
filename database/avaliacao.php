@@ -94,8 +94,8 @@ function marcarAvaliacao($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
     $pt = getTreinadorDoMembro($db, $idMembro);
     if (!$pt || (int) $pt['id'] !== (int) $idTreinador) return 'Só pode marcar uma avaliação com o seu treinador.';
     if (!dataHoraNoFuturo($data, $inicio)) return 'A avaliação tem de ser marcada para o futuro.';
-    if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
-    if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra atividade nesse horário.';
+    if (pessoaOcupada($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
+    if (pessoaOcupada($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra atividade nesse horário.';
 
     $stmt = $db->prepare("
         INSERT INTO AvaliacaoFisica (data, horaInicio, horaFim, estado, idMembro, idTreinador)

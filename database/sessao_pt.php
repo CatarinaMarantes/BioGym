@@ -52,8 +52,8 @@ function criarSessaoPT($db, $idMembro, $idTreinador, $data, $inicio, $fim) {
     $pt = getTreinadorDoMembro($db, $idMembro);
     if (!$pt || (int) $pt['id'] !== (int) $idTreinador) return 'Só pode marcar uma sessão com o seu treinador.';
     if (!dataHoraNoFuturo($data, $inicio)) return 'A sessão tem de ser marcada para o futuro.';
-    if (treinadorOcupado($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
-    if (membroOcupado($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra aula ou sessão nesse horário.';
+    if (pessoaOcupada($db, $idTreinador, $data, $inicio, $fim)) return 'O treinador não está disponível nesse horário.';
+    if (pessoaOcupada($db, $idMembro, $data, $inicio, $fim)) return 'Já tem outra aula ou sessão nesse horário.';
 
     $stmt = $db->prepare("
         INSERT INTO SessaoPT (data, horaInicio, horaFim, estado, idMembro, idTreinador)

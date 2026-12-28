@@ -71,6 +71,7 @@ function getTreinadorDoMembro($db, $idMembro) {
     return $stmt->fetch();
 }
 
+// membro_pt.php e membro_avaliacoes.php
 // Garante que o membro tem um treinador ativo e devolve-o (id e nome), ou false se não houver
 // nenhum treinador no ginásio. Serve para o caso de o membro se ter registado quando ainda não
 // havia treinadores: o sorteio repete-se quando ele abre as páginas de PT ou de avaliações.
