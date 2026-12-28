@@ -1,6 +1,4 @@
-/**
- * Formulários
- **/
+/* Formulários */
 
 form p {
   margin: 0 0 1em;
@@ -10,17 +8,17 @@ fieldset {
   margin: 0;
   padding: 0;
   border: 0;
-}
+} 
 
 input, select, textarea {
-  width: 100%;
-  box-sizing: border-box;
+  width: 95%;    /* menos de 100%, porque o padding e a borda somam-se à largura */
   margin: 0.3em 0;
   padding: 0.4em;
   border: 1px solid gray;
   border-radius: 5px;
   background-color: white;
-  font: inherit;
+  font-family: inherit;
+  font-size: 1em;
 }
 
 input[type=radio], input[type=checkbox] {

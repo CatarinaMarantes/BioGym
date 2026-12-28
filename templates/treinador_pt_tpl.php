@@ -10,35 +10,39 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <p>Não tens sessões pendentes ou confirmadas.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Membro</th>
-                <th>Estado</th>
-                <th>Ações</th>
-            </tr>
-            <?php foreach ($ativas as $s) {
-                $comecou = dataHoraJaComecou($s['data'], $s['horaInicio']); ?>
+            <thead>
                 <tr>
-                    <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
-                    <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                    <td><?= e($s['membro']) ?></td>                          
-                    <td><?php drawEstadoSessaoPT($s); ?></td>
-                    <td>
-                        <div class="acoes"> 
-                            <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
-                                drawFormAcao('actions/action_confirmar_pt.php', array('idSessao' => $s['id']), 'Confirmar');
-                            }
-                            if ($s['estado'] === 'CONFIRMADA' && $comecou) {
-                                drawFormAcao('actions/action_concluir_pt.php', array('idSessao' => $s['id']), 'Concluir');
-                            }
-                            if (!$comecou) {
-                                drawFormAcao('actions/action_recusar_pt.php', array('idSessao' => $s['id']), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo');
-                            } ?>
-                        </div>
-                    </td>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Membro</th>
+                    <th>Estado</th>
+                    <th>Ações</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($ativas as $s) {
+                    $comecou = dataHoraJaComecou($s['data'], $s['horaInicio']); ?>
+                    <tr>
+                        <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
+                        <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
+                        <td><?= e($s['membro']) ?></td>                          
+                        <td><?php drawEstadoSessaoPT($s); ?></td>
+                        <td>
+                            <div class="acoes"> 
+                                <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
+                                    drawFormAcao('actions/action_confirmar_pt.php', array('idSessao' => $s['id']), 'Confirmar');
+                                }
+                                if ($s['estado'] === 'CONFIRMADA' && $comecou) {
+                                    drawFormAcao('actions/action_concluir_pt.php', array('idSessao' => $s['id']), 'Concluir');
+                                }
+                                if (!$comecou) {
+                                    drawFormAcao('actions/action_recusar_pt.php', array('idSessao' => $s['id']), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo');
+                                } ?>
+                            </div>
+                        </td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>
@@ -49,20 +53,24 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <p>Ainda não tens sessões no histórico.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Membro</th>
-                <th>Estado</th>
-            </tr>
-            <?php foreach ($historico as $s) { ?>
+            <thead>
                 <tr>
-                    <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
-                    <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                    <td><?= e($s['membro']) ?></td>                                                      
-                    <td><?php drawEstadoSessaoPT($s); ?></td>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Membro</th>
+                    <th>Estado</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($historico as $s) { ?>
+                    <tr>
+                        <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
+                        <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
+                        <td><?= e($s['membro']) ?></td>                                                      
+                        <td><?php drawEstadoSessaoPT($s); ?></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>

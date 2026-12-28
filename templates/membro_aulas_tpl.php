@@ -27,26 +27,30 @@ function drawNota($nome, $rotulo) { ?>
         <p>Não tens inscrições em aulas futuras. <a href="aulas.php">Ver aulas disponíveis</a>.</p>
     <?php } else { ?>
         <table>
-            <!-- A primeira linha (tr) tem os títulos das colunas; depois há uma linha por inscrição -->
-            <tr>
-                <th>Modalidade</th>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Treinador</th>
-                <th>Sala</th>
-                <th>Ação</th>
-            </tr>
-            <?php foreach ($proximas as $i) { ?>
+            <!-- thead: a linha dos títulos das colunas; tbody: uma linha (tr) por inscrição -->
+            <thead>
                 <tr>
-                    <td><?= e($i['modalidade']) ?></td>
-                    <td><time datetime="<?= e($i['data']) ?>"><?= formatarData($i['data']) ?></time></td>
-                    <td><?= e($i['horaInicio']) ?>–<?= e($i['horaFim']) ?></td>
-                    <td><?= e($i['treinador']) ?></td>
-                    <td><?= e($i['sala']) ?></td>
-                    <!-- Botão «Cancelar»: um formulário POST com o id da aula; origem=minhas_aulas faz a action voltar a esta página -->
-                    <td><?php drawFormAcao('actions/action_cancelar_inscricao.php', array('idAula' => $i['idAula'], 'origem' => 'minhas_aulas'), 'Cancelar', 'botao-perigo'); ?></td>
+                    <th>Modalidade</th>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Treinador</th>
+                    <th>Sala</th>
+                    <th>Ação</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($proximas as $i) { ?>
+                    <tr>
+                        <td><?= e($i['modalidade']) ?></td>
+                        <td><time datetime="<?= e($i['data']) ?>"><?= formatarData($i['data']) ?></time></td>
+                        <td><?= e($i['horaInicio']) ?>–<?= e($i['horaFim']) ?></td>
+                        <td><?= e($i['treinador']) ?></td>
+                        <td><?= e($i['sala']) ?></td>
+                        <!-- Botão «Cancelar»: um formulário POST com o id da aula; origem=minhas_aulas faz a action voltar a esta página -->
+                        <td><?php drawFormAcao('actions/action_cancelar_inscricao.php', array('idAula' => $i['idAula'], 'origem' => 'minhas_aulas'), 'Cancelar', 'botao-perigo'); ?></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>
@@ -58,68 +62,72 @@ function drawNota($nome, $rotulo) { ?>
         <p>Ainda não tens aulas no histórico.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Modalidade</th>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Treinador</th>
-                <th>Estado</th>
-                <th>Avaliação</th>
-            </tr>
-            <?php foreach ($historico as $i) { ?>
-                <!-- id="aula-ID": permite ir diretamente a esta linha com membro_aulas.php#aula-ID -->
-                <tr id="aula-<?= e($i['idAula']) ?>">
-                    <td><?= e($i['modalidade']) ?></td>
-                    <td><time datetime="<?= e($i['data']) ?>"><?= formatarData($i['data']) ?></time></td>
-                    <td><?= e($i['horaInicio']) ?>–<?= e($i['horaFim']) ?></td>
-                    <td><?= e($i['treinador']) ?></td>
-                    <td>
-            <!-- Coluna Estado: avalia por ordem de prioridade o que aconteceu à aula/inscrição -->
-                        <?php if ($i['cancelada']) {
-                            drawEstado('Aula cancelada', 'erro');
-                        } elseif ($i['estado'] === 'CANCELADA') {
-                            drawEstado('Inscrição cancelada', 'erro');
-                        } elseif ($i['presente'] === null) {
-                            drawEstado('Presença por registar', 'aviso');
-                        } elseif ($i['presente'] == 1) {
-                            drawEstado('Presente', 'sucesso');
-                        } else {
-                            drawEstado('Faltou', 'erro');
-                        } ?>
-            <!-- Coluna Avaliação: gere 4 estados possíveis para cada linha -->
-                    </td>
-                    <td>
-                        <!-- 1. não pode avaliar (faltou, cancelada, ...) -> traço
-                             2. já avaliou -> mostra as notas e o comentário
-                             3. é a aula escolhida (?avaliar=ID) -> mostra o formulário
-                             4. pode avaliar -> botão «Avaliar», que recarrega a página com ?avaliar=ID -->
-                        <?php if (!$i['podeAvaliar']) { ?>
-                            <small>—</small>
-                        <?php } elseif ($i['notaAula'] !== null) { ?>
-                            Aula <?= e($i['notaAula']) ?>/5, Treinador <?= e($i['notaTreinador']) ?>/5
-                            <?php if ($i['comentario']) { ?>
-                                <br><small>«<?= e($i['comentario']) ?>»</small>
-                            <?php } ?>
-                       <?php } elseif ($i['idAula'] == $avaliar) { ?>
-                            <form action="actions/action_avaliar_aula.php" method="post">
-                                <?php echo csrf_field(); ?>
-                                <input type="hidden" name="idAula" value="<?= e($i['idAula']) ?>">
-                                <?php // drawNota desenha 5 botões de opção (radio) de 1 a 5 (definida no início deste ficheiro)
-                                drawNota('notaAula', 'Aula (1 a 5)'); ?>
-                                <?php drawNota('notaTreinador', 'Treinador (1 a 5)'); ?>
-                                <p>
-                                    <label for="comentario">Comentário (opcional, anónimo)</label>
-                                    <textarea id="comentario" name="comentario" rows="3"></textarea>
-                                </p>
-                                <button type="submit" class="botao">Enviar avaliação</button>
-                                <a href="membro_aulas.php#aula-<?= e($i['idAula']) ?>">Cancelar</a>
-                            </form>
-                    <?php } else { ?>
-                        <a href="membro_aulas.php?avaliar=<?= e($i['idAula']) ?>#aula-<?= e($i['idAula']) ?>" class="botao-secundario">Avaliar</a>
-                    <?php } ?>
-                    </td>
+            <thead>
+                <tr>
+                    <th>Modalidade</th>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Treinador</th>
+                    <th>Estado</th>
+                    <th>Avaliação</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($historico as $i) { ?>
+                    <!-- id="aula-ID": permite ir diretamente a esta linha com membro_aulas.php#aula-ID -->
+                    <tr id="aula-<?= e($i['idAula']) ?>">
+                        <td><?= e($i['modalidade']) ?></td>
+                        <td><time datetime="<?= e($i['data']) ?>"><?= formatarData($i['data']) ?></time></td>
+                        <td><?= e($i['horaInicio']) ?>–<?= e($i['horaFim']) ?></td>
+                        <td><?= e($i['treinador']) ?></td>
+                        <td>
+                <!-- Coluna Estado: avalia por ordem de prioridade o que aconteceu à aula/inscrição -->
+                            <?php if ($i['cancelada']) {
+                                drawEstado('Aula cancelada', 'erro');
+                            } elseif ($i['estado'] === 'CANCELADA') {
+                                drawEstado('Inscrição cancelada', 'erro');
+                            } elseif ($i['presente'] === null) {
+                                drawEstado('Presença por registar', 'aviso');
+                            } elseif ($i['presente'] == 1) {
+                                drawEstado('Presente', 'sucesso');
+                            } else {
+                                drawEstado('Faltou', 'erro');
+                            } ?>
+                <!-- Coluna Avaliação: gere 4 estados possíveis para cada linha -->
+                        </td>
+                        <td>
+                            <!-- 1. não pode avaliar (faltou, cancelada, ...) -> traço
+                                 2. já avaliou -> mostra as notas e o comentário
+                                 3. é a aula escolhida (?avaliar=ID) -> mostra o formulário
+                                 4. pode avaliar -> botão «Avaliar», que recarrega a página com ?avaliar=ID -->
+                            <?php if (!$i['podeAvaliar']) { ?>
+                                <small>—</small>
+                            <?php } elseif ($i['notaAula'] !== null) { ?>
+                                Aula <?= e($i['notaAula']) ?>/5, Treinador <?= e($i['notaTreinador']) ?>/5
+                                <?php if ($i['comentario']) { ?>
+                                    <br><small>«<?= e($i['comentario']) ?>»</small>
+                                <?php } ?>
+                           <?php } elseif ($i['idAula'] == $avaliar) { ?>
+                                <form action="actions/action_avaliar_aula.php" method="post">
+                                    <?php echo csrf_field(); ?>
+                                    <input type="hidden" name="idAula" value="<?= e($i['idAula']) ?>">
+                                    <?php // drawNota desenha 5 botões de opção (radio) de 1 a 5 (definida no início deste ficheiro)
+                                    drawNota('notaAula', 'Aula (1 a 5)'); ?>
+                                    <?php drawNota('notaTreinador', 'Treinador (1 a 5)'); ?>
+                                    <p>
+                                        <label for="comentario">Comentário (opcional, anónimo)</label>
+                                        <textarea id="comentario" name="comentario" rows="3"></textarea>
+                                    </p>
+                                    <button type="submit" class="botao">Enviar avaliação</button>
+                                    <a href="membro_aulas.php#aula-<?= e($i['idAula']) ?>">Cancelar</a>
+                                </form>
+                        <?php } else { ?>
+                            <a href="membro_aulas.php?avaliar=<?= e($i['idAula']) ?>#aula-<?= e($i['idAula']) ?>" class="botao-secundario">Avaliar</a>
+                        <?php } ?>
+                        </td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>

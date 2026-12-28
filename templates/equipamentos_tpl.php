@@ -9,18 +9,22 @@
 
 <?php } else { ?>
     <table>
-        <tr>
-            <th>Equipamento</th>
-            <th>Sala</th>
-            <th>Estado</th>
-        </tr>
-        <?php foreach ($equipamentos as $q) { ?>
+        <thead>
             <tr>
-                <td><?= e($q['nome']) ?></td>
-                <td><?= e($q['sala']) ?></td>
-                <td><?php drawEstadoEquipamento($q['estado']); ?></td>
+                <th>Equipamento</th>
+                <th>Sala</th>
+                <th>Estado</th>
             </tr>
-        <?php } ?>
+        </thead>
+        <tbody>
+            <?php foreach ($equipamentos as $q) { ?>
+                <tr>
+                    <td><?= e($q['nome']) ?></td>
+                    <td><?= e($q['sala']) ?></td>
+                    <td><?php drawEstadoEquipamento($q['estado']); ?></td>
+                </tr>
+            <?php } ?>
+        </tbody>
     </table>
 
 <?php } ?>

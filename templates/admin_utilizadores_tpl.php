@@ -29,26 +29,30 @@ include __DIR__ . '/admin_separadores_tpl.php';
     <?php } else { ?>
         <p>Utilizadores encontrados: <?= count($utilizadores) ?></p>
         <table>
-            <tr>
-                <th>Nome</th>
-                <th>Email</th>
-                <th>Papéis</th>
-                <th>Conta</th>
-                <th>Ação</th>
-            </tr>
-            <?php foreach ($utilizadores as $u) { ?>
+            <thead>
                 <tr>
-                    <td><?= e($u['nome']) ?></td>
-                    <td><?= e($u['email']) ?></td>
-                    <td>
-                        <?php if ($u['membro']) echo 'Membro '; ?>
-                        <?php if ($u['treinador']) echo 'Treinador '; ?>
-                        <?php if ($u['admin']) echo 'Admin'; ?>
-                    </td>
-                    <td><?php if ($u['ativo']) drawEstado('Ativa', 'sucesso'); else drawEstado('Desativada', 'erro'); ?></td>
-                    <td><a href="admin_utilizador.php?id=<?= e($u['id']) ?>" class="botao-secundario">Ver</a></td>
+                    <th>Nome</th>
+                    <th>Email</th>
+                    <th>Papéis</th>
+                    <th>Conta</th>
+                    <th>Ação</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($utilizadores as $u) { ?>
+                    <tr>
+                        <td><?= e($u['nome']) ?></td>
+                        <td><?= e($u['email']) ?></td>
+                        <td>
+                            <?php if ($u['membro']) echo 'Membro '; ?>
+                            <?php if ($u['treinador']) echo 'Treinador '; ?>
+                            <?php if ($u['admin']) echo 'Admin'; ?>
+                        </td>
+                        <td><?php if ($u['ativo']) drawEstado('Ativa', 'sucesso'); else drawEstado('Desativada', 'erro'); ?></td>
+                        <td><a href="admin_utilizador.php?id=<?= e($u['id']) ?>" class="botao-secundario">Ver</a></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>

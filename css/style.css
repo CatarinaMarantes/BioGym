@@ -1,6 +1,4 @@
-/**
- * Geral
- **/
+/*Geral*/
 
 :root {
   --cor-principal: rgb(11, 1, 47);       /* azul-escuro: títulos, botões e rodapé */
@@ -58,9 +56,7 @@ h1, h2, h3 {
   border-radius: 5px;
 }
 
-/**
- * Botões
- **/
+/*Botões*/
 
 .botao, .botao-secundario, .botao-perigo {
   display: inline-block;
@@ -69,7 +65,9 @@ h1, h2, h3 {
   border-radius: 5px;
   background-color: var(--cor-destaque);
   color: var(--cor-principal);
-  font: bold 0.9em Arial, Helvetica, sans-serif;
+  font-family: inherit;
+  font-size: 0.9em;
+  font-weight: bold;
   text-decoration: none;
 }
 
@@ -100,9 +98,7 @@ h1, h2, h3 {
   gap: 0.5em;
 }
 
-/**
- * Paginação
- **/
+/*Paginação*/
 
 #paginacao {
   display: flex;

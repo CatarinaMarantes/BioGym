@@ -10,35 +10,39 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <p>Não tens avaliações marcadas por tratar.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Membro</th>
-                <th>Estado</th>
-                <th>Ações</th>
-            </tr>
-            <?php foreach ($marcacoes as $s) {
-                $comecou = dataHoraJaComecou($s['data'], $s['horaInicio']); ?>
+            <thead>
                 <tr>
-                    <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
-                    <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                    <td><?= e($s['membro']) ?></td>
-                    <td><?php drawEstadoSessaoPT($s); ?></td>
-                    <td>
-                        <div class="acoes">
-                            <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
-                                drawFormAcao('actions/action_confirmar_avaliacao.php', array('idAvaliacao' => $s['id']), 'Confirmar');
-                            }
-                            if ($s['estado'] === 'CONFIRMADA' && $comecou) { ?>
-                                <a href="treinador_avaliacoes.php?avaliacao=<?= e($s['id']) ?>#registar" class="botao">Registar</a>
-                            <?php }
-                            if (!$comecou) {
-                                drawFormAcao('actions/action_recusar_avaliacao.php', array('idAvaliacao' => $s['id']), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo');
-                            } ?>
-                        </div>
-                    </td>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Membro</th>
+                    <th>Estado</th>
+                    <th>Ações</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($marcacoes as $s) {
+                    $comecou = dataHoraJaComecou($s['data'], $s['horaInicio']); ?>
+                    <tr>
+                        <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
+                        <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
+                        <td><?= e($s['membro']) ?></td>
+                        <td><?php drawEstadoSessaoPT($s); ?></td>
+                        <td>
+                            <div class="acoes">
+                                <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
+                                    drawFormAcao('actions/action_confirmar_avaliacao.php', array('idAvaliacao' => $s['id']), 'Confirmar');
+                                }
+                                if ($s['estado'] === 'CONFIRMADA' && $comecou) { ?>
+                                    <a href="treinador_avaliacoes.php?avaliacao=<?= e($s['id']) ?>#registar" class="botao">Registar</a>
+                                <?php }
+                                if (!$comecou) {
+                                    drawFormAcao('actions/action_recusar_avaliacao.php', array('idAvaliacao' => $s['id']), $s['estado'] === 'PENDENTE' ? 'Recusar' : 'Cancelar', 'botao-perigo');
+                                } ?>
+                            </div>
+                        </td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>
@@ -117,26 +121,30 @@ if ($marcacaoEscolhida !== null) { ?>
         <p>Ainda não registaste avaliações.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Data</th>
-                <th>Membro</th>
-                <th>Peso</th>
-                <th>Altura</th>
-                <th>IMC</th>
-                <th>Gordura</th>
-                <th>Plano</th>
-            </tr>
-            <?php foreach ($avaliacoes as $a) { ?>
+            <thead>
                 <tr>
-                    <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
-                    <td><?= e($a['membro']) ?></td>
-                    <td><?= e($a['peso']) ?> kg</td>
-                    <td><?= e($a['altura']) ?> m</td>
-                    <td><?= number_format(calcularImc($a['peso'], $a['altura']), 1, ',', '') ?></td>
-                    <td><?= $a['percentagemGordura'] === null ? '—' : e($a['percentagemGordura']) . ' %' ?></td>
-                    <td><?= e($a['plano']) ?></td>
+                    <th>Data</th>
+                    <th>Membro</th>
+                    <th>Peso</th>
+                    <th>Altura</th>
+                    <th>IMC</th>
+                    <th>Gordura</th>
+                    <th>Plano</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($avaliacoes as $a) { ?>
+                    <tr>
+                        <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
+                        <td><?= e($a['membro']) ?></td>
+                        <td><?= e($a['peso']) ?> kg</td>
+                        <td><?= e($a['altura']) ?> m</td>
+                        <td><?= number_format(calcularImc($a['peso'], $a['altura']), 1, ',', '') ?></td>
+                        <td><?= $a['percentagemGordura'] === null ? '—' : e($a['percentagemGordura']) . ' %' ?></td>
+                        <td><?= e($a['plano']) ?></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>

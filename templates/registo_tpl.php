@@ -43,8 +43,7 @@
             <tr>
                 <td>
                     <label for="password">Palavra-passe</label>
-                    <input type="password" id="password" name="password" required>
-                    <small>Mínimo de 8 caracteres.</small>
+                    <input type="password" id="password" name="password" placeholder="Mínimo 8 caracteres" required>
                 </td>
                 <td>
                     <!-- A action confirma que as duas palavras-passe são iguais -->

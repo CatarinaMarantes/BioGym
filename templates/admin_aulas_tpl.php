@@ -51,24 +51,28 @@ foreach ($grupos as $tituloGrupo => $aulas) { ?>
         <p>Nenhuma aula encontrada.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Modalidade</th>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Treinador</th>
-                <th>Estado</th>
-                <th>Ação</th>
-            </tr>
-            <?php foreach ($aulas as $a) { ?>
+            <thead>
                 <tr>
-                    <td><?= e($a['modalidade']) ?> <small>(<?= e(nomeNivel($a['nivel'])) ?>)</small></td>
-                    <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
-                    <td><?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></td>
-                    <td><?= e($a['treinador']) ?></td>
-                    <td><?php drawEstadoAula($a); ?></td>
-                    <td><a href="admin_aula.php?id=<?= e($a['id']) ?>" class="botao-secundario">Ver</a></td>
+                    <th>Modalidade</th>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Treinador</th>
+                    <th>Estado</th>
+                    <th>Ação</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($aulas as $a) { ?>
+                    <tr>
+                        <td><?= e($a['modalidade']) ?> <small>(<?= e(nomeNivel($a['nivel'])) ?>)</small></td>
+                        <td><time datetime="<?= e($a['data']) ?>"><?= formatarData($a['data']) ?></time></td>
+                        <td><?= e($a['horaInicio']) ?>–<?= e($a['horaFim']) ?></td>
+                        <td><?= e($a['treinador']) ?></td>
+                        <td><?php drawEstadoAula($a); ?></td>
+                        <td><a href="admin_aula.php?id=<?= e($a['id']) ?>" class="botao-secundario">Ver</a></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>

@@ -1,6 +1,4 @@
-/**
- * Cabeçalho e rodapé
- **/
+/*Cabeçalho e rodapé*/
 
 body > header {
   padding: 0.5em 2em;
@@ -48,9 +46,7 @@ body > footer {
   text-align: center;
 }
 
-/**
- * Topo das páginas
- **/
+/*Topo das páginas*/
 
 #cabecalho-pagina {
   margin-bottom: 2em;
@@ -85,9 +81,7 @@ body > footer {
   height: auto;
 }
 
-/**
- * Cartões (modalidades, aulas, treinadores e dashboard)
- **/
+/*Cartões (modalidades, aulas, treinadores e dashboard)*/
 
 .grelha {
   margin: 0;

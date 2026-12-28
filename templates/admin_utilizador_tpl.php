@@ -39,20 +39,24 @@ if ($u['admin']) $papeis[] = 'Admin';
         <p>Ainda não tem certificações validadas.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Modalidade</th>
-                <th>Certificação</th>
-                <th>Entidade</th>
-                <th>Obtida em</th>
-            </tr>
-            <?php foreach ($certificacoes as $c) { ?>
+            <thead>
                 <tr>
-                    <td><?= e($c['modalidade']) ?></td>
-                    <td><?= e($c['nome']) ?></td>
-                    <td><?= e($c['entidadeEmissora']) ?></td>
-                    <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
+                    <th>Modalidade</th>
+                    <th>Certificação</th>
+                    <th>Entidade</th>
+                    <th>Obtida em</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($certificacoes as $c) { ?>
+                    <tr>
+                        <td><?= e($c['modalidade']) ?></td>
+                        <td><?= e($c['nome']) ?></td>
+                        <td><?= e($c['entidadeEmissora']) ?></td>
+                        <td><time datetime="<?= e($c['dataObtencao']) ?>"><?= formatarData($c['dataObtencao']) ?></time></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 <?php } ?>

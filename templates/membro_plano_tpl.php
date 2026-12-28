@@ -16,22 +16,26 @@ include __DIR__ . '/membro_separadores_tpl.php';
     </p>
     
     <table>
-        <tr>
-            <th>#</th>
-            <th>Exercício</th>
-            <th>Séries</th>
-            <th>Repetições</th>
-        </tr>
-        <?php $numero = 1; // numeração sem buracos, mesmo que o treinador tenha removido exercícios
-        foreach ($exercicios as $x) { ?>
+        <thead>
             <tr>
-                <!-- $numero++ mostra o número e só depois lhe soma 1 (1, 2, 3, ...) -->
-                <td><?= $numero++ ?></td>
-                <td><?= e($x['exercicio']) ?></td>
-                <td><?= e($x['series']) ?></td>
-                <td><?= e($x['repeticoes']) ?></td>
+                <th>#</th>
+                <th>Exercício</th>
+                <th>Séries</th>
+                <th>Repetições</th>
             </tr>
-        <?php } ?>
+        </thead>
+        <tbody>
+            <?php $numero = 1; // numeração sem buracos, mesmo que o treinador tenha removido exercícios
+            foreach ($exercicios as $x) { ?>
+                <tr>
+                    <!-- $numero++ mostra o número e só depois lhe soma 1 (1, 2, 3, ...) -->
+                    <td><?= $numero++ ?></td>
+                    <td><?= e($x['exercicio']) ?></td>
+                    <td><?= e($x['series']) ?></td>
+                    <td><?= e($x['repeticoes']) ?></td>
+                </tr>
+            <?php } ?>
+        </tbody>
     </table>
 <?php } ?>
    

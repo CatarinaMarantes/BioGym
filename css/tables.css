@@ -1,6 +1,4 @@
-/**
- * Tabelas
- **/
+/*Tabelas*/
 
 table {
   width: 100%;
@@ -14,21 +12,28 @@ th, td {
 }
 
 #login td {
+  width: 50%;
   padding: 0 0.5em 1em 0;
   border: 0;
-  vertical-align: top;
 }
 
 /* Calendário de personal training e avaliações */
 .calendario {
   margin-top: 1em;
-  table-layout: fixed;
+  font-size: 0.8em;
 }
 
 .calendario th, .calendario td {
-  padding: 0.4em;
+  width: 12.5%;    /* 100% / 8 colunas: ficam todas iguais */
+  padding: 0.3em;
   border: 1px solid var(--cor-cinzento);
   text-align: center;
+}
+
+/* Botão «Marcar» mais baixo, para as linhas não ficarem altas */
+.calendario .botao {
+  padding: 0.2em 0.8em;
+  font-size: 1em;
 }
 
 .calendario .ocupado {

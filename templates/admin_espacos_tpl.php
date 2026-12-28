@@ -91,20 +91,24 @@ include __DIR__ . '/admin_separadores_tpl.php';
         <p>Ainda não existem salas.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Nome</th>
-                <th>Capacidade</th>
-                <th>Equipamentos</th>
-                <th>Ação</th>
-            </tr>
-            <?php foreach ($salas as $s) { ?>
+            <thead>
                 <tr>
-                    <td><?= e($s['nome']) ?></td>
-                    <td><?= e($s['capacidade']) ?> lugares</td>
-                    <td><?= e($s['totalEquipamentos']) ?></td>
-                    <td><a href="admin_espacos.php?editar_sala=<?= e($s['id']) ?>" class="botao-secundario">Editar</a></td>
+                    <th>Nome</th>
+                    <th>Capacidade</th>
+                    <th>Equipamentos</th>
+                    <th>Ação</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($salas as $s) { ?>
+                    <tr>
+                        <td><?= e($s['nome']) ?></td>
+                        <td><?= e($s['capacidade']) ?> lugares</td>
+                        <td><?= e($s['totalEquipamentos']) ?></td>
+                        <td><a href="admin_espacos.php?editar_sala=<?= e($s['id']) ?>" class="botao-secundario">Editar</a></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>
@@ -120,20 +124,24 @@ include __DIR__ . '/admin_separadores_tpl.php';
         <p>Nenhum equipamento encontrado.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Nome</th>
-                <th>Sala</th>
-                <th>Estado</th>
-                <th>Ação</th>
-            </tr>
-            <?php foreach ($equipamentos as $q) { ?>
+            <thead>
                 <tr>
-                    <td><?= e($q['nome']) ?></td>
-                    <td><?= e($q['sala']) ?></td>
-                    <td><?php drawEstadoEquipamento($q['estado']); ?></td>
-                    <td><a href="admin_espacos.php?editar_equipamento=<?= e($q['id']) ?>" class="botao-secundario">Editar</a></td>
+                    <th>Nome</th>
+                    <th>Sala</th>
+                    <th>Estado</th>
+                    <th>Ação</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($equipamentos as $q) { ?>
+                    <tr>
+                        <td><?= e($q['nome']) ?></td>
+                        <td><?= e($q['sala']) ?></td>
+                        <td><?php drawEstadoEquipamento($q['estado']); ?></td>
+                        <td><a href="admin_espacos.php?editar_equipamento=<?= e($q['id']) ?>" class="botao-secundario">Editar</a></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>

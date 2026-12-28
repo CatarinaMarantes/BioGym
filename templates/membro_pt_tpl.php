@@ -28,23 +28,27 @@ include __DIR__ . '/membro_separadores_tpl.php';
         <p>Não tens sessões agendadas.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Treinador</th>
-                <th>Estado</th>
-                <th>Ação</th>
-            </tr>
-            <?php foreach ($proximas as $s) { ?>
+            <thead>
                 <tr>
-                    <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
-                    <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                    <td><?= e($s['treinador']) ?></td>
-                    <td><?php drawEstadoSessaoPT($s); ?></td>
-                    <!-- Botão «Cancelar»: formulário POST com o id da sessão -->
-                    <td><?php drawFormAcao('actions/action_cancelar_pt.php', array('idSessao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Treinador</th>
+                    <th>Estado</th>
+                    <th>Ação</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($proximas as $s) { ?>
+                    <tr>
+                        <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
+                        <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
+                        <td><?= e($s['treinador']) ?></td>
+                        <td><?php drawEstadoSessaoPT($s); ?></td>
+                        <!-- Botão «Cancelar»: formulário POST com o id da sessão -->
+                        <td><?php drawFormAcao('actions/action_cancelar_pt.php', array('idSessao' => $s['id']), 'Cancelar', 'botao-perigo'); ?></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>
@@ -55,20 +59,24 @@ include __DIR__ . '/membro_separadores_tpl.php';
         <p>Ainda não tens sessões no histórico.</p>
     <?php } else { ?>
         <table>
-            <tr>
-                <th>Data</th>
-                <th>Horário</th>
-                <th>Treinador</th>
-                <th>Estado</th>
-            </tr>
-            <?php foreach ($historico as $s) { ?>
+            <thead>
                 <tr>
-                    <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
-                    <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                    <td><?= e($s['treinador']) ?></td>
-                    <td><?php drawEstadoSessaoPT($s); ?></td>
+                    <th>Data</th>
+                    <th>Horário</th>
+                    <th>Treinador</th>
+                    <th>Estado</th>
                 </tr>
-            <?php } ?>
+            </thead>
+            <tbody>
+                <?php foreach ($historico as $s) { ?>
+                    <tr>
+                        <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
+                        <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
+                        <td><?= e($s['treinador']) ?></td>
+                        <td><?php drawEstadoSessaoPT($s); ?></td>
+                    </tr>
+                <?php } ?>
+            </tbody>
         </table>
     <?php } ?>
 </section>
