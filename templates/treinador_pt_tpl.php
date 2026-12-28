@@ -6,7 +6,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 
 <section>
     <h2>Por tratar</h2>
-    <?php if (empty($ativas)) { ?>
+    <?php if (empty($sessoes)) { ?>
         <p>Não tens sessões pendentes ou confirmadas.</p>
     <?php } else { ?>
         <table>
@@ -20,15 +20,15 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                 </tr>
             </thead>
             <tbody>
-                <?php foreach ($ativas as $s) {
+                <?php foreach ($sessoes as $s) {
                     $comecou = dataHoraJaComecou($s['data'], $s['horaInicio']); ?>
                     <tr>
                         <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                         <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                        <td><?= e($s['membro']) ?></td>                          
+                        <td><?= e($s['membro']) ?></td>
                         <td><?php drawEstadoSessaoPT($s); ?></td>
                         <td>
-                            <div class="acoes"> 
+                            <div class="acoes">
                                 <?php if ($s['estado'] === 'PENDENTE' && !$comecou) {
                                     drawFormAcao('actions/action_confirmar_pt.php', array('idSessao' => $s['id']), 'Confirmar');
                                 }
@@ -64,7 +64,7 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                     <tr>
                         <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
                         <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                        <td><?= e($s['membro']) ?></td>                                                      
+                        <td><?= e($s['membro']) ?></td>
                         <td><?php drawEstadoSessaoPT($s); ?></td>
                     </tr>
                 <?php } ?>

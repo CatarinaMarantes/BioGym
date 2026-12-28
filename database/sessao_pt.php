@@ -1,5 +1,5 @@
 <?php
-// Funções de base de dados das sessões de personal training (tabela SessaoPT).
+// Sessões de personal training (tabela SessaoPT)
 require_once __DIR__ . '/utilizador.php';
 require_once __DIR__ . '/horario.php';
 
@@ -18,16 +18,27 @@ function getSessoesMembro($db, $idMembro, $maisRecentesPrimeiro = false) {
     return $stmt->fetchAll();
 }
 
-function getSessoesTreinador($db, $idTreinador, $maisRecentesPrimeiro = false) {
-    // ASC = da mais antiga para a mais recente; DESC = ao contrário (para o histórico)
-    $ordem = $maisRecentesPrimeiro ? 'DESC' : 'ASC';
+// Sessões que o treinador ainda tem de tratar
+function getSessoesTreinador($db, $idTreinador) {
     $stmt = $db->prepare("
-        SELECT SessaoPT.id, SessaoPT.data, SessaoPT.horaInicio, SessaoPT.horaFim, SessaoPT.estado,
-                SessaoPT.idMembro, Utilizador.nome AS membro
+        SELECT SessaoPT.*, Utilizador.nome AS membro
         FROM SessaoPT
         JOIN Utilizador ON SessaoPT.idMembro = Utilizador.id
-        WHERE SessaoPT.idTreinador = ?
-        ORDER BY SessaoPT.data $ordem, SessaoPT.horaInicio $ordem
+        WHERE SessaoPT.idTreinador = ? AND SessaoPT.estado IN ('PENDENTE', 'CONFIRMADA')
+        ORDER BY SessaoPT.data ASC, SessaoPT.horaInicio ASC
+    ");
+    $stmt->execute(array($idTreinador));
+    return $stmt->fetchAll();
+}
+
+// Sessões já fechadas, da mais recente para a mais antiga
+function getHistoricoTreinador($db, $idTreinador) {
+    $stmt = $db->prepare("
+        SELECT SessaoPT.*, Utilizador.nome AS membro
+        FROM SessaoPT
+        JOIN Utilizador ON SessaoPT.idMembro = Utilizador.id
+        WHERE SessaoPT.idTreinador = ? AND SessaoPT.estado IN ('CANCELADA', 'CONCLUIDA')
+        ORDER BY SessaoPT.data DESC, SessaoPT.horaInicio DESC
     ");
     $stmt->execute(array($idTreinador));
     return $stmt->fetchAll();
@@ -74,30 +85,33 @@ function cancelarSessaoMembro($db, $idSessao, $idMembro) {
     return null;
 }
 
-// O treinador confirma, recusa (cancela) ou conclui uma sessão sua.
-// $acao: 'confirmar' (PENDENTE → CONFIRMADA), 'recusar' (PENDENTE/CONFIRMADA → CANCELADA),
-//        'concluir' (CONFIRMADA → CONCLUIDA, só depois de a sessão começar).
-function atualizarSessaoTreinador($db, $idSessao, $idTreinador, $acao) {
-    $sessao = getSessaoPT($db, $idSessao);
-    if (!$sessao || (int) $sessao['idTreinador'] !== (int) $idTreinador) return 'Sessão não encontrada.';
+// Vai buscar a sessão, mas só se for deste treinador
+function getSessaoDoTreinador($db, $idSessao, $idTreinador) {
+    $stmt = $db->prepare('SELECT * FROM SessaoPT WHERE id = ? AND idTreinador = ?');
+    $stmt->execute(array($idSessao, $idTreinador));
+    return $stmt->fetch();
+}
 
-    $comecou = dataHoraJaComecou($sessao['data'], $sessao['horaInicio']);
+function confirmarSessaoPT($db, $idSessao, $idTreinador) {
+    $sessao = getSessaoDoTreinador($db, $idSessao, $idTreinador);
+    if (!$sessao || $sessao['estado'] !== 'PENDENTE') return 'Só podes confirmar sessões pendentes.';
+    if (dataHoraJaComecou($sessao['data'], $sessao['horaInicio'])) return 'A hora desta sessão já passou.';
+    atualizarEstadoSessao($db, $idSessao, 'CONFIRMADA');
+    return null;
+}
 
-    if ($acao === 'confirmar') {
-        if ($sessao['estado'] !== 'PENDENTE') return 'Só se podem confirmar sessões pendentes.';
-        if ($comecou) return 'A hora desta sessão já passou.';
-        atualizarEstadoSessao($db, $idSessao, 'CONFIRMADA');
-    } elseif ($acao === 'recusar') {
-        if (!in_array($sessao['estado'], array('PENDENTE', 'CONFIRMADA'))) return 'Esta sessão já não pode ser cancelada.';
-        // Uma confirmada pode ser cancelada mesmo depois da hora (ex.: o membro faltou)
-        if ($comecou && $sessao['estado'] === 'PENDENTE') return 'A hora desta sessão já passou.';
-        atualizarEstadoSessao($db, $idSessao, 'CANCELADA');
-    } elseif ($acao === 'concluir') {
-        if ($sessao['estado'] !== 'CONFIRMADA') return 'Só se podem concluir sessões confirmadas.';
-        if (!$comecou) return 'A sessão ainda não começou.';
-        atualizarEstadoSessao($db, $idSessao, 'CONCLUIDA');
-    } else {
-        return 'Ação inválida.';
-    }
+// Serve para recusar um pedido e para cancelar uma sessão já confirmada
+function recusarSessaoPT($db, $idSessao, $idTreinador) {
+    $sessao = getSessaoDoTreinador($db, $idSessao, $idTreinador);
+    if (!$sessao || !in_array($sessao['estado'], array('PENDENTE', 'CONFIRMADA'))) return 'Esta sessão já não pode ser cancelada.';
+    atualizarEstadoSessao($db, $idSessao, 'CANCELADA');
+    return null;
+}
+
+function concluirSessaoPT($db, $idSessao, $idTreinador) {
+    $sessao = getSessaoDoTreinador($db, $idSessao, $idTreinador);
+    if (!$sessao || $sessao['estado'] !== 'CONFIRMADA') return 'Só podes concluir sessões confirmadas.';
+    if (!dataHoraJaComecou($sessao['data'], $sessao['horaInicio'])) return 'A sessão ainda não começou.';
+    atualizarEstadoSessao($db, $idSessao, 'CONCLUIDA');
     return null;
 }

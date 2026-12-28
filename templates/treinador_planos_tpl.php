@@ -7,75 +7,59 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 <?php if ($plano) { ?>
 <p><a href="treinador_planos.php">&larr; Voltar aos meus planos</a></p>
 
-<!-- Um plano por página: dados do plano, lista de exercícios e, por baixo, o formulário de
-     adicionar (ou de editar) um exercício. Os formulários de edição aparecem no sítio dos dados
-     que estão a ser editados, por isso a página não «salta» para o topo. -->
-<?php if ($editarPlano) { ?>
 <section>
-    <h2>Editar plano</h2>
+    <h2>Dados do plano</h2>
     <form action="actions/action_editar_plano.php" method="post">
         <?php echo csrf_field(); ?>
         <input type="hidden" name="idPlano" value="<?= e($plano['id']) ?>">
         <fieldset class="campos">
             <p>
-                <label for="editNome">Nome</label>
-                <input type="text" id="editNome" name="nome" value="<?= e($plano['nome']) ?>" required>
+                <label for="nome">Nome</label>
+                <input type="text" id="nome" name="nome" value="<?= e($plano['nome']) ?>" required>
             </p>
             <p>
-                <label for="editObjetivo">Objetivo</label>
-                <input type="text" id="editObjetivo" name="objetivo" value="<?= e($plano['objetivo']) ?>" required>
+                <label for="objetivo">Objetivo</label>
+                <input type="text" id="objetivo" name="objetivo" value="<?= e($plano['objetivo']) ?>" required>
             </p>
             <p>
-                <label for="editFrequencia">Frequência semanal (1–7)</label>
-                <input type="number" id="editFrequencia" name="frequenciaSemanal" min="1" max="7" value="<?= e($plano['frequenciaSemanal']) ?>" required>
+                <label for="frequenciaSemanal">Frequência semanal (1–7)</label>
+                <input type="number" id="frequenciaSemanal" name="frequenciaSemanal" min="1" max="7" value="<?= e($plano['frequenciaSemanal']) ?>" required>
             </p>
             <p>
-                <label for="editDuracao">Duração (semanas)</label>
-                <input type="number" id="editDuracao" name="duracaoSemanas" min="1" value="<?= e($plano['duracaoSemanas']) ?>" required>
+                <label for="duracaoSemanas">Duração (semanas)</label>
+                <input type="number" id="duracaoSemanas" name="duracaoSemanas" min="1" value="<?= e($plano['duracaoSemanas']) ?>" required>
             </p>
         </fieldset>
-        <p class="acoes">
-            <button type="submit" class="botao">Guardar alterações</button>
-            <a href="treinador_planos.php?id=<?= e($plano['id']) ?>" class="botao-secundario">Cancelar</a>
-        </p>
+        <button type="submit" class="botao">Guardar alterações</button>
     </form>
 </section>
-<?php } ?>
 
 <section>
-    <?php if (!$editarPlano) { ?>
-    <h2><?= e($plano['nome']) ?></h2>
-    <p>
-        <?php if ($plano['objetivo']) { ?><?= e($plano['objetivo']) ?>, <?php } ?>
-        <?= e($plano['frequenciaSemanal']) ?>× por semana, <?= e($plano['duracaoSemanas']) ?> semanas
-    </p>
-    <p><a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_plano=1" class="botao-secundario">Editar plano</a></p>
-    <?php } else { ?>
     <h2>Exercícios</h2>
-    <?php } ?>
-
     <?php if (empty($itens)) { ?>
         <p>Este plano ainda não tem exercícios. Adiciona o primeiro no formulário abaixo.</p>
     <?php } else { ?>
         <table>
             <thead>
                 <tr>
-                    <th>#</th>
                     <th>Exercício</th>
                     <th>Séries</th>
                     <th>Repetições</th>
-                    <th>Ação</th>
+                    <th>Ações</th>
                 </tr>
             </thead>
             <tbody>
-                <?php $numero = 1; // número de cada exercício na lista (1, 2, 3, ...)
-                foreach ($itens as $item) { ?>
+                <?php foreach ($itens as $item) { ?>
                     <tr>
-                        <td><?= $numero++ ?></td>
                         <td><?= e($item['exercicio']) ?></td>
                         <td><?= e($item['series']) ?></td>
                         <td><?= e($item['repeticoes']) ?></td>
-                        <td><a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar_item=<?= e($item['id']) ?>#exercicio" class="botao-secundario">Editar</a></td>
+                        <td>
+                            <div class="acoes">
+                                <a href="treinador_planos.php?id=<?= e($plano['id']) ?>&amp;editar=<?= e($item['id']) ?>#exercicio" class="botao-secundario">Editar</a>
+                                <?php drawFormAcao('actions/action_remover_exercicio.php', array('idPlano' => $plano['id'], 'idItem' => $item['id']), 'Remover', 'botao-perigo'); ?>
+                            </div>
+                        </td>
                     </tr>
                 <?php } ?>
             </tbody>
@@ -92,16 +76,16 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <input type="hidden" name="idItem" value="<?= e($editarItem['id']) ?>">
         <fieldset class="campos">
             <p>
-                <label for="editExercicio">Exercício</label>
-                <input type="text" id="editExercicio" name="exercicio" value="<?= e($editarItem['exercicio']) ?>" required>
+                <label for="exercicioNome">Exercício</label>
+                <input type="text" id="exercicioNome" name="exercicio" value="<?= e($editarItem['exercicio']) ?>" required>
             </p>
             <p>
-                <label for="editSeries">Séries</label>
-                <input type="number" id="editSeries" name="series" min="1" value="<?= e($editarItem['series']) ?>" required>
+                <label for="series">Séries</label>
+                <input type="number" id="series" name="series" min="1" value="<?= e($editarItem['series']) ?>" required>
             </p>
             <p>
-                <label for="editRepeticoes">Repetições</label>
-                <input type="number" id="editRepeticoes" name="repeticoes" min="1" value="<?= e($editarItem['repeticoes']) ?>" required>
+                <label for="repeticoes">Repetições</label>
+                <input type="number" id="repeticoes" name="repeticoes" min="1" value="<?= e($editarItem['repeticoes']) ?>" required>
             </p>
         </fieldset>
         <p class="acoes">
@@ -109,8 +93,6 @@ include __DIR__ . '/treinador_separadores_tpl.php';
             <a href="treinador_planos.php?id=<?= e($plano['id']) ?>" class="botao-secundario">Cancelar</a>
         </p>
     </form>
-    <!-- Fora do formulário de cima porque o botão tem o seu próprio form -->
-    <?php drawFormAcao('actions/action_remover_exercicio.php', array('idPlano' => $plano['id'], 'idItem' => $editarItem['id']), 'Remover exercício', 'botao-perigo'); ?>
 </section>
 <?php } else { ?>
 <section id="exercicio">
@@ -120,8 +102,8 @@ include __DIR__ . '/treinador_separadores_tpl.php';
         <input type="hidden" name="idPlano" value="<?= e($plano['id']) ?>">
         <fieldset class="campos">
             <p>
-                <label for="novoExercicio">Exercício</label>
-                <input type="text" id="novoExercicio" name="exercicio" required>
+                <label for="exercicioNome">Exercício</label>
+                <input type="text" id="exercicioNome" name="exercicio" required>
             </p>
             <p>
                 <label for="series">Séries</label>
@@ -137,7 +119,6 @@ include __DIR__ . '/treinador_separadores_tpl.php';
 </section>
 <?php } ?>
 <?php } else { ?>
-<!-- Sem ?id= mostra a lista dos planos e o formulário para criar um novo -->
 <section>
     <h2>Os meus planos</h2>
     <?php if (empty($planos)) { ?>

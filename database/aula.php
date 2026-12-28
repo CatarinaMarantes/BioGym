@@ -156,13 +156,9 @@ function getAulasPassadas($db, $filtros = array()) {
     return completarAulas($stmt->fetchAll());
 }
 
-function getAulasTreinador($db, $idTreinador, $maisRecentesPrimeiro = false) {
-    // ASC = da mais antiga para a mais recente; DESC = ao contrário (para o histórico)
-    $ordem = $maisRecentesPrimeiro ? 'DESC' : 'ASC';
-    $stmt = $db->prepare(sqlAulas() . "
-        WHERE Aula.idTreinador = ?
-        ORDER BY Aula.data $ordem, Aula.horaInicio $ordem
-    ");
+// Para o número de aulas no painel do treinador
+function getAulasTreinador($db, $idTreinador) {
+    $stmt = $db->prepare(sqlAulas() . ' WHERE Aula.idTreinador = ?');
     $stmt->execute(array($idTreinador));
     return completarAulas($stmt->fetchAll());
 }

@@ -1,7 +1,5 @@
 <?php
-// Página do treinador com as suas aulas (futuras e já iniciadas/realizadas),
-// lista de inscritos por aula e controlo para edição ou confirmação de presença.
-
+// Aulas do treinador, com os inscritos e as presenças
 require_once __DIR__ . '/includes/security.php';
 require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';
@@ -10,29 +8,23 @@ require_once __DIR__ . '/templates/common.php';
 
 requerPapel('TREINADOR');
 $separador = 'treinador_aulas.php';
-$editar = getInt('editar'); // id da aula cujo formulário de edição está aberto (0 = nenhum)
+$editar = getInt('editar'); // aula com o formulário de edição aberto
 
-// Guarda os ids de aula e membro quando o treinador clica para marcar presença
-// e o sistema pede confirmação (porque depois de registada não se pode anular).
+// presença à espera de confirmação (depois de registada já não se tira)
 $confirmarAula   = getInt('confirmarAula');
 $confirmarMembro = getInt('confirmarMembro');
 
 $error_msg = null;
 try {
     $db = getDatabaseConnection();
-    // Próximas: as que ainda não começaram, da mais próxima para a mais distante (ORDER BY ... ASC)
-    $proximas = array();
-    foreach (getAulasTreinador($db, $_SESSION['id']) as $aula) {
-        if (!aulaJaComecou($aula)) $proximas[] = $aula;
-    }
-    // Já realizadas: as que já começaram, da mais recente para a mais antiga (ORDER BY ... DESC)
-    $passadas = array();
-    foreach (getAulasTreinador($db, $_SESSION['id'], true) as $aula) {
-        if (aulaJaComecou($aula)) $passadas[] = $aula;
-    }
-    $grupos = array('Próximas aulas' => $proximas, 'Aulas já concluídas' => $passadas);
+    // as mesmas funções da página do admin, só com as aulas deste treinador
+    $filtros = array('treinador' => $_SESSION['id']);
+    $grupos = array(
+        'Próximas aulas'      => getProximasAulas($db, $filtros),
+        'Aulas já concluídas' => getAulasPassadas($db, $filtros)
+    );
 
-    // Os membros inscritos em cada aula (o template não vai à base de dados)
+    // inscritos de cada aula: a chave do array é o id da aula
     $inscritosPorAula = array();
     foreach ($grupos as $lista) {
         foreach ($lista as $aula) {

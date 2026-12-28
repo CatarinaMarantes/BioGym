@@ -1,11 +1,11 @@
 <?php
-// O treinador remove um exercício de um plano seu
+// O treinador tira um exercício de um plano seu
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/plano.php';
 
-iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador
+iniciarAction('TREINADOR');
 
 $idPlano = postInt('idPlano');
 $destino = 'treinador_planos.php?id=' . $idPlano;

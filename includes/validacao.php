@@ -29,12 +29,6 @@ function getInt($nome) {
     return ctype_digit($valor) ? (int) $valor : 0;
 }
 
-// Número decimal (aceita vírgula). Devolve null se for inválido.
-function lerNumero($valor) {
-    $valor = str_replace(',', '.', trim($valor));
-    return is_numeric($valor) ? (float) $valor : null;
-}
-
 // true se $data tem o formato AAAA-MM-DD e é uma data que existe (não aceita 2026-02-30).
 // date() volta a escrever a data lida por strtotime(): se não for igual, a data não existe.
 function dataValida($data) {
@@ -95,13 +89,8 @@ function guardarFormAula($campos, $idAula) {
     $_SESSION['formAula']['idAula'] = $idAula;
 }
 
-// Lê uma medição opcional enviada por POST.
-// Devolve null se o campo vier vazio (não foi medida), o número se for válido,
-// ou false se for inválido (não é número, <= 0 ou > $maximo).
-function lerMedicao($nome, $maximo) {
-    $texto = post($nome);
-    if ($texto === '') return null;
-    $valor = lerNumero($texto);
-    if ($valor === null || $valor <= 0 || $valor > $maximo) return false;
-    return $valor;
+// Medição opcional da avaliação física: null se o campo ficou vazio
+function lerMedicao($nome) {
+    if (post($nome) === '') return null;
+    return (float) post($nome);
 }

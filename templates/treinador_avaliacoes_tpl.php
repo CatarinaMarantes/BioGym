@@ -76,31 +76,31 @@ if ($marcacaoEscolhida !== null) { ?>
                 </p>
                 <p>
                     <label for="peso">Peso (kg)</label>
-                    <input type="text" id="peso" name="peso" placeholder="75.5" required>
+                    <input type="number" id="peso" name="peso" min="20" max="400" step="0.1" placeholder="75.5" required>
                 </p>
                 <p>
                     <label for="altura">Altura (m)</label>
-                    <input type="text" id="altura" name="altura" placeholder="1.78" required>
+                    <input type="number" id="altura" name="altura" min="0.5" max="2.5" step="0.01" placeholder="1.78" required>
                 </p>
                 <p>
                     <label for="gordura">Gordura (%)</label>
-                    <input type="text" id="gordura" name="gordura" placeholder="opcional">
+                    <input type="number" id="gordura" name="gordura" min="1" max="100" step="0.1" placeholder="opcional">
                 </p>
                 <p>
                     <label for="cintura">Cintura (cm)</label>
-                    <input type="text" id="cintura" name="cintura" placeholder="opcional">
+                    <input type="number" id="cintura" name="cintura" min="1" max="300" step="0.1" placeholder="opcional">
                 </p>
                 <p>
                     <label for="peito">Peito (cm)</label>
-                    <input type="text" id="peito" name="peito" placeholder="opcional">
+                    <input type="number" id="peito" name="peito" min="1" max="300" step="0.1" placeholder="opcional">
                 </p>
                 <p>
                     <label for="braco">Braço (cm)</label>
-                    <input type="text" id="braco" name="braco" placeholder="opcional">
+                    <input type="number" id="braco" name="braco" min="1" max="100" step="0.1" placeholder="opcional">
                 </p>
                 <p>
                     <label for="coxa">Coxa (cm)</label>
-                    <input type="text" id="coxa" name="coxa" placeholder="opcional">
+                    <input type="number" id="coxa" name="coxa" min="1" max="200" step="0.1" placeholder="opcional">
                 </p>
             </fieldset>
 

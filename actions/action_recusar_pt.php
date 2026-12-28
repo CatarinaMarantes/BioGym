@@ -5,11 +5,11 @@ require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/sessao_pt.php';
 
-iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador
+iniciarAction('TREINADOR');
 
 try {
     $db = getDatabaseConnection();
-    $erro = atualizarSessaoTreinador($db, postInt('idSessao'), $_SESSION['id'], 'recusar');
+    $erro = recusarSessaoPT($db, postInt('idSessao'), $_SESSION['id']);
 } catch (PDOException $e) {
     $erro = 'Não foi possível atualizar a sessão.';
 }

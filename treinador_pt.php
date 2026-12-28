@@ -1,5 +1,5 @@
 <?php
-// Sessões de personal training do treinador
+// Sessões de PT do treinador
 require_once __DIR__ . '/includes/security.php';
 require_once __DIR__ . '/includes/validacao.php';
 require_once __DIR__ . '/database/init.php';
@@ -10,24 +10,10 @@ requerPapel('TREINADOR');
 $separador = 'treinador_pt.php';
 
 $error_msg = null;
-// busca as sessões deste treinador
 try {
     $db = getDatabaseConnection();
-
-    // Por tratar: confirmadas, e pendentes ainda a tempo de serem confirmadas. Resto: histórico.
-    // Um pedido pendente cuja hora já passou vai para o histórico como «Sem resposta».
-    // Duas consultas: as por tratar da mais próxima para a mais distante (ORDER BY ... ASC)
-    // e o histórico com as mais recentes primeiro (ORDER BY ... DESC)
-    $ativas = array();
-    foreach (getSessoesTreinador($db, $_SESSION['id']) as $s) {
-        $semResposta = $s['estado'] === 'PENDENTE' && dataHoraJaComecou($s['data'], $s['horaInicio']);
-        if (in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) && !$semResposta) $ativas[] = $s;
-    }
-    $historico = array();
-    foreach (getSessoesTreinador($db, $_SESSION['id'], true) as $s) {
-        $semResposta = $s['estado'] === 'PENDENTE' && dataHoraJaComecou($s['data'], $s['horaInicio']);
-        if (!in_array($s['estado'], array('PENDENTE', 'CONFIRMADA')) || $semResposta) $historico[] = $s;
-    }
+    $sessoes = getSessoesTreinador($db, $_SESSION['id']); // por tratar
+    $historico = getHistoricoTreinador($db, $_SESSION['id']);
 } catch (PDOException $e) {
     $error_msg = 'Não foi possível carregar as tuas sessões.';
 }

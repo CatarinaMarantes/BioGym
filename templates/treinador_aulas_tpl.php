@@ -4,8 +4,6 @@ $descricao = 'As aulas que lecionas e os membros inscritos em cada uma.';
 include __DIR__ . '/treinador_separadores_tpl.php';
 ?>
 
-<!-- Percorre os dois grupos preparados no controlador: 'Próximas aulas' e 'Aulas já concluídas' -->
-
 <?php foreach ($grupos as $tituloGrupo => $lista) { ?>
 <section>
     <h2><?= e($tituloGrupo) ?></h2>
@@ -14,8 +12,8 @@ include __DIR__ . '/treinador_separadores_tpl.php';
     <?php } else { ?>
         <ul class="grelha">
             <?php foreach ($lista as $aula) {
-                // Vai buscar a lista de inscritos desta aula ao mapa pré-carregado no controlador
-                $inscritos = $inscritosPorAula[$aula['id']]; ?>
+                $inscritos = $inscritosPorAula[$aula['id']];
+                $comecou = aulaJaComecou($aula); ?>
                 <li class="cartao" id="aula-<?= e($aula['id']) ?>">
                     <h3><?= e($aula['modalidade']) ?></h3>
                     <?php if ($aula['cancelada']) { ?>
@@ -30,9 +28,8 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                         <p><strong>Avaliação média:</strong> <?= e(number_format($aula['mediaAula'], 1, ',', '')) ?> / 5 (<?= e($aula['totalNotas']) ?>)</p>
                     <?php } ?>
                     <footer>
-                        <?php if (!aulaJaComecou($aula) && !$aula['cancelada']) { ?>
+                        <?php if (!$comecou && !$aula['cancelada']) { ?>
                             <?php if ($aula['id'] == $editar) { ?>
-                                <!-- Editar a aula: só o nível e a lotação (a sala e o horário são do administrador) -->
                                 <form action="actions/action_treinador_editar_aula.php" method="post">
                                     <?php echo csrf_field(); ?>
                                     <input type="hidden" name="idAula" value="<?= e($aula['id']) ?>">
@@ -48,8 +45,6 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                     <button type="submit" class="botao">Guardar alterações</button>
                                 </form>
                                 <p><a href="treinador_aulas.php#aula-<?= e($aula['id']) ?>">Voltar</a></p>
-                                <!-- Cancelar a aula: só com pelo menos 1 dia de antecedência (a action volta a verificar).
-                                     Fica fora do formulário de cima porque o botão tem o seu próprio form -->
                                 <?php if (faltaUmDiaParaAula($aula)) {
                                     drawFormAcao('actions/action_treinador_cancelar_aula.php', array('idAula' => $aula['id']), 'Cancelar aula', 'botao-perigo');
                                 } else { ?>
@@ -59,11 +54,11 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                 <a href="treinador_aulas.php?editar=<?= e($aula['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Editar</a>
                             <?php } ?>
                         <?php } ?>
-                        <!-- 2) LISTA DE INSCRITOS E REGISTO DE PRESENÇAS -->
+                        <!-- inscritos e, depois de a aula começar, as presenças -->
                         <?php if (empty($inscritos)) { ?>
                             <p>Sem membros inscritos.</p>
                         <?php } else { ?>
-                            <?php $registaPresencas = aulaJaComecou($aula) && !$aula['cancelada']; ?>
+                            <?php $registaPresencas = $comecou && !$aula['cancelada']; ?>
                             <?php if ($registaPresencas) { ?>
                                 <p>Registo de presenças.</p>
                             <?php } ?>
@@ -73,23 +68,24 @@ include __DIR__ . '/treinador_separadores_tpl.php';
                                         <?= e($m['nome']) ?>
                                         <?php if ($registaPresencas) { ?>
                                             <div class="acoes">
-                                                <?php if ($m['presente'] === null) {
+                                                <?php
+                                                if ($m['presente'] === null) {
                                                     drawEstado('Por registar', 'aviso');
-                                                } elseif ((int) $m['presente'] === 1) {
-                                                    drawEstado('Presente', 'sucesso');
-                                                } else {
+                                                } elseif ($m['presente'] == 0) {
                                                     drawEstado('Faltou', 'erro');
+                                                } else {
+                                                    drawEstado('Presente', 'sucesso');
                                                 } ?>
-                                                <?php if ($aula['id'] == $confirmarAula && $m['id'] == $confirmarMembro && (int) $m['presente'] !== 1) { ?>
-                                                    <?php drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 1), 'Confirmar presença', 'botao-secundario'); ?>
-                                                    <a href="treinador_aulas.php#aula-<?= e($aula['id']) ?>">Cancelar</a>
-                                                <?php } else { ?>
-                                                    <?php if ($m['presente'] === null || (int) $m['presente'] === 0) { ?>
+                                                <?php if ($m['presente'] != 1) { ?>
+                                                    <?php if ($aula['id'] == $confirmarAula && $m['id'] == $confirmarMembro) { ?>
+                                                        <?php drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 1), 'Confirmar presença', 'botao-secundario'); ?>
+                                                        <a href="treinador_aulas.php#aula-<?= e($aula['id']) ?>">Cancelar</a>
+                                                    <?php } else { ?>
                                                         <a href="treinador_aulas.php?confirmarAula=<?= e($aula['id']) ?>&amp;confirmarMembro=<?= e($m['id']) ?>#aula-<?= e($aula['id']) ?>" class="botao-secundario">Marcar presente</a>
+                                                        <?php if ($m['presente'] === null) {
+                                                            drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
+                                                        } ?>
                                                     <?php } ?>
-                                                    <?php if ($m['presente'] === null) {
-                                                        drawFormAcao('actions/action_presenca.php', array('idAula' => $aula['id'], 'idMembro' => $m['id'], 'presente' => 0), 'Marcar falta', 'botao-secundario');
-                                                    } ?>
                                                 <?php } ?>
                                             </div>
                                         <?php } ?>

@@ -5,7 +5,7 @@ require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/aula.php';
 
-iniciarAction('TREINADOR'); // POST, token CSRF e papel de treinador
+iniciarAction('TREINADOR');
 
 $idAula = postInt('idAula');
 
@@ -17,7 +17,7 @@ try {
     } elseif (!faltaUmDiaParaAula($aula)) {
         $erro = 'Só podes cancelar uma aula com pelo menos 1 dia de antecedência.';
     } else {
-        $erro = cancelarAula($db, $idAula); // a mesma do admin: cancela também as inscrições
+        $erro = cancelarAula($db, $idAula); // também cancela as inscrições
     }
 } catch (PDOException $e) {
     $erro = 'Não foi possível cancelar a aula.';

@@ -1,6 +1,5 @@
 <?php
-// Topo das páginas de treinador: linha de navegação e título.
-// A página define antes $separador (a página onde estamos), $titulo e $descricao.
+// Menu e título das páginas do treinador
 $separadores = array(
     'treinador_aulas.php'         => 'Minhas aulas',
     'treinador_pt.php'            => 'Sessões de PT',

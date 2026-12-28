@@ -1,49 +1,38 @@
 <?php
-// O treinador regista as medições de uma avaliação física marcada (e já confirmada)
-// e atribui um plano de treino ao membro; a avaliação passa a CONCLUIDA
+// O treinador regista as medições de uma avaliação e escolhe um plano para o membro
 require_once __DIR__ . '/../includes/security.php';
 require_once __DIR__ . '/../includes/validacao.php';
 require_once __DIR__ . '/../database/init.php';
 require_once __DIR__ . '/../database/avaliacao.php';
 
-iniciarAction('TREINADOR'); // só por POST, com token CSRF e papel de treinador
+iniciarAction('TREINADOR');
 
 $idAvaliacao = postInt('idAvaliacao');
 $idPlano     = postInt('idPlano');
-$peso        = lerNumero(post('peso'));
-$altura      = lerNumero(post('altura'));
-
-// Quando há erros, volta ao formulário da mesma marcação
-$destino = 'treinador_avaliacoes.php?avaliacao=' . $idAvaliacao . '#registar';
+$peso        = (float) post('peso');
+$altura      = (float) post('altura');
+$destino     = 'treinador_avaliacoes.php?avaliacao=' . $idAvaliacao . '#registar';
 
 $erros = array();
-if ($idAvaliacao === 0) $erros[] = 'Escolhe uma avaliação marcada.';
-if ($idPlano === 0) $erros[] = 'Escolhe um plano de treino.';
-if ($peso === null || $peso < 20 || $peso > 400) $erros[] = 'Peso inválido (em kg, entre 20 e 400).';
-if ($altura === null || $altura < 0.5 || $altura > 2.5) $erros[] = 'Altura inválida (em metros, por exemplo 1.78).';
-
-// Medições opcionais: null = não medida, false = valor inválido (ver lerMedicao em includes/validacao.php)
-$gordura = lerMedicao('gordura', 100);
-$cintura = lerMedicao('cintura', 300);
-$peito   = lerMedicao('peito', 300);
-$braco   = lerMedicao('braco', 100);
-$coxa    = lerMedicao('coxa', 200);
-if ($gordura === false) $erros[] = 'Percentagem de gordura inválida.';
-if ($cintura === false) $erros[] = 'Perímetro da cintura inválido.';
-if ($peito === false)   $erros[] = 'Perímetro do peito inválido.';
-if ($braco === false)   $erros[] = 'Perímetro do braço inválido.';
-if ($coxa === false)    $erros[] = 'Perímetro da coxa inválido.';
-
+if ($peso < 20 || $peso > 400) $erros[] = 'Peso inválido (em kg, entre 20 e 400).';
+if ($altura < 0.5 || $altura > 2.5) $erros[] = 'Altura inválida (em metros, por exemplo 1.78).';
 terminarSeErros($erros, $destino);
 
 try {
     $db = getDatabaseConnection();
     $erro = registarAvaliacao($db, $idAvaliacao, $_SESSION['id'], $idPlano, array(
-        'peso' => $peso, 'altura' => $altura, 'gordura' => $gordura,
-        'cintura' => $cintura, 'peito' => $peito, 'braco' => $braco, 'coxa' => $coxa
+        'peso'    => $peso,
+        'altura'  => $altura,
+        'gordura' => lerMedicao('gordura'),
+        'cintura' => lerMedicao('cintura'),
+        'peito'   => lerMedicao('peito'),
+        'braco'   => lerMedicao('braco'),
+        'coxa'    => lerMedicao('coxa')
     ));
 } catch (PDOException $e) {
-    $erro = 'Não foi possível registar a avaliação.';
+    // os CHECK da tabela recusam, por exemplo, perímetros negativos ou a zero
+    $erro = 'Não foi possível registar a avaliação. Confirma as medições.';
 }
 
-terminar($erro, 'Avaliação física registada.', $erro === null ? 'treinador_avaliacoes.php' : $destino);
+if ($erro === null) $destino = 'treinador_avaliacoes.php';
+terminar($erro, 'Avaliação física registada.', $destino);
