@@ -1,5 +1,5 @@
 <?php
-// Template de membro_aulas.php. Recebe $proximas, $historico e $avaliar (o id da aula a avaliar, ou 0).
+// Template de membro_aulas.php
 // $titulo e $descricao são usados por membro_separadores_tpl.php (o menu e o título da área de membro)
 $titulo = 'As minhas aulas';
 $descricao = 'Consulta e gere as tuas inscrições.';

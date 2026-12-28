@@ -1,6 +1,5 @@
 <?php
-// Template de membro_pt.php. Recebe $treinador, $mostrarCalendario, $dias, $calendario, $semana,
-// $proximas (sessões futuras) e $historico (sessões passadas ou canceladas).
+// Template de membro_pt.php
 $titulo = 'Personal training';
 $descricao = 'Agenda sessões individuais com o teu treinador.';
 include __DIR__ . '/membro_separadores_tpl.php';
@@ -15,8 +14,11 @@ include __DIR__ . '/membro_separadores_tpl.php';
         <p>O teu treinador: <strong><?= e($treinador['nome']) ?></strong></p>
 
         <!-- Escolher um bloco livre no calendário do teu treinador -->
-        <!-- Sem mudar nada, o calendário usa membro_pt.php e actions/action_marcar_pt.php -->
-        <?php if ($mostrarCalendario) include __DIR__ . '/calendario_pt_tpl.php'; ?>
+        <?php
+        $urlCalendario = 'membro_pt.php';
+        $acaoMarcar = 'actions/action_marcar_pt.php';
+        include __DIR__ . '/calendario_pt_tpl.php';
+        ?>
     <?php } ?>
 </section>
 

@@ -1,12 +1,5 @@
-<!-- Calendário de uma semana: cada bloco livre é um formulário que marca a sessão.
-     Usado em membro_pt.php (por omissão) e em membro_avaliacoes.php, que definem antes
-     $urlCalendario (a página), $acaoMarcar (a action) e $textoPendente. -->
-<?php
-// Valores por omissão: se a página não os definiu, o calendário é o do personal training
-if (!isset($urlCalendario)) $urlCalendario = 'membro_pt.php';
-if (!isset($acaoMarcar)) $acaoMarcar = 'actions/action_marcar_pt.php';
-if (!isset($textoPendente)) $textoPendente = 'A sessão fica pendente até o treinador a confirmar.';
-?>
+<!-- Calendário de uma semana, usado nas sessões de PT e nas avaliações.
+     Recebe $urlCalendario (a página) e $acaoMarcar (a action que marca) -->
 <!-- Navegação entre semanas: só se pode ver desta semana (0) até daqui a 3 semanas (3) -->
 <div class="acoes">
     <?php if ($semana > 0) { ?>
@@ -51,4 +44,4 @@ if (!isset($textoPendente)) $textoPendente = 'A sessão fica pendente até o tre
         </tr>
     <?php } ?>
 </table>
-<p><?= e($textoPendente) ?></p>
+<p>A marcação fica pendente até o treinador a confirmar.</p>

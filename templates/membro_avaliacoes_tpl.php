@@ -1,6 +1,5 @@
 <?php
-// Template de membro_avaliacoes.php. Recebe $treinador, $mostrarCalendario, $dias, $calendario, $semana,
-// $proximas (marcações futuras), $historico (marcações passadas) e $avaliacoes (as medições).
+// Template de membro_avaliacoes.php
 $titulo = 'Avaliações físicas';
 $descricao = 'Marca uma avaliação com o teu treinador e consulta as medições registadas ao longo do tempo.';
 include __DIR__ . '/membro_separadores_tpl.php';
@@ -14,15 +13,12 @@ include __DIR__ . '/membro_separadores_tpl.php';
         <!-- O treinador é sempre o do membro (Membro.idTreinador), sorteado quando se registou -->
         <p>O teu treinador: <strong><?= e($treinador['nome']) ?></strong></p>
 
-        <!-- Escolher um bloco livre no calendário do teu treinador (o mesmo do personal training) -->
-        <!-- O calendário é o mesmo das sessões de PT (calendario_pt_tpl.php). Antes de o incluir,
-             muda-se a página, a action e o texto, para servir para as avaliações -->
-        <?php if ($mostrarCalendario) {
-            $urlCalendario = 'membro_avaliacoes.php';
-            $acaoMarcar = 'actions/action_marcar_avaliacao.php';
-            $textoPendente = 'A avaliação fica pendente até o treinador a confirmar.';
-            include __DIR__ . '/calendario_pt_tpl.php';
-        } ?>
+        <!-- Escolher um bloco livre no calendário do teu treinador (o mesmo das sessões de PT) -->
+        <?php
+        $urlCalendario = 'membro_avaliacoes.php';
+        $acaoMarcar = 'actions/action_marcar_avaliacao.php';
+        include __DIR__ . '/calendario_pt_tpl.php';
+        ?>
     <?php } ?>
 </section>
 
@@ -91,25 +87,27 @@ include __DIR__ . '/membro_separadores_tpl.php';
     <?php } ?>
 </section>
 
-<!-- O histórico de marcações só aparece se houver alguma -->
-<?php if (!empty($historico)) { ?>
+<!-- Histórico de marcações -->
 <section>
     <h2>Histórico de marcações</h2>
-    <table>
-        <tr>
-            <th>Data</th>
-            <th>Horário</th>
-            <th>Treinador</th>
-            <th>Estado</th>
-        </tr>
-        <?php foreach ($historico as $s) { ?>
+    <?php if (empty($historico)) { ?>
+        <p>Ainda não tens marcações no histórico.</p>
+    <?php } else { ?>
+        <table>
             <tr>
-                <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
-                <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
-                <td><?= e($s['treinador']) ?></td>
-                <td><?php drawEstadoSessaoPT($s); ?></td>
+                <th>Data</th>
+                <th>Horário</th>
+                <th>Treinador</th>
+                <th>Estado</th>
             </tr>
-        <?php } ?>
-    </table>
+            <?php foreach ($historico as $s) { ?>
+                <tr>
+                    <td><time datetime="<?= e($s['data']) ?>"><?= formatarData($s['data']) ?></time></td>
+                    <td><?= e($s['horaInicio']) ?>–<?= e($s['horaFim']) ?></td>
+                    <td><?= e($s['treinador']) ?></td>
+                    <td><?php drawEstadoSessaoPT($s); ?></td>
+                </tr>
+            <?php } ?>
+        </table>
+    <?php } ?>
 </section>
-<?php } ?>

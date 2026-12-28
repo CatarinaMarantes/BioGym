@@ -44,9 +44,7 @@ try {
     $idTreinador = $treinador ? $treinador['id'] : 0;
 
     // O calendário só aparece se o membro tiver treinador
-    $mostrarCalendario = $treinador !== false;
-
-    if ($mostrarCalendario) {
+    if ($treinador) {
         // getCalendarioSemana devolve array(dias, calendario)
         // $dias: os 7 dias da semana escolhida; $calendario: para cada dia e hora, se está livre ou ocupado
         $semanaEscolhida = getCalendarioSemana($db, $idTreinador, $_SESSION['id'], $semana);
